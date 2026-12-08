@@ -289,9 +289,9 @@ export function CVReportView({ id }: { id: string }) {
               {a.categoryScores.map((c) => (
                 <li key={c.key}>
                   <div className="mb-1 flex items-baseline justify-between text-[13px]">
-                    <span>{critLabel(c.key, t, c.label)}</span>
-                    <span className="font-mono">
-                      {scoreTo4(c.score)}/4 <span className="font-sans text-[11px] text-[var(--muted)]">{t(`cv.band.${scoreBand(c.score)}` as MessageKey)}</span>
+                    <span className="min-w-0 pr-2">{critLabel(c.key, t, c.label)}</span>
+                    <span className="shrink-0 font-mono" title={t(`cv.band.${scoreBand(c.score)}` as MessageKey)}>
+                      {scoreTo4(c.score)}/4
                     </span>
                   </div>
                   <ProgressBar value={c.score} tone={tone(c.score)} />

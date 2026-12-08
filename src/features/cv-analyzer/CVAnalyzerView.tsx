@@ -157,7 +157,7 @@ export function CVAnalyzerView() {
               pick(e.dataTransfer.files?.[0] ?? null);
             }}
             className={cn(
-              "rounded-[var(--r-md)] border border-dashed p-6 text-center transition-colors duration-150",
+              "rounded-[var(--r-md)] border border-dashed p-5 text-center transition-colors duration-150",
               dragging ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--border-strong)] bg-[var(--surface-subtle)]"
             )}
           >
@@ -194,21 +194,16 @@ export function CVAnalyzerView() {
             <label htmlFor="cv-text" className="mb-1.5 block text-[13px] font-medium">
               {t("cv.paste.label")}
             </label>
-            <Textarea id="cv-text" value={cvText} onChange={(e) => setCvText(e.target.value)} placeholder={t("cv.paste.placeholder")} className="h-40 font-mono text-[13px]" disabled={busy || !!file} />
+            <Textarea id="cv-text" value={cvText} onChange={(e) => setCvText(e.target.value)} placeholder={t("cv.paste.placeholder")} className="h-32 font-mono text-[13px]" disabled={busy || !!file} />
           </div>
 
-          <div>
-            <label htmlFor="jd-text" className="mb-1.5 block text-[13px] font-medium">
-              {t("cv.jd.label")}
-            </label>
-            <Textarea id="jd-text" value={jdText} onChange={(e) => setJdText(e.target.value)} placeholder={t("cv.jd.placeholder")} className="h-28 text-[13px]" disabled={busy} />
-          </div>
+          <details className="group rounded-[var(--r-md)] border border-[var(--border)] px-4 py-3" open={jdText.length > 0}>
+            <summary className="cursor-pointer text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]">{t("cv.jd.label")}</summary>
+            <Textarea id="jd-text" aria-label={t("cv.jd.label")} value={jdText} onChange={(e) => setJdText(e.target.value)} placeholder={t("cv.jd.placeholder")} className="mt-3 h-28 text-[13px]" disabled={busy} />
+          </details>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex flex-wrap items-center gap-3">
             <div>
-              <span aria-hidden="true" className="mb-1.5 block text-[13px] font-medium">
-                {t("cv.track")}
-              </span>
               <Select
                 value={track}
                 onValueChange={(v) => {
@@ -217,7 +212,7 @@ export function CVAnalyzerView() {
                 }}
                 disabled={busy}
               >
-                <SelectTrigger aria-label={t("cv.track")} className="w-full border-[var(--border-strong)] bg-[var(--surface)]">
+                <SelectTrigger aria-label={t("cv.track")} className="w-[148px] border-[var(--border-strong)] bg-[var(--surface)]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -230,9 +225,6 @@ export function CVAnalyzerView() {
               </Select>
             </div>
             <div>
-              <span aria-hidden="true" className="mb-1.5 block text-[13px] font-medium">
-                {t("cv.level")}
-              </span>
               <Select
                 value={level}
                 onValueChange={(v) => {
@@ -241,7 +233,7 @@ export function CVAnalyzerView() {
                 }}
                 disabled={busy}
               >
-                <SelectTrigger aria-label={t("cv.level")} className="w-full border-[var(--border-strong)] bg-[var(--surface)]">
+                <SelectTrigger aria-label={t("cv.level")} className="w-[148px] border-[var(--border-strong)] bg-[var(--surface)]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -253,18 +245,17 @@ export function CVAnalyzerView() {
                 </SelectContent>
               </Select>
             </div>
+            {busy ? null : (
+              <Button onClick={submit} size="lg" className="ml-auto">
+                <FileSearch strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                {t("cv.submit")}
+              </Button>
+            )}
           </div>
 
           {error && <ErrorState title={t("cv.err.title")} detail={errorText(error, t)} onRetry={error.code === "network" || error.code === "server" ? submit : undefined} className="py-6" />}
 
-          {busy ? (
-            <Steps step={step} elapsed={elapsed} />
-          ) : (
-            <Button onClick={submit} size="lg" className="w-full sm:w-auto">
-              <FileSearch strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-              {t("cv.submit")}
-            </Button>
-          )}
+          {busy && <Steps step={step} elapsed={elapsed} />}
 
           <p className="flex items-start gap-2 text-[12px] text-[var(--muted)]">
             <ShieldCheck strokeWidth={1.75} className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
