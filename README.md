@@ -41,6 +41,6 @@ npx tsx --tsconfig tsconfig.json scripts/room-machine-selftest.ts
 
 Báo cáo, CV, tiến độ, ghi chú và buổi phỏng vấn đang dở chỉ lưu trong `localStorage` của trình duyệt. Nội dung câu trả lời và CV được gửi tới nhà cung cấp LLM đã cấu hình để tạo câu hỏi và chấm điểm. Có thể xuất hoặc xóa toàn bộ dữ liệu ở `/settings`.
 
-Giọng đọc của người phỏng vấn mặc định dùng giọng có sẵn của trình duyệt. Nếu máy thiếu giọng tiếng Việt, đặt `AZURE_SPEECH_KEY` và `AZURE_SPEECH_REGION` (ví dụ `southeastasia`) trong `.env.local` để dùng giọng `vi-VN-HoaiMyNeural` của Azure Speech qua `/api/v1/tts`.
+Giọng đọc của người phỏng vấn mặc định dùng giọng có sẵn của trình duyệt. Nếu máy thiếu giọng tiếng Việt, đặt `AZURE_SPEECH_KEY` và `AZURE_SPEECH_REGION` (ví dụ `southeastasia`) trong `.env.local` để dùng giọng `vi-VN-HoaiMyNeural` của Azure Speech qua `/api/v1/tts`. Hoặc đặt `ELEVENLABS_API_KEY` (tùy chọn `ELEVENLABS_VOICE_ID`) để dùng ElevenLabs; gói miễn phí khoảng 10.000 ký tự mỗi tháng.
 
 Nhận dạng giọng nói dùng Web Speech API nên cần Chrome hoặc Edge; trình duyệt khác dùng chế độ gõ chữ.
