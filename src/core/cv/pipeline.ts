@@ -1,0 +1,388 @@
+import { buildFallbackCVAnalysis } from "@/core/ai/fallback-engine";
+import {
+  asNumber,
+  asString,
+  asStringArray,
+  isRecord,
+  quoteAppearsIn,
+} from "@/core/ai/json-tools";
+import { callLLMJson } from "@/core/ai/llm-client";
+import {
+  CV_CRITERIA,
+  CvCriterionId,
+  buildCvJudgeSystemPrompt,
+  buildCvJudgeUserPrompt,
+} from "@/core/ai/prompts-v2";
+import { CvFacts, computeCvFacts, sanitizeCvText } from "@/core/cv/facts";
+import { extractStructuredCVSignals } from "@/core/cv/parser";
+import { IT_TRACKS } from "@/config/tracks";
+import {
+  AIProvider,
+  CVAnalysis,
+  CVCategoryScore,
+  CVRewriteSuggestion,
+  CareerLevel,
+  ITTrackId,
+} from "@/types";
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+interface JudgedCriterion {
+  id: CvCriterionId;
+  score: number; // 0-4
+  evidence: string[];
+  issue: string;
+  fix: string;
+}
+
+interface JudgeOutput {
+  summary: string;
+  criteria: JudgedCriterion[];
+  strengths: string[];
+  weaknesses: string[];
+  detectedProjects: string[];
+  missingSkills: string[];
+  rewrites: {
+    section: string;
+    original: string;
+    improved: string;
+    reason: string;
+    needsInput: string[];
+  }[];
+  suggestedQuestions: string[];
+}
+
+export interface CvEvidenceEntry {
+  quotes: string[];
+  verified: boolean;
+}
+
+export type CVAnalysisV2 = CVAnalysis & {
+  /** Verbatim quotes backing each category score. */
+  evidence: Record<string, CvEvidenceEntry>;
+  /** Attempts to steer the grader found inside the CV text. */
+  integrityFlags: string[];
+  /** Set when the AI could not be used and rule-based scoring was returned instead. */
+  degradedReason?: string;
+  rewriteNeedsInput: string[][];
+};
+
+export interface AIRequestParams {
+  provider?: AIProvider;
+  apiKey?: string;
+  baseUrl?: string;
+  model?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Sanitizing the judge output
+// ---------------------------------------------------------------------------
+
+function sanitizeJudge(raw: unknown): JudgeOutput | null {
+  if (!isRecord(raw) || !Array.isArray(raw.criteria)) return null;
+
+  const criteria: JudgedCriterion[] = [];
+  for (const c of raw.criteria) {
+    if (!isRecord(c)) continue;
+    const id = c.id as CvCriterionId;
+    if (!(CV_CRITERIA as readonly string[]).includes(id)) continue;
+    if (criteria.some((x) => x.id === id)) continue;
+    criteria.push({
+      id,
+      score: Math.round(asNumber(c.score, 0, 4, 2)),
+      evidence: asStringArray(c.evidence, 3, 240),
+      issue: asString(c.issue, 260),
+      fix: asString(c.fix, 260),
+    });
+  }
+  if (criteria.length < 3) return null;
+
+  const rewrites = Array.isArray(raw.rewrites)
+    ? raw.rewrites
+        .filter(isRecord)
+        .slice(0, 4)
+        .map((r) => ({
+          section: asString(r.section, 80, "CV"),
+          original: asString(r.original, 400),
+          improved: asString(r.improved, 500),
+          reason: asString(r.reason, 260),
+          needsInput: asStringArray(r.needsInput, 4, 160),
+        }))
+        .filter((r) => r.original && r.improved)
+    : [];
+
+  return {
+    summary: asString(raw.summary, 500),
+    criteria,
+    strengths: asStringArray(raw.strengths, 4, 260),
+    weaknesses: asStringArray(raw.weaknesses, 4, 260),
+    detectedProjects: asStringArray(raw.detectedProjects, 5, 200),
+    missingSkills: asStringArray(raw.missingSkills, 6, 60),
+    rewrites,
+    suggestedQuestions: asStringArray(raw.suggestedQuestions, 5, 300),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Deterministic estimates (0-4) used to anchor / replace the LLM judgement
+// ---------------------------------------------------------------------------
+
+function deterministicScores(params: {
+  facts: CvFacts;
+  detectedSkillCount: number;
+  trackKeywordCount: number;
+  projectCount: number;
+  jdCoverage: number | null; // 0-1 or null when there is no usable JD
+}): Record<CvCriterionId, number> {
+  const { facts, detectedSkillCount, trackKeywordCount, projectCount, jdCoverage } = params;
+
+  const format = Math.min(
+    4,
+    (facts.hasEmail || facts.hasPhone ? 1 : 0) +
+      (facts.hasLink ? 1 : 0) +
+      (facts.sectionCount >= 3 ? 1 : 0) +
+      (facts.wordCount >= 150 && facts.wordCount <= 900 ? 1 : 0)
+  );
+
+  const kwRatio = Math.min(1, detectedSkillCount / Math.max(6, Math.min(10, trackKeywordCount)));
+  const keywords = Math.round(kwRatio * 4);
+
+  const impact =
+    facts.statementCount < 3
+      ? 1
+      : facts.metricRatio >= 0.35
+      ? 4
+      : facts.metricRatio >= 0.2
+      ? 3
+      : facts.metricRatio >= 0.1
+      ? 2
+      : facts.metricStatements > 0
+      ? 1
+      : 0;
+
+  const depth = Math.min(
+    4,
+    (projectCount >= 2 ? 2 : projectCount >= 1 ? 1 : 0) +
+      (facts.actionRatio >= 0.4 ? 1 : 0) +
+      (facts.statementCount >= 12 ? 1 : 0)
+  );
+
+  const jdMatch = jdCoverage === null ? keywords : Math.round(jdCoverage * 4);
+
+  return { format, keywords, impact, depth, jdMatch };
+}
+
+// ---------------------------------------------------------------------------
+// Never present invented numbers as if they came from the CV
+// ---------------------------------------------------------------------------
+
+export function neutralizeInventedNumbers(
+  improved: string,
+  cvText: string
+): { text: string; replaced: number } {
+  const cvDigits = cvText.replace(/\s+/g, "");
+  let replaced = 0;
+  const text = improved.replace(/\d+(?:[.,]\d+)?/g, (m) => {
+    if (cvDigits.includes(m)) return m;
+    replaced++;
+    return "[X]";
+  });
+  return { text, replaced };
+}
+
+function finalizeRewrite(
+  r: { section: string; original: string; improved: string; reason: string; needsInput: string[] },
+  cvText: string,
+  requireOriginalInCv: boolean
+): { suggestion: CVRewriteSuggestion; needsInput: string[] } | null {
+  if (requireOriginalInCv && !quoteAppearsIn(r.original, cvText)) return null;
+  const { text, replaced } = neutralizeInventedNumbers(r.improved, cvText);
+  const needsInput = [...r.needsInput];
+  if (replaced > 0) needsInput.push("Thay [X] bằng số liệu thật của bạn (không dùng số bịa).");
+  return {
+    suggestion: { section: r.section, original: r.original, improved: text, reason: r.reason },
+    needsInput: Array.from(new Set(needsInput)),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Main entry
+// ---------------------------------------------------------------------------
+
+const CATEGORY_LABELS: Record<CvCriterionId, string> = {
+  format: "Bố cục & Chuẩn ATS",
+  keywords: "Từ khóa Kỹ thuật",
+  impact: "Tác động & Số liệu",
+  depth: "Độ sâu Dự án / Kinh nghiệm",
+  jdMatch: "Độ khớp Vị trí / JD",
+};
+
+const CATEGORY_WEIGHTS: Record<CvCriterionId, number> = {
+  format: 0.2,
+  keywords: 0.25,
+  impact: 0.25,
+  depth: 0.15,
+  jdMatch: 0.15,
+};
+
+export async function analyzeCv(params: {
+  id: string;
+  fileName: string;
+  rawText: string;
+  jdText?: string;
+  track: ITTrackId;
+  level: CareerLevel;
+  ai: AIRequestParams;
+}): Promise<CVAnalysisV2> {
+  const { id, fileName, jdText, track, level, ai } = params;
+  const cvText = sanitizeCvText(params.rawText);
+  const trackMeta = IT_TRACKS[track];
+
+  const facts = computeCvFacts(cvText);
+  const signals = extractStructuredCVSignals(cvText, track);
+  const jdUsable = !!jdText && jdText.trim().length > 20;
+  const jdSignals = jdUsable ? extractStructuredCVSignals(jdText!, track) : null;
+
+  const jdSkills = jdSignals?.detectedSkills ?? [];
+  const jdMissing = jdSkills.filter(
+    (s) => !signals.detectedSkills.some((c) => c.toLowerCase() === s.toLowerCase())
+  );
+  const jdCoverage =
+    jdSkills.length > 0 ? (jdSkills.length - jdMissing.length) / jdSkills.length : null;
+
+  const det = deterministicScores({
+    facts,
+    detectedSkillCount: signals.detectedSkills.length,
+    trackKeywordCount: trackMeta.hotKeywords.length,
+    projectCount: signals.detectedProjects.length,
+    jdCoverage,
+  });
+
+  const fallback = buildFallbackCVAnalysis({
+    id,
+    fileName,
+    rawText: params.rawText,
+    jdText: jdText || undefined,
+    track,
+    level,
+  });
+
+  // Fallback rewrites contain illustrative numbers; never show them as facts.
+  const fallbackRewrites = fallback.rewriteSuggestions.map((r) => ({
+    ...r,
+    improved: neutralizeInventedNumbers(r.improved, cvText).text,
+  }));
+
+  const judged = await callLLMJson<JudgeOutput>(
+    {
+      systemPrompt: buildCvJudgeSystemPrompt(track, level, jdUsable),
+      userPrompt: buildCvJudgeUserPrompt(cvText, jdText),
+      provider: ai.provider,
+      apiKey: ai.apiKey,
+      baseUrl: ai.baseUrl,
+      model: ai.model,
+      temperature: 0.1,
+    },
+    sanitizeJudge
+  );
+
+  if (!judged.ok) {
+    const reasonText =
+      judged.reason === "no_provider"
+        ? "Chưa cấu hình AI nên điểm dưới đây chỉ dựa trên luật kiểm tra tự động."
+        : "AI chưa phản hồi hợp lệ nên điểm dưới đây chỉ dựa trên luật kiểm tra tự động.";
+    return {
+      ...fallback,
+      summary: `${reasonText} ${fallback.summary}`,
+      rewriteSuggestions: fallbackRewrites,
+      evidence: {},
+      integrityFlags: facts.integrityFlags,
+      degradedReason: judged.reason,
+      rewriteNeedsInput: fallbackRewrites.map(() => [
+        "Thay [X] bằng số liệu thật của bạn (không dùng số bịa).",
+      ]),
+    };
+  }
+
+  const out = judged.data;
+  const evidence: Record<string, CvEvidenceEntry> = {};
+  const categoryScores: CVCategoryScore[] = [];
+  const finalScore100: Record<CvCriterionId, number> = {} as Record<CvCriterionId, number>;
+
+  for (const key of CV_CRITERIA) {
+    const c = out.criteria.find((x) => x.id === key);
+    const validQuotes = (c?.evidence ?? []).filter((q) => quoteAppearsIn(q, cvText));
+    const verified = !!c && validQuotes.length > 0;
+
+    // Verified judgement is blended with the rule-based estimate; unverified falls back to rules.
+    const s4 = verified ? 0.6 * c!.score + 0.4 * det[key] : det[key];
+    const s100 = Math.round((Math.max(0, Math.min(4, s4)) / 4) * 100);
+    finalScore100[key] = s100;
+    evidence[key] = { quotes: validQuotes, verified };
+
+    const text = c
+      ? [c.issue, c.fix && `Cách sửa: ${c.fix}`].filter(Boolean).join(" ")
+      : "";
+    categoryScores.push({
+      key,
+      label: CATEGORY_LABELS[key],
+      score: s100,
+      feedback:
+        (verified ? text : `${text} (Chưa có trích dẫn xác minh nên điểm theo luật tự động.)`).trim() ||
+        "Chưa đủ dữ liệu để nhận xét tiêu chí này.",
+    });
+  }
+
+  const atsScore = Math.round(
+    CV_CRITERIA.reduce((acc, k) => acc + finalScore100[k] * CATEGORY_WEIGHTS[k], 0)
+  );
+
+  const rewrites: CVRewriteSuggestion[] = [];
+  const rewriteNeedsInput: string[][] = [];
+  for (const r of out.rewrites) {
+    const f = finalizeRewrite(r, cvText, true);
+    if (f) {
+      rewrites.push(f.suggestion);
+      rewriteNeedsInput.push(f.needsInput);
+    }
+  }
+
+  const projects = out.detectedProjects.filter((p) => quoteAppearsIn(p, cvText));
+  const missingSkills = Array.from(
+    new Set([...jdMissing, ...out.missingSkills, ...signals.missingSkills])
+  ).slice(0, 6);
+
+  return {
+    id,
+    fileName,
+    uploadedAt: new Date().toISOString(),
+    targetTrack: track,
+    targetLevel: level,
+    rawText: params.rawText,
+    jdText: jdText || undefined,
+    atsScore,
+    jdMatchScore: finalScore100.jdMatch,
+    summary: out.summary || fallback.summary,
+    detectedSkills:
+      signals.detectedSkills.length > 0 ? signals.detectedSkills : fallback.detectedSkills,
+    missingSkills,
+    detectedProjects:
+      projects.length > 0
+        ? projects
+        : signals.detectedProjects.length > 0
+        ? signals.detectedProjects
+        : fallback.detectedProjects,
+    categoryScores,
+    strengths: out.strengths.length > 0 ? out.strengths : fallback.strengths,
+    weaknesses: out.weaknesses.length > 0 ? out.weaknesses : fallback.weaknesses,
+    rewriteSuggestions: rewrites,
+    suggestedQuestions:
+      out.suggestedQuestions.length > 0 ? out.suggestedQuestions : fallback.suggestedQuestions,
+    engineUsed: judged.engineUsed,
+    evidence,
+    integrityFlags: facts.integrityFlags,
+    rewriteNeedsInput,
+  };
+}

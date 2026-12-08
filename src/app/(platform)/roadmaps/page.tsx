@@ -1,0 +1,16 @@
+import React, { Suspense } from "react";
+import { RoadmapsView } from "@/features/roadmaps/RoadmapsView";
+
+export default function RoadmapsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-8 text-sm text-slate-400">
+          Đang tải lộ trình kiến thức IT...
+        </div>
+      }
+    >
+      <RoadmapsView />
+    </Suspense>
+  );
+}

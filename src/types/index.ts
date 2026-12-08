@@ -1,0 +1,277 @@
+// ============================================================================
+// IntervAI — Domain Types (Single Source of Truth)
+// ============================================================================
+
+export type ITTrackId =
+  | "software"
+  | "frontend"
+  | "cyber"
+  | "data"
+  | "cloud"
+  | "ai";
+
+export type CareerLevel =
+  | "Intern"
+  | "Fresher"
+  | "Junior"
+  | "Middle"
+  | "Senior";
+
+export type InterviewType =
+  | "technical"
+  | "resume"
+  | "behavioral"
+  | "system_design"
+  | "hr";
+
+export type PressureLevel = "friendly" | "standard" | "strict";
+export type InterviewLanguage = "vi" | "en";
+
+export type AIProvider = "auto" | "local" | "gemini" | "groq" | "openai";
+
+export interface AIConfig {
+  provider: AIProvider;
+  apiKey: string;
+  baseUrl?: string;
+  model?: string;
+}
+
+export interface UserProfile {
+  name: string;
+  email: string;
+  university: string;
+  targetTrack: ITTrackId;
+  targetLevel: CareerLevel;
+  skills: string[];
+  xp: number;
+  streakDays: number;
+  completedLessons: string[];
+  solvedChallenges: string[];
+  favoriteQuestions: string[];
+  wrongQuestions: string[];
+}
+
+// --- CV Analyzer & ATS ---
+
+export interface CVRewriteSuggestion {
+  section: string;
+  original: string;
+  improved: string;
+  reason: string;
+}
+
+export interface CVCategoryScore {
+  key: string;
+  label: string;
+  score: number; // 0-100
+  feedback: string;
+}
+
+export interface CVAnalysis {
+  id: string;
+  fileName: string;
+  uploadedAt: string;
+  targetTrack: ITTrackId;
+  targetLevel: CareerLevel;
+  rawText: string;
+  jdText?: string;
+  atsScore: number; // 0-100
+  jdMatchScore: number; // 0-100
+  summary: string;
+  detectedSkills: string[];
+  missingSkills: string[];
+  detectedProjects: string[];
+  categoryScores: CVCategoryScore[];
+  strengths: string[];
+  weaknesses: string[];
+  rewriteSuggestions: CVRewriteSuggestion[];
+  suggestedQuestions: string[];
+  engineUsed: "viettel-qwen" | "gemini" | "openai" | "local" | "groq" | "smart-fallback";
+}
+
+// --- AI Voice & Text Interview ---
+
+export type InterviewPhase =
+  | "GREETING"
+  | "INTRO"
+  | "MAIN_QUESTION"
+  | "FOLLOW_UP"
+  | "CANDIDATE_QA"
+  | "CLOSING"
+  | "COMPLETED";
+
+export interface InterviewPersona {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  style: string;
+  avatarGradient: string;
+  voiceGender: "female" | "male";
+}
+
+export interface InterviewConfig {
+  track: ITTrackId;
+  level: CareerLevel;
+  type: InterviewType;
+  language: InterviewLanguage;
+  pressure: PressureLevel;
+  personaId: string;
+  questionCount: number;
+  cvId?: string;
+  cvSummary?: string;
+  cvSkills?: string[];
+  cvProjects?: string[];
+  jdText?: string;
+}
+
+export interface InterviewTurn {
+  id: string;
+  speaker: "ai" | "user";
+  text: string;
+  timestamp: string;
+  phase: InterviewPhase;
+  durationSec?: number;
+  wordCount?: number;
+  fillerCount?: number;
+  isFollowUp?: boolean;
+}
+
+export interface SpeechMetrics {
+  wpm: number;
+  fillerCount: number;
+  fillerWordsFound: string[];
+  totalWords: number;
+  totalSpeakingSec: number;
+  avgResponseSec: number;
+  communicationScore: number; // 0-100
+}
+
+export interface QuestionEvaluation {
+  question: string;
+  userAnswer: string;
+  score: number; // 0-10
+  technicalAccuracy: number;
+  depth: number;
+  clarity: number;
+  evidence: string;
+  feedback: string;
+  improvedAnswer: string;
+}
+
+export interface StarChecklist {
+  situation: boolean;
+  task: boolean;
+  action: boolean;
+  result: boolean;
+}
+
+export interface InterviewReport {
+  sessionId: string;
+  createdAt: string;
+  config: InterviewConfig;
+  totalScore: number; // 0-100
+  contentScore: number; // 0-100 (70% weight)
+  communicationScore: number; // 0-100 (30% weight)
+  readinessLevel: "Xuất sắc" | "Sẵn sàng" | "Cần luyện thêm" | "Cần bổ sung nền tảng";
+  rubricScores: {
+    technicalAccuracy: number;
+    knowledgeDepth: number;
+    problemSolving: number;
+    communication: number;
+    practicalApplication: number;
+  };
+  starChecklist: StarChecklist;
+  speechMetrics: SpeechMetrics;
+  strengths: string[];
+  weaknesses: string[];
+  questionEvaluations: QuestionEvaluation[];
+  nextSteps: string[];
+  transcript: InterviewTurn[];
+  engineUsed: "viettel-qwen" | "gemini" | "openai" | "local" | "groq" | "smart-fallback";
+}
+
+// --- Knowledge Roadmaps ---
+
+export interface RoadmapLesson {
+  id: string;
+  title: string;
+  durationMin: number;
+  level: CareerLevel;
+  summary: string;
+  keyConcepts: string[];
+  interviewTip: string;
+  scenarioQuestion: string;
+  scenarioAnswer: string;
+}
+
+export interface RoadmapModule {
+  id: string;
+  title: string;
+  description: string;
+  lessons: RoadmapLesson[];
+}
+
+export interface LearningRoadmap {
+  id: ITTrackId;
+  title: string;
+  subtitle: string;
+  estimatedWeeks: number;
+  color: string;
+  modules: RoadmapModule[];
+}
+
+// --- Question Bank & Quiz ---
+
+export type QuestionKind = "mcq" | "technical" | "scenario" | "behavioral";
+
+export interface BankQuestion {
+  id: string;
+  track: ITTrackId;
+  level: CareerLevel;
+  kind: QuestionKind;
+  topic?: string;
+  tags: string[];
+  question: string;
+  options?: string[];
+  correctOptionIndex?: number;
+  sampleAnswer: string;
+  explanation: string;
+  keyPoints: string[];
+  followups?: string[];
+  commonMistakes?: string[];
+  sources?: string[];
+}
+
+export interface QuizAttempt {
+  id: string;
+  date: string;
+  track: ITTrackId | "all";
+  totalQuestions: number;
+  correctCount: number;
+  score: number;
+  durationSec: number;
+}
+
+// --- Coding Challenges ---
+
+export interface CodingTestCase {
+  input: unknown[];
+  expected: unknown;
+  label: string;
+}
+
+export interface CodingChallenge {
+  id: string;
+  title: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  track: ITTrackId;
+  tags: string[];
+  description: string;
+  examples: { input: string; output: string; explanation?: string }[];
+  functionName: string;
+  starterCode: string;
+  solutionCode: string;
+  complexityHint: string;
+  testCases: CodingTestCase[];
+}

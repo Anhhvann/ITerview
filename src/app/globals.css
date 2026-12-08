@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  /* 3-Tier Editorial Palette (Cream + Deep Forest Ink + Intentional Solid Colors) */
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-subtle: #f4efe6;
+  --surface-hover: #ebe4d8;
+  --border: #e5dfd3;
+  --border-strong: #d4cbbd;
+
+  /* Ink & Text */
+  --ink: #16211f;
+  --text: #16211f;
+  --text-secondary: #3d4c49;
+  --muted: #667572;
+
+  /* Brand & Functional Accents (flat solid colors, zero gradients) */
+  --brand: #0f766e;
+  --brand-deep: #0b3b38;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #e6f4f1;
+  --accent-border: #99d5cc;
+
+  --warm: #f59e0b;
+  --warm-soft: #fef3c7;
+  --coral: #f4694c;
+  --coral-soft: #feeae5;
+
+  /* 6 Distinct IT Track Solid Colors + Flat Tints */
+  --t-backend: #2563eb;
+  --t-backend-bg: #eff6ff;
+  --t-frontend: #db2777;
+  --t-frontend-bg: #fdf2f8;
+  --t-cyber: #dc2626;
+  --t-cyber-bg: #fef2f2;
+  --t-data: #7c3aed;
+  --t-data-bg: #f5f3ff;
+  --t-cloud: #0891b2;
+  --t-cloud-bg: #ecfeff;
+  --t-ai: #d97706;
+  --t-ai-bg: #fffbeb;
+
+  /* Semantic Status Colors */
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  /* Strict 2-tier Radius Scale (6px / 10px) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Subtle Structural Shadow */
+  --shadow-sm: 0 1px 2px rgba(22, 33, 31, 0.06);
+
+  /* Motion */
+  --dur: 150ms;
+  --space: 4px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #121716;
+  --surface: #18201e;
+  --surface-subtle: #202a28;
+  --surface-hover: #283532;
+  --border: #2c3a37;
+  --border-strong: #3f524e;
+
+  --ink: #f5f2eb;
+  --text: #f5f2eb;
+  --text-secondary: #cbd5d2;
+  --muted: #93a39f;
+
+  --brand: #14b8a6;
+  --brand-deep: #0b2e2b;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-soft: #132d2a;
+  --accent-border: #115e59;
+
+  --t-backend-bg: #172540;
+  --t-frontend-bg: #36172a;
+  --t-cyber-bg: #361818;
+  --t-data-bg: #271b3d;
+  --t-cloud-bg: #122d36;
+  --t-ai-bg: #332410;
+
+  --success: #4ade80;
+  --success-bg: #0f291a;
+  --success-border: #166534;
+  --warning: #fbbf24;
+  --warning-bg: #2b1f0b;
+  --warning-border: #92400e;
+  --danger: #f87171;
+  --danger-bg: #2c1215;
+  --danger-border: #991b1b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
