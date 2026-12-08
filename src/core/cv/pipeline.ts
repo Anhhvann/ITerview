@@ -317,7 +317,7 @@ export async function analyzeCv(params: {
     const verified = !!c && validQuotes.length > 0;
 
     // Verified judgement is blended with the rule-based estimate; unverified falls back to rules.
-    const s4 = verified ? 0.6 * c!.score + 0.4 * det[key] : det[key];
+    const s4 = verified ? 0.6 * (Math.round(c!.score * 2) / 2) + 0.4 * det[key] : det[key];
     const s100 = Math.round((Math.max(0, Math.min(4, s4)) / 4) * 100);
     finalScore100[key] = s100;
     evidence[key] = { quotes: validQuotes, verified };

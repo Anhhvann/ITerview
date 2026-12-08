@@ -121,10 +121,22 @@ export async function POST(req: NextRequest) {
       pairs.reduce((a, p) => a + p.answer.trim().split(/\s+/).filter(Boolean).length, 0) /
       pairs.length;
 
+    // Typed answers have no measured pace/fillers, so the speech score would be
+    // meaningless (and flatteringly high). Use the model's communication rubric,
+    // capped by the same short-answer ceiling. For voice, never let delivery
+    // outrun the content by more than 15 points.
+    const isVoice = transcript.some((t) => t.speaker === "user" && t.durationSec != null);
+    const ceiling = avgAnswerWords < 10 ? 45 : avgAnswerWords < 20 ? 70 : 100;
+    const modelComm = Math.min(ceiling, out.rubricScores.communication);
+    const communicationScore = isVoice
+      ? Math.min(speechMetrics.communicationScore, modelComm + 15)
+      : modelComm;
+    speechMetrics.communicationScore = communicationScore;
+
     const agg = aggregateScores({
       rubricScores: out.rubricScores,
       questionScores: questionEvaluations.map((q) => q.score),
-      communicationScore: speechMetrics.communicationScore,
+      communicationScore,
       avgAnswerWords,
     });
 
@@ -135,7 +147,7 @@ export async function POST(req: NextRequest) {
       config,
       totalScore: agg.totalScore,
       contentScore: agg.contentScore,
-      communicationScore: speechMetrics.communicationScore,
+      communicationScore,
       readinessLevel: agg.readinessLevel,
       rubricScores: agg.rubricScores,
       starChecklist: out.starChecklist,
