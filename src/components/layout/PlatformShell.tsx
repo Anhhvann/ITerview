@@ -95,7 +95,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   }, [profile.targetTrack]);
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="flex min-h-screen bg-[var(--bg)] text-[var(--text)] print:block">
       <a
         href="#main"
         className="sr-only z-50 rounded-[var(--r-sm)] bg-[var(--surface)] px-3 py-2 text-[14px] focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
@@ -103,7 +103,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
         {t("shell.skipToContent")}
       </a>
 
-      <aside className="fixed inset-y-0 z-30 hidden w-64 flex-col border-r border-[var(--border)] bg-[var(--surface)] lg:flex">
+      <aside className="fixed inset-y-0 z-30 hidden w-64 flex-col border-r border-[var(--border)] bg-[var(--surface)] lg:flex print:hidden">
         <div className="flex h-14 items-center border-b border-[var(--border)] px-4">
           <SidebarBrand />
         </div>
@@ -111,8 +111,8 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
         <ModelStatus />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0">
+        <header className="sticky top-0 z-20 print:hidden flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>

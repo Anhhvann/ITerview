@@ -24,6 +24,8 @@
   --accent-soft: #e6f4f1;
   --accent-border: #99d5cc;
   --on-accent: #ffffff;
+  --highlight: #fef08a;
+  --highlight-ink: #422006;
 
   --warm: #f59e0b;
   --warm-soft: #fef3c7;
@@ -99,6 +101,8 @@ html.dark {
   --accent-soft: #132d2a;
   --accent-border: #115e59;
   --on-accent: #04201c;
+  --highlight: #4d3d0c;
+  --highlight-ink: #fde68a;
 
   --track-software: #60a5fa;
   --track-software-soft: #172540;

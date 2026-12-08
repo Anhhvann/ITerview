@@ -87,6 +87,11 @@ export interface CVAnalysis {
   rewriteSuggestions: CVRewriteSuggestion[];
   suggestedQuestions: string[];
   engineUsed: "viettel-qwen" | "gemini" | "openai" | "local" | "groq" | "smart-fallback";
+  /** Fields below come from /api/v1/cv/analyze (CVAnalysisV2); optional so older saved analyses still load. */
+  evidence?: Record<string, { quotes: string[]; verified: boolean }>;
+  integrityFlags?: string[];
+  degradedReason?: string;
+  rewriteNeedsInput?: string[][];
 }
 
 // --- AI Voice & Text Interview ---
