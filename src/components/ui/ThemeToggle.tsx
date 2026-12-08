@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useI18n } from "@/core/i18n";
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     const saved = localStorage.getItem("intervai_theme");
@@ -24,9 +26,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
-      title={dark ? "Giao diện sáng" : "Giao diện tối"}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors duration-150 cursor-pointer"
+      aria-label={dark ? t("common.theme.light") : t("common.theme.dark")}
+      title={dark ? t("common.theme.light") : t("common.theme.dark")}
+      className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors duration-150 cursor-pointer"
     >
       {dark ? (
         <Sun strokeWidth={1.75} className="h-4 w-4" />

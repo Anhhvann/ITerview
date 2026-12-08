@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppStoreProvider } from "@/core/store/app-store";
+import { I18nProvider } from "@/core/i18n";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -37,8 +39,12 @@ export default function RootLayout({
     >
       <body className="min-h-screen selection:bg-[var(--accent-soft)] selection:text-[var(--accent)]">
         <AppStoreProvider>
+          <I18nProvider>
+          <TooltipProvider>
           {children}
           <Toaster position="bottom-right" richColors />
+        </TooltipProvider>
+          </I18nProvider>
         </AppStoreProvider>
       </body>
     </html>

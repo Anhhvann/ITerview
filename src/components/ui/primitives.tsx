@@ -24,7 +24,7 @@ export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
       />
       <path
         d="M8 8V16M12 6V18M16 10V14"
-        stroke="#ffffff"
+        stroke="var(--bg)"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -94,7 +94,7 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 const BUTTON_STYLES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--accent)] text-white border border-transparent hover:bg-[var(--accent-hover)]",
+    "bg-[var(--accent)] text-[var(--on-accent)] border border-transparent hover:bg-[var(--accent-hover)]",
   secondary:
     "bg-[var(--surface)] text-[var(--text)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]",
   ghost:

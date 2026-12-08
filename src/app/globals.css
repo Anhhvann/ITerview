@@ -1,7 +1,10 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  /* 3-Tier Editorial Palette (Cream + Deep Forest Ink + Intentional Solid Colors) */
+  /* Warm editorial palette: cream surfaces, deep-forest ink, one teal accent. */
   --bg: #fbf8f3;
   --surface: #ffffff;
   --surface-subtle: #f4efe6;
@@ -9,40 +12,63 @@
   --border: #e5dfd3;
   --border-strong: #d4cbbd;
 
-  /* Ink & Text */
   --ink: #16211f;
   --text: #16211f;
   --text-secondary: #3d4c49;
-  --muted: #667572;
+  --muted: #5f6e6b;
 
-  /* Brand & Functional Accents (flat solid colors, zero gradients) */
   --brand: #0f766e;
   --brand-deep: #0b3b38;
   --accent: #0f766e;
   --accent-hover: #115e59;
   --accent-soft: #e6f4f1;
   --accent-border: #99d5cc;
+  --on-accent: #ffffff;
 
   --warm: #f59e0b;
   --warm-soft: #fef3c7;
   --coral: #f4694c;
   --coral-soft: #feeae5;
 
-  /* 6 Distinct IT Track Solid Colors + Flat Tints */
-  --t-backend: #2563eb;
-  --t-backend-bg: #eff6ff;
-  --t-frontend: #db2777;
-  --t-frontend-bg: #fdf2f8;
-  --t-cyber: #dc2626;
-  --t-cyber-bg: #fef2f2;
-  --t-data: #7c3aed;
-  --t-data-bg: #f5f3ff;
-  --t-cloud: #0891b2;
-  --t-cloud-bg: #ecfeff;
-  --t-ai: #d97706;
-  --t-ai-bg: #fffbeb;
+  /* Track identity colors: solid / soft (flat tint) / ink (text on soft). No gradients. */
+  --track-software: #2563eb;
+  --track-software-soft: #eff6ff;
+  --track-software-ink: #1e40af;
+  --track-frontend: #7c3aed;
+  --track-frontend-soft: #f5f3ff;
+  --track-frontend-ink: #5b21b6;
+  --track-cyber: #dc2626;
+  --track-cyber-soft: #fef2f2;
+  --track-cyber-ink: #991b1b;
+  --track-data: #059669;
+  --track-data-soft: #ecfdf5;
+  --track-data-ink: #065f46;
+  --track-cloud: #0284c7;
+  --track-cloud-soft: #f0f9ff;
+  --track-cloud-ink: #075985;
+  --track-ai: #d97706;
+  --track-ai-soft: #fffbeb;
+  --track-ai-ink: #92400e;
 
-  /* Semantic Status Colors */
+  /* Active track (overridden by [data-track] on <html>); default = software. */
+  --track: var(--track-software);
+  --track-soft: var(--track-software-soft);
+  --track-ink: var(--track-software-ink);
+
+  /* Legacy aliases (--t-*): remove once grep finds no usage. */
+  --t-backend: var(--track-software);
+  --t-backend-bg: var(--track-software-soft);
+  --t-frontend: var(--track-frontend);
+  --t-frontend-bg: var(--track-frontend-soft);
+  --t-cyber: var(--track-cyber);
+  --t-cyber-bg: var(--track-cyber-soft);
+  --t-data: var(--track-data);
+  --t-data-bg: var(--track-data-soft);
+  --t-cloud: var(--track-cloud);
+  --t-cloud-bg: var(--track-cloud-soft);
+  --t-ai: var(--track-ai);
+  --t-ai-bg: var(--track-ai-soft);
+
   --success: #15803d;
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
@@ -53,14 +79,14 @@
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
 
-  /* Strict 2-tier Radius Scale (6px / 10px) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Radius scale: 4 / 6 / 8 / 12 px only. */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
 
-  /* Subtle Structural Shadow */
   --shadow-sm: 0 1px 2px rgba(22, 33, 31, 0.06);
 
-  /* Motion */
   --dur: 150ms;
   --space: 4px;
 }
@@ -77,7 +103,7 @@ html.dark {
   --ink: #f5f2eb;
   --text: #f5f2eb;
   --text-secondary: #cbd5d2;
-  --muted: #93a39f;
+  --muted: #9aaaa6;
 
   --brand: #14b8a6;
   --brand-deep: #0b2e2b;
@@ -85,13 +111,26 @@ html.dark {
   --accent-hover: #2dd4bf;
   --accent-soft: #132d2a;
   --accent-border: #115e59;
+  --on-accent: #04201c;
 
-  --t-backend-bg: #172540;
-  --t-frontend-bg: #36172a;
-  --t-cyber-bg: #361818;
-  --t-data-bg: #271b3d;
-  --t-cloud-bg: #122d36;
-  --t-ai-bg: #332410;
+  --track-software: #60a5fa;
+  --track-software-soft: #172540;
+  --track-software-ink: #bfdbfe;
+  --track-frontend: #a78bfa;
+  --track-frontend-soft: #271b3d;
+  --track-frontend-ink: #ddd6fe;
+  --track-cyber: #f87171;
+  --track-cyber-soft: #361818;
+  --track-cyber-ink: #fecaca;
+  --track-data: #34d399;
+  --track-data-soft: #11302a;
+  --track-data-ink: #a7f3d0;
+  --track-cloud: #38bdf8;
+  --track-cloud-soft: #122d36;
+  --track-cloud-ink: #bae6fd;
+  --track-ai: #fbbf24;
+  --track-ai-soft: #332410;
+  --track-ai-ink: #fde68a;
 
   --success: #4ade80;
   --success-bg: #0f291a;
@@ -104,6 +143,47 @@ html.dark {
   --danger-border: #991b1b;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html[data-track="software"] { --track: var(--track-software); --track-soft: var(--track-software-soft); --track-ink: var(--track-software-ink); }
+html[data-track="frontend"] { --track: var(--track-frontend); --track-soft: var(--track-frontend-soft); --track-ink: var(--track-frontend-ink); }
+html[data-track="cyber"] { --track: var(--track-cyber); --track-soft: var(--track-cyber-soft); --track-ink: var(--track-cyber-ink); }
+html[data-track="data"] { --track: var(--track-data); --track-soft: var(--track-data-soft); --track-ink: var(--track-data-ink); }
+html[data-track="cloud"] { --track: var(--track-cloud); --track-soft: var(--track-cloud-soft); --track-ink: var(--track-cloud-ink); }
+html[data-track="ai"] { --track: var(--track-ai); --track-soft: var(--track-ai-soft); --track-ink: var(--track-ai-ink); }
+
+/* Map shadcn/ui semantic tokens onto the warm palette above. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface-subtle);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-subtle);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-hover);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  --color-chart-1: var(--accent);
+  --color-chart-2: var(--track-software);
+  --color-chart-3: var(--track-frontend);
+  --color-chart-4: var(--track-data);
+  --color-chart-5: var(--track-ai);
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -142,14 +222,14 @@ html.dark {
 .surface-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
 }
 
 .surface-subtle {
   background-color: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-sm);
 }
 
 ::-webkit-scrollbar {
