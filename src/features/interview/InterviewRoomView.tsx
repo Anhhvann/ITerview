@@ -14,6 +14,7 @@ import { useI18n } from "@/core/i18n";
 import { canCompose, statusLabelKey } from "@/core/interview/room-machine";
 import { clearActiveSession, loadActiveSession, type ActiveSession } from "@/core/interview/session-storage";
 import { useInterviewRoom } from "./hooks/use-interview-room";
+import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -176,6 +177,8 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
         )}
         {completed && <p className="text-[13px] text-[var(--text-secondary)]">{t("iv.room.completed")}</p>}
       </section>
+
+      <VoiceNotice language={config.language} />
 
       {/* error */}
       {state.status === "error" && state.error && (

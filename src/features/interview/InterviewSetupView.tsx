@@ -13,6 +13,7 @@ import { useAppStore } from "@/core/store/app-store";
 import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId, type ActiveSession, type InputMode } from "@/core/interview/session-storage";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { getSttProvider } from "@/core/voice";
+import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
 
@@ -221,6 +222,7 @@ export function InterviewSetupView() {
             <Segmented label={t("iv.f.length")} value={questionCount} onChange={setQuestionCount} options={LENGTHS.map((n) => ({ id: n, label: t("iv.len", { n }) }))} />
           </Field>
         </div>
+        <VoiceNotice language={language} />
         <details className="group rounded-[var(--r-md)] border border-[var(--border)] px-4 py-3">
           <summary className="cursor-pointer text-[14px] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]">{t("iv.more")}</summary>
           <div className="mt-4 grid grid-cols-1 gap-5">
