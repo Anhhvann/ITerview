@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { getTtsProvider, voiceLocale } from "@/core/voice";
+import { probeServerTts, serverTtsEnabled } from "@/core/voice/server-tts";
 import type { InterviewLanguage } from "@/types";
 
 const COPY = {
@@ -22,15 +23,22 @@ export function VoiceNotice({ language }: { language: InterviewLanguage }) {
 
   useEffect(() => {
     const tts = getTtsProvider();
-    if (typeof window === "undefined" || !tts.isSupported()) return;
+    if (typeof window === "undefined") return;
+    let alive = true;
     const check = () => {
+      if (serverTtsEnabled()) return setMissing(false);
+      if (!tts.isSupported()) return setMissing(true);
       const all = window.speechSynthesis.getVoices();
       if (all.length === 0) return; // not loaded yet
       setMissing(tts.listVoices(voiceLocale(language)).length === 0);
     };
     check();
-    window.speechSynthesis.addEventListener?.("voiceschanged", check);
-    return () => window.speechSynthesis.removeEventListener?.("voiceschanged", check);
+    void probeServerTts()?.then(() => alive && check());
+    window.speechSynthesis?.addEventListener?.("voiceschanged", check);
+    return () => {
+      alive = false;
+      window.speechSynthesis?.removeEventListener?.("voiceschanged", check);
+    };
   }, [language]);
 
   if (!missing) return null;

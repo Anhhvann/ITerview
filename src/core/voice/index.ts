@@ -1,5 +1,6 @@
 import { webSpeechStt } from "./stt";
 import { webSpeechTts } from "./tts";
+import { probeServerTts, serverTtsEnabled, speakServer, stopServer } from "./server-tts";
 import type { SttProvider, TtsProvider } from "./types";
 
 export * from "./types";
@@ -9,8 +10,30 @@ export { splitSentences } from "./tts";
 export function getSttProvider(): SttProvider {
   return webSpeechStt;
 }
+/** Uses the server voice when the browser has none for the language; otherwise Web Speech. */
+const compositeTts: TtsProvider = {
+  id: "composite",
+  isSupported: () => webSpeechTts.isSupported() || serverTtsEnabled(),
+  listVoices: (lang) => webSpeechTts.listVoices(lang),
+  speak(text, opts) {
+    const noLocal = !webSpeechTts.isSupported() || webSpeechTts.listVoices(opts.lang).length === 0;
+    if (noLocal && serverTtsEnabled()) {
+      void speakServer(text, {
+        ...opts,
+        onError: () => (webSpeechTts.isSupported() ? webSpeechTts.speak(text, opts) : opts.onError?.()),
+      });
+      return;
+    }
+    webSpeechTts.speak(text, opts);
+  },
+  cancel() {
+    stopServer();
+    webSpeechTts.cancel();
+  },
+};
 export function getTtsProvider(): TtsProvider {
-  return webSpeechTts;
+  probeServerTts();
+  return compositeTts;
 }
 
 /** Locale code for the interview language. */
