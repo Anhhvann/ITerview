@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, FileSearch, Mic, Sparkles } from "lucide-react";
 import { TRACK_IDS, TRACK_META } from "@/components/track/track-meta";
@@ -111,33 +112,6 @@ function TopBar({ c }: { c: Copy }) {
   );
 }
 
-/** Flat vector interviewer: shoulders, head and a headset in the accent colour. */
-function InterviewerArt() {
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="AI interviewer">
-      <defs>
-        <linearGradient id="iv-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.95" />
-          <stop offset="1" stopColor="var(--accent)" stopOpacity="0.55" />
-        </linearGradient>
-      </defs>
-      <circle cx="100" cy="100" r="96" fill="var(--accent-soft)" />
-      <path d="M26 190c4-38 36-58 74-58s70 20 74 58a96 96 0 0 1-148 0Z" fill="url(#iv-body)" />
-      <path d="M84 128h32v18a16 16 0 0 1-32 0v-18Z" fill="#f2c9b0" />
-      <ellipse cx="100" cy="92" rx="30" ry="34" fill="#f7d7c2" />
-      <path d="M70 90c-2-26 16-40 34-38 20 2 28 18 26 38-8-12-18-18-30-18-12 0-22 6-30 18Z" fill="#2a2420" />
-      <circle cx="89" cy="96" r="2.6" fill="#2a2420" />
-      <circle cx="111" cy="96" r="2.6" fill="#2a2420" />
-      <path d="M92 110c5 4 11 4 16 0" stroke="#b5574a" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      <path d="M68 96a32 32 0 0 1 64 0" stroke="var(--text)" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <rect x="62" y="92" width="9" height="20" rx="4" fill="var(--text)" />
-      <rect x="129" y="92" width="9" height="20" rx="4" fill="var(--text)" />
-      <path d="M71 112c2 14 12 20 24 20" stroke="var(--text)" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <circle cx="97" cy="132" r="4" fill="var(--text)" />
-    </svg>
-  );
-}
-
 function Wave({ n = 18 }: { n?: number }) {
   return (
     <div className="flex h-8 items-center gap-[3px]" aria-hidden="true">
@@ -148,27 +122,25 @@ function Wave({ n = 18 }: { n?: number }) {
   );
 }
 
-function Sample({ c }: { c: Copy }) {
-  return <span className="rounded-full border border-[var(--border-strong)] px-2 py-0.5 text-[11px] text-[var(--muted)]">{c.sample}</span>;
-}
-
 function HeroStage({ c }: { c: Copy }) {
   return (
     <div className="relative mx-auto w-full max-w-[540px] pb-8 pt-6">
-      <div className="rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[var(--surface)] p-3 shadow-[0_30px_80px_-30px_color-mix(in_srgb,var(--accent)_45%,transparent)]" aria-hidden="true">
-        <div className="flex items-center justify-between px-1 pb-3 text-[12px]">
-          <span className="flex items-center gap-2 rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 font-mono">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)] motion-reduce:animate-none" /> REC 01:15
-          </span>
-          <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[var(--text-secondary)]">{c.room.q}</span>
-        </div>
-        <div className="flex flex-col items-center gap-4 rounded-[var(--r-md)] bg-[var(--bg)] px-6 pb-6 pt-8 text-center">
-          <div className="h-36 w-36 overflow-hidden rounded-full ring-4 ring-[var(--accent-border)]">
-            <InterviewerArt />
+      <div className="overflow-hidden rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_30px_80px_-30px_color-mix(in_srgb,var(--accent)_45%,transparent)]">
+        <div className="relative aspect-[5/6] w-full sm:aspect-[1/1]">
+          <Image src="/images/interviewer.webp" alt={c.room.who} fill priority sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3 text-[12px]" aria-hidden="true">
+            <span className="flex items-center gap-2 rounded-full bg-black/55 px-2.5 py-1 font-mono text-white backdrop-blur">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)] motion-reduce:animate-none" /> REC 01:15
+            </span>
+            <span className="rounded-full bg-black/55 px-2.5 py-1 text-white backdrop-blur">{c.room.q}</span>
           </div>
-          <p className="max-w-sm text-[17px] font-medium leading-snug">&ldquo;{c.room.ask}&rdquo;</p>
-          <Wave />
-          <span className="text-[12px] text-[var(--muted)]">{c.room.who}</span>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-5 pt-16 text-white" aria-hidden="true">
+            <p className="text-[17px] font-medium leading-snug">&ldquo;{c.room.ask}&rdquo;</p>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <Wave />
+              <span className="text-[12px] text-white/70">{c.room.who}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -182,7 +154,7 @@ function HeroStage({ c }: { c: Copy }) {
         </div>
       </div>
 
-      <div className="anim-float-slow absolute -right-2 bottom-0 hidden w-52 rounded-[var(--r-md)] border border-[var(--border-strong)] bg-[var(--surface)] p-3 sm:block md:-right-8" aria-hidden="true">
+      <div className="anim-float-slow absolute -right-2 bottom-2 hidden w-52 rounded-[var(--r-md)] border border-[var(--border-strong)] bg-[var(--surface)] p-3 sm:block md:-right-8" aria-hidden="true">
         <div className="flex items-center justify-between text-[12px]">
           <span className="font-semibold">{c.floatAns}</span>
           <span className="font-mono font-semibold text-[var(--warning)]">6/10</span>
@@ -195,89 +167,11 @@ function HeroStage({ c }: { c: Copy }) {
   );
 }
 
-function Frame({ children, c }: { children: React.ReactNode; c: Copy }) {
-  return (
-    <div className="rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[var(--surface)] p-5" role="img" aria-label={c.sample}>
-      <div className="mb-4 flex justify-end"><Sample c={c} /></div>
-      {children}
-    </div>
-  );
-}
-
-function VisualInterview({ c }: { c: Copy }) {
-  return (
-    <Frame c={c}>
-      <div className="space-y-3 text-[14px]">
-        <div className="flex items-end gap-2.5">
-          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full"><InterviewerArt /></span>
-          <p className="rounded-[var(--r-md)] rounded-bl-none bg-[var(--surface-subtle)] px-3.5 py-2.5">{c.room.ask}</p>
-        </div>
-        <div className="flex justify-end">
-          <p className="max-w-[85%] rounded-[var(--r-md)] rounded-br-none bg-[var(--accent)] px-3.5 py-2.5 text-[var(--on-accent)]">{c.youLine}</p>
-        </div>
-        <div className="flex items-end gap-2.5">
-          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full"><InterviewerArt /></span>
-          <p className="rounded-[var(--r-md)] rounded-bl-none bg-[var(--surface-subtle)] px-3.5 py-2.5">{c.aiLine}</p>
-        </div>
-        <div className="flex items-center gap-3 pt-1"><Mic className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /><Wave n={28} /></div>
-      </div>
-    </Frame>
-  );
-}
-
-function VisualCv({ c }: { c: Copy }) {
-  const scores = [3, 2, 1, 2];
-  return (
-    <Frame c={c}>
-      <div className="grid gap-5 sm:grid-cols-[auto_1fr] sm:items-center">
-        <div className="mx-auto"><ScoreRing score={62} size={104} strokeWidth={8} /></div>
-        <ul className="space-y-2.5">
-          {c.crit.map((k, i) => (
-            <li key={k} className="grid grid-cols-[80px_1fr_28px] items-center gap-3 text-[13px]">
-              <span className="text-[var(--text-secondary)]">{k}</span>
-              <span className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-hover)]"><span className="block h-full rounded-full" style={{ width: `${scores[i] * 25}%`, background: scores[i] >= 3 ? "var(--success)" : scores[i] === 2 ? "var(--warning)" : "var(--danger)" }} /></span>
-              <span className="text-right font-mono">{scores[i]}/4</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className="mt-5 rounded-[var(--r-sm)] bg-[var(--highlight)] px-3 py-2 font-mono text-[13px] text-[var(--highlight-ink)]">{c.cvLine}</p>
-      <p className="mt-2 text-[13px] text-[var(--text-secondary)]">{c.cvNote}</p>
-    </Frame>
-  );
-}
-
-function VisualReport({ c }: { c: Copy }) {
-  const v = [72, 55, 68];
-  return (
-    <Frame c={c}>
-      <div className="flex items-center gap-5">
-        <ScoreRing score={68} size={88} strokeWidth={7} />
-        <ul className="flex-1 space-y-2.5">
-          {c.rep.map((k, i) => (
-            <li key={k} className="text-[13px]">
-              <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{k}</span><span className="font-mono">{v[i]}</span></div>
-              <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[var(--surface-hover)]"><span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${v[i]}%` }} /></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="mt-5 border-t border-[var(--border)] pt-4">
-        <p className="text-[12px] font-semibold uppercase text-[var(--muted)]">{c.next}</p>
-        <ul className="mt-2 space-y-1.5 text-[14px]">
-          {c.nextLines.map((x) => (
-            <li key={x} className="flex items-center gap-2"><Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />{x}</li>
-          ))}
-        </ul>
-      </div>
-    </Frame>
-  );
-}
+const ROW_IMAGES = ["/images/feature-interview.webp", "/images/feature-cv.webp", "/images/feature-report.webp"];
 
 export function LandingView() {
   const { lang } = useI18n();
   const c: Copy = COPY[lang === "en" ? "en" : "vi"];
-  const visuals = [VisualInterview, VisualCv, VisualReport];
   const rowIcons = [Mic, FileSearch, Sparkles];
 
   return (
@@ -334,7 +228,6 @@ export function LandingView() {
 
         {/* feature rows */}
         {c.rows.map((r, i) => {
-          const Visual = visuals[i];
           const Icon = rowIcons[i];
           return (
             <section key={r.t} className="border-b border-[var(--border)]">
@@ -354,7 +247,9 @@ export function LandingView() {
                     ))}
                   </ul>
                 </div>
-                <Visual c={c} />
+                <div className="relative aspect-square w-full max-w-[520px] justify-self-center overflow-hidden rounded-[var(--r-lg)] border border-[var(--border-strong)] lg:max-w-none">
+                  <Image src={ROW_IMAGES[i]} alt={r.t} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                </div>
               </div>
             </section>
           );
@@ -401,13 +296,15 @@ export function LandingView() {
 
         {/* closing banner */}
         <section className="px-4 py-20 sm:px-6">
-          <div className="relative isolate mx-auto max-w-[1180px] overflow-hidden rounded-[var(--r-lg)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-6 py-16 text-center">
-            <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-            <h2 className="text-[32px] font-semibold tracking-tight sm:text-[40px]">{c.endTitle}</h2>
-            <p className="mt-3 text-[16px] text-[var(--text-secondary)]">{c.endSub}</p>
-            <Button asChild size="lg" className="mt-8 h-12 px-7 text-[15px]">
-              <Link href="/interview">{c.endCta}<ArrowRight aria-hidden="true" /></Link>
-            </Button>
+          <div className="relative isolate mx-auto flex min-h-[340px] max-w-[1180px] items-center overflow-hidden rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[#0e0f13]">
+            <Image src="/images/banner-cta.webp" alt="" fill sizes="1180px" className="-z-10 object-cover object-right" />
+            <div className="max-w-md px-6 py-14 text-white sm:px-12">
+              <h2 className="text-[32px] font-semibold leading-tight tracking-tight sm:text-[40px]">{c.endTitle}</h2>
+              <p className="mt-3 text-[16px] text-white/70">{c.endSub}</p>
+              <Button asChild size="lg" className="mt-8 h-12 px-7 text-[15px]">
+                <Link href="/interview">{c.endCta}<ArrowRight aria-hidden="true" /></Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>
