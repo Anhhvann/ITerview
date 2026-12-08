@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   BookOpen,
   CheckCircle2,
@@ -16,12 +16,13 @@ import { LEARNING_ROADMAPS } from "@/data/roadmaps";
 import { ITTrackId } from "@/types";
 import { Badge, Button, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
 
-export function RoadmapsView() {
+export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTrackId }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { profile, toggleLessonComplete } = useAppStore();
 
   const initialTrack =
-    (searchParams.get("track") as ITTrackId) || profile.targetTrack;
+    routeTrack || (searchParams.get("track") as ITTrackId) || profile.targetTrack;
   const [activeTrack, setActiveTrack] = useState<ITTrackId>(
     LEARNING_ROADMAPS.some((r) => r.id === initialTrack)
       ? initialTrack
@@ -61,6 +62,7 @@ export function RoadmapsView() {
             onClick={() => {
               setActiveTrack(t.id);
               setOpenLessonId(null);
+              router.replace(`/roadmaps/${t.id}`);
             }}
             className={`rounded-[6px] px-3.5 py-1.5 text-[13px] font-medium border transition-colors duration-150 cursor-pointer ${
               activeTrack === t.id

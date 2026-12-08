@@ -1,5 +1,5 @@
-import { ComingSoon } from "@/components/common/coming-soon";
+import { HistoryView } from "@/features/history/HistoryView";
 
 export default function HistoryPage() {
-  return <ComingSoon titleKey="page.history.title" descKey="page.history.desc" />;
+  return <HistoryView />;
 }

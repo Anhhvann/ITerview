@@ -1,43 +1,44 @@
-# IntervAI — Nền tảng Luyện Phỏng Vấn & Sự Nghiệp IT bằng AI
+# IntervAI
 
-Nền tảng Web Full-Stack hỗ trợ ôn luyện kiến thức IT (Software, Frontend, Cybersecurity, Data, Cloud/DevOps, AI/ML) từ **Intern → Senior**, chấm điểm CV chuẩn **ATS**, đối sánh **JD** và **Phỏng vấn AI bằng giọng nói 2 chiều**.
+Luyện phỏng vấn IT với người phỏng vấn AI: phỏng vấn bằng giọng nói hoặc gõ chữ, chấm CV chuẩn ATS, ngân hàng câu hỏi, lộ trình học và luyện code. Next.js 15, React 19, Tailwind 4, TypeScript.
 
-## Kiến trúc thư mục (Modular Feature-Based Architecture)
-
-```text
-src/
-├── app/                   # Next.js App Router (Thin Route Entrypoints & API v1 Controllers)
-│   ├── (marketing)/       # Landing page
-│   ├── (platform)/        # App Shell routes: dashboard, interview, cv-analyzer, roadmaps, practice, assistant, settings
-│   └── api/v1/            # REST API: cv/analyze, interview/turn, interview/evaluate, assistant/chat
-├── config/                # Navigation, IT Tracks, Career Levels, Personas & Evaluation Rubrics
-├── core/                  # Core Domain Services (Zero UI coupling)
-│   ├── ai/                # Unified LLM Gateway (Gemini/OpenAI), Prompts, Smart Fallback Engine
-│   ├── cv/                # Real PDF/DOCX Text Extractor & ATS Signal Parser
-│   ├── speech/            # WPM, Vietnamese/English Filler Detector & Communication Scorer
-│   └── store/             # Typed Client Store & Persistent Repository
-├── data/                  # Curated Seed Datasets (Roadmaps, Question Bank, Coding Challenges)
-├── features/              # Feature-based UI Modules (landing, dashboard, cv-analyzer, interview, roadmaps, practice, assistant, settings)
-├── components/            # Shared Design System & Platform Shell
-└── types/                 # Single Source of Truth Domain Types
-```
-
-## Chạy dự án trên máy cá nhân
+## Chạy thử
 
 ```bash
 npm install
 npm run dev
 ```
 
-Mở trình duyệt tại: `http://localhost:3000`
+Tạo `.env.local` ở thư mục gốc với khóa của nhà cung cấp LLM tương thích OpenAI (không commit file này). Không có khóa, ứng dụng vẫn mở được nhưng các tính năng gọi AI sẽ báo lỗi và gợi ý thử lại.
 
-## Cấu hình AI API Key (Tuỳ chọn)
+## Các trang
 
-Ứng dụng hoạt động ngay lập tức với bộ **Smart Built-in AI Engine**. Để kết nối LLM thời gian thực, bạn có thể:
-1. Nhập **Google Gemini API Key** hoặc **OpenAI API Key** trực tiếp trong mục **Hồ sơ & Cấu hình AI** (`/settings`) trên web; HOẶC
-2. Tạo file `.env.local` ở thư mục gốc:
-```env
-GEMINI_API_KEY=your_gemini_key_here
-# hoặc
-OPENAI_API_KEY=your_openai_key_here
+| Đường dẫn | Nội dung |
+|---|---|
+| `/` | Trang giới thiệu |
+| `/dashboard` | Tổng quan điểm, tiến bộ, việc nên làm |
+| `/interview` | Thiết lập phỏng vấn (kiểm tra micro, tiếp tục buổi đang dở) |
+| `/interview/[id]` | Phòng phỏng vấn |
+| `/interview/[id]/report` | Báo cáo sau buổi |
+| `/history` | Lịch sử, lọc, xóa, so sánh 2 buổi |
+| `/cv-analyzer`, `/cv-analyzer/[id]` | Chấm CV và báo cáo |
+| `/questions` | Ngân hàng câu hỏi (lọc, đánh dấu, ghi chú) |
+| `/roadmaps`, `/roadmaps/[track]` | Lộ trình học |
+| `/practice` | Quiz và coding (chạy trong Web Worker, tự dừng sau 3 giây) |
+| `/settings` | Hồ sơ, cấu hình AI, giọng nói, xuất và xóa dữ liệu |
+
+## Kiểm thử
+
+```bash
+npx tsc --noEmit
+npx tsx --tsconfig tsconfig.json scripts/ai-core-selftest.ts
+npx tsx --tsconfig tsconfig.json scripts/ui-insights-selftest.ts
+npx tsx --tsconfig tsconfig.json scripts/cv-ui-selftest.ts
+npx tsx --tsconfig tsconfig.json scripts/room-machine-selftest.ts
 ```
+
+## Dữ liệu và riêng tư
+
+Báo cáo, CV, tiến độ, ghi chú và buổi phỏng vấn đang dở chỉ lưu trong `localStorage` của trình duyệt. Nội dung câu trả lời và CV được gửi tới nhà cung cấp LLM đã cấu hình để tạo câu hỏi và chấm điểm. Có thể xuất hoặc xóa toàn bộ dữ liệu ở `/settings`.
+
+Nhận dạng giọng nói dùng Web Speech API nên cần Chrome hoặc Edge; trình duyệt khác dùng chế độ gõ chữ.

@@ -5,7 +5,7 @@ export default function RoadmapsPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-8 text-sm text-slate-400">
+        <div className="p-8 text-sm text-[var(--muted)]">
           Đang tải lộ trình kiến thức IT...
         </div>
       }

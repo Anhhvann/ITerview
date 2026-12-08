@@ -22,6 +22,7 @@ import { CODING_CHALLENGES } from "@/data/coding-challenges";
 import { QUESTION_BANK } from "@/data/questions";
 import { ITTrackId } from "@/types";
 import { Badge, Button, SurfaceCard } from "@/components/ui/primitives";
+import { runInWorker, type TestResult } from "./run-in-worker";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -32,15 +33,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ),
 });
 
-type PracticeTab = "bank" | "quiz" | "coding";
-
-interface TestResult {
-  label: string;
-  passed: boolean;
-  got: string;
-  expected: string;
-  error?: string;
-}
+type PracticeTab = "quiz" | "coding";
 
 export function PracticeView() {
   const {
@@ -51,7 +44,7 @@ export function PracticeView() {
     recordWrongQuestions,
   } = useAppStore();
 
-  const [tab, setTab] = useState<PracticeTab>("bank");
+  const [tab, setTab] = useState<PracticeTab>("quiz");
 
   const [search, setSearch] = useState("");
   const [trackFilter, setTrackFilter] = useState<ITTrackId | "all">("all");
@@ -110,60 +103,18 @@ export function PracticeView() {
     });
   };
 
-  const handleRunCode = () => {
+  const [running, setRunning] = useState(false);
+
+  const handleRunCode = async () => {
+    if (running) return;
+    setRunning(true);
     const userCode = codeMap[activeChallenge.id] || activeChallenge.starterCode;
-    const results: TestResult[] = [];
-
-    try {
-      const runner = new Function(
-        `${userCode}\nreturn typeof ${activeChallenge.functionName} === "function" ? ${activeChallenge.functionName} : null;`
-      );
-      const fn = runner();
-      if (!fn) {
-        setTestResults([
-          {
-            label: "Compile Check",
-            passed: false,
-            got: "undefined",
-            expected: `function ${activeChallenge.functionName}`,
-            error: `Không tìm thấy hàm "${activeChallenge.functionName}".`,
-          },
-        ]);
-        return;
-      }
-
-      for (const tc of activeChallenge.testCases) {
-        try {
-          const clonedInput = JSON.parse(JSON.stringify(tc.input));
-          const output = fn(...clonedInput);
-          const passed =
-            JSON.stringify(output) === JSON.stringify(tc.expected);
-          results.push({
-            label: tc.label,
-            passed,
-            got: JSON.stringify(output),
-            expected: JSON.stringify(tc.expected),
-          });
-        } catch (err) {
-          results.push({
-            label: tc.label,
-            passed: false,
-            got: "Runtime Error",
-            expected: JSON.stringify(tc.expected),
-            error: err instanceof Error ? err.message : String(err),
-          });
-        }
-      }
-    } catch (err) {
-      results.push({
-        label: "Syntax Error",
-        passed: false,
-        got: "Error",
-        expected: "Valid JS",
-        error: err instanceof Error ? err.message : String(err),
-      });
-    }
-
+    const results = await runInWorker({
+      code: userCode,
+      functionName: activeChallenge.functionName,
+      tests: activeChallenge.testCases.map((tc) => ({ label: tc.label, input: tc.input as unknown[], expected: tc.expected })),
+    });
+    setRunning(false);
     setTestResults(results);
     if (results.length > 0 && results.every((r) => r.passed)) {
       markChallengeSolved(activeChallenge.id);
@@ -178,17 +129,16 @@ export function PracticeView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
-            Ngân hàng câu hỏi, Quiz & Coding
+            Luyện tập: Quiz & Coding
           </h1>
           <p className="text-[14px] text-[var(--muted)] mt-0.5">
-            Tra cứu câu hỏi phỏng vấn theo chuyên ngành, làm bài trắc nghiệm và chạy code kiểm thử trực tiếp.
+            Làm bài trắc nghiệm và chạy code với test case. Code chạy trong sandbox và tự dừng sau 3 giây.
           </p>
         </div>
 
         <div className="inline-flex rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border)] p-1">
           {(
             [
-              { id: "bank", label: "Ngân hàng câu hỏi", icon: HelpCircle },
               { id: "quiz", label: "Thi thử Quiz", icon: Trophy },
               { id: "coding", label: "Coding Challenge", icon: Code2 },
             ] as const
@@ -211,159 +161,6 @@ export function PracticeView() {
           })}
         </div>
       </div>
-
-      {/* TAB 1: QUESTION BANK */}
-      {tab === "bank" && (
-        <div className="space-y-4">
-          <SurfaceCard className="p-3.5 flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search
-                strokeWidth={1.75}
-                className="h-4 w-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2"
-              />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tìm theo từ khóa (SQL, JWT, Kubernetes, RAG, OWASP...)"
-                className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] pl-9 pr-3 py-2 text-[13px] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
-              />
-            </div>
-            <select
-              value={trackFilter}
-              onChange={(e) =>
-                setTrackFilter(e.target.value as ITTrackId | "all")
-              }
-              className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
-            >
-              <option value="all">Tất cả chuyên ngành IT</option>
-              {IT_TRACK_LIST.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.shortName}
-                </option>
-              ))}
-            </select>
-          </SurfaceCard>
-
-          <div className="space-y-3">
-            {filteredQuestions.map((q) => {
-              const isFav = profile.favoriteQuestions.includes(q.id);
-              const isRevealed = Boolean(revealedIds[q.id]);
-              return (
-                <SurfaceCard key={q.id} className="p-5 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="accent">
-                        {IT_TRACKS[q.track].shortName}
-                      </Badge>
-                      <Badge variant="neutral">{q.level}</Badge>
-                      <Badge variant="neutral">{q.kind.toUpperCase()}</Badge>
-                      {q.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono text-[11px] text-[var(--muted)]"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      onClick={() => toggleFavoriteQuestion(q.id)}
-                      className={`p-1.5 rounded-[4px] border transition-colors duration-150 cursor-pointer ${
-                        isFav
-                          ? "bg-[var(--warning-bg)] border-[var(--warning-border)] text-[var(--warning)]"
-                          : "border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)]"
-                      }`}
-                      title="Lưu câu hỏi yêu thích"
-                    >
-                      <Bookmark strokeWidth={1.75} className="h-4 w-4" />
-                    </button>
-                  </div>
-
-                  <p className="text-[15px] font-medium text-[var(--text)]">
-                    {q.question}
-                  </p>
-
-                  <div>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() =>
-                        setRevealedIds((prev) => ({
-                          ...prev,
-                          [q.id]: !prev[q.id],
-                        }))
-                      }
-                    >
-                      {isRevealed ? (
-                        <>
-                          <EyeOff strokeWidth={1.75} className="h-3.5 w-3.5" /> Ẩn đáp án
-                        </>
-                      ) : (
-                        <>
-                          <Eye strokeWidth={1.75} className="h-3.5 w-3.5" /> Xem đáp án & ý chính
-                        </>
-                      )}
-                    </Button>
-                  </div>
-
-                  {isRevealed && (
-                    <div className="rounded-[6px] bg-[var(--success-bg)] border border-[var(--success-border)] p-4 space-y-2 text-[13px]">
-                      <p className="text-[var(--text)] leading-relaxed">
-                        <strong className="text-[var(--success)]">
-                          Đáp án mẫu:{" "}
-                        </strong>
-                        {q.sampleAnswer}
-                      </p>
-                      <p className="text-[var(--text-secondary)]">
-                        <strong className="text-[var(--text)]">
-                          Giải thích:{" "}
-                        </strong>
-                        {q.explanation}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {q.keyPoints.map((kp) => (
-                          <Badge key={kp} variant="success">
-                            {kp}
-                          </Badge>
-                        ))}
-                      </div>
-                      {q.followups && q.followups.length > 0 && (
-                        <div className="pt-2 border-t border-[var(--success-border)] space-y-1">
-                          <p className="text-[12px] font-semibold text-[var(--text)]">
-                            Câu hỏi vặn (Follow-up) hay gặp:
-                          </p>
-                          <ul className="list-disc pl-4 space-y-0.5 text-[12px] text-[var(--text-secondary)]">
-                            {q.followups.map((f, fi) => (
-                              <li key={fi}>{f}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {q.commonMistakes && q.commonMistakes.length > 0 && (
-                        <div className="pt-1 space-y-1">
-                          <p className="text-[12px] font-semibold text-[var(--danger)]">
-                            Lỗi thường gặp cần tránh:
-                          </p>
-                          <ul className="list-disc pl-4 space-y-0.5 text-[12px] text-[var(--text-secondary)]">
-                            {q.commonMistakes.map((m, mi) => (
-                              <li key={mi}>{m}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {q.sources && q.sources.length > 0 && (
-                        <p className="text-[11px] text-[var(--muted)] pt-1">
-                          Nguồn tham chiếu: {q.sources.join(" · ")}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </SurfaceCard>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {/* TAB 2: QUIZ */}
       {tab === "quiz" && (
@@ -586,9 +383,9 @@ export function PracticeView() {
                 >
                   Xem lời giải chuẩn
                 </Button>
-                <Button size="sm" variant="primary" onClick={handleRunCode}>
+                <Button size="sm" variant="primary" onClick={handleRunCode} disabled={running}>
                   <Play strokeWidth={1.75} className="h-3.5 w-3.5" />
-                  Chạy Test Cases
+                  {running ? "Đang chạy…" : "Chạy Test Cases"}
                 </Button>
               </div>
             </div>

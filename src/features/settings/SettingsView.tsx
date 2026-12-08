@@ -6,6 +6,7 @@ import { CAREER_LEVELS, IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
 import { AIProvider, CareerLevel, ITTrackId } from "@/types";
 import { Badge, Button, SurfaceCard } from "@/components/ui/primitives";
+import { SettingsExtras } from "./SettingsExtras";
 
 export function SettingsView() {
   const { profile, updateProfile, aiConfig, updateAIConfig } = useAppStore();
@@ -38,6 +39,7 @@ export function SettingsView() {
   };
 
   return (
+    <>
     <form onSubmit={handleSave} className="space-y-6 max-w-3xl">
       <div className="pb-4 border-b border-[var(--border)]">
         <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
@@ -208,5 +210,7 @@ export function SettingsView() {
         )}
       </div>
     </form>
+    <SettingsExtras />
+    </>
   );
 }

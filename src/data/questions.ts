@@ -1,6 +1,7 @@
 import { BankQuestion } from "@/types";
+import { EXTRA_QUESTIONS } from "./questions-extra";
 
-export const QUESTION_BANK: BankQuestion[] = [
+const BASE_QUESTIONS: BankQuestion[] = [
   // --- SOFTWARE / BACKEND ---
   {
     id: "q-sw-1",
@@ -227,3 +228,5 @@ export const QUESTION_BANK: BankQuestion[] = [
     keyPoints: ["Cấu trúc STAR rõ ràng", "Dùng 'Tôi' cho phần hành động cá nhân", "Có số liệu kết quả cụ thể"],
   },
 ];
+
+export const QUESTION_BANK: BankQuestion[] = [...BASE_QUESTIONS, ...EXTRA_QUESTIONS];

@@ -15,6 +15,8 @@ interface AppState {
   activeCvId: string | null;
   interviewReports: InterviewReport[];
   quizAttempts: QuizAttempt[];
+  /** Personal notes per bank question id. */
+  questionNotes: Record<string, string>;
   aiConfig: AIConfig;
   hydrated: boolean;
 }
@@ -31,6 +33,10 @@ interface AppContextValue extends AppState {
   clearAllCVs: () => void;
   setActiveCvId: (id: string | null) => void;
   addInterviewReport: (report: InterviewReport) => void;
+  deleteInterviewReport: (sessionId: string) => void;
+  clearInterviewReports: () => void;
+  setQuestionNote: (questionId: string, note: string) => void;
+  resetAllData: () => void;
   addQuizAttempt: (attempt: QuizAttempt) => void;
   updateAIConfig: (config: Partial<AIConfig>) => void;
 }
@@ -58,6 +64,7 @@ const DEFAULT_STATE: AppState = {
   activeCvId: null,
   interviewReports: [],
   quizAttempts: [],
+  questionNotes: {},
   aiConfig: {
     provider: "auto",
     apiKey: "",
@@ -215,12 +222,39 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const addInterviewReport = (report: InterviewReport) => {
     setState((prev) => ({
       ...prev,
-      interviewReports: [report, ...prev.interviewReports].slice(0, 20),
+      interviewReports: [report, ...prev.interviewReports.filter((r) => r.sessionId !== report.sessionId)].slice(0, 50),
       profile: {
         ...prev.profile,
         xp: prev.profile.xp + 120,
       },
     }));
+  };
+
+  const deleteInterviewReport = (sessionId: string) => {
+    setState((prev) => ({ ...prev, interviewReports: prev.interviewReports.filter((r) => r.sessionId !== sessionId) }));
+  };
+
+  const clearInterviewReports = () => {
+    setState((prev) => ({ ...prev, interviewReports: [] }));
+  };
+
+  const setQuestionNote = (questionId: string, note: string) => {
+    setState((prev) => {
+      const next = { ...prev.questionNotes };
+      if (note.trim()) next[questionId] = note;
+      else delete next[questionId];
+      return { ...prev, questionNotes: next };
+    });
+  };
+
+  /** Wipes every key this app owns in localStorage and returns to defaults. */
+  const resetAllData = () => {
+    try {
+      ["intervai_active_session_v1", "intervai_voice_prefs", "intervai_lang", "intervai_theme"].forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* ignore */
+    }
+    setState({ ...DEFAULT_STATE, hydrated: true });
   };
 
   const addQuizAttempt = (attempt: QuizAttempt) => {
@@ -256,6 +290,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         clearAllCVs,
         setActiveCvId,
         addInterviewReport,
+        deleteInterviewReport,
+        clearInterviewReports,
+        setQuestionNote,
+        resetAllData,
         addQuizAttempt,
         updateAIConfig,
       }}

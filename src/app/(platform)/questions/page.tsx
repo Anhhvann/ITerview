@@ -1,5 +1,10 @@
-import { ComingSoon } from "@/components/common/coming-soon";
+import { Suspense } from "react";
+import { QuestionsView } from "@/features/questions/QuestionsView";
 
 export default function QuestionsPage() {
-  return <ComingSoon titleKey="page.questions.title" descKey="page.questions.desc" />;
+  return (
+    <Suspense fallback={null}>
+      <QuestionsView />
+    </Suspense>
+  );
 }
