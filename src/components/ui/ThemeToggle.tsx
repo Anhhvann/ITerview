@@ -5,12 +5,12 @@ import { Moon, Sun } from "lucide-react";
 import { useI18n } from "@/core/i18n";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const { t } = useI18n();
 
   useEffect(() => {
     const saved = localStorage.getItem("intervai_theme");
-    const isDark = saved === "dark";
+    const isDark = saved !== "light";
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }, []);

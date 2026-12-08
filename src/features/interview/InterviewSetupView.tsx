@@ -70,8 +70,8 @@ export function InterviewSetupView() {
   const params = useSearchParams();
   const { profile, cvHistory, activeCvId, hydrated } = useAppStore();
 
-  const [track, setTrack] = useState<ITTrackId>(profile.targetTrack);
-  const [level, setLevel] = useState<CareerLevel>(profile.targetLevel);
+  const track: ITTrackId = profile.targetTrack;
+  const level: CareerLevel = profile.targetLevel;
   const [type, setType] = useState<InterviewType>("technical");
   const [language, setLanguage] = useState<InterviewLanguage>(lang === "en" ? "en" : "vi");
   const [pressure, setPressure] = useState<PressureLevel>("standard");
@@ -90,8 +90,6 @@ export function InterviewSetupView() {
 
   useEffect(() => {
     if (!hydrated) return;
-    setTrack(profile.targetTrack);
-    setLevel(profile.targetLevel);
     if (!params.get("cvId") && activeCvId) setCvId(activeCvId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
@@ -198,13 +196,7 @@ export function InterviewSetupView() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-5">
-        <Field label={t("iv.f.track")}>
-          <Segmented label={t("iv.f.track")} value={track} onChange={setTrack} options={TRACK_IDS.map((id) => ({ id, label: trackLabel(id) }))} />
-        </Field>
-        <Field label={t("iv.f.level")}>
-          <Segmented label={t("iv.f.level")} value={level} onChange={setLevel} options={LEVEL_IDS.map((id) => ({ id, label: LEVEL_META[id][lang] }))} />
-        </Field>
+      <div className="grid grid-cols-1 gap-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-6">
         <Field label={t("iv.f.type")}>
           <Segmented
             label={t("iv.f.type")}
@@ -229,6 +221,9 @@ export function InterviewSetupView() {
             <Segmented label={t("iv.f.length")} value={questionCount} onChange={setQuestionCount} options={LENGTHS.map((n) => ({ id: n, label: t("iv.len", { n }) }))} />
           </Field>
         </div>
+        <details className="group rounded-[var(--r-md)] border border-[var(--border)] px-4 py-3">
+          <summary className="cursor-pointer text-[14px] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]">{t("iv.more")}</summary>
+          <div className="mt-4 grid grid-cols-1 gap-5">
         <Field label={t("iv.f.style")}>
           <Segmented
             label={t("iv.f.style")}
@@ -263,6 +258,8 @@ export function InterviewSetupView() {
         <Field label={t("iv.f.jd")}>
           <Textarea value={jd} onChange={(e) => setJd(e.target.value)} placeholder={t("iv.f.jdPh")} rows={3} />
         </Field>
+          </div>
+        </details>
 
         <Field label={t("iv.mode.title")}>
           <Segmented

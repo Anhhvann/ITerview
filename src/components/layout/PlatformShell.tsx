@@ -70,20 +70,6 @@ function SidebarBrand() {
   );
 }
 
-function ModelStatus() {
-  const { aiConfig } = useAppStore();
-  const { t } = useI18n();
-  const custom = aiConfig.provider === "local" || Boolean(aiConfig.apiKey?.trim());
-  return (
-    <div className="border-t border-[var(--border)] p-3">
-      <div className="flex items-center justify-between rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2 text-[12px]">
-        <span className="text-[var(--muted)]">{t("shell.model")}</span>
-        <span className="font-mono font-medium text-[var(--text)]">{custom ? "Custom LLM" : "Qwen3.8-27B"}</span>
-      </div>
-    </div>
-  );
-}
-
 export function PlatformShell({ children }: { children: React.ReactNode }) {
   const { profile, updateProfile } = useAppStore();
   const { t, lang, setLang } = useI18n();
@@ -108,7 +94,6 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
           <SidebarBrand />
         </div>
         <NavLinks />
-        <ModelStatus />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0">
@@ -127,7 +112,6 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
                   <SidebarBrand />
                 </SheetHeader>
                 <NavLinks onNavigate={() => setMobileOpen(false)} />
-                <ModelStatus />
               </SheetContent>
             </Sheet>
 

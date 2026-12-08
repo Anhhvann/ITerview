@@ -4,59 +4,58 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Warm editorial palette: cream surfaces, deep-forest ink, one teal accent. */
-  --bg: #fbf8f3;
+  /* One accent (coral) on neutral surfaces. Light theme. */
+  --bg: #faf8f6;
   --surface: #ffffff;
-  --surface-subtle: #f4efe6;
-  --surface-hover: #ebe4d8;
-  --border: #e5dfd3;
-  --border-strong: #d4cbbd;
+  --surface-subtle: #f3efeb;
+  --surface-hover: #ebe6e0;
+  --border: #e8e3dd;
+  --border-strong: #d6cfc7;
 
-  --ink: #16211f;
-  --text: #16211f;
-  --text-secondary: #3d4c49;
-  --muted: #5f6e6b;
+  --ink: #17181c;
+  --text: #17181c;
+  --text-secondary: #474a52;
+  --muted: #666a73;
 
-  --brand: #0f766e;
-  --brand-deep: #0b3b38;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #e6f4f1;
-  --accent-border: #99d5cc;
+  --brand: #c8401f;
+  --brand-deep: #7a2410;
+  --accent: #c8401f;
+  --accent-hover: #a93418;
+  --accent-soft: #fdece7;
+  --accent-border: #f0b3a3;
   --on-accent: #ffffff;
   --highlight: #fef08a;
   --highlight-ink: #422006;
 
   --warm: #f59e0b;
   --warm-soft: #fef3c7;
-  --coral: #f4694c;
-  --coral-soft: #feeae5;
+  --coral: #c8401f;
+  --coral-soft: #fdece7;
 
-  /* Track identity colors: solid / soft (flat tint) / ink (text on soft). No gradients. */
+  /* Track colours are only for small icons and dots; fills stay neutral. */
   --track-software: #2563eb;
-  --track-software-soft: #eff6ff;
-  --track-software-ink: #1e40af;
+  --track-software-soft: var(--surface-subtle);
+  --track-software-ink: var(--text-secondary);
   --track-frontend: #7c3aed;
-  --track-frontend-soft: #f5f3ff;
-  --track-frontend-ink: #5b21b6;
+  --track-frontend-soft: var(--surface-subtle);
+  --track-frontend-ink: var(--text-secondary);
   --track-cyber: #dc2626;
-  --track-cyber-soft: #fef2f2;
-  --track-cyber-ink: #991b1b;
+  --track-cyber-soft: var(--surface-subtle);
+  --track-cyber-ink: var(--text-secondary);
   --track-data: #059669;
-  --track-data-soft: #ecfdf5;
-  --track-data-ink: #065f46;
+  --track-data-soft: var(--surface-subtle);
+  --track-data-ink: var(--text-secondary);
   --track-cloud: #0284c7;
-  --track-cloud-soft: #f0f9ff;
-  --track-cloud-ink: #075985;
+  --track-cloud-soft: var(--surface-subtle);
+  --track-cloud-ink: var(--text-secondary);
   --track-ai: #d97706;
-  --track-ai-soft: #fffbeb;
-  --track-ai-ink: #92400e;
+  --track-ai-soft: var(--surface-subtle);
+  --track-ai-ink: var(--text-secondary);
 
-  /* Active track (overridden by [data-track] on <html>); default = software. */
-  --track: var(--track-software);
-  --track-soft: var(--track-software-soft);
-  --track-ink: var(--track-software-ink);
-
+  /* Active track tint = the single accent. */
+  --track: var(--accent);
+  --track-soft: var(--accent-soft);
+  --track-ink: var(--accent);
 
   --success: #15803d;
   --success-bg: #f0fdf4;
@@ -68,13 +67,12 @@
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
 
-  /* Radius scale: 4 / 6 / 8 / 12 px only. */
   --r-xs: 4px;
   --r-sm: 6px;
   --r-md: 8px;
   --r-lg: 12px;
 
-  --shadow-sm: 0 1px 2px rgba(22, 33, 31, 0.06);
+  --shadow-sm: none;
 
   --dur: 150ms;
   --space: 4px;
@@ -82,46 +80,36 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #121716;
-  --surface: #18201e;
-  --surface-subtle: #202a28;
-  --surface-hover: #283532;
-  --border: #2c3a37;
-  --border-strong: #3f524e;
+  --bg: #0e0f13;
+  --surface: #15171c;
+  --surface-subtle: #1c1f25;
+  --surface-hover: #262a32;
+  --border: #23262d;
+  --border-strong: #353a44;
 
-  --ink: #f5f2eb;
-  --text: #f5f2eb;
-  --text-secondary: #cbd5d2;
-  --muted: #9aaaa6;
+  --ink: #f4f2ef;
+  --text: #f4f2ef;
+  --text-secondary: #b7bbc3;
+  --muted: #8f949e;
 
-  --brand: #14b8a6;
-  --brand-deep: #0b2e2b;
-  --accent: #14b8a6;
-  --accent-hover: #2dd4bf;
-  --accent-soft: #132d2a;
-  --accent-border: #115e59;
-  --on-accent: #04201c;
+  --brand: #ff7a59;
+  --brand-deep: #2a1812;
+  --accent: #ff7a59;
+  --accent-hover: #ff9276;
+  --accent-soft: #2a1a15;
+  --accent-border: #6b3326;
+  --on-accent: #1a0d09;
   --highlight: #4d3d0c;
   --highlight-ink: #fde68a;
+  --coral: #ff7a59;
+  --coral-soft: #2a1a15;
 
   --track-software: #60a5fa;
-  --track-software-soft: #172540;
-  --track-software-ink: #bfdbfe;
   --track-frontend: #a78bfa;
-  --track-frontend-soft: #271b3d;
-  --track-frontend-ink: #ddd6fe;
   --track-cyber: #f87171;
-  --track-cyber-soft: #361818;
-  --track-cyber-ink: #fecaca;
   --track-data: #34d399;
-  --track-data-soft: #11302a;
-  --track-data-ink: #a7f3d0;
   --track-cloud: #38bdf8;
-  --track-cloud-soft: #122d36;
-  --track-cloud-ink: #bae6fd;
   --track-ai: #fbbf24;
-  --track-ai-soft: #332410;
-  --track-ai-ink: #fde68a;
 
   --success: #4ade80;
   --success-bg: #0f291a;
@@ -133,15 +121,8 @@ html.dark {
   --danger-bg: #2c1215;
   --danger-border: #991b1b;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: none;
 }
-
-html[data-track="software"] { --track: var(--track-software); --track-soft: var(--track-software-soft); --track-ink: var(--track-software-ink); }
-html[data-track="frontend"] { --track: var(--track-frontend); --track-soft: var(--track-frontend-soft); --track-ink: var(--track-frontend-ink); }
-html[data-track="cyber"] { --track: var(--track-cyber); --track-soft: var(--track-cyber-soft); --track-ink: var(--track-cyber-ink); }
-html[data-track="data"] { --track: var(--track-data); --track-soft: var(--track-data-soft); --track-ink: var(--track-data-ink); }
-html[data-track="cloud"] { --track: var(--track-cloud); --track-soft: var(--track-cloud-soft); --track-ink: var(--track-cloud-ink); }
-html[data-track="ai"] { --track: var(--track-ai); --track-soft: var(--track-ai-soft); --track-ink: var(--track-ai-ink); }
 
 /* Map shadcn/ui semantic tokens onto the warm palette above. */
 @theme inline {

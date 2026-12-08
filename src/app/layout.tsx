@@ -35,7 +35,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen selection:bg-[var(--accent-soft)] selection:text-[var(--accent)]">
         <AppStoreProvider>
