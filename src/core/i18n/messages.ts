@@ -1,4 +1,5 @@
 import { CV_EN, CV_VI } from "./messages-cv";
+import { IV_EN, IV_VI } from "./messages-interview";
 import { HOME_EN, HOME_VI } from "./messages-home";
 
 export type Lang = "vi" | "en";
@@ -72,8 +73,8 @@ const BASE = {
 } as const;
 
 export const MESSAGES = {
-  vi: { ...BASE.vi, ...HOME_VI, ...CV_VI },
-  en: { ...BASE.en, ...HOME_EN, ...CV_EN },
+  vi: { ...BASE.vi, ...HOME_VI, ...CV_VI, ...IV_VI },
+  en: { ...BASE.en, ...HOME_EN, ...CV_EN, ...IV_EN },
 };
 
 export type MessageKey = keyof (typeof MESSAGES)["vi"];

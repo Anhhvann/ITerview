@@ -140,6 +140,13 @@ export interface InterviewTurn {
   wordCount?: number;
   fillerCount?: number;
   isFollowUp?: boolean;
+  /** How the candidate answered. Speech metrics (WPM, silence) only make sense for "voice". */
+  inputMode?: "voice" | "text";
+  /** Seconds of silence inside a voice answer (thinking pauses), measured in code. */
+  silenceSec?: number;
+  /** AI turn only: question id from the plan and the server-side evaluation of the previous answer. Never shown during the interview. */
+  questionId?: string;
+  evaluation?: unknown;
 }
 
 export interface SpeechMetrics {

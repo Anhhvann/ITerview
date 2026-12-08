@@ -27,7 +27,7 @@ type Filter = ITTrackId | "all";
 const AXES = ["technicalAccuracy", "knowledgeDepth", "problemSolving", "communication", "practicalApplication"] as const;
 
 /** Where "view" goes. Updated to /interview/[id]/report once the report route exists. */
-const reportHref = (_sessionId: string) => "/history";
+const reportHref = (sessionId: string) => `/interview/${sessionId}/report`;
 
 const col = createColumnHelper<InterviewReport>();
 
