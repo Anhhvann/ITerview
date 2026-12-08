@@ -55,19 +55,6 @@
   --track-soft: var(--track-software-soft);
   --track-ink: var(--track-software-ink);
 
-  /* Legacy aliases (--t-*): remove once grep finds no usage. */
-  --t-backend: var(--track-software);
-  --t-backend-bg: var(--track-software-soft);
-  --t-frontend: var(--track-frontend);
-  --t-frontend-bg: var(--track-frontend-soft);
-  --t-cyber: var(--track-cyber);
-  --t-cyber-bg: var(--track-cyber-soft);
-  --t-data: var(--track-data);
-  --t-data-bg: var(--track-data-soft);
-  --t-cloud: var(--track-cloud);
-  --t-cloud-bg: var(--track-cloud-soft);
-  --t-ai: var(--track-ai);
-  --t-ai-bg: var(--track-ai-soft);
 
   --success: #15803d;
   --success-bg: #f0fdf4;

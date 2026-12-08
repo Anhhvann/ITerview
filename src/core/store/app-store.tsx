@@ -44,11 +44,11 @@ const DEFAULT_PROFILE: UserProfile = {
   targetTrack: "software",
   targetLevel: "Junior",
   skills: ["TypeScript", "Node.js", "PostgreSQL", "Docker", "REST API"],
-  xp: 420,
-  streakDays: 5,
-  completedLessons: ["sw-l1"],
-  solvedChallenges: ["cc-two-sum"],
-  favoriteQuestions: ["q-sw-2", "q-cy-2"],
+  xp: 0,
+  streakDays: 0,
+  completedLessons: [],
+  solvedChallenges: [],
+  favoriteQuestions: [],
   wrongQuestions: [],
 };
 

@@ -1,399 +1,380 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Code2,
-  FileSearch,
-  Mic,
-} from "lucide-react";
-import {
-  Line,
-  LineChart,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { IT_TRACKS } from "@/config/tracks";
+import { ArrowRight, FileSearch, Mic } from "lucide-react";
+import { CartesianGrid, Line, LineChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, XAxis, YAxis } from "recharts";
+import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { EmptyState } from "@/components/common/empty-state";
+import { PageHeader } from "@/components/common/page-header";
+import { SkeletonCard, SkeletonList } from "@/components/common/skeleton-card";
+import { StatCard } from "@/components/common/stat-card";
+import { LevelBadge, TrackBadge } from "@/components/common/track-badge";
+import { LEVEL_META, TRACK_IDS, TRACK_META } from "@/components/track/track-meta";
+import { Button } from "@/components/ui/button";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useI18n } from "@/core/i18n";
+import type { MessageKey } from "@/core/i18n/messages";
 import { useAppStore } from "@/core/store/app-store";
-import { LEARNING_ROADMAPS } from "@/data/roadmaps";
-import { CODING_CHALLENGES } from "@/data/coding-challenges";
-import { Badge, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
+import type { InterviewReport, ITTrackId } from "@/types";
+import { lowestAxis, nextActions, practicedCount, recentAverage, recentDelta, type NextAction } from "./insights";
+
+type Filter = ITTrackId | "all";
+
+const AXES = ["technicalAccuracy", "knowledgeDepth", "problemSolving", "communication", "practicalApplication"] as const;
+
+/** Where "view" goes. Updated to /interview/[id]/report once the report route exists. */
+const reportHref = (_sessionId: string) => "/history";
+
+const col = createColumnHelper<InterviewReport>();
+
+function formatDate(iso: string, lang: "vi" | "en") {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB");
+}
 
 export function DashboardView() {
-  const { profile, cvHistory, interviewReports, quizAttempts } = useAppStore();
-  const trackMeta = IT_TRACKS[profile.targetTrack];
+  const { profile, cvHistory, interviewReports, quizAttempts, hydrated } = useAppStore();
+  const { t, lang } = useI18n();
+  const [filter, setFilter] = useState<Filter>("all");
 
-  const latestCV = cvHistory[0];
-  const latestReport = interviewReports[0];
-  const avgInterviewScore =
-    interviewReports.length > 0
-      ? Math.round(
-          interviewReports.reduce((s, r) => s + r.totalScore, 0) /
-            interviewReports.length
-        )
-      : null;
-
-  const totalLessons = LEARNING_ROADMAPS.reduce(
-    (sum, r) => sum + r.modules.reduce((mSum, m) => mSum + m.lessons.length, 0),
-    0
-  );
-  const roadmapPct = Math.round(
-    (profile.completedLessons.length / Math.max(totalLessons, 1)) * 100
+  const latestCv = cvHistory[0];
+  const filtered = useMemo(
+    () => (filter === "all" ? interviewReports : interviewReports.filter((r) => r.config.track === filter)),
+    [interviewReports, filter]
   );
 
-  const radarData = latestReport
-    ? [
-        { subject: "Chính xác KT", score: latestReport.rubricScores.technicalAccuracy },
-        { subject: "Chiều sâu", score: latestReport.rubricScores.knowledgeDepth },
-        { subject: "Giải quyết VĐ", score: latestReport.rubricScores.problemSolving },
-        { subject: "Giao tiếp", score: latestReport.rubricScores.communication },
-        { subject: "Thực chiến", score: latestReport.rubricScores.practicalApplication },
-      ]
-    : [];
+  const avg5 = recentAverage(interviewReports);
+  const delta = recentDelta(interviewReports);
+  const actions = useMemo(
+    () => nextActions({ reports: interviewReports, latestCv, targetTrack: profile.targetTrack }),
+    [interviewReports, latestCv, profile.targetTrack]
+  );
 
-  const trendData = [...interviewReports].reverse().map((r, idx) => ({
-    name: `Phiên ${idx + 1}`,
-    score: r.totalScore,
-  }));
+  const trendData = useMemo(
+    () =>
+      [...filtered].reverse().map((r) => ({
+        date: formatDate(r.createdAt, lang),
+        score: r.totalScore,
+      })),
+    [filtered, lang]
+  );
+
+  const radarData = useMemo(() => {
+    const r = filtered[0];
+    return r ? AXES.map((k) => ({ axis: t(`dash.axis.${k}` as MessageKey), score: Math.round(r.rubricScores[k]) })) : [];
+  }, [filtered, t]);
+
+  const columns = useMemo(
+    () => [
+      col.accessor("createdAt", { header: () => t("dash.table.date"), cell: (c) => formatDate(c.getValue(), lang) }),
+      col.accessor((r) => r.config.track, {
+        id: "track",
+        header: () => t("dash.table.track"),
+        cell: (c) => <TrackBadge track={c.getValue()} lang={lang} />,
+      }),
+      col.accessor((r) => r.config.level, {
+        id: "level",
+        header: () => t("dash.table.level"),
+        cell: (c) => <LevelBadge level={c.getValue()} lang={lang} />,
+      }),
+      col.accessor("totalScore", {
+        header: () => t("dash.table.score"),
+        cell: (c) => <span className="font-mono font-semibold">{Math.round(c.getValue())}</span>,
+      }),
+      col.accessor((r) => r.questionEvaluations?.length ?? 0, {
+        id: "questions",
+        header: () => t("dash.table.questions"),
+        cell: (c) => <span className="font-mono">{c.getValue()}</span>,
+      }),
+      col.display({
+        id: "view",
+        header: () => <span className="sr-only">{t("dash.table.view")}</span>,
+        cell: (c) => (
+          <Button asChild variant="ghost" size="sm">
+            <Link
+              href={reportHref(c.row.original.sessionId)}
+              aria-label={t("dash.table.viewLabel", { date: formatDate(c.row.original.createdAt, lang) })}
+            >
+              {t("dash.table.view")}
+              <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </Button>
+        ),
+      }),
+    ],
+    [t, lang]
+  );
+
+  const table = useReactTable({
+    data: interviewReports.slice(0, 5),
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  const header = (
+    <PageHeader
+      title={t("dash.title")}
+      description={t("dash.subtitle", {
+        track: TRACK_META[profile.targetTrack].label[lang],
+        level: LEVEL_META[profile.targetLevel][lang],
+      })}
+      actions={
+        <>
+          <Button asChild variant="outline">
+            <Link href="/cv-analyzer">
+              <FileSearch strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+              {t("dash.cta.cv")}
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link href="/interview">
+              <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+              {t("dash.cta.interview")}
+            </Link>
+          </Button>
+        </>
+      }
+    />
+  );
+
+  // ---- loading: store not yet read from localStorage ----
+  if (!hydrated) {
+    return (
+      <div className="space-y-6" aria-busy="true" aria-label={t("common.loading")}>
+        {header}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <SkeletonCard key={i} />
+          ))}
+        </div>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Skeleton className="h-72 lg:col-span-7" />
+          <Skeleton className="h-72 lg:col-span-5" />
+        </div>
+        <SkeletonList rows={5} />
+      </div>
+    );
+  }
+
+  // ---- empty: brand-new user ----
+  if (interviewReports.length === 0) {
+    return (
+      <div className="space-y-6">
+        {header}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard label={t("dash.stat.sessions")} value={0} hint={t("dash.stat.sessionsHint")} />
+          <StatCard label={t("dash.stat.avg5")} value="—" hint={t("dash.stat.noData")} />
+          <StatCard
+            label={t("dash.stat.cv")}
+            value={latestCv ? latestCv.atsScore : "—"}
+            unit={latestCv ? "/100" : undefined}
+            hint={latestCv ? latestCv.fileName : t("dash.stat.cvNone")}
+          />
+          <StatCard label={t("dash.stat.practiced")} value={practicedCount([], quizAttempts)} hint={t("dash.stat.practicedHint")} />
+        </div>
+        <EmptyState
+          icon={Mic}
+          title={t("dash.empty.title")}
+          description={t("dash.empty.desc")}
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button asChild>
+                <Link href="/interview">{t("dash.empty.interview")}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/cv-analyzer">{t("dash.empty.cv")}</Link>
+              </Button>
+            </div>
+          }
+        />
+        <NextSteps actions={actions} />
+      </div>
+    );
+  }
+
+  const trackColor = filter === "all" ? "var(--accent)" : TRACK_META[filter].solid;
+  const chartConfig: ChartConfig = { score: { label: t("dash.radar.score"), color: trackColor } };
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-        <div>
-          <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
-            Tổng quan tiến độ
-          </h1>
-          <p className="text-[14px] text-[var(--muted)] mt-0.5">
-            Mục tiêu hiện tại: {trackMeta.name} ({profile.targetLevel})
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/cv-analyzer"
-            className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors duration-150"
-          >
-            <FileSearch strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-            Kiểm tra CV
-          </Link>
-          <Link
-            href="/interview"
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--accent)] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[var(--accent-hover)] transition-colors duration-150"
-          >
-            <Mic strokeWidth={1.75} className="h-4 w-4" />
-            Bắt đầu phỏng vấn
-          </Link>
-        </div>
+      {header}
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label={t("dash.stat.sessions")} value={interviewReports.length} hint={t("dash.stat.sessionsHint")} />
+        <StatCard
+          label={t("dash.stat.avg5")}
+          value={avg5 ?? "—"}
+          unit={avg5 !== null ? "/100" : undefined}
+          delta={delta ?? undefined}
+          hint={delta !== null ? t("dash.stat.avg5Hint") : undefined}
+        />
+        <StatCard
+          label={t("dash.stat.cv")}
+          value={latestCv ? latestCv.atsScore : "—"}
+          unit={latestCv ? "/100" : undefined}
+          hint={latestCv ? latestCv.fileName : t("dash.stat.cvNone")}
+        />
+        <StatCard
+          label={t("dash.stat.practiced")}
+          value={practicedCount(interviewReports, quizAttempts)}
+          hint={t("dash.stat.practicedHint")}
+        />
       </div>
 
-      {/* Real Activity KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <SurfaceCard className="p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-[var(--muted)]">
-              Điểm phỏng vấn trung bình
-            </span>
-            <Mic strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-          </div>
-          <p className="mt-2 text-[28px] font-semibold font-mono text-[var(--text)]">
-            {avgInterviewScore !== null ? `${avgInterviewScore}/100` : "—"}
-          </p>
-          <p className="mt-1 text-[12px] text-[var(--muted)]">
-            {interviewReports.length} phiên đã hoàn thành
-          </p>
-        </SurfaceCard>
-
-        <SurfaceCard className="p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-[var(--muted)]">
-              Điểm CV chuẩn ATS
-            </span>
-            <FileSearch strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-          </div>
-          <p className="mt-2 text-[28px] font-semibold font-mono text-[var(--text)]">
-            {latestCV ? `${latestCV.atsScore}/100` : "—"}
-          </p>
-          <p className="mt-1 text-[12px] text-[var(--muted)] truncate">
-            {latestCV ? latestCV.fileName : "Chưa tải CV lên"}
-          </p>
-        </SurfaceCard>
-
-        <SurfaceCard className="p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-[var(--muted)]">
-              Bài học lộ trình
-            </span>
-            <BookOpen strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-          </div>
-          <p className="mt-2 text-[28px] font-semibold font-mono text-[var(--text)]">
-            {profile.completedLessons.length}/{totalLessons}
-          </p>
-          <div className="mt-2">
-            <ProgressBar value={roadmapPct} />
-          </div>
-        </SurfaceCard>
-
-        <SurfaceCard className="p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-[var(--muted)]">
-              Coding & Quiz
-            </span>
-            <Code2 strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-          </div>
-          <p className="mt-2 text-[28px] font-semibold font-mono text-[var(--text)]">
-            {profile.solvedChallenges.length}/{CODING_CHALLENGES.length}
-          </p>
-          <p className="mt-1 text-[12px] text-[var(--muted)]">
-            {quizAttempts.length} lượt Quiz · {profile.xp} XP
-          </p>
-        </SurfaceCard>
-      </div>
-
-      {/* Analytics Row — Real Data Only */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <SurfaceCard className="lg:col-span-5 p-5">
-          <div className="flex items-center justify-between mb-3">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <section className="surface-card p-5 lg:col-span-7" aria-labelledby="trend-title">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-[15px] font-semibold text-[var(--text)]">
-                Hồ sơ năng lực 5 trục
+              <h2 id="trend-title" className="text-[15px] font-semibold">
+                {t("dash.trend.title")}
               </h2>
-              <p className="text-[12px] text-[var(--muted)]">
-                Tính từ buổi phỏng vấn gần nhất
-              </p>
+              <p className="text-[12px] text-[var(--muted)]">{t("dash.trend.desc")}</p>
             </div>
-            <Badge variant="neutral">Rubric</Badge>
+            <Select value={filter} onValueChange={(v) => setFilter(v as Filter)}>
+              <SelectTrigger size="sm" aria-label={t("dash.filter.label")} className="w-[190px] border-[var(--border-strong)] bg-[var(--surface)]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t("dash.filter.all")}</SelectItem>
+                {TRACK_IDS.map((id) => (
+                  <SelectItem key={id} value={id}>
+                    {TRACK_META[id].label[lang]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-
-          {radarData.length > 0 ? (
-            <div className="h-60 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={radarData}>
-                  <PolarGrid stroke="#e4e4e7" />
-                  <PolarAngleAxis
-                    dataKey="subject"
-                    tick={{ fill: "#52525b", fontSize: 11 }}
-                  />
-                  <PolarRadiusAxis
-                    angle={90}
-                    domain={[0, 100]}
-                    tick={false}
-                    axisLine={false}
-                  />
-                  <Radar
-                    name="Điểm"
-                    dataKey="score"
-                    stroke="#0f766e"
-                    fill="#0f766e"
-                    fillOpacity={0.2}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#e4e4e7",
-                      borderRadius: "6px",
-                      fontSize: "12px",
-                    }}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <div className="h-60 flex flex-col items-center justify-center text-center border border-dashed border-[var(--border)] rounded-[6px] p-6">
-              <p className="text-[13px] font-medium text-[var(--text)]">
-                Chưa có dữ liệu phỏng vấn
-              </p>
-              <p className="text-[12px] text-[var(--muted)] mt-1 max-w-xs">
-                Hoàn thành 1 phiên phỏng vấn để hệ thống đo 5 trục kỹ năng từ transcript thực tế.
-              </p>
-              <Link
-                href="/interview"
-                className="mt-3 text-[13px] font-medium text-[var(--accent)] hover:underline"
-              >
-                Bắt đầu phiên đầu tiên →
-              </Link>
-            </div>
-          )}
-        </SurfaceCard>
-
-        <SurfaceCard className="lg:col-span-7 p-5">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <h2 className="text-[15px] font-semibold text-[var(--text)]">
-                Điểm phỏng vấn qua các phiên
-              </h2>
-              <p className="text-[12px] text-[var(--muted)]">
-                Tổng điểm /100 (70% nội dung + 30% giao tiếp)
-              </p>
-            </div>
-            <Badge variant="neutral">{interviewReports.length} phiên</Badge>
-          </div>
-
           {trendData.length > 0 ? (
-            <div className="h-60 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={trendData}>
-                  <XAxis
-                    dataKey="name"
-                    stroke="#71717a"
-                    fontSize={12}
-                    tickLine={false}
-                    axisLine={{ stroke: "#e4e4e7" }}
-                  />
-                  <YAxis
-                    domain={[0, 100]}
-                    stroke="#71717a"
-                    fontSize={12}
-                    tickLine={false}
-                    axisLine={{ stroke: "#e4e4e7" }}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#e4e4e7",
-                      borderRadius: "6px",
-                      fontSize: "12px",
-                    }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="score"
-                    stroke="#0f766e"
-                    strokeWidth={2}
-                    dot={{ r: 4, fill: "#0f766e" }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            <ChartContainer config={chartConfig} className="h-60 w-full">
+              <LineChart data={trendData} margin={{ left: 0, right: 12, top: 8 }}>
+                <CartesianGrid vertical={false} stroke="var(--border)" />
+                <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
+                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={32} />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Line dataKey="score" type="linear" stroke="var(--color-score)" strokeWidth={2} dot={{ r: 3, fill: "var(--color-score)" }} />
+              </LineChart>
+            </ChartContainer>
           ) : (
-            <div className="h-60 flex flex-col items-center justify-center text-center border border-dashed border-[var(--border)] rounded-[6px] p-6">
-              <p className="text-[13px] font-medium text-[var(--text)]">
-                Biểu đồ tiến bộ sẽ xuất hiện sau khi có kết quả phỏng vấn
-              </p>
-              <p className="text-[12px] text-[var(--muted)] mt-1">
-                Mọi điểm số đều được ghi nhận từ buổi phỏng vấn thực tế của bạn.
-              </p>
-            </div>
+            <p className="flex h-60 items-center justify-center text-[14px] text-[var(--muted)]">{t("dash.trend.empty")}</p>
           )}
-        </SurfaceCard>
-      </div>
+        </section>
 
-      {/* Action Checklist & Recent Sessions Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <SurfaceCard className="lg:col-span-5 p-5 space-y-3">
-          <h2 className="text-[15px] font-semibold text-[var(--text)]">
-            Việc nên làm tiếp theo
+        <section className="surface-card p-5 lg:col-span-5" aria-labelledby="radar-title">
+          <h2 id="radar-title" className="text-[15px] font-semibold">
+            {t("dash.radar.title")}
           </h2>
-          <div className="divide-y divide-[var(--border)] border border-[var(--border)] rounded-[6px]">
-            {!latestCV && (
-              <Link
-                href="/cv-analyzer"
-                className="flex items-center justify-between p-3.5 hover:bg-[var(--surface-subtle)] transition-colors duration-150"
-              >
-                <div>
-                  <p className="text-[13px] font-medium text-[var(--text)]">
-                    Tải CV PDF/DOCX để chấm điểm ATS
-                  </p>
-                  <p className="text-[12px] text-[var(--muted)]">
-                    Tìm kỹ năng thiếu và tạo câu hỏi phỏng vấn từ CV.
-                  </p>
-                </div>
-                <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)] shrink-0" />
-              </Link>
-            )}
-            <Link
-              href="/interview"
-              className="flex items-center justify-between p-3.5 hover:bg-[var(--surface-subtle)] transition-colors duration-150"
-            >
-              <div>
-                <p className="text-[13px] font-medium text-[var(--text)]">
-                  Thực hiện 1 phiên phỏng vấn ({trackMeta.shortName})
-                </p>
-                <p className="text-[12px] text-[var(--muted)]">
-                  Đo tốc độ nói WPM, đếm từ đệm và chấm theo rubric.
-                </p>
-              </div>
-              <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)] shrink-0" />
-            </Link>
-            <Link
-              href="/practice"
-              className="flex items-center justify-between p-3.5 hover:bg-[var(--surface-subtle)] transition-colors duration-150"
-            >
-              <div>
-                <p className="text-[13px] font-medium text-[var(--text)]">
-                  Làm Quiz kiến thức & Giải bài Coding
-                </p>
-                <p className="text-[12px] text-[var(--muted)]">
-                  Kiểm tra kiến thức nền tảng và chạy test case trực tiếp.
-                </p>
-              </div>
-              <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)] shrink-0" />
-            </Link>
-          </div>
-        </SurfaceCard>
-
-        <SurfaceCard className="lg:col-span-7 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold text-[var(--text)]">
-              Lịch sử phỏng vấn gần đây
-            </h2>
-            <Link
-              href="/interview"
-              className="text-[12px] font-medium text-[var(--accent)] hover:underline"
-            >
-              Tạo phiên mới →
-            </Link>
-          </div>
-
-          {interviewReports.length === 0 ? (
-            <div className="rounded-[6px] border border-dashed border-[var(--border)] p-8 text-center">
-              <p className="text-[13px] text-[var(--muted)]">
-                Chưa có buổi phỏng vấn nào được lưu.
-              </p>
-            </div>
+          <p className="mb-3 text-[12px] text-[var(--muted)]">{t("dash.radar.desc")}</p>
+          {radarData.length > 0 ? (
+            <ChartContainer config={chartConfig} className="mx-auto h-60 w-full">
+              <RadarChart data={radarData} outerRadius="65%" margin={{ left: 36, right: 36, top: 8, bottom: 8 }}>
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <PolarGrid stroke="var(--border-strong)" />
+                <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11 }} />
+                <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+                <Radar dataKey="score" stroke="var(--color-score)" fill="var(--color-score)" fillOpacity={0.18} strokeWidth={2} />
+              </RadarChart>
+            </ChartContainer>
           ) : (
-            <div className="overflow-x-auto rounded-[6px] border border-[var(--border)]">
-              <table className="w-full text-left border-collapse text-[13px]">
-                <thead>
-                  <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[12px] font-medium text-[var(--muted)]">
-                    <th className="py-2.5 px-3">Vị trí</th>
-                    <th className="py-2.5 px-3">Thời gian</th>
-                    <th className="py-2.5 px-3">WPM</th>
-                    <th className="py-2.5 px-3 text-right">Điểm</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {interviewReports.slice(0, 5).map((rep) => (
-                    <tr key={rep.sessionId}>
-                      <td className="py-2.5 px-3 font-medium text-[var(--text)]">
-                        {IT_TRACKS[rep.config.track].shortName} ·{" "}
-                        {rep.config.level}
-                      </td>
-                      <td className="py-2.5 px-3 text-[var(--muted)] text-[12px]">
-                        {new Date(rep.createdAt).toLocaleString("vi-VN")}
-                      </td>
-                      <td className="py-2.5 px-3 font-mono text-[12px] text-[var(--text-secondary)]">
-                        {rep.speechMetrics.wpm}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-semibold text-[var(--text)]">
-                        {rep.totalScore}/100
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="flex h-60 items-center justify-center text-[14px] text-[var(--muted)]">{t("dash.trend.empty")}</p>
           )}
-        </SurfaceCard>
+          {filtered[0] && (
+            <p className="mt-2 text-[12px] text-[var(--muted)]">
+              {t("dash.axis." + lowestAxis(filtered[0]).key as MessageKey)}: {Math.round(lowestAxis(filtered[0]).score)}/100
+            </p>
+          )}
+        </section>
       </div>
+
+      <NextSteps actions={actions} />
+
+      <section aria-labelledby="table-title">
+        <h2 id="table-title" className="mb-3 text-[15px] font-semibold">
+          {t("dash.table.title")}
+        </h2>
+        <div className="surface-card overflow-x-auto">
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map((hg) => (
+                <TableRow key={hg.id}>
+                  {hg.headers.map((h) => (
+                    <TableHead key={h.id}>{flexRender(h.column.columnDef.header, h.getContext())}</TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </section>
     </div>
+  );
+}
+
+function NextSteps({ actions }: { actions: NextAction[] }) {
+  const { t } = useI18n();
+  const { profile } = useAppStore();
+  const { lang } = useI18n();
+
+  const copy = (a: NextAction): { title: string; desc: string } => {
+    switch (a.id) {
+      case "noCv":
+        return { title: t("dash.next.noCv.title"), desc: t("dash.next.noCv.desc") };
+      case "noInterview":
+        return { title: t("dash.next.noInterview.title"), desc: t("dash.next.noInterview.desc") };
+      case "weakAxis":
+        return {
+          title: t("dash.next.weakAxis.title", { axis: t(`dash.axis.${a.axis}` as MessageKey) }),
+          desc: t("dash.next.weakAxis.desc", a.vars),
+        };
+      case "trackGap": {
+        const track = TRACK_META[profile.targetTrack].label[lang];
+        return { title: t("dash.next.trackGap.title", { track }), desc: t("dash.next.trackGap.desc") };
+      }
+      case "missing":
+        return { title: t("dash.next.missing.title"), desc: String(a.vars?.skills ?? "") };
+      case "lowCv":
+        return { title: t("dash.next.lowCv.title"), desc: t("dash.next.lowCv.desc", a.vars) };
+      case "more":
+        return { title: t("dash.next.more.title"), desc: t("dash.next.more.desc") };
+    }
+  };
+
+  return (
+    <section aria-labelledby="next-title">
+      <h2 id="next-title" className="mb-3 text-[15px] font-semibold">
+        {t("dash.next.title")}
+      </h2>
+      <ul className="grid gap-3 md:grid-cols-3">
+        {actions.map((a) => {
+          const c = copy(a);
+          return (
+            <li key={a.id} className="surface-card flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--track)] p-4">
+              <div>
+                <p className="text-[14px] font-semibold text-[var(--text)]">{c.title}</p>
+                <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{c.desc}</p>
+              </div>
+              <Button asChild variant="outline" size="sm" className="self-start">
+                <Link href={a.href}>
+                  {t("dash.next.go")}
+                  <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

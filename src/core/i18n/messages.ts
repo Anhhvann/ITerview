@@ -1,7 +1,9 @@
+import { HOME_EN, HOME_VI } from "./messages-home";
+
 export type Lang = "vi" | "en";
 
 /** All shell-level UI strings live here. Add new keys to both languages. */
-export const MESSAGES = {
+const BASE = {
   vi: {
     "nav.dashboard": "Tổng quan",
     "nav.interview": "Phỏng vấn thử",
@@ -68,4 +70,10 @@ export const MESSAGES = {
   },
 } as const;
 
+export const MESSAGES = {
+  vi: { ...BASE.vi, ...HOME_VI },
+  en: { ...BASE.en, ...HOME_EN },
+};
+
 export type MessageKey = keyof (typeof MESSAGES)["vi"];
+export type MessageVars = Record<string, string | number>;

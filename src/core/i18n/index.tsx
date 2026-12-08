@@ -1,14 +1,14 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { Lang, MESSAGES, MessageKey } from "./messages";
+import { Lang, MESSAGES, MessageKey, MessageVars } from "./messages";
 
 const KEY = "intervai_lang";
 
 interface I18nValue {
   lang: Lang;
   setLang: (l: Lang) => void;
-  t: (key: MessageKey) => string;
+  t: (key: MessageKey, vars?: MessageVars) => string;
 }
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -35,7 +35,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<I18nValue>(
-    () => ({ lang, setLang, t: (key) => MESSAGES[lang][key] ?? MESSAGES.vi[key] }),
+    () => ({ lang, setLang, t: (key, vars) => {
+        const raw: string = MESSAGES[lang][key] ?? MESSAGES.vi[key];
+        return vars ? raw.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : raw;
+      },
+    }),
     [lang, setLang]
   );
 
