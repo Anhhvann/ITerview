@@ -145,6 +145,7 @@ export function InterviewSetupView() {
       questionCount,
       cvId: cv?.id,
       cvSummary: cv?.summary,
+      cvText: cv?.rawText?.slice(0, 6000),
       cvSkills: cv?.detectedSkills,
       cvProjects: cv?.detectedProjects,
       jdText: jd.trim() || cv?.jdText,

@@ -45,6 +45,10 @@ interface TurnResponse {
   questionId?: string;
 }
 
+/** With a full CV the panel writes its own CV-grounded question; the plan question is only a topic hint. */
+const panelFree = (config: InterviewConfig, text: string) =>
+  config.type === "resume" && Boolean(config.cvText) && text.includes("?") && text.length > 20;
+
 const clean = (s: string) => s.replace(/[*#`]/g, "").replace(/\s+/g, " ").trim();
 
 /** One short spoken line from the interviewer persona; null if the LLM is unavailable. */
@@ -133,11 +137,11 @@ export async function POST(req: NextRequest) {
       const spoken = await speak(
         config,
         history,
-        `Ghi nhận câu trả lời của ứng viên bằng một câu rất ngắn, rồi hỏi câu sau (giữ đúng ý, diễn đạt tự nhiên): "${next.text}"`,
+        `Ghi nhận câu trả lời của ứng viên bằng một câu rất ngắn, rồi hỏi câu sau (${config.type === "resume" && config.cvText ? "đây chỉ là chủ đề gợi ý, KHÔNG chép lại câu này: hãy tự soạn câu hỏi hoàn toàn mới, nêu rõ một chi tiết cụ thể trong CV (tên dự án, công nghệ hoặc con số) và gắn với điều ứng viên vừa nói" : "giữ đúng ý, diễn đạt tự nhiên"}): "${next.text}"`,
         ai
       );
       const reply =
-        spoken && coversQuestion(spoken.text, next.text)
+        spoken && (panelFree(config, spoken.text) || coversQuestion(spoken.text, next.text))
           ? spoken.text
           : fallbackNextReply(config, mainQuestionIndex, next);
       return NextResponse.json({
@@ -219,7 +223,7 @@ export async function POST(req: NextRequest) {
     const spoken = brain.ok ? brain.data.nextReply : "";
     return NextResponse.json({
       reply:
-        spoken.length > 10 && coversQuestion(spoken, next.text)
+        spoken.length > 10 && (panelFree(config, spoken) || coversQuestion(spoken, next.text))
           ? spoken
           : fallbackNextReply(config, mainQuestionIndex, next),
       nextPhase: "MAIN_QUESTION",
