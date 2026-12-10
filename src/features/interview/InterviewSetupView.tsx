@@ -13,6 +13,7 @@ import { useAppStore } from "@/core/store/app-store";
 import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId, type ActiveSession, type InputMode } from "@/core/interview/session-storage";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { getSttProvider } from "@/core/voice";
+import { aiQuestionsForSession } from "@/core/ai/ai-question-store";
 import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
@@ -146,6 +147,7 @@ export function InterviewSetupView() {
       cvId: cv?.id,
       cvSummary: cv?.summary,
       cvText: cv?.rawText?.slice(0, 6000),
+      extraQuestions: aiQuestionsForSession(track),
       cvSkills: cv?.detectedSkills,
       cvProjects: cv?.detectedProjects,
       jdText: jd.trim() || cv?.jdText,

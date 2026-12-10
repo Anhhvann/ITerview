@@ -127,6 +127,8 @@ export interface InterviewConfig {
   cvSummary?: string;
   /** Full CV text so the interviewer can read it, not just a summary. */
   cvText?: string;
+  /** User-generated AI questions mixed into the plan (server cannot read browser storage). */
+  extraQuestions?: BankQuestion[];
   cvSkills?: string[];
   cvProjects?: string[];
   jdText?: string;

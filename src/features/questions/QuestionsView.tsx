@@ -11,6 +11,7 @@ import { LEVEL_IDS, LEVEL_META, TRACK_IDS, TRACK_META } from "@/components/track
 import { useI18n } from "@/core/i18n";
 import { useAppStore } from "@/core/store/app-store";
 import { QUESTION_BANK } from "@/data/questions";
+import { loadAiQuestions, saveAiQuestions } from "@/core/ai/ai-question-store";
 import { cn } from "@/lib/utils";
 import type { BankQuestion, CareerLevel, ITTrackId, QuestionKind } from "@/types";
 
@@ -78,16 +79,6 @@ const COPY = {
     aiTag: "AI",
   },
 } as const;
-
-const AI_Q_KEY = "intervai_ai_questions_v1";
-const loadAiQuestions = (): BankQuestion[] => {
-  try {
-    const v = JSON.parse(localStorage.getItem(AI_Q_KEY) || "[]");
-    return Array.isArray(v) ? v : [];
-  } catch {
-    return [];
-  }
-};
 
 const selectCls = "h-9 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)]";
 
@@ -252,7 +243,7 @@ export function QuestionsView() {
       const seen = new Set(aiQs.map((q) => q.question.toLowerCase()));
       const fresh = (j.questions as BankQuestion[]).filter((q) => !seen.has(q.question.toLowerCase()));
       const next = [...fresh, ...aiQs].slice(0, 200);
-      localStorage.setItem(AI_Q_KEY, JSON.stringify(next));
+      saveAiQuestions(next);
       setAiQs(next);
       setGen("idle");
     } catch {

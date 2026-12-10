@@ -105,7 +105,7 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
   if (isVi) {
     const kinds = wantedKinds(config.type);
     const target = LEVEL_RANK[config.level];
-    const forTrack = QUESTION_BANK.map((q, idx) => ({ q, idx })).filter(
+    const forTrack = [...(config.extraQuestions ?? []), ...QUESTION_BANK].map((q, idx) => ({ q, idx })).filter(
       ({ q }) => q.track === config.track
     );
     const byLevel = (a: { q: BankQuestion; idx: number }, b: { q: BankQuestion; idx: number }) => {
