@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Search, Star, X } from "lucide-react";
+import { Check, Loader2, Search, Sparkles, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/common/empty-state";
@@ -41,6 +41,10 @@ const COPY = {
     unfav: "Bỏ đánh dấu",
     correct: "Đúng",
     wrong: "Chưa đúng",
+    gen: "Tạo thêm bằng AI",
+    generating: "Đang soạn…",
+    genErr: "Chưa tạo được câu hỏi. Thử lại sau ít phút.",
+    aiTag: "AI",
   },
   en: {
     title: "Question bank",
@@ -68,8 +72,22 @@ const COPY = {
     unfav: "Remove bookmark",
     correct: "Correct",
     wrong: "Not quite",
+    gen: "Generate more with AI",
+    generating: "Writing…",
+    genErr: "Could not generate questions. Try again shortly.",
+    aiTag: "AI",
   },
 } as const;
+
+const AI_Q_KEY = "intervai_ai_questions_v1";
+const loadAiQuestions = (): BankQuestion[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(AI_Q_KEY) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+};
 
 const selectCls = "h-9 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)]";
 
@@ -93,6 +111,7 @@ function QuestionCard({ q, c, lang }: { q: BankQuestion; c: (typeof COPY)["vi"] 
               <span>{LEVEL_META[q.level][lang]}</span>
               <span aria-hidden="true">·</span>
               <span>{c.kinds[q.kind]}</span>
+              {q.id.startsWith("ai-") && <span className="rounded-full border border-[var(--accent)] px-2 py-0.5 text-[var(--accent)]">{c.aiTag}</span>}
               {q.tags.slice(0, 3).map((t) => (
                 <span key={t} className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5">{t}</span>
               ))}
@@ -187,7 +206,10 @@ export function QuestionsView() {
   const c = COPY[l];
   const router = useRouter();
   const params = useSearchParams();
-  const { profile } = useAppStore();
+  const { profile, aiConfig } = useAppStore();
+  const [aiQs, setAiQs] = useState<BankQuestion[]>([]);
+  const [gen, setGen] = useState<"idle" | "loading" | "error">("idle");
+  useEffect(() => setAiQs(loadAiQuestions()), []);
 
   const trackParam = params.get("track") as ITTrackId | null;
   const track: ITTrackId | "all" = trackParam && TRACK_IDS.includes(trackParam) ? trackParam : "all";
@@ -198,7 +220,7 @@ export function QuestionsView() {
 
   const list = useMemo(() => {
     const s = search.trim().toLowerCase();
-    return QUESTION_BANK.filter(
+    return [...aiQs, ...QUESTION_BANK].filter(
       (q) =>
         (track === "all" || q.track === track) &&
         (level === "all" || q.level === level) &&
@@ -206,7 +228,37 @@ export function QuestionsView() {
         (!favOnly || profile.favoriteQuestions.includes(q.id)) &&
         (!s || q.question.toLowerCase().includes(s) || q.tags.some((t) => t.toLowerCase().includes(s)))
     );
-  }, [track, level, kind, search, favOnly, profile.favoriteQuestions]);
+  }, [aiQs, track, level, kind, search, favOnly, profile.favoriteQuestions]);
+
+  const generate = async () => {
+    setGen("loading");
+    const t: ITTrackId = track === "all" ? profile.targetTrack : track;
+    const lv: CareerLevel = level === "all" ? profile.targetLevel : level;
+    try {
+      const res = await fetch("/api/v1/questions/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          track: t,
+          level: lv,
+          kind: kind === "all" ? undefined : kind,
+          count: 6,
+          existing: [...aiQs, ...QUESTION_BANK].filter((q) => q.track === t).map((q) => q.question),
+          aiConfig,
+        }),
+      });
+      const j = await res.json();
+      if (!res.ok || !Array.isArray(j.questions)) throw new Error("gen");
+      const seen = new Set(aiQs.map((q) => q.question.toLowerCase()));
+      const fresh = (j.questions as BankQuestion[]).filter((q) => !seen.has(q.question.toLowerCase()));
+      const next = [...fresh, ...aiQs].slice(0, 200);
+      localStorage.setItem(AI_Q_KEY, JSON.stringify(next));
+      setAiQs(next);
+      setGen("idle");
+    } catch {
+      setGen("error");
+    }
+  };
 
   const setTrack = (v: string) => router.replace(v === "all" ? "/questions" : `/questions?track=${v}`);
   const reset = () => {
@@ -253,7 +305,12 @@ export function QuestionsView() {
           <input type="checkbox" checked={favOnly} onChange={(e) => setFavOnly(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
           {c.favOnly}
         </label>
+        <Button size="sm" onClick={generate} disabled={gen === "loading"}>
+          {gen === "loading" ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+          {gen === "loading" ? c.generating : c.gen}
+        </Button>
       </div>
+      {gen === "error" && <p role="alert" className="mb-3 text-[13px] text-[var(--danger)]">{c.genErr}</p>}
       <p className="mb-3 text-[13px] text-[var(--muted)]" aria-live="polite">{c.count(list.length)}</p>
 
       {list.length === 0 ? (
