@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   BookOpen,
@@ -9,17 +9,32 @@ import {
   ChevronUp,
   Clock,
   Lightbulb,
+  Loader2,
+  Sparkles,
 } from "lucide-react";
 import { IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
 import { LEARNING_ROADMAPS } from "@/data/roadmaps";
-import { ITTrackId } from "@/types";
+import { CareerLevel, ITTrackId, LearningRoadmap } from "@/types";
 import { Badge, Button, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
+
+const AI_KEY = "intervai_ai_roadmaps_v1";
+const loadAi = (): Record<string, LearningRoadmap> => {
+  try {
+    return JSON.parse(localStorage.getItem(AI_KEY) || "{}");
+  } catch {
+    return {};
+  }
+};
 
 export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTrackId }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { profile, toggleLessonComplete } = useAppStore();
+  const { profile, toggleLessonComplete, aiConfig, cvHistory } = useAppStore();
+  const [aiMap, setAiMap] = useState<Record<string, LearningRoadmap>>({});
+  const [useAi, setUseAi] = useState(true);
+  const [gen, setGen] = useState<"idle" | "loading" | "error">("idle");
+  useEffect(() => setAiMap(loadAi()), []);
 
   const initialTrack =
     routeTrack || (searchParams.get("track") as ITTrackId) || profile.targetTrack;
@@ -30,8 +45,32 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
   );
   const [openLessonId, setOpenLessonId] = useState<string | null>(null);
 
+  const level = (profile.targetLevel as CareerLevel) || "Junior";
+  const aiKey = `${activeTrack}:${level}`;
+  const aiRoadmap = aiMap[aiKey];
   const roadmap =
-    LEARNING_ROADMAPS.find((r) => r.id === activeTrack) || LEARNING_ROADMAPS[0];
+    (useAi && aiRoadmap) || LEARNING_ROADMAPS.find((r) => r.id === activeTrack) || LEARNING_ROADMAPS[0];
+
+  const generate = async () => {
+    setGen("loading");
+    try {
+      const missing = cvHistory.find((c) => c.targetTrack === activeTrack)?.missingSkills ?? cvHistory[0]?.missingSkills ?? [];
+      const res = await fetch("/api/v1/roadmap", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ track: activeTrack, level, missingSkills: missing, aiConfig }),
+      });
+      const j = await res.json();
+      if (!res.ok || !j.roadmap) throw new Error("gen");
+      const next = { ...loadAi(), [aiKey]: j.roadmap as LearningRoadmap };
+      localStorage.setItem(AI_KEY, JSON.stringify(next));
+      setAiMap(next);
+      setUseAi(true);
+      setGen("idle");
+    } catch {
+      setGen("error");
+    }
+  };
 
   const allLessonIds = roadmap.modules.flatMap((m) =>
     m.lessons.map((l) => l.id)
@@ -73,6 +112,26 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
             {t.shortName}
           </button>
         ))}
+      </div>
+
+      {/* Personalised roadmap */}
+      <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+        <Sparkles strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+        <p className="text-[13px] text-[var(--text-secondary)]">
+          {aiRoadmap ? `Lộ trình AI cho ${level}${cvHistory.length ? ", ưu tiên kỹ năng còn thiếu trong CV" : ""}.` : `Tạo lộ trình riêng cho cấp độ ${level}${cvHistory.length ? " dựa trên CV của bạn" : ""}.`}
+        </p>
+        <div className="ml-auto flex items-center gap-2">
+          {aiRoadmap && (
+            <Button size="sm" variant="secondary" onClick={() => setUseAi(!useAi)}>
+              {useAi ? "Xem lộ trình mẫu" : "Xem lộ trình AI"}
+            </Button>
+          )}
+          <Button size="sm" onClick={generate} disabled={gen === "loading"}>
+            {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
+            {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Tạo lại" : "Tạo bằng AI"}
+          </Button>
+        </div>
+        {gen === "error" && <p role="alert" className="w-full text-[12px] text-[var(--danger)]">Chưa tạo được lộ trình. Thử lại sau ít phút.</p>}
       </div>
 
       {/* Roadmap Summary */}
