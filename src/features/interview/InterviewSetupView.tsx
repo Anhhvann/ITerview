@@ -17,7 +17,7 @@ import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
 
-const LENGTHS = [3, 5, 8];
+const LENGTHS = [5, 8, 12];
 const BARS = 24;
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -77,7 +77,7 @@ export function InterviewSetupView() {
   const [language, setLanguage] = useState<InterviewLanguage>(lang === "en" ? "en" : "vi");
   const [pressure, setPressure] = useState<PressureLevel>("standard");
   const [personaId, setPersonaId] = useState(INTERVIEW_PERSONAS[0].id);
-  const [questionCount, setQuestionCount] = useState(5);
+  const [questionCount, setQuestionCount] = useState(8);
   const [cvId, setCvId] = useState(params.get("cvId") || "");
   const [jd, setJd] = useState("");
   const [mode, setMode] = useState<InputMode>("text");

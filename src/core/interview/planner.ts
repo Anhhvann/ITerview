@@ -64,7 +64,8 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
 
   // 1) Questions grounded in the candidate's own projects.
   const projects = (config.cvProjects ?? []).filter(Boolean);
-  const cvQuestionCount = config.type === "resume" ? 2 : 1;
+  const isResume = config.type === "resume";
+  const cvQuestionCount = isResume ? Math.max(2, Math.ceil(config.questionCount * 0.6)) : 1;
   projects.slice(0, cvQuestionCount).forEach((project, i) => {
     plan.push({
       id: `cv-${i}`,
@@ -77,6 +78,26 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
         : `I see you worked on "${project}". Walk me through the overall architecture and the hardest technical challenge you personally solved.`,
     });
   });
+
+  // 1b) CV-based interviews also probe the skills the candidate lists.
+  if (isResume) {
+    const skills = (config.cvSkills ?? []).filter(Boolean);
+    const want = cvQuestionCount - Math.min(projects.length, cvQuestionCount);
+    skills.slice(0, Math.max(0, want)).forEach((skill, i) => {
+      plan.push({
+        id: `cv-skill-${i}`,
+        source: "cv",
+        keyPoints: isVi
+          ? [`Giải thích đúng khái niệm cốt lõi của ${skill}`, "Nêu tình huống đã dùng thật", "Nói được đánh đổi và hạn chế", "Biết cách kiểm thử hoặc gỡ lỗi"]
+          : [`Core concepts of ${skill}`, "A real situation where it was used", "Trade-offs and limits", "How to test or debug it"],
+        followups: [],
+        commonMistakes: [],
+        text: isVi
+          ? `Trong CV bạn ghi biết ${skill}. Bạn đã dùng nó ở đâu, và theo bạn điểm yếu hay bẫy thường gặp của nó là gì?`
+          : `Your CV lists ${skill}. Where did you actually use it, and what are its common pitfalls in your experience?`,
+      });
+    });
+  }
 
   // 2) Bank questions for this track. Tier 1: kinds that suit the interview type;
   //    tier 2: other open-ended kinds; tier 3: MCQs read aloud as open questions (last resort).
