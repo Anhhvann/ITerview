@@ -72,7 +72,8 @@
   --r-md: 8px;
   --r-lg: 12px;
 
-  --shadow-sm: none;
+  --shadow-sm: 0 1px 2px rgba(23,24,28,.04), 0 4px 16px -6px rgba(23,24,28,.08);
+  --shadow-lg: 0 2px 4px rgba(23,24,28,.04), 0 16px 40px -12px rgba(200,64,31,.22);
 
   --dur: 150ms;
   --space: 4px;
@@ -121,7 +122,8 @@ html.dark {
   --danger-bg: #2c1215;
   --danger-border: #991b1b;
 
-  --shadow-sm: none;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px -8px rgba(0,0,0,.5);
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 18px 44px -14px rgba(255,122,89,.28);
 }
 
 /* Map shadcn/ui semantic tokens onto the warm palette above. */
@@ -194,9 +196,53 @@ html.dark {
 .surface-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Hero banner: warm gradient with soft glows. */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--accent-border);
+  background:
+    radial-gradient(600px 220px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(420px 200px at 0% 100%, color-mix(in srgb, var(--warm) 16%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 50% 100% at 100% 0%, #000, transparent 80%);
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 480ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
 
 .surface-subtle {
   background-color: var(--surface-subtle);

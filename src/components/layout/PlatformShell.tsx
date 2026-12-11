@@ -33,7 +33,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           "relative flex items-center gap-2.5 rounded-[var(--r-sm)] px-3 py-2 text-[14px] transition-colors duration-150",
           "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)]",
           active
-            ? "bg-[var(--surface-subtle)] font-medium text-[var(--text)]"
+            ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
             : "text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
         )}
       >
@@ -97,7 +97,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0">
-        <header className="sticky top-0 z-20 print:hidden flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 print:hidden flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)]/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
