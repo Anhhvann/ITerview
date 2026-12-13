@@ -92,8 +92,8 @@ export function EvidenceTab({ a }: { a: CVAnalysis }) {
   });
   const markRef = useRef<HTMLElement | null>(null);
 
-  const quotes = selected ? a.evidence?.[selected]?.quotes ?? [] : [];
-  const segments = useMemo(() => buildSegments(a.rawText, quotes), [a.rawText, quotes]);
+  const quotes = selected ? a.evidence?.[selected]?.quotes : undefined;
+  const segments = useMemo(() => buildSegments(a.rawText, quotes ?? []), [a.rawText, quotes]);
 
   useEffect(() => {
     markRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });

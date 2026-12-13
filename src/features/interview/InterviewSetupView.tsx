@@ -10,10 +10,12 @@ import { TRACK_IDS, TRACK_META, LEVEL_IDS, LEVEL_META } from "@/components/track
 import { INTERVIEW_PERSONAS, INTERVIEW_TYPES, PRESSURE_LEVELS } from "@/config/tracks";
 import { useI18n } from "@/core/i18n";
 import { useAppStore } from "@/core/store/app-store";
-import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId, type ActiveSession, type InputMode } from "@/core/interview/session-storage";
+import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId, createSessionToken, type ActiveSession, type InputMode } from "@/core/interview/session-storage";
+import { buildStructuralProfile } from "@/core/cv/profile";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { getSttProvider } from "@/core/voice";
 import { aiQuestionsForSession } from "@/core/ai/ai-question-store";
+import { recentQuestionHistory } from "@/core/interview/dynamic-plan";
 import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
@@ -70,15 +72,17 @@ export function InterviewSetupView() {
   const { t, lang } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
-  const { profile, cvHistory, activeCvId, hydrated } = useAppStore();
+  const { profile, cvHistory, activeCvId, hydrated, interviewReports } = useAppStore();
 
   const track: ITTrackId = profile.targetTrack;
   const level: CareerLevel = profile.targetLevel;
-  const [type, setType] = useState<InterviewType>("technical");
+  const [type, setType] = useState<InterviewType>(() => params.get("cvId") ? "resume" : "technical");
   const [language, setLanguage] = useState<InterviewLanguage>(lang === "en" ? "en" : "vi");
   const [pressure, setPressure] = useState<PressureLevel>("standard");
   const [personaId, setPersonaId] = useState(INTERVIEW_PERSONAS[0].id);
   const [questionCount, setQuestionCount] = useState(8);
+  const [durationMinutes, setDurationMinutes] = useState(25);
+  const [feedbackMode, setFeedbackMode] = useState<NonNullable<InterviewConfig["feedbackMode"]>>("mock");
   const [cvId, setCvId] = useState(params.get("cvId") || "");
   const [jd, setJd] = useState("");
   const [mode, setMode] = useState<InputMode>("text");
@@ -136,6 +140,8 @@ export function InterviewSetupView() {
   const start = () => {
     stopMeter();
     setStarting(true);
+    const selectedCv = type === "resume" || type === "hybrid" ? cv : undefined;
+    const candidateProfile = selectedCv?.profile ?? (selectedCv?.rawText ? buildStructuralProfile(selectedCv.rawText) : undefined);
     const config: InterviewConfig = {
       track,
       level,
@@ -144,17 +150,19 @@ export function InterviewSetupView() {
       pressure,
       personaId,
       questionCount,
-      cvId: cv?.id,
-      cvSummary: cv?.summary,
-      cvText: cv?.rawText?.slice(0, 6000),
+      feedbackMode, durationMinutes,
+      cvId: selectedCv?.id,
+      candidateProfile,
       extraQuestions: aiQuestionsForSession(track),
-      cvSkills: cv?.detectedSkills,
-      cvProjects: cv?.detectedProjects,
-      jdText: jd.trim() || cv?.jdText,
+      recentQuestions: recentQuestionHistory(interviewReports, track, level),
+      cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
+      jdText: jd.trim() || selectedCv?.jdText,
     };
     const id = newSessionId();
+    if (resumable) clearActiveSession(resumable.id);
     saveActiveSession({
       id,
+      token: createSessionToken(),
       config,
       inputMode: mode,
       startedAt: Date.now(),
@@ -209,6 +217,10 @@ export function InterviewSetupView() {
             options={INTERVIEW_TYPES.map((x) => ({ id: x.id, label: t(`iv.type.${x.id}` as never), hint: x.desc }))}
           />
         </Field>
+        <Field label={t("iv.feedbackMode")}>
+          <Segmented label={t("iv.feedbackMode")} value={feedbackMode} onChange={setFeedbackMode}
+            options={[{ id: "mock", label: t("iv.feedbackMock") }, { id: "practice", label: t("iv.feedbackPractice") }]} />
+        </Field>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Field label={t("iv.f.language")}>
             <Segmented
@@ -223,6 +235,10 @@ export function InterviewSetupView() {
           </Field>
           <Field label={t("iv.f.length")}>
             <Segmented label={t("iv.f.length")} value={questionCount} onChange={setQuestionCount} options={LENGTHS.map((n) => ({ id: n, label: t("iv.len", { n }) }))} />
+          </Field>
+          <Field label={t("iv.duration")}>
+            <Segmented label={t("iv.duration")} value={durationMinutes} onChange={setDurationMinutes}
+              options={[15, 25, 40].map((n) => ({ id: n, label: t("iv.minutes", { n }) }))} />
           </Field>
         </div>
         <VoiceNotice language={language} />

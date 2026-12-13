@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { clearActiveSession, loadActiveSession } from "@/core/interview/session-storage";
 import {
   AIConfig,
   CVAnalysis,
@@ -33,6 +34,7 @@ interface AppContextValue extends AppState {
   clearAllCVs: () => void;
   setActiveCvId: (id: string | null) => void;
   addInterviewReport: (report: InterviewReport) => void;
+  replaceInterviewReport: (report: InterviewReport) => void;
   deleteInterviewReport: (sessionId: string) => void;
   clearInterviewReports: () => void;
   setQuestionNote: (questionId: string, note: string) => void;
@@ -103,6 +105,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       const { hydrated: _h, ...serializable } = state;
       void _h;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+      const active = loadActiveSession();
+      if (active?.token && state.interviewReports.some((report) => report.sessionId === active.id)) {
+        clearActiveSession(active.id);
+      }
     } catch {
       // Ignore storage quota errors
     }
@@ -225,13 +231,20 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       interviewReports: [report, ...prev.interviewReports.filter((r) => r.sessionId !== report.sessionId)].slice(0, 50),
       profile: {
         ...prev.profile,
-        xp: prev.profile.xp + 120,
+        xp: prev.profile.xp + (prev.interviewReports.some((item) => item.sessionId === report.sessionId) ? 0 : 120),
       },
     }));
   };
 
   const deleteInterviewReport = (sessionId: string) => {
     setState((prev) => ({ ...prev, interviewReports: prev.interviewReports.filter((r) => r.sessionId !== sessionId) }));
+  };
+
+  const replaceInterviewReport = (report: InterviewReport) => {
+    setState((prev) => ({
+      ...prev,
+      interviewReports: prev.interviewReports.map((item) => item.sessionId === report.sessionId ? report : item),
+    }));
   };
 
   const clearInterviewReports = () => {
@@ -250,7 +263,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   /** Wipes every key this app owns in localStorage and returns to defaults. */
   const resetAllData = () => {
     try {
-      ["intervai_active_session_v1", "intervai_voice_prefs", "intervai_lang", "intervai_theme"].forEach((k) => localStorage.removeItem(k));
+      clearActiveSession();
+      ["intervai_voice_prefs", "intervai_lang", "intervai_theme"].forEach((k) => localStorage.removeItem(k));
     } catch {
       /* ignore */
     }
@@ -290,6 +304,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         clearAllCVs,
         setActiveCvId,
         addInterviewReport,
+        replaceInterviewReport,
         deleteInterviewReport,
         clearInterviewReports,
         setQuestionNote,

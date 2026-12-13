@@ -9,13 +9,15 @@ import {
 import { INTERVIEW_RUBRIC_WEIGHTS, OVERALL_SCORE_WEIGHTS } from "@/config/rubrics";
 import { InterviewReport, QuestionEvaluation, StarChecklist } from "@/types";
 
+type ScoredQuestion = Omit<QuestionEvaluation, "question" | "userAnswer" | "score"> & { score: number };
+
 export interface DebriefModelOutput {
   rubricScores: InterviewReport["rubricScores"];
   starChecklist: StarChecklist;
   strengths: string[];
   weaknesses: string[];
   nextSteps: string[];
-  evaluations: Map<number, Omit<QuestionEvaluation, "question" | "userAnswer">>;
+  evaluations: Map<number, ScoredQuestion>;
 }
 
 const RUBRIC_KEYS = [
@@ -38,14 +40,16 @@ export function sanitizeDebrief(raw: unknown): DebriefModelOutput | null {
   }
 
   const star = isRecord(raw.starChecklist) ? raw.starChecklist : {};
-  const evaluations = new Map<number, Omit<QuestionEvaluation, "question" | "userAnswer">>();
+  const evaluations = new Map<number, ScoredQuestion>();
   if (Array.isArray(raw.questionEvaluations)) {
     for (const q of raw.questionEvaluations) {
       if (!isRecord(q)) continue;
       const index = Math.round(asNumber(q.index, 1, 99, NaN));
       if (!Number.isFinite(index) || evaluations.has(index)) continue;
+      const score = asNumber(q.score, 0, 10, NaN);
+      if (!Number.isFinite(score)) continue;
       evaluations.set(index, {
-        score: asNumber(q.score, 0, 10, 5),
+        score,
         technicalAccuracy: asNumber(q.technicalAccuracy, 0, 10, 5),
         depth: asNumber(q.depth, 0, 10, 5),
         clarity: asNumber(q.clarity, 0, 10, 5),
@@ -75,9 +79,9 @@ const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 /** Applies hard limits so a generous model cannot inflate the score. */
 export function guardQuestionEvaluation(
-  e: Omit<QuestionEvaluation, "question" | "userAnswer">,
+  e: ScoredQuestion,
   answer: string
-): Omit<QuestionEvaluation, "question" | "userAnswer"> {
+): ScoredQuestion {
   const words = wordCount(answer);
   const cap = words < 10 ? 3 : words < 20 ? 6 : 10;
   const clip = (n: number) => Math.round(Math.min(n, cap) * 10) / 10;

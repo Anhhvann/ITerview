@@ -19,10 +19,8 @@ export function SettingsView() {
   );
   const [provider, setProvider] = useState<AIProvider>(aiConfig.provider);
   const [apiKey, setApiKey] = useState(aiConfig.apiKey);
-  const [baseUrl, setBaseUrl] = useState(
-    aiConfig.baseUrl || "http://localhost:11434/v1"
-  );
-  const [model, setModel] = useState(aiConfig.model || "qwen3:8b");
+  const [baseUrl, setBaseUrl] = useState(aiConfig.baseUrl ?? "");
+  const [model, setModel] = useState(aiConfig.model ?? "");
   const [savedToast, setSavedToast] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
@@ -120,10 +118,10 @@ export function SettingsView() {
           </h2>
           <Badge variant={provider === "local" || apiKey.trim() ? "success" : "neutral"}>
             {provider === "local"
-              ? `Local: ${model || "qwen3:8b"}`
+              ? `Local · ${model || "theo cấu hình máy chủ"}`
               : apiKey.trim()
               ? "Cloud LLM Active"
-              : "Built-in Engine"}
+              : "Theo cấu hình máy chủ"}
           </Badge>
         </div>
 
@@ -142,7 +140,7 @@ export function SettingsView() {
               onChange={(e) => setProvider(e.target.value as AIProvider)}
               className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
             >
-              <option value="auto">Tự động (Built-in hoặc theo API Key)</option>
+              <option value="auto">Tự động (cấu hình máy chủ hoặc API Key)</option>
               <option value="local">Local LLM — Ollama / LM Studio / vLLM (Free)</option>
               <option value="gemini">Google Gemini API (Free tier)</option>
               <option value="groq">Groq Cloud API (Free tier siêu nhanh)</option>
@@ -162,7 +160,7 @@ export function SettingsView() {
                   ? "qwen3:8b hoặc qwen3:27b"
                   : provider === "groq"
                   ? "llama-3.3-70b-versatile"
-                  : "gemini-2.0-flash"
+                  : "Để trống để dùng model mặc định"
               }
               className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] font-mono text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
             />
@@ -184,7 +182,7 @@ export function SettingsView() {
         ) : (
           <div>
             <label className="block text-[12px] font-medium text-[var(--text-secondary)] mb-1">
-              API Key (để trống nếu dùng Built-in Engine)
+              API Key (để trống nếu dùng cấu hình máy chủ)
             </label>
             <input
               type="password"

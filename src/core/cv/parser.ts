@@ -1,5 +1,7 @@
 import { IT_TRACKS } from "@/config/tracks";
 import { ITTrackId } from "@/types";
+import { readPdfPage } from "./pdf-layout";
+import { buildStructuralProfile } from "./profile";
 
 export async function extractTextFromUploadedFile(
   buffer: Buffer,
@@ -9,7 +11,15 @@ export async function extractTextFromUploadedFile(
 
   if (lower.endsWith(".pdf")) {
     const pdfParse = (await import("pdf-parse")).default;
-    const data = await pdfParse(buffer);
+    // The bundled PDF.js accepts Uint8Array. Node Buffer slicing differs in the legacy worker.
+    const parseBytes = pdfParse as (bytes: Uint8Array, options: Parameters<typeof pdfParse>[1]) => ReturnType<typeof pdfParse>;
+    const data = await parseBytes(Uint8Array.from(buffer), {
+      max: 12,
+      pagerender: async (page) => {
+        const content = await page.getTextContent({ normalizeWhitespace: true, disableCombineTextItems: true });
+        return readPdfPage(content.items);
+      },
+    });
     return (data.text || "").trim();
   }
 
@@ -108,25 +118,7 @@ export function extractStructuredCVSignals(rawText: string, track: ITTrackId) {
     .filter((kw) => !detectedSkills.some((s) => s.toLowerCase() === kw.toLowerCase()))
     .slice(0, 6);
 
-  // Extract project-like lines
-  const lines = rawText
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l.length > 8 && l.length < 160);
-
-  const detectedProjects: string[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (
-      /(project|dự án|system|platform|application|website|app|pipeline|dashboard|api)/i.test(
-        line
-      ) &&
-      !/(objective|summary|education|skills|contact|email)/i.test(line)
-    ) {
-      detectedProjects.push(line.replace(/^[-•*]\s*/, ""));
-      if (detectedProjects.length >= 4) break;
-    }
-  }
+  const detectedProjects = buildStructuralProfile(rawText).projects.flatMap((p) => p.name?.map((c) => c.value) ?? []);
 
   const hasMetrics = /(\d+%|\d+\+|\d+ms|\d+s|\$\d+|\d+k|\d+ người|\d+ user)/i.test(
     rawText

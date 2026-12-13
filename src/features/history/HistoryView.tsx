@@ -75,6 +75,9 @@ const COPY = {
 } as const;
 
 type SortKey = "date" | "score";
+const reportScore = (r: InterviewReport) => r.competencyResults?.noScore ? null : r.totalScore;
+const rubricScore = (r: InterviewReport, key: keyof InterviewReport["rubricScores"]) =>
+  !r.competencyResults || r.competencyResults.availableCriteria.includes(key) ? r.rubricScores[key] : null;
 
 export function HistoryView() {
   const { lang } = useI18n();
@@ -90,7 +93,7 @@ export function HistoryView() {
     const list = interviewReports.filter((r) => track === "all" || r.config.track === track);
     const sign = sort.dir === "asc" ? 1 : -1;
     return [...list].sort((a, b) =>
-      sort.key === "score" ? sign * (a.totalScore - b.totalScore) : sign * (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+      sort.key === "score" ? sign * ((reportScore(a) ?? -1) - (reportScore(b) ?? -1)) : sign * (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
     );
   }, [interviewReports, track, sort]);
 
@@ -101,6 +104,11 @@ export function HistoryView() {
   const SortIcon = sort.dir === "asc" ? ArrowUp : ArrowDown;
   const cmp = picked.map((id) => interviewReports.find((r) => r.sessionId === id)).filter(Boolean) as InterviewReport[];
   const [older, newer] = [...cmp].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+  const sharedTopics = older && newer && older.config.track === newer.config.track && older.config.level === newer.config.level
+    ? (older.competencyResults?.topics ?? []).filter((topic) => topic.score !== null).flatMap((topic) => {
+      const matching = newer.competencyResults?.topics.find((row) => row.topic === topic.topic);
+      return matching?.score != null ? [{ label: topic.topic, a: topic.score, b: matching.score }] : [];
+    }) : [];
 
   return (
     <div>
@@ -182,7 +190,7 @@ export function HistoryView() {
                       {TRACK_META[r.config.track].short[lang]} <span className="text-[var(--muted)]">· {LEVEL_META[r.config.level][lang]}</span>
                     </td>
                     <td className="px-3 py-3 font-mono">{r.questionEvaluations.length}</td>
-                    <td className="px-3 py-3 font-mono font-semibold" style={{ color: scoreTone(r.totalScore) }}>{r.totalScore}</td>
+                    <td className="px-3 py-3 font-mono font-semibold" style={{ color: reportScore(r) === null ? undefined : scoreTone(r.totalScore) }}>{reportScore(r) ?? "—"}</td>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       <Button asChild size="sm" variant="ghost">
                         <Link href={`/interview/${r.sessionId}/report`}>{c.open}</Link>
@@ -232,15 +240,15 @@ export function HistoryView() {
           </DialogHeader>
           {older && newer && (
             <ul className="space-y-2 text-[14px]">
-              {[{ label: c.total, a: older.totalScore, b: newer.totalScore }, ...INTERVIEW_RUBRIC_LABELS.map((r) => ({ label: r.label, a: older.rubricScores[r.key], b: newer.rubricScores[r.key] }))].map((row) => {
-                const d = row.b - row.a;
+              {[{ label: c.total, a: reportScore(older), b: reportScore(newer) }, ...INTERVIEW_RUBRIC_LABELS.map((r) => ({ label: r.label, a: rubricScore(older, r.key), b: rubricScore(newer, r.key) })), ...sharedTopics].map((row) => {
+                const d = row.a === null || row.b === null ? null : row.b - row.a;
                 return (
                   <li key={row.label} className="grid grid-cols-[1fr_auto_auto_auto] items-center gap-3">
                     <span>{row.label}</span>
-                    <span className="font-mono text-[var(--muted)]">{row.a}</span>
-                    <span className="font-mono font-semibold">{row.b}</span>
-                    <span className="w-10 text-right font-mono" style={{ color: d > 0 ? "var(--success)" : d < 0 ? "var(--danger)" : "var(--muted)" }}>
-                      {d > 0 ? `+${d}` : d}
+                    <span className="font-mono text-[var(--muted)]">{row.a ?? "—"}</span>
+                    <span className="font-mono font-semibold">{row.b ?? "—"}</span>
+                    <span className="w-10 text-right font-mono" style={{ color: d != null && d > 0 ? "var(--success)" : d != null && d < 0 ? "var(--danger)" : "var(--muted)" }}>
+                      {d == null ? "—" : d > 0 ? `+${d}` : d}
                     </span>
                   </li>
                 );

@@ -1,4 +1,5 @@
 import { AIProvider } from "@/types";
+import { interviewLog } from "@/core/interview/diagnostics";
 
 export interface LLMRequest {
   systemPrompt: string;
@@ -11,6 +12,11 @@ export interface LLMRequest {
   temperature?: number;
   /** Override request timeout. Defaults: 35s text, 60s JSON. */
   timeoutMs?: number;
+  /** Optional extra time for model inference on the local machine. */
+  localTimeoutMs?: number;
+  maxOutputTokens?: number;
+  jsonSchema?: Record<string, unknown>;
+  trace?: { sessionId?: string; answerId: string; questionId: string };
 }
 
 export type LLMFailureReason =
@@ -34,7 +40,9 @@ function stripThinkingTags(text: string): string {
   return text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
 }
 
-function resolveTarget(req: LLMRequest): {
+type LLMConnection = Pick<LLMRequest, "provider" | "apiKey" | "baseUrl" | "model">;
+
+function resolveTarget(req: LLMConnection): {
   provider: "viettel-qwen" | "gemini" | "openai" | "local" | "groq";
   apiKey: string;
   baseUrl?: string;
@@ -151,6 +159,10 @@ function resolveTarget(req: LLMRequest): {
   return null;
 }
 
+export function usesLocalLLM(connection: LLMConnection): boolean {
+  return resolveTarget(connection)?.provider === "local";
+}
+
 export async function callLLMDetailed(
   req: LLMRequest
 ): Promise<LLMDetailedResult> {
@@ -158,40 +170,47 @@ export async function callLLMDetailed(
   if (!target) return { ok: false, reason: "no_provider" };
 
   const timeoutMs = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
-
+  const signal = AbortSignal.timeout(timeoutMs);
+  const start = Date.now();
+  const usage = (httpStatus: number, inputTokens?: number, outputTokens?: number) => {
+    if (req.trace) interviewLog("[AI] Provider response", { ...req.trace, provider: target.provider, model: target.model, httpStatus,
+      elapsedMs: Date.now() - start, inputTokens, outputTokens });
+  };
   try {
+    if (req.trace) {
+      const endpoint = target.provider === "gemini" ? "generativelanguage.googleapis.com" : new URL(target.baseUrl!).origin;
+      interviewLog("[AI] Provider request", { ...req.trace, provider: target.provider, model: target.model, endpoint, timeoutMs,
+        inputChars: req.systemPrompt.length + req.userPrompt.length, outputLimit: req.maxOutputTokens, schema: Boolean(req.jsonSchema) });
+    }
+
     if (target.provider === "gemini") {
       const model = target.model || "gemini-2.0-flash";
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
         target.apiKey
       )}`;
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      let response: Response;
-      try {
-        response = await fetch(url, {
+      const response = await fetch(url, {
           method: "POST",
-          signal: controller.signal,
+          signal,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: req.systemPrompt }] },
             contents: [{ role: "user", parts: [{ text: req.userPrompt }] }],
             generationConfig: {
               temperature: req.temperature ?? 0.4,
+              ...(req.maxOutputTokens ? { maxOutputTokens: req.maxOutputTokens } : {}),
               ...(req.jsonMode ? { responseMimeType: "application/json" } : {}),
             },
           }),
-        });
-      } finally {
-        clearTimeout(timer);
-      }
+      });
 
       if (!response.ok) {
+        usage(response.status);
         console.error(`[llm] gemini HTTP ${response.status}`);
         return { ok: false, reason: `http_${response.status}` };
       }
       const data = await response.json();
+      usage(response.status, data.usageMetadata?.promptTokenCount, data.usageMetadata?.candidatesTokenCount);
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) return { ok: false, reason: "empty" };
       return {
@@ -204,12 +223,10 @@ export async function callLLMDetailed(
     const endpoint = `${target.baseUrl}/chat/completions`;
 
     const callOnce = async (useJsonFormat: boolean): Promise<Response> => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(endpoint, {
+        return fetch(endpoint, {
           method: "POST",
-          signal: controller.signal,
+          signal,
+          redirect: "error",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${target.apiKey}`,
@@ -217,10 +234,12 @@ export async function callLLMDetailed(
           body: JSON.stringify({
             model: target.model,
             temperature: req.temperature ?? 0.4,
-            max_tokens: req.jsonMode ? 4096 : 1024,
-            ...(useJsonFormat
-              ? { response_format: { type: "json_object" } }
-              : {}),
+            max_tokens: req.maxOutputTokens ?? (req.jsonMode ? 4096 : 1024),
+            ...(useJsonFormat ? {
+              response_format: req.jsonSchema
+                ? { type: "json_schema", json_schema: { name: "interview_assessment", schema: req.jsonSchema } }
+                : { type: "json_object" },
+            } : {}),
             ...(target.provider === "viettel-qwen"
               ? { chat_template_kwargs: { enable_thinking: false } }
               : {}),
@@ -230,27 +249,27 @@ export async function callLLMDetailed(
             ],
           }),
         });
-      } finally {
-        clearTimeout(timer);
-      }
     };
 
     // Ask for strict JSON when supported; some gateways reject the parameter,
     // so fall back to a plain request on 400/422 instead of failing silently.
     let response = await callOnce(!!req.jsonMode);
     if (!response.ok && req.jsonMode && (response.status === 400 || response.status === 422)) {
+      usage(response.status);
+      if (req.jsonSchema) {
+        // A compatible endpoint may support JSON mode without a custom schema.
+        return callLLMDetailed({ ...req, timeoutMs: Math.max(1, timeoutMs - (Date.now() - start)), jsonSchema: undefined });
+      }
       response = await callOnce(false);
     }
 
     if (!response.ok) {
-      let detail = "";
-      try {
-        detail = (await response.text()).slice(0, 200);
-      } catch {}
-      console.error(`[llm] ${target.provider} HTTP ${response.status} ${detail}`);
+      usage(response.status);
+      console.error(`[llm] ${target.provider} HTTP ${response.status}`);
       return { ok: false, reason: `http_${response.status}` };
     }
     const data = await response.json();
+    usage(response.status, data.usage?.prompt_tokens, data.usage?.completion_tokens);
     const text = data?.choices?.[0]?.message?.content;
     if (!text) return { ok: false, reason: "empty" };
     return {
@@ -258,7 +277,7 @@ export async function callLLMDetailed(
       result: { text: stripThinkingTags(text), engineUsed: target.provider },
     };
   } catch (err) {
-    const aborted = err instanceof Error && err.name === "AbortError";
+    const aborted = signal.aborted || (err instanceof Error && err.name === "AbortError");
     console.error(`[llm] ${aborted ? "timeout" : "network error"}`);
     return { ok: false, reason: aborted ? "timeout" : "network" };
   }
@@ -283,21 +302,28 @@ export async function callLLMJson<T>(
   sanitize: (raw: unknown) => T | null
 ): Promise<LLMJsonResult<T>> {
   let lastReason: LLMFailureReason | "invalid_json" = "invalid_json";
+  const target = resolveTarget(req);
+  const totalTimeout = (target?.provider === "local" ? req.localTimeoutMs : undefined) ?? req.timeoutMs ?? 60000;
+  const deadline = Date.now() + totalTimeout;
 
   for (let attempt = 0; attempt < 2; attempt++) {
+    const timeLeft = deadline - Date.now();
+    if (timeLeft < 1) break;
     const r = await callLLMDetailed({
       ...req,
+      timeoutMs: timeLeft,
       jsonMode: true,
       temperature: attempt === 0 ? req.temperature ?? 0.2 : 0,
-      userPrompt:
+      systemPrompt:
         attempt === 0
-          ? req.userPrompt
-          : `${req.userPrompt}\n\nLƯU Ý: lần trả lời trước không phải JSON hợp lệ theo schema. Chỉ trả về DUY NHẤT một đối tượng JSON, không kèm giải thích hay markdown.`,
+          ? req.systemPrompt
+          : `${req.systemPrompt}\n\nReturn one complete JSON object matching the schema, without Markdown or surrounding prose.`,
     });
     if (!r.ok) {
       lastReason = r.reason;
       // Missing provider or auth problems will not improve on retry.
-      if (r.reason === "no_provider" || r.reason === "http_401" || r.reason === "http_403") break;
+      if (["no_provider", "timeout", "http_401", "http_403"].includes(r.reason)) break;
+      if (req.trace) interviewLog("[AI] Evaluation retry", { ...req.trace, reason: r.reason, attempt: attempt + 1 });
       continue;
     }
     const parsed = safeParseJSON<unknown>(r.result.text);
@@ -306,6 +332,7 @@ export async function callLLMJson<T>(
       return { ok: true, data: clean, engineUsed: r.result.engineUsed };
     }
     lastReason = "invalid_json";
+    if (req.trace) interviewLog("[AI] Structured response rejected", { ...req.trace, attempt: attempt + 1, parsed: parsed !== null });
   }
   return { ok: false, reason: lastReason };
 }

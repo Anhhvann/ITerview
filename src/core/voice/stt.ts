@@ -46,6 +46,7 @@ export const webSpeechStt: SttProvider = {
     }
     const rec = new Ctor();
     let aborted = false;
+    const finalIndexes = new Set<number>();
     rec.lang = lang;
     rec.continuous = true;
     rec.interimResults = true;
@@ -56,7 +57,11 @@ export const webSpeechStt: SttProvider = {
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i];
         const alt = r[0];
-        if (r.isFinal) cb.onFinal(alt.transcript.trim(), alt.confidence);
+        if (r.isFinal) {
+          if (finalIndexes.has(i)) continue;
+          finalIndexes.add(i);
+          cb.onFinal(alt.transcript.trim(), alt.confidence);
+        }
         else interim += alt.transcript;
       }
       cb.onInterim(interim.trim());

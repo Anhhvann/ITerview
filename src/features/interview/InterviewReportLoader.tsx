@@ -13,7 +13,9 @@ import { LEVEL_META, TRACK_META } from "@/components/track/track-meta";
 import { INTERVIEW_RUBRIC_LABELS } from "@/config/rubrics";
 import { useI18n } from "@/core/i18n";
 import { useAppStore } from "@/core/store/app-store";
-import type { InterviewReport } from "@/types";
+import { buildSessionReport } from "@/core/interview/session-report";
+import type { AnswerAssessment } from "@/core/interview/orchestrator";
+import type { EvaluationStatus, InterviewReport } from "@/types";
 
 const COPY = {
   vi: {
@@ -107,7 +109,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export function ReportBody({ report, onDelete }: { report: InterviewReport; onDelete?: () => void }) {
+export function ReportBody({ report, onDelete, regrade }: {
+  report: InterviewReport;
+  onDelete?: () => void;
+  regrade?: { remaining: number; busy: boolean; message: string; start: () => void };
+}) {
   const { lang } = useI18n();
   const c = COPY[lang === "en" ? "en" : "vi"];
   const router = useRouter();
@@ -116,6 +122,22 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
   const user = report.transcript.filter((x) => x.speaker === "user");
   const voice = user.filter((x) => x.inputMode === "voice").length > 0;
   const sm = report.speechMetrics;
+  const competencies = report.competencyResults;
+  const en = lang === "en";
+  const statusLabels: Record<EvaluationStatus, string> = en ? {
+    ASSESSED: "Assessed", PARTIALLY_ASSESSED: "Partially assessed", NOT_ASKED: "Not asked",
+    UNANSWERED: "Unanswered", EVALUATION_FAILED: "Could not complete grading", PENDING: "Awaiting grading",
+  } : {
+    ASSESSED: "Đã chấm", PARTIALLY_ASSESSED: "Đánh giá một phần", NOT_ASKED: "Chưa hỏi",
+    UNANSWERED: "Chưa trả lời", EVALUATION_FAILED: "Không thể hoàn tất đánh giá", PENDING: "Đang chờ xử lý",
+  };
+  const unscored = statusLabels[competencies?.status ?? "NOT_ASKED"];
+  const criterionLabels: Record<string, string> = {
+    ...Object.fromEntries(INTERVIEW_RUBRIC_LABELS.map((r) => [r.key, en ? RUBRIC_EN[r.key] : r.label])),
+    completeness: en ? "Completeness" : "Mức độ đầy đủ",
+    reasoning: en ? "Reasoning" : "Lập luận",
+    consistency: en ? "Consistency" : "Tính nhất quán",
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
@@ -130,8 +152,14 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
           <Button variant="outline" size="sm" onClick={() => window.print()}>
             <Printer aria-hidden="true" /> {c.print}
           </Button>
+          {regrade && regrade.remaining > 0 && (
+            <Button variant="outline" size="sm" disabled={regrade.busy} onClick={regrade.start}>
+              {regrade.busy ? (en ? "Grading…" : "Đang chấm…")
+                : en ? `Grade missing answers (${regrade.remaining})` : `Chấm lại lượt còn thiếu (${regrade.remaining})`}
+            </Button>
+          )}
           {onDelete && (
-            <Button variant="outline" size="sm" onClick={() => setConfirm(true)}>
+            <Button variant="outline" size="sm" disabled={regrade?.busy} onClick={() => setConfirm(true)}>
               <Trash2 aria-hidden="true" /> {c.del}
             </Button>
           )}
@@ -140,34 +168,40 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
           </Button>
         </div>
       </header>
+      {regrade?.message && <p role="status" className="text-[13px] text-[var(--text-secondary)]">{regrade.message}</p>}
 
       <div className="grid gap-5 md:grid-cols-[260px_1fr]">
         <section className="flex flex-col items-center gap-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+          {competencies?.noScore ? (
+            <p className="text-[15px] font-semibold">{unscored}</p>
+          ) : <>
           <ScoreRing score={report.totalScore} size={132} strokeWidth={9} />
           <p className="text-[15px] font-semibold" style={{ color: scoreTone(report.totalScore) }}>
-            {report.readinessLevel}
+            {competencies?.provisional ? (en ? "Provisional score" : "Điểm tạm thời") : report.readinessLevel}
           </p>
           <div className="grid w-full grid-cols-2 gap-3 text-left">
             <div className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3">
-              <p className="text-[12px] text-[var(--muted)]">{c.content} · 70%</p>
-              <p className="font-mono text-[20px] font-semibold">{report.contentScore}</p>
+              <p className="text-[12px] text-[var(--muted)]">{c.content}{!competencies ? " · 70%" : ""}</p>
+              <p className="font-mono text-[20px] font-semibold">{competencies && !competencies.availableCriteria.some((key) => key !== "communication") ? "—" : report.contentScore}</p>
             </div>
             <div className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3">
-              <p className="text-[12px] text-[var(--muted)]">{c.comm} · 30%</p>
-              <p className="font-mono text-[20px] font-semibold">{report.communicationScore}</p>
+              <p className="text-[12px] text-[var(--muted)]">{c.comm}{!competencies ? " · 30%" : ""}</p>
+              <p className="font-mono text-[20px] font-semibold">{competencies && !competencies.availableCriteria.includes("communication") ? "—" : report.communicationScore}</p>
             </div>
           </div>
+          </>}
+          {competencies?.assistedOnly && <p className="text-sm">{en ? "Based on assisted answers only." : "Điểm dựa trên các lượt có hỗ trợ."}</p>}
         </section>
 
         <Section title={c.rubric}>
           <ul className="space-y-3.5">
-            {INTERVIEW_RUBRIC_LABELS.map((r) => {
-              const v = report.rubricScores[r.key];
+            {Object.entries(competencies?.criterionScores ?? report.rubricScores).map(([key, v]) => {
+              const weight = competencies ? undefined : INTERVIEW_RUBRIC_LABELS.find((r) => r.key === key)?.weight;
               return (
-                <li key={r.key}>
+                <li key={key}>
                   <div className="flex items-baseline justify-between text-[13px]">
                     <span>
-                      {lang === "en" ? RUBRIC_EN[r.key] : r.label} <span className="text-[var(--muted)]">{r.weight}</span>
+                      {criterionLabels[key] ?? key} {weight && <span className="text-[var(--muted)]">{weight}</span>}
                     </span>
                     <span className="font-mono font-semibold">{v}</span>
                   </div>
@@ -178,8 +212,29 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
               );
             })}
           </ul>
+          {competencies?.noScore && <p className="text-[13px] text-[var(--muted)]">{unscored}</p>}
         </Section>
       </div>
+
+      {competencies && competencies.topics.length > 0 && (
+        <Section title={en ? "Competency coverage" : "Kết quả theo nhóm năng lực"}>
+          {competencies.coverage && <p className="mb-3 text-sm text-[var(--muted)]">
+            {en ? "Assessed" : "Đã chấm"} {competencies.coverage.assessed}/{competencies.coverage.total} · {en ? "Asked" : "Đã hỏi"} {competencies.coverage.asked}/{competencies.coverage.total}
+          </p>}
+          <ul className="divide-y divide-[var(--border)]">
+            {competencies.topics.map((topic) => (
+              <li key={topic.topic} className="flex flex-wrap justify-between gap-2 py-2 text-[13px]">
+                <span>{topic.topic}</span>
+                <span className="text-[var(--text-secondary)]">
+                  {topic.score === null ? statusLabels[topic.status ?? "NOT_ASKED"] : `${topic.score}/100 · ${topic.observed} ${en ? "independent" : "lượt tự trả lời"}`}
+                  {topic.score !== null && topic.status === "PARTIALLY_ASSESSED" && ` · ${statusLabels.PARTIALLY_ASSESSED}`}
+                  {topic.assisted > 0 && ` · ${topic.assisted} ${en ? "assisted" : "lượt có hỗ trợ"}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section title={c.speech}>
         {voice ? (
@@ -218,13 +273,24 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
                   <span className="min-w-0 truncate font-medium">
                     {i + 1}. {q.question}
                   </span>
-                  <span className="shrink-0 font-mono font-semibold" style={{ color: scoreTone(q.score * 10) }}>
-                    {q.score}/10
+                  <span className="shrink-0 font-mono font-semibold" style={{ color: q.score == null ? undefined : scoreTone(q.score * 10) }}>
+                    {q.skipped ? (en ? "Skipped" : "Đã bỏ qua") : q.score == null || q.scored === false
+                      ? statusLabels[q.status ?? "UNANSWERED"] : `${q.score}/10`}
                   </span>
                 </summary>
                 <div className="space-y-3 px-4 pb-4 text-[14px] text-[var(--text-secondary)]">
-                  <Block label={c.yours}>{q.userAnswer}</Block>
-                  <Block label={c.feedback}>{q.feedback}</Block>
+                  <Block label={c.yours}>{q.userAnswer || statusLabels.UNANSWERED}</Block>
+                  {(q.feedback || q.status === "EVALUATION_FAILED" || q.status === "PENDING") && <Block label={c.feedback}>{q.feedback || statusLabels[q.status!]}</Block>}
+                  {q.failureReason && <p className="text-xs text-[var(--muted)]">{en ? "Grading error" : "Lỗi chấm điểm"} · {q.failureReason}</p>}
+                  {q.improvement && <Block label={en ? "How to improve" : "Gợi ý cải thiện"}>{q.improvement}</Block>}
+                  {q.assisted && <p>{en ? "Answered with assistance" : "Trả lời sau khi được hỗ trợ"}</p>}
+                  {q.excluded && <p>{en ? "Revised in a later answer" : "Đã được đính chính ở lượt sau"}</p>}
+                  {!!q.correctPoints?.length && <Block label={en ? "Correct points" : "Ý trả lời đúng"}><List items={q.correctPoints} none={c.none} /></Block>}
+                  {!!q.missingPoints?.length && <Block label={en ? "Missing points" : "Ý còn thiếu"}><List items={q.missingPoints} none={c.none} /></Block>}
+                  {!!q.misconceptions?.length && <Block label={en ? "Misconceptions" : "Kiến thức hiểu sai"}><List items={q.misconceptions} none={c.none} /></Block>}
+                  {!!Object.keys(q.criteria ?? {}).length && <Block label={c.rubric}>
+                    <ul>{Object.entries(q.criteria!).map(([key, score]) => <li key={key}>{criterionLabels[key] ?? key} · {score}/10</li>)}</ul>
+                  </Block>}
                   {q.evidence && <Block label={c.evidence}>“{q.evidence}”</Block>}
                   {q.improvedAnswer && <Block label={c.better}>{q.improvedAnswer}</Block>}
                 </div>
@@ -236,6 +302,9 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
 
       <Section title={c.next}>
         <List items={report.nextSteps} none={c.none} />
+        {!!competencies?.topicsToPractice.length && <Block label={en ? "Topics for the next interview" : "Chủ đề cho buổi tiếp theo"}>
+          <List items={competencies.topicsToPractice} none={c.none} />
+        </Block>}
         <div className="mt-4 flex flex-wrap gap-2 print:hidden">
           <Button asChild size="sm" variant="outline">
             <Link href={`/questions?track=${report.config.track}`}>{TRACK_META[report.config.track].short[lang]} · {lang === "en" ? "Question bank" : "Ngân hàng câu hỏi"}</Link>
@@ -258,7 +327,9 @@ export function ReportBody({ report, onDelete }: { report: InterviewReport; onDe
         </ol>
       </details>
       <p className="pb-4 text-[12px] text-[var(--muted)]">
-        {c.engine}: {report.engineUsed}
+        {competencies?.noScore && report.engineUsed === "smart-fallback"
+          ? en ? "AI grading unavailable" : "Chưa có lượt chấm bằng AI"
+          : `${c.engine} · ${report.engineUsed}`}
       </p>
 
       {onDelete && (
@@ -297,7 +368,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
   return (
     <div>
       <p className="text-[12px] font-semibold uppercase text-[var(--muted)]">{label}</p>
-      <p className="mt-0.5 whitespace-pre-wrap">{children}</p>
+      <div className="mt-0.5 whitespace-pre-wrap">{children}</div>
     </div>
   );
 }
@@ -306,9 +377,13 @@ export function InterviewReportLoader({ id }: { id: string }) {
   const { lang } = useI18n();
   const c = COPY[lang === "en" ? "en" : "vi"];
   const router = useRouter();
-  const { interviewReports, hydrated, deleteInterviewReport } = useAppStore();
+  const { interviewReports, hydrated, deleteInterviewReport, replaceInterviewReport, aiConfig } = useAppStore();
+  const [grading, setGrading] = useState(false);
+  const [gradingMessage, setGradingMessage] = useState("");
   if (!hydrated) return <SkeletonList rows={4} />;
-  const report = interviewReports.find((r) => r.sessionId === id);
+  const saved = interviewReports.find((r) => r.sessionId === id);
+  const report = saved?.competencyResults && !saved.competencyResults.coverage
+    ? buildSessionReport(id, saved.config, { turns: saved.transcript }, Date.parse(saved.createdAt)) : saved;
   if (!report) {
     return (
       <EmptyState
@@ -318,9 +393,47 @@ export function InterviewReportLoader({ id }: { id: string }) {
       />
     );
   }
+  const eligibleReport = report;
+  const pending = eligibleReport.transcript.flatMap((answer, index) => {
+    const question = eligibleReport.transcript[index - 1]?.asked;
+    return answer.assessment?.source === "unavailable" && question ? [{ answer, question, index }] : [];
+  });
+  const en = lang === "en";
+  const retryMissing = async () => {
+    if (grading || !pending.length) return;
+    setGrading(true);
+    const turns = [...eligibleReport.transcript];
+    try {
+      for (const [attempt, { answer, question, index }] of pending.entries()) {
+        setGradingMessage(en ? `Grading ${attempt + 1}/${pending.length}` : `Đang chấm lượt ${attempt + 1}/${pending.length}`);
+        const response = await fetch("/api/v1/interview/evaluate", {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(75_000),
+          body: JSON.stringify({
+            mode: "retry_unavailable_turn", config: eligibleReport.config, aiConfig, question,
+            answer: { id: answer.id, text: answer.text },
+          }),
+        });
+        const data = await response.json().catch(() => null) as { assessment?: AnswerAssessment; error?: string } | null;
+        if (!response.ok || !data?.assessment) throw new Error(data?.error ?? "grading");
+        turns[index] = { ...answer, evaluationStatus: data.assessment.status,
+          assessment: { ...data.assessment, nextAction: answer.assessment!.nextAction } };
+        replaceInterviewReport(buildSessionReport(eligibleReport.sessionId, eligibleReport.config, { turns: [...turns] }, Date.parse(eligibleReport.createdAt)));
+      }
+      setGradingMessage(en ? "Report updated." : "Đã cập nhật báo cáo.");
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      const offline = ["no_provider", "network", "timeout", "http_503"].includes(code);
+      setGradingMessage(en
+        ? offline ? "The AI provider is unavailable. Check the connection and retry." : "AI could not grade this answer. Please try again."
+        : offline ? "Chưa kết nối được với AI. Kiểm tra mô hình đang chạy rồi thử lại." : "AI chưa trả về đánh giá hợp lệ. Bạn có thể thử lại.");
+    } finally {
+      setGrading(false);
+    }
+  };
   return (
     <ReportBody
       report={report}
+      regrade={{ remaining: pending.length, busy: grading, message: gradingMessage, start: () => void retryMissing() }}
       onDelete={() => {
         deleteInterviewReport(id);
         router.push("/history");

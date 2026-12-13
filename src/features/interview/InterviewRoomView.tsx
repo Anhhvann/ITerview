@@ -67,10 +67,13 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
   const userAnswers = state.turns.filter((x) => x.speaker === "user").length;
   const lastAi = [...state.turns].reverse().find((x) => x.speaker === "ai");
   const lastUser = [...state.turns].reverse().find((x) => x.speaker === "user");
+  const latestFeedback = lastUser?.assessment;
+  const showPractice = config.feedbackMode === "practice" && !!latestFeedback && latestFeedback.score !== null;
   const composing = canCompose(state);
   const busy = state.status === "thinking" || state.status === "finishing";
   const completed = state.phase === "COMPLETED";
   const text = `${state.draft}${state.interim ? ` ${state.interim}` : ""}`;
+  const timer = config.durationMinutes ? Math.max(0, config.durationMinutes * 60 - room.elapsedSec) : room.elapsedSec;
 
   useEffect(() => {
     if (room.reportId) router.replace(`/interview/${room.reportId}/report`);
@@ -104,13 +107,14 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
   const endSession = () => {
     setConfirmEnd(false);
-    if (userAnswers === 0) {
+    if (userAnswers === 0 && !text.trim()) {
       clearActiveSession(session.id);
       router.push("/interview");
     } else room.finish();
   };
 
   const status = statusLabelKey(state.status);
+  const providerFailed = lastUser?.evaluationStatus === "EVALUATION_FAILED";
   const orbActive = state.status === "listening" || state.status === "asking";
 
   return (
@@ -133,14 +137,14 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
             {question}
             {state.phase === "FOLLOW_UP" && ` · ${t("iv.room.followUp")}`}
           </span>
-          <span className="font-mono text-[13px] tabular-nums text-[var(--text-secondary)]" aria-label="timer">{fmt(room.elapsedSec)}</span>
+          <span className="font-mono text-[13px] tabular-nums text-[var(--text-secondary)]" aria-label={config.durationMinutes ? t("iv.timeRemaining") : "timer"}>{fmt(timer)}</span>
           <Button size="icon-sm" variant="ghost" onClick={() => room.setMuted(!room.muted)} aria-label={room.muted ? t("iv.room.unmute") : t("iv.room.mute")} aria-pressed={room.muted}>
             {room.muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
           </Button>
           <Button size="icon-sm" variant="ghost" onClick={() => setShowTranscript(true)} aria-label={t("iv.room.transcript")}>
             <MessageSquareText aria-hidden="true" />
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setConfirmEnd(true)} disabled={room.state.status === "finishing"}>
+          <Button size="sm" variant="outline" onClick={() => setConfirmEnd(true)} disabled={busy}>
             {t("iv.room.end")}
           </Button>
         </div>
@@ -161,7 +165,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
         speaking={state.status === "asking"}
         thinking={busy}
         bars={room.bars}
-        elapsed={fmt(room.elapsedSec)}
+        elapsed={fmt(timer)}
         youLabel={t("iv.room.you")}
         micOn={state.status === "listening"}
       />
@@ -169,12 +173,39 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
       <VoiceNotice language={config.language} />
 
+      {showPractice && !busy && (
+        <section key={lastUser?.id} className="space-y-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-4 text-[13px]">
+          <p className="font-semibold">{t("iv.practice.feedback")}</p>
+          <p className="text-[var(--text-secondary)]">{latestFeedback.feedback}</p>
+          {latestFeedback.referenceAnswer && (
+            <details>
+              <summary className="cursor-pointer font-medium">{t("iv.practice.reference")}</summary>
+              <p className="mt-1 text-[var(--text-secondary)]">{latestFeedback.referenceAnswer}</p>
+            </details>
+          )}
+          <Button size="sm" variant="outline" onClick={() => room.practiceRetry(t("iv.practice.retryText"))}
+            disabled={Boolean(text.trim()) || !["asking", "waiting"].includes(state.status)}>
+            {t("iv.practice.retry")}
+          </Button>
+        </section>
+      )}
+
+      {providerFailed && !busy && (
+        <p role="status" className="rounded-[var(--r-md)] border border-[var(--danger-border)] p-3 text-[13px] text-[var(--danger)]">
+          {lang === "en" ? "AI could not grade the last answer. It is saved for retry in the report."
+            : "AI chưa thể chấm câu vừa rồi. Câu trả lời đã lưu và có thể chấm lại trong báo cáo."}
+        </p>
+      )}
+
       {/* error */}
       {state.status === "error" && state.error && (
         <div role="alert" className="rounded-[var(--r-md)] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
           <p className="text-[14px] font-semibold text-[var(--danger)]">{state.error.kind === "evaluate" ? t("iv.err.evalTitle") : t("iv.err.turnTitle")}</p>
           <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
-            {state.error.message === "interrupted" ? t("iv.err.interrupted") : state.error.message === "network" ? t("iv.err.network") : state.error.message}
+            {state.error.message === "interrupted" ? t("iv.err.interrupted") : state.error.message === "network" ? t("iv.err.network")
+              : ["answer_pending", "session_busy"].includes(state.error.message)
+                ? (lang === "en" ? "The previous answer is still being processed. Try again shortly." : "Câu trả lời trước đang được xử lý. Bạn có thể thử lại sau giây lát.")
+                : state.error.message}
           </p>
           {state.error.kind === "turn" && lastUser && (
             <p className="mt-2 rounded-[var(--r-sm)] bg-[var(--surface)] p-2 text-[13px] text-[var(--text)]">
@@ -197,6 +228,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
             id="answer"
             ref={textRef}
             rows={4}
+            maxLength={4000}
             value={text}
             disabled={!composing || completed}
             onChange={(e) => room.editDraft(e.target.value)}

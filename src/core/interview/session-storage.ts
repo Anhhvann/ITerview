@@ -11,6 +11,7 @@ export type InputMode = "voice" | "text";
 
 export interface ActiveSession {
   id: string;
+  token?: string;
   config: InterviewConfig;
   inputMode: InputMode;
   startedAt: number;
@@ -40,9 +41,12 @@ export function saveActiveSession(s: ActiveSession) {
 
 export function clearActiveSession(id?: string) {
   try {
+    const cur = loadActiveSession();
     if (id) {
-      const cur = loadActiveSession();
       if (cur && cur.id !== id) return;
+    }
+    if (cur?.token) {
+      void sessionRequest(cur, { method: "DELETE", keepalive: true }).catch(() => {});
     }
     localStorage.removeItem(ACTIVE_SESSION_KEY);
   } catch {
@@ -51,5 +55,16 @@ export function clearActiveSession(id?: string) {
 }
 
 export function newSessionId() {
-  return `sess_${Date.now()}`;
+  return `sess_${createSessionToken().slice(0, 32)}`;
+}
+
+export function createSessionToken() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function sessionRequest(session: ActiveSession, init?: RequestInit) {
+  const headers = new Headers(init?.headers);
+  headers.set("Authorization", `Bearer ${session.token}`);
+  const id = encodeURIComponent(session.id);
+  return fetch(`/api/v1/interview/session?id=${id}`, { ...init, headers, cache: "no-store" });
 }

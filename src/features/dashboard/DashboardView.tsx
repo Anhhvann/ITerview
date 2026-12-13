@@ -43,7 +43,7 @@ export function DashboardView() {
 
   const latestCv = cvHistory[0];
   const filtered = useMemo(
-    () => (filter === "all" ? interviewReports : interviewReports.filter((r) => r.config.track === filter)),
+    () => interviewReports.filter((r) => !r.competencyResults?.noScore && (filter === "all" || r.config.track === filter)),
     [interviewReports, filter]
   );
 
@@ -63,11 +63,12 @@ export function DashboardView() {
     [filtered, lang]
   );
 
-  const spark = useMemo(() => [...interviewReports].slice(0, 8).reverse().map((r) => r.totalScore), [interviewReports]);
+  const spark = useMemo(() => interviewReports.filter((r) => !r.competencyResults?.noScore).slice(0, 8).reverse().map((r) => r.totalScore), [interviewReports]);
 
   const radarData = useMemo(() => {
     const r = filtered[0];
-    return r ? AXES.map((k) => ({ axis: t(`dash.axis.${k}` as MessageKey), score: Math.round(r.rubricScores[k]) })) : [];
+    return r ? AXES.filter((k) => !r.competencyResults || r.competencyResults.availableCriteria.includes(k))
+      .map((k) => ({ axis: t(`dash.axis.${k}` as MessageKey), score: Math.round(r.rubricScores[k]) })) : [];
   }, [filtered, t]);
 
   const columns = useMemo(
@@ -85,7 +86,7 @@ export function DashboardView() {
       }),
       col.accessor("totalScore", {
         header: () => t("dash.table.score"),
-        cell: (c) => <ScorePill score={Math.round(c.getValue())} />,
+        cell: (c) => c.row.original.competencyResults?.noScore ? "—" : <ScorePill score={Math.round(c.getValue())} />,
       }),
       col.accessor((r) => r.questionEvaluations?.length ?? 0, {
         id: "questions",
