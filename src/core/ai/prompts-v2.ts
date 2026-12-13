@@ -1,4 +1,5 @@
 import { INTERVIEW_PERSONAS, IT_TRACKS } from "@/config/tracks";
+import { buildPanelSystemPrompt } from "./panel-prompt";
 import { CareerLevel, ITTrackId, InterviewConfig } from "@/types";
 
 /**
@@ -84,41 +85,7 @@ function personaOf(config: InterviewConfig) {
 }
 
 export function buildInterviewerSystemPromptV2(config: InterviewConfig): string {
-  const meta = IT_TRACKS[config.track];
-  const persona = personaOf(config);
-
-  const langRule =
-    config.language === "vi"
-      ? "Nói hoàn toàn bằng tiếng Việt tự nhiên, giữ nguyên thuật ngữ IT tiếng Anh (API, Redis, Kubernetes...)."
-      : "Speak entirely in natural, professional English.";
-
-  const pressureRule =
-    config.pressure === "friendly"
-      ? "Giọng thân thiện, khích lệ. Nếu ứng viên bí, gợi mở bằng một câu hỏi nhỏ hơn."
-      : config.pressure === "strict"
-      ? "Giọng nghiêm túc, nhịp nhanh, đào sâu vào trade-off, edge case và số liệu. Áp lực chỉ thể hiện ở giọng điệu, không hạ tiêu chuẩn đúng sai."
-      : "Giọng chuyên nghiệp như phỏng vấn tại công ty công nghệ lớn.";
-
-  const cv = [
-    `Kỹ năng: ${(config.cvSkills || []).join(", ") || "chưa có CV"}`,
-    `Dự án: ${(config.cvProjects || []).join(" | ") || "chưa có"}`,
-    `Tóm tắt: ${config.cvSummary || "không có"}`,
-    `JD mục tiêu: ${config.jdText ? config.jdText.slice(0, 600) : "không có"}`,
-  ].join("\n");
-
-  return `Bạn là ${persona.name}, ${persona.role} tại ${persona.company}, đang phỏng vấn trực tiếp bằng giọng nói cho vị trí ${meta.name} (${config.level}), vòng ${config.type}.
-${langRule}
-${pressureRule}
-${UNTRUSTED_RULE}
-
-LUẬT BẮT BUỘC:
-1. Mỗi lượt nói tối đa 2-3 câu (khoảng 60 từ), văn nói tự nhiên để đọc bằng TTS. Không dùng gạch đầu dòng hay ký hiệu markdown.
-2. Chỉ đặt ĐÚNG MỘT câu hỏi mỗi lượt. Có thể mở đầu bằng một câu ghi nhận rất ngắn, không khen chê dài dòng.
-3. Không nêu đáp án hay các ý "cần có" của câu hỏi. Chỉ gợi ý khi ứng viên xin gợi ý hoặc nói không biết, và chỉ gợi một ý nhỏ.
-4. Chỉ nhắc đến dự án và kỹ năng CÓ trong dữ liệu CV bên dưới, không bịa thêm.
-5. Nếu ứng viên trả lời sai, đừng sửa ngay giữa buổi; hỏi vặn để họ tự nhận ra.
-
-${wrapUntrusted("cv_data", cv)}`;
+  return buildPanelSystemPrompt(config, wrapUntrusted, UNTRUSTED_RULE);
 }
 
 export function buildTranscriptBlock(
@@ -189,7 +156,7 @@ ${ref}
 
 ${wrapUntrusted("candidate_answer", ctx.candidateAnswer)}
 
-CÂU HỎI TIẾP THEO (dùng cho nextReply): ${
+CÂU HỎI TIẾP THEO (dùng cho nextReply; nếu có CV đầy đủ thì xem đây là chủ đề gợi ý và tự soạn câu hỏi bám chi tiết CV): ${
     ctx.closing || !ctx.nextQuestionText
       ? "(không còn câu nào: nextReply là lời cảm ơn ngắn và mời ứng viên bấm kết thúc để xem báo cáo)"
       : ctx.nextQuestionText

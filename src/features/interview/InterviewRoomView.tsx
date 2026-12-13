@@ -14,6 +14,7 @@ import { useI18n } from "@/core/i18n";
 import { canCompose, statusLabelKey } from "@/core/interview/room-machine";
 import { clearActiveSession, loadActiveSession, type ActiveSession } from "@/core/interview/session-storage";
 import { useInterviewRoom } from "./hooks/use-interview-room";
+import { PanelStage } from "./PanelStage";
 import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 
@@ -113,7 +114,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
   const orbActive = state.status === "listening" || state.status === "asking";
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-5xl flex-col gap-4">
       {/* header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
@@ -146,37 +147,25 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
       </header>
 
       {/* stage */}
-      <section className="flex flex-1 flex-col items-center justify-center gap-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] px-5 py-8 text-center">
-        <div
-          className={cn(
-            "flex h-24 w-24 items-center justify-center rounded-full border-2 border-[var(--track)] bg-[var(--track-soft)] transition-transform duration-300 motion-reduce:transition-none",
-            orbActive && "scale-105"
-          )}
-          aria-hidden="true"
-        >
-          {state.status === "listening" ? (
-            <div className="flex h-12 items-center gap-[2px]">
-              {room.bars.slice(0, 12).map((b, i) => (
-                <span key={i} className="w-1.5 rounded-full bg-[var(--track)] transition-[height]" style={{ height: `${Math.max(8, b * 100)}%` }} />
-              ))}
-            </div>
-          ) : busy ? (
-            <Loader2 className="h-8 w-8 animate-spin text-[var(--track)]" />
-          ) : (
-            <Volume2 className="h-8 w-8 text-[var(--track)]" />
-          )}
-        </div>
-        <p className="text-[13px] font-semibold text-[var(--track-ink)]" role="status" aria-live="polite">
-          {t(`iv.status.${status}` as never)}
-        </p>
-
-        {room.prefs.subtitles && lastAi && (
-          <p className="max-w-xl text-[16px] leading-relaxed text-[var(--text)]" aria-live="off">
-            {lastAi.text}
-          </p>
-        )}
-        {completed && <p className="text-[13px] text-[var(--text-secondary)]">{t("iv.room.completed")}</p>}
-      </section>
+      <PanelStage
+        lead={persona}
+        lang={lang === "en" ? "en" : "vi"}
+        status={state.status}
+        statusText={t(`iv.status.${status}` as never)}
+        aiText={lastAi?.text}
+        showSubtitles={room.prefs.subtitles}
+        mainIdx={state.mainIdx}
+        total={config.questionCount}
+        completed={completed}
+        listening={state.status === "listening"}
+        speaking={state.status === "asking"}
+        thinking={busy}
+        bars={room.bars}
+        elapsed={fmt(room.elapsedSec)}
+        youLabel={t("iv.room.you")}
+        micOn={state.status === "listening"}
+      />
+      {completed && <p className="text-center text-[13px] text-[var(--text-secondary)]">{t("iv.room.completed")}</p>}
 
       <VoiceNotice language={config.language} />
 

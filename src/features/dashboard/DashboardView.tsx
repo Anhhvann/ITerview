@@ -2,11 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileSearch, Mic } from "lucide-react";
-import { CartesianGrid, Line, LineChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, XAxis, YAxis } from "recharts";
+import { ArrowRight, BookOpenCheck, FileSearch, Flame, Mic, Target, Trophy } from "lucide-react";
+import { Area, AreaChart, CartesianGrid, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, XAxis, YAxis } from "recharts";
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { EmptyState } from "@/components/common/empty-state";
-import { PageHeader } from "@/components/common/page-header";
+import { ScoreRing } from "@/components/common/score-ring";
 import { SkeletonCard, SkeletonList } from "@/components/common/skeleton-card";
 import { StatCard } from "@/components/common/stat-card";
 import { LevelBadge, TrackBadge } from "@/components/common/track-badge";
@@ -63,6 +63,8 @@ export function DashboardView() {
     [filtered, lang]
   );
 
+  const spark = useMemo(() => [...interviewReports].slice(0, 8).reverse().map((r) => r.totalScore), [interviewReports]);
+
   const radarData = useMemo(() => {
     const r = filtered[0];
     return r ? AXES.map((k) => ({ axis: t(`dash.axis.${k}` as MessageKey), score: Math.round(r.rubricScores[k]) })) : [];
@@ -83,7 +85,7 @@ export function DashboardView() {
       }),
       col.accessor("totalScore", {
         header: () => t("dash.table.score"),
-        cell: (c) => <span className="font-mono font-semibold">{Math.round(c.getValue())}</span>,
+        cell: (c) => <ScorePill score={Math.round(c.getValue())} />,
       }),
       col.accessor((r) => r.questionEvaluations?.length ?? 0, {
         id: "questions",
@@ -116,29 +118,45 @@ export function DashboardView() {
   });
 
   const header = (
-    <PageHeader
-      title={t("dash.title")}
-      description={t("dash.subtitle", {
-        track: TRACK_META[profile.targetTrack].label[lang],
-        level: LEVEL_META[profile.targetLevel][lang],
-      })}
-      actions={
-        <>
-          <Button asChild variant="outline">
-            <Link href="/cv-analyzer">
-              <FileSearch strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-              {t("dash.cta.cv")}
-            </Link>
-          </Button>
-          <Button asChild>
-            <Link href="/interview">
-              <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-              {t("dash.cta.interview")}
-            </Link>
-          </Button>
-        </>
-      }
-    />
+    <section className="hero-card fade-up p-6 sm:p-8">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
+        <div className="min-w-0 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[12px] font-medium text-[var(--accent)]">
+            <Target strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
+            {TRACK_META[profile.targetTrack].label[lang]} · {LEVEL_META[profile.targetLevel][lang]}
+          </span>
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
+            <span className="text-gradient">{t("dash.title")}</span>
+          </h1>
+          <p className="mt-1.5 text-[14px] text-[var(--text-secondary)]">
+            {t("dash.subtitle", {
+              track: TRACK_META[profile.targetTrack].label[lang],
+              level: LEVEL_META[profile.targetLevel][lang],
+            })}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button asChild size="lg" className="shadow-md">
+              <Link href="/interview">
+                <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                {t("dash.cta.interview")}
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="bg-[var(--surface)]/70 backdrop-blur">
+              <Link href="/cv-analyzer">
+                <FileSearch strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                {t("dash.cta.cv")}
+              </Link>
+            </Button>
+          </div>
+        </div>
+        {avg5 !== null && (
+          <div className="flex flex-col items-center gap-1">
+            <ScoreRing score={avg5} size={132} strokeWidth={10} />
+            <p className="text-[12px] font-medium text-[var(--muted)]">{t("dash.stat.avg5")}</p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 
   // ---- loading: store not yet read from localStorage ----
@@ -166,15 +184,17 @@ export function DashboardView() {
       <div className="space-y-6">
         {header}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label={t("dash.stat.sessions")} value={0} hint={t("dash.stat.sessionsHint")} />
-          <StatCard label={t("dash.stat.avg5")} value="—" hint={t("dash.stat.noData")} />
+          <StatCard icon={Mic} label={t("dash.stat.sessions")} value={0} hint={t("dash.stat.sessionsHint")} />
+          <StatCard icon={Trophy} color="var(--warm)" label={t("dash.stat.avg5")} value="—" hint={t("dash.stat.noData")} />
           <StatCard
+            icon={FileSearch}
+            color="var(--track-software)"
             label={t("dash.stat.cv")}
             value={latestCv ? latestCv.atsScore : "—"}
             unit={latestCv ? "/100" : undefined}
             hint={latestCv ? latestCv.fileName : t("dash.stat.cvNone")}
           />
-          <StatCard label={t("dash.stat.practiced")} value={practicedCount([], quizAttempts)} hint={t("dash.stat.practicedHint")} />
+          <StatCard icon={BookOpenCheck} color="var(--track-data)" label={t("dash.stat.practiced")} value={practicedCount([], quizAttempts)} hint={t("dash.stat.practicedHint")} />
         </div>
         <EmptyState
           icon={Mic}
@@ -203,9 +223,12 @@ export function DashboardView() {
     <div className="space-y-6">
       {header}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t("dash.stat.sessions")} value={interviewReports.length} hint={t("dash.stat.sessionsHint")} />
+      <div className="fade-up grid gap-4 sm:grid-cols-2 lg:grid-cols-4" style={{ "--i": 1 } as React.CSSProperties}>
+        <StatCard icon={Flame} label={t("dash.stat.sessions")} value={interviewReports.length} hint={t("dash.stat.sessionsHint")} />
         <StatCard
+          icon={Trophy}
+          color="var(--warm)"
+          spark={spark}
           label={t("dash.stat.avg5")}
           value={avg5 ?? "—"}
           unit={avg5 !== null ? "/100" : undefined}
@@ -213,19 +236,23 @@ export function DashboardView() {
           hint={delta !== null ? t("dash.stat.avg5Hint") : undefined}
         />
         <StatCard
+          icon={FileSearch}
+          color="var(--track-software)"
           label={t("dash.stat.cv")}
           value={latestCv ? latestCv.atsScore : "—"}
           unit={latestCv ? "/100" : undefined}
           hint={latestCv ? latestCv.fileName : t("dash.stat.cvNone")}
         />
         <StatCard
+          icon={BookOpenCheck}
+          color="var(--track-data)"
           label={t("dash.stat.practiced")}
           value={practicedCount(interviewReports, quizAttempts)}
           hint={t("dash.stat.practicedHint")}
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="fade-up grid gap-5 lg:grid-cols-12" style={{ "--i": 2 } as React.CSSProperties}>
         <section className="surface-card p-5 lg:col-span-7" aria-labelledby="trend-title">
           <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -250,13 +277,19 @@ export function DashboardView() {
           </div>
           {trendData.length > 0 ? (
             <ChartContainer config={chartConfig} className="h-60 w-full">
-              <LineChart data={trendData} margin={{ left: 0, right: 12, top: 8 }}>
-                <CartesianGrid vertical={false} stroke="var(--border)" />
+              <AreaChart data={trendData} margin={{ left: 0, right: 12, top: 8 }}>
+                <defs>
+                  <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--color-score)" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="var(--color-score)" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 4" />
                 <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={32} />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Line dataKey="score" type="linear" stroke="var(--color-score)" strokeWidth={2} dot={{ r: 3, fill: "var(--color-score)" }} />
-              </LineChart>
+                <Area dataKey="score" type="monotone" stroke="var(--color-score)" strokeWidth={2.5} fill="url(#trendFill)" dot={{ r: 3.5, fill: "var(--surface)", stroke: "var(--color-score)", strokeWidth: 2 }} activeDot={{ r: 5 }} />
+              </AreaChart>
             </ChartContainer>
           ) : (
             <p className="flex h-60 items-center justify-center text-[14px] text-[var(--muted)]">{t("dash.trend.empty")}</p>
@@ -275,7 +308,7 @@ export function DashboardView() {
                 <PolarGrid stroke="var(--border-strong)" />
                 <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11 }} />
                 <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar dataKey="score" stroke="var(--color-score)" fill="var(--color-score)" fillOpacity={0.18} strokeWidth={2} />
+                <Radar dataKey="score" stroke="var(--color-score)" fill="var(--color-score)" fillOpacity={0.28} strokeWidth={2.5} />
               </RadarChart>
             </ChartContainer>
           ) : (
@@ -291,7 +324,7 @@ export function DashboardView() {
 
       <NextSteps actions={actions} />
 
-      <section aria-labelledby="table-title">
+      <section aria-labelledby="table-title" className="fade-up" style={{ "--i": 4 } as React.CSSProperties}>
         <h2 id="table-title" className="mb-3 text-[15px] font-semibold">
           {t("dash.table.title")}
         </h2>
@@ -356,12 +389,13 @@ function NextSteps({ actions }: { actions: NextAction[] }) {
       <h2 id="next-title" className="mb-3 text-[15px] font-semibold">
         {t("dash.next.title")}
       </h2>
-      <ul className="grid gap-3 md:grid-cols-3">
-        {actions.map((a) => {
+      <ul className="fade-up grid gap-3 md:grid-cols-3" style={{ "--i": 3 } as React.CSSProperties}>
+        {actions.map((a, idx) => {
           const c = copy(a);
           return (
-            <li key={a.id} className="surface-card flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--track)] p-4">
+            <li key={a.id} className="surface-card card-lift flex flex-col justify-between gap-3 p-4">
               <div>
+                <span className="mb-2 grid h-6 w-6 place-items-center rounded-full bg-[var(--accent-soft)] font-mono text-[12px] font-semibold text-[var(--accent)]">{idx + 1}</span>
                 <p className="text-[14px] font-semibold text-[var(--text)]">{c.title}</p>
                 <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{c.desc}</p>
               </div>
@@ -376,5 +410,23 @@ function NextSteps({ actions }: { actions: NextAction[] }) {
         })}
       </ul>
     </section>
+  );
+}
+
+function ScorePill({ score }: { score: number }) {
+  const tone =
+    score >= 80 ? "var(--success)" : score >= 65 ? "var(--accent)" : score >= 50 ? "var(--warning)" : "var(--danger)";
+  return (
+    <span className="flex items-center gap-2">
+      <span className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--surface-subtle)]" aria-hidden="true">
+        <span className="block h-full rounded-full" style={{ width: `${score}%`, background: tone }} />
+      </span>
+      <span
+        className="rounded-full px-2 py-0.5 font-mono text-[12px] font-semibold"
+        style={{ color: tone, background: `color-mix(in srgb, ${tone} 12%, transparent)` }}
+      >
+        {score}
+      </span>
+    </span>
   );
 }

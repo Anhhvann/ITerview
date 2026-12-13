@@ -13,11 +13,12 @@ import { useAppStore } from "@/core/store/app-store";
 import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId, type ActiveSession, type InputMode } from "@/core/interview/session-storage";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { getSttProvider } from "@/core/voice";
+import { aiQuestionsForSession } from "@/core/ai/ai-question-store";
 import { VoiceNotice } from "./VoiceNotice";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
 
-const LENGTHS = [3, 5, 8];
+const LENGTHS = [5, 8, 12];
 const BARS = 24;
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -77,7 +78,7 @@ export function InterviewSetupView() {
   const [language, setLanguage] = useState<InterviewLanguage>(lang === "en" ? "en" : "vi");
   const [pressure, setPressure] = useState<PressureLevel>("standard");
   const [personaId, setPersonaId] = useState(INTERVIEW_PERSONAS[0].id);
-  const [questionCount, setQuestionCount] = useState(5);
+  const [questionCount, setQuestionCount] = useState(8);
   const [cvId, setCvId] = useState(params.get("cvId") || "");
   const [jd, setJd] = useState("");
   const [mode, setMode] = useState<InputMode>("text");
@@ -145,6 +146,8 @@ export function InterviewSetupView() {
       questionCount,
       cvId: cv?.id,
       cvSummary: cv?.summary,
+      cvText: cv?.rawText?.slice(0, 6000),
+      extraQuestions: aiQuestionsForSession(track),
       cvSkills: cv?.detectedSkills,
       cvProjects: cv?.detectedProjects,
       jdText: jd.trim() || cv?.jdText,

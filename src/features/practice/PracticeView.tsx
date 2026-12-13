@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
 import {
@@ -20,6 +20,7 @@ import { IT_TRACKS, IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
 import { CODING_CHALLENGES } from "@/data/coding-challenges";
 import { QUESTION_BANK } from "@/data/questions";
+import { loadAiQuestions } from "@/core/ai/ai-question-store";
 import { ITTrackId } from "@/types";
 import { Badge, Button, SurfaceCard } from "@/components/ui/primitives";
 import { runInWorker, type TestResult } from "./run-in-worker";
@@ -50,7 +51,9 @@ export function PracticeView() {
   const [trackFilter, setTrackFilter] = useState<ITTrackId | "all">("all");
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
-  const mcqPool = QUESTION_BANK.filter(
+  const [aiQs, setAiQs] = useState<typeof QUESTION_BANK>([]);
+  useEffect(() => setAiQs(loadAiQuestions()), []);
+  const mcqPool = [...aiQs, ...QUESTION_BANK].filter(
     (q) =>
       q.kind === "mcq" &&
       q.options &&
