@@ -110,9 +110,17 @@ export function InterviewSetupView() {
   const [personaId, setPersonaId] = useState(INTERVIEW_PERSONAS[0].id);
   const [questionCount, setQuestionCount] = useState(8);
   const [durationMinutes, setDurationMinutes] = useState(25);
-  const [feedbackMode, setFeedbackMode] = useState<NonNullable<InterviewConfig["feedbackMode"]>>("mock");
+  const studyTopic = params.get("topic");
+  const studyConcepts = params.get("concepts");
+  const [feedbackMode, setFeedbackMode] = useState<NonNullable<InterviewConfig["feedbackMode"]>>(() =>
+    studyTopic ? "practice" : "mock"
+  );
   const [cvId, setCvId] = useState(params.get("cvId") || "");
-  const [jd, setJd] = useState("");
+  const [jd, setJd] = useState(() =>
+    studyTopic
+      ? `Chủ đề trọng tâm vừa ôn tập: ${studyTopic}.${studyConcepts ? ` Các khái niệm cần hỏi xoáy & kiểm tra: ${studyConcepts}.` : ""}`
+      : ""
+  );
   const [mode, setMode] = useState<InputMode>("text");
   const [starting, setStarting] = useState(false);
   const [resumable, setResumable] = useState<ActiveSession | null>(null);
@@ -215,6 +223,24 @@ export function InterviewSetupView() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title={t("iv.setup.title")} description={t("iv.setup.desc")} />
+
+      {studyTopic && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--success)]">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              {vi
+                ? `Phỏng vấn Mock AI tập trung vào chủ đề vừa học: "${studyTopic}"`
+                : `AI Mock Interview focused on your studied topic: "${studyTopic}"`}
+            </p>
+            <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
+              {vi
+                ? "Hệ thống đã tự động bật chế độ Luyện tập và chèn các khái niệm trọng tâm vào yêu cầu hỏi xoáy của AI."
+                : "Practice mode is enabled with your key study concepts pre-loaded for the AI interviewer."}
+            </p>
+          </div>
+        </div>
+      )}
 
       {resumable && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
