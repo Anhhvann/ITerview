@@ -2,11 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mic, MicOff, Play, Keyboard, History } from "lucide-react";
+import { History, Briefcase, FileText, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { TRACK_IDS, TRACK_META, LEVEL_IDS, LEVEL_META } from "@/components/track/track-meta";
+import { TRACK_META, LEVEL_META } from "@/components/track/track-meta";
 import { INTERVIEW_PERSONAS, INTERVIEW_TYPES, PRESSURE_LEVELS } from "@/config/tracks";
 import { useI18n } from "@/core/i18n";
 import { useAppStore } from "@/core/store/app-store";
@@ -17,6 +17,7 @@ import { getSttProvider } from "@/core/voice";
 import { aiQuestionsForSession } from "@/core/ai/ai-question-store";
 import { recentQuestionHistory } from "@/core/interview/dynamic-plan";
 import { VoiceNotice } from "./VoiceNotice";
+import { GreenRoomPreview } from "./GreenRoomPreview";
 import { cn } from "@/lib/utils";
 import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
 
@@ -32,6 +33,33 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
+function StepCard({
+  step,
+  title,
+  icon: Icon,
+  children,
+}: {
+  step: number;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="surface-card p-5 sm:p-6">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[12px] font-bold text-white shadow-[0_4px_10px_rgba(224,79,38,0.28)]">
+          {step}
+        </span>
+        <div className="flex items-center gap-2">
+          <Icon className="h-4 w-4 text-[var(--accent)]" />
+          <h2 className="text-[15px] font-semibold text-[var(--text)]">{title}</h2>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-4">{children}</div>
+    </section>
+  );
+}
+
 function Segmented<T extends string | number>({
   value,
   options,
@@ -44,7 +72,7 @@ function Segmented<T extends string | number>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
         <button
           key={String(o.id)}
@@ -55,10 +83,10 @@ function Segmented<T extends string | number>({
           aria-label={o.label}
           onClick={() => onChange(o.id)}
           className={cn(
-            "min-h-9 rounded-[var(--r-sm)] border px-3 text-[13px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--track)]",
+            "min-h-9 rounded-full border px-3.5 text-[13px] transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
             value === o.id
-              ? "border-[var(--track)] bg-[var(--track-soft)] font-semibold text-[var(--track-ink)]"
-              : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2,var(--surface))]"
+              ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)] shadow-[0_2px_8px_rgba(224,79,38,0.12)]"
+              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           )}
         >
           {o.label}
@@ -72,7 +100,7 @@ export function InterviewSetupView() {
   const { t, lang } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
-  const { profile, cvHistory, activeCvId, hydrated, interviewReports } = useAppStore();
+  const { authUser, profile, cvHistory, activeCvId, hydrated, interviewReports } = useAppStore();
 
   const track: ITTrackId = profile.targetTrack;
   const level: CareerLevel = profile.targetLevel;
@@ -153,7 +181,7 @@ export function InterviewSetupView() {
       feedbackMode, durationMinutes,
       cvId: selectedCv?.id,
       candidateProfile,
-      extraQuestions: aiQuestionsForSession(track),
+      extraQuestions: aiQuestionsForSession(track, 30, authUser?.id),
       recentQuestions: recentQuestionHistory(interviewReports, track, level),
       cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
       jdText: jd.trim() || selectedCv?.jdText,
@@ -173,15 +201,25 @@ export function InterviewSetupView() {
   };
 
   const trackLabel = (id: ITTrackId) => TRACK_META[id].short[lang];
+  const vi = lang === "vi";
+  const selectedPersona = INTERVIEW_PERSONAS.find((p) => p.id === personaId) ?? INTERVIEW_PERSONAS[0];
+  const summaryPills = [
+    TRACK_META[track].short[lang],
+    LEVEL_META[level][lang],
+    t(`iv.type.${type}` as never),
+    t("iv.len", { n: questionCount }),
+    t("iv.minutes", { n: durationMinutes }),
+    selectedPersona.name,
+  ];
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-6xl">
       <PageHeader title={t("iv.setup.title")} description={t("iv.setup.desc")} />
 
       {resumable && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--track)] bg-[var(--track-soft)] p-4">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[14px] font-semibold text-[var(--track-ink)]">
+            <p className="flex items-center gap-2 text-[14px] font-semibold text-[var(--accent)]">
               <History className="h-4 w-4" aria-hidden="true" /> {t("iv.resume.title")}
             </p>
             <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">
@@ -193,10 +231,11 @@ export function InterviewSetupView() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" onClick={() => router.push(`/interview/${resumable.id}`)}>{t("iv.resume.go")}</Button>
+            <Button size="sm" className="rounded-full" onClick={() => router.push(`/interview/${resumable.id}`)}>{t("iv.resume.go")}</Button>
             <Button
               size="sm"
               variant="outline"
+              className="rounded-full"
               onClick={() => {
                 clearActiveSession();
                 setResumable(null);
@@ -208,125 +247,116 @@ export function InterviewSetupView() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-6">
-        <Field label={t("iv.f.type")}>
-          <Segmented
-            label={t("iv.f.type")}
-            value={type}
-            onChange={setType}
-            options={INTERVIEW_TYPES.map((x) => ({ id: x.id, label: t(`iv.type.${x.id}` as never), hint: x.desc }))}
-          />
-        </Field>
-        <Field label={t("iv.feedbackMode")}>
-          <Segmented label={t("iv.feedbackMode")} value={feedbackMode} onChange={setFeedbackMode}
-            options={[{ id: "mock", label: t("iv.feedbackMock") }, { id: "practice", label: t("iv.feedbackPractice") }]} />
-        </Field>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <Field label={t("iv.f.language")}>
-            <Segmented
-              label={t("iv.f.language")}
-              value={language}
-              onChange={setLanguage}
-              options={[
-                { id: "vi", label: t("iv.lang.vi") },
-                { id: "en", label: t("iv.lang.en") },
-              ]}
-            />
-          </Field>
-          <Field label={t("iv.f.length")}>
-            <Segmented label={t("iv.f.length")} value={questionCount} onChange={setQuestionCount} options={LENGTHS.map((n) => ({ id: n, label: t("iv.len", { n }) }))} />
-          </Field>
-          <Field label={t("iv.duration")}>
-            <Segmented label={t("iv.duration")} value={durationMinutes} onChange={setDurationMinutes}
-              options={[15, 25, 40].map((n) => ({ id: n, label: t("iv.minutes", { n }) }))} />
-          </Field>
-        </div>
-        <VoiceNotice language={language} />
-        <details className="group rounded-[var(--r-md)] border border-[var(--border)] px-4 py-3">
-          <summary className="cursor-pointer text-[14px] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]">{t("iv.more")}</summary>
-          <div className="mt-4 grid grid-cols-1 gap-5">
-        <Field label={t("iv.f.style")}>
-          <Segmented
-            label={t("iv.f.style")}
-            value={pressure}
-            onChange={setPressure}
-            options={PRESSURE_LEVELS.map((p) => ({ id: p.id, label: t(`iv.style.${p.id}` as never), hint: p.desc }))}
-          />
-        </Field>
-        <Field label={t("iv.f.persona")}>
-          <Segmented
-            label={t("iv.f.persona")}
-            value={personaId}
-            onChange={setPersonaId}
-            options={INTERVIEW_PERSONAS.map((p) => ({ id: p.id, label: p.name, hint: `${p.role} · ${p.style}` }))}
-          />
-        </Field>
-        <Field label={t("iv.f.cv")}>
-          <select
-            value={cvId}
-            onChange={(e) => setCvId(e.target.value)}
-            aria-label={t("iv.f.cv")}
-            className="h-9 w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)]"
-          >
-            <option value="">{t("iv.f.cvNone")}</option>
-            {cvHistory.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.fileName}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={t("iv.f.jd")}>
-          <Textarea value={jd} onChange={(e) => setJd(e.target.value)} placeholder={t("iv.f.jdPh")} rows={3} />
-        </Field>
-          </div>
-        </details>
-
-        <Field label={t("iv.mode.title")}>
-          <Segmented
-            label={t("iv.mode.title")}
-            value={mode}
-            onChange={pickMode}
-            options={[
-              ...(sttOk ? [{ id: "voice" as InputMode, label: t("iv.mode.voice") }] : []),
-              { id: "text" as InputMode, label: t("iv.mode.text") },
-            ]}
-          />
-          {!sttOk && <p className="mt-2 text-[13px] text-[var(--text-secondary)]">{t("iv.mode.unsupported")}</p>}
-          {mode === "voice" && (
-            <div className="mt-3 rounded-[var(--r-sm)] border border-[var(--border)] p-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <Button size="sm" variant="outline" onClick={toggleMicCheck}>
-                  {micState === "testing" ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
-                  {micState === "testing" ? t("iv.mic.stop") : t("iv.mic.check")}
-                </Button>
-                <div className="flex h-8 flex-1 items-end gap-[2px]" role="img" aria-label={t("iv.mic.level")}>
-                  {bars.map((b, i) => (
-                    <span key={i} className="w-full rounded-sm bg-[var(--track)] transition-[height]" style={{ height: `${Math.max(6, b * 100)}%`, opacity: micState === "testing" ? 1 : 0.25 }} />
-                  ))}
-                </div>
-              </div>
-              <p className="mt-2 text-[13px] text-[var(--text-secondary)]" aria-live="polite">
-                {micState === "testing" || micState === "ok"
-                  ? t("iv.mic.ok")
-                  : micState === "denied"
-                    ? t("iv.mic.denied")
-                    : micState === "unavailable"
-                      ? t("iv.mic.unavailable")
-                      : t("iv.mic.needCheck")}
-              </p>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,1fr)]">
+        {/* Left 65%: 3-step configuration cards */}
+        <div className="space-y-5">
+          <StepCard step={1} title={vi ? "Vị trí & Cấu trúc buổi phỏng vấn" : "Role & Interview Structure"} icon={Briefcase}>
+            <Field label={t("iv.f.type")}>
+              <Segmented
+                label={t("iv.f.type")}
+                value={type}
+                onChange={setType}
+                options={INTERVIEW_TYPES.map((x) => ({ id: x.id, label: t(`iv.type.${x.id}` as never), hint: x.desc }))}
+              />
+            </Field>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <Field label={t("iv.f.language")}>
+                <Segmented
+                  label={t("iv.f.language")}
+                  value={language}
+                  onChange={setLanguage}
+                  options={[
+                    { id: "vi", label: t("iv.lang.vi") },
+                    { id: "en", label: t("iv.lang.en") },
+                  ]}
+                />
+              </Field>
+              <Field label={t("iv.f.length")}>
+                <Segmented label={t("iv.f.length")} value={questionCount} onChange={setQuestionCount} options={LENGTHS.map((n) => ({ id: n, label: t("iv.len", { n }) }))} />
+              </Field>
+              <Field label={t("iv.duration")}>
+                <Segmented
+                  label={t("iv.duration")}
+                  value={durationMinutes}
+                  onChange={setDurationMinutes}
+                  options={[15, 25, 40].map((n) => ({ id: n, label: t("iv.minutes", { n }) }))}
+                />
+              </Field>
             </div>
-          )}
-        </Field>
+            <VoiceNotice language={language} />
+          </StepCard>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-          <p className="max-w-md text-[12px] text-[var(--text-secondary)]">{t("iv.noPrivacy")}</p>
-          <Button size="lg" onClick={start} disabled={starting || voiceBlocked}>
-            {mode === "voice" ? <Mic aria-hidden="true" /> : <Keyboard aria-hidden="true" />}
-            {starting ? t("iv.starting") : t("iv.start")}
-            <Play aria-hidden="true" />
-          </Button>
+          <StepCard step={2} title={vi ? "Hồ sơ CV & Job Description (JD)" : "Resume (CV) & Job Description"} icon={FileText}>
+            <Field label={t("iv.f.cv")}>
+              <select
+                value={cvId}
+                onChange={(e) => setCvId(e.target.value)}
+                aria-label={t("iv.f.cv")}
+                className="h-10 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              >
+                <option value="">{t("iv.f.cvNone")}</option>
+                {cvHistory.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.fileName}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("iv.f.jd")}>
+              <Textarea
+                value={jd}
+                onChange={(e) => setJd(e.target.value)}
+                placeholder={t("iv.f.jdPh")}
+                rows={3}
+                className="rounded-[12px]"
+              />
+            </Field>
+          </StepCard>
+
+          <StepCard step={3} title={vi ? "Tính cách AI & Chế độ chấm điểm" : "AI Persona & Feedback Mode"} icon={Sparkles}>
+            <Field label={t("iv.feedbackMode")}>
+              <Segmented
+                label={t("iv.feedbackMode")}
+                value={feedbackMode}
+                onChange={setFeedbackMode}
+                options={[
+                  { id: "mock", label: t("iv.feedbackMock") },
+                  { id: "practice", label: t("iv.feedbackPractice") },
+                ]}
+              />
+            </Field>
+            <Field label={t("iv.f.style")}>
+              <Segmented
+                label={t("iv.f.style")}
+                value={pressure}
+                onChange={setPressure}
+                options={PRESSURE_LEVELS.map((p) => ({ id: p.id, label: t(`iv.style.${p.id}` as never), hint: p.desc }))}
+              />
+            </Field>
+            <Field label={t("iv.f.persona")}>
+              <Segmented
+                label={t("iv.f.persona")}
+                value={personaId}
+                onChange={setPersonaId}
+                options={INTERVIEW_PERSONAS.map((p) => ({ id: p.id, label: p.name, hint: `${p.role} · ${p.style}` }))}
+              />
+            </Field>
+          </StepCard>
         </div>
+
+        {/* Right 35%: Sticky Green Room */}
+        <GreenRoomPreview
+          mode={mode}
+          onPickMode={pickMode}
+          sttOk={sttOk}
+          micState={micState}
+          bars={bars}
+          onToggleMicCheck={toggleMicCheck}
+          summaryPills={summaryPills}
+          starting={starting}
+          voiceBlocked={voiceBlocked}
+          onStart={start}
+        />
       </div>
     </div>
   );

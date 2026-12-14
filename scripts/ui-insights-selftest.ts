@@ -1,5 +1,6 @@
 // Run: npx tsx --tsconfig tsconfig.json scripts/ui-insights-selftest.ts
 import assert from "node:assert/strict";
+import { selectStudyCv, studyContextFromCv } from "../src/core/cv/study-context";
 import {
   lowestAxis,
   nextActions,
@@ -39,9 +40,10 @@ test("average of newest 5, null when empty", () => {
   assert.equal(recentAverage([rep(10), rep(20), rep(30), rep(40), rep(50), rep(100)]), 30);
 });
 
-test("delta compares newest 5 with the 5 before; null without earlier window", () => {
+test("delta compares two complete groups of 5", () => {
   assert.equal(recentDelta([rep(80)]), null);
-  const reports = [rep(80), rep(80), rep(80), rep(80), rep(80), rep(60), rep(60)];
+  assert.equal(recentDelta([rep(80), rep(80), rep(80), rep(80), rep(80), rep(60), rep(60)]), null);
+  const reports = [rep(80), rep(80), rep(80), rep(80), rep(80), rep(60), rep(60), rep(60), rep(60), rep(60)];
   assert.equal(recentDelta(reports), 20);
 });
 
@@ -66,6 +68,18 @@ test("track gap, weak axis, low CV and missing skills are detected from data", (
   const a = nextActions({ reports: [rep(60, "cloud", 40)], latestCv: cv(50, ["Kafka"]), targetTrack: "software", limit: 10 });
   assert.deepEqual(a.map((x) => x.id), ["weakAxis", "trackGap", "lowCv", "missing"]);
   assert.equal(a[3].vars?.skills, "Kafka");
+});
+
+test("study context prefers the intended role and level and excludes unrelated gaps", () => {
+  const junior = { ...cv(72, ["Redis"]), targetTrack: "software", targetLevel: "Junior",
+    detectedSkills: ["TypeScript"], detectedProjects: ["Order Ledger"], rawText: "private CV content" } satisfies CVAnalysis;
+  const senior = { ...junior, targetLevel: "Senior", missingSkills: ["Kubernetes"] } satisfies CVAnalysis;
+  const data = { ...junior, targetTrack: "data" } satisfies CVAnalysis;
+  assert.equal(selectStudyCv([data, senior, junior], "software", "Junior"), junior);
+  assert.equal(selectStudyCv([data], "software", "Junior"), undefined);
+  assert.deepEqual(studyContextFromCv(senior, "Junior"), {
+    skills: ["TypeScript"], gaps: [], projects: ["Order Ledger"],
+  });
 });
 
 console.log(`\n${n} tests passed`);

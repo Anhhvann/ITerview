@@ -6,26 +6,19 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
+export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       className={className}
       aria-hidden="true"
     >
-      <rect
-        x="2"
-        y="2"
-        width="20"
-        height="20"
-        rx="4"
-        fill="var(--text)"
-      />
+      <rect width="28" height="28" rx="9" fill="var(--accent)" />
       <path
-        d="M8 8V16M12 6V18M16 10V14"
-        stroke="var(--bg)"
-        strokeWidth="2"
+        d="M9 10.5V17.5M14 7.5V20.5M19 11.5V16.5"
+        stroke="#ffffff"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
     </svg>
@@ -173,25 +166,34 @@ export function ScoreRing({
   size = 120,
   strokeWidth = 8,
   label = "/100",
+  color,
+  icon,
+  showPercent = false,
 }: {
   score: number;
   size?: number;
   strokeWidth?: number;
   label?: string;
+  color?: string;
+  icon?: React.ReactNode;
+  showPercent?: boolean;
 }) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const clamped = Math.max(0, Math.min(100, score));
+  const clamped = Math.max(0, Math.min(100, Math.round(score)));
   const offset = circumference - (clamped / 100) * circumference;
 
   const strokeColor =
-    clamped >= 80
+    color ??
+    (clamped >= 75
       ? "var(--success)"
-      : clamped >= 65
+      : clamped >= 60
       ? "var(--accent)"
-      : clamped >= 50
+      : clamped >= 45
       ? "var(--warning)"
-      : "var(--danger)";
+      : "var(--danger)");
+
+  const fontSize = size <= 76 ? "text-[16px]" : size <= 96 ? "text-[20px]" : "text-[28px]";
 
   return (
     <div
@@ -204,7 +206,7 @@ export function ScoreRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--border)"
+          stroke="var(--surface-subtle)"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -217,16 +219,24 @@ export function ScoreRing({
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
-          className="transition-[stroke-dashoffset] duration-150"
+          className="transition-[stroke-dashoffset] duration-300"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[28px] font-semibold tracking-tight text-[var(--text)] font-mono">
-          {clamped}
-        </span>
-        <span className="text-[11px] font-medium text-[var(--muted)]">
-          {label}
-        </span>
+        {icon ? (
+          icon
+        ) : (
+          <>
+            <span className={cn(fontSize, "font-bold tracking-tight text-[var(--text)] tabular-nums")}>
+              {clamped}{showPercent ? "%" : ""}
+            </span>
+            {label && (
+              <span className="text-[11px] font-medium text-[var(--muted)] leading-none mt-0.5">
+                {label}
+              </span>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

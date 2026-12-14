@@ -1,0 +1,2131 @@
+{
+  "syncedAt": "2026-12-14T08:51:11.828Z",
+  "repos": [
+    "h5bp/Front-end-Developer-Interview-Questions",
+    "sudheerj/reactjs-interview-questions",
+    "yangshun/tech-interview-handbook",
+    "donnemartin/system-design-primer",
+    "bregman-arie/devops-exercises",
+    "alexeygrigorev/data-science-interviews",
+    "amitshekhariitbhu/ai-engineering-interview-questions",
+    "WebBreacher/offensiveinterview"
+  ],
+  "count": 84,
+  "questions": [
+    {
+      "id": "gh-h5bp-js-1",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain event delegation.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-2",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain how `this` works in JavaScript.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-3",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Can you give an example of one of the ways that working with `this` has changed in ES6?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-4",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain how prototypal inheritance works.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-5",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "What is the difference between a variable that is: `null`, `undefined` or undeclared?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-6",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "How would you go about checking for any of these states?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-7",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "What is a closure, and how/why would you use one?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-8",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "What language constructions do you use for iterating over object properties and array items?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-9",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Can you describe the main difference between the `Array.forEach()` loop and `Array.map()` methods and why you would pick one versus the other?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-10",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Сan you describe other popular methods for iterating over arrays?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-11",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "What is a typical use case for anonymous functions?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-12",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "What is the difference between host objects and native objects?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-13",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain the difference between: `function Person(){}`, `var person = Person()`, and `var person = new Person()`?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-14",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain the differences on the usage of `foo` between `function foo() {}` and `var foo = function() {}`",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-15",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Can you explain what `Function.call` and `Function.apply` do? What is the notable difference between the two?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-js-16",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "JavaScript Core",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "Explain `Function.prototype.bind`.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/javascript-questions.md"
+    },
+    {
+      "id": "gh-h5bp-perf-1",
+      "track": "frontend",
+      "level": "Middle",
+      "kind": "scenario",
+      "topic": "Web Performance",
+      "tags": [
+        "Performance",
+        "Browser",
+        "GitHub"
+      ],
+      "question": "What tools would you use to find a performance bug in your code?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/performance-questions.md"
+    },
+    {
+      "id": "gh-h5bp-perf-2",
+      "track": "frontend",
+      "level": "Middle",
+      "kind": "scenario",
+      "topic": "Web Performance",
+      "tags": [
+        "Performance",
+        "Browser",
+        "GitHub"
+      ],
+      "question": "What are some ways you may improve your website's scrolling performance?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/performance-questions.md"
+    },
+    {
+      "id": "gh-h5bp-perf-3",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "scenario",
+      "topic": "Web Performance",
+      "tags": [
+        "Performance",
+        "Browser",
+        "GitHub"
+      ],
+      "question": "Explain the difference between layout, painting and compositing.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở h5bp/Front-end-Developer-Interview-Questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: h5bp/Front-end-Developer-Interview-Questions"
+      ],
+      "sourceRepo": "h5bp/Front-end-Developer-Interview-Questions",
+      "sourceUrl": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/performance-questions.md"
+    },
+    {
+      "id": "gh-sudheerj-react-1",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is the history behind React evolution?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-2",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "However, XHP had limitations with dynamic web applications, requiring frequent server roundtrips and complete UI re-renders for small changes",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-3",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What are the major features of React?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-4",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is the difference between an Element and a Component?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-5",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### How to create components in React?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-6",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### When to use a Class Component over a Function Component?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-7",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What are Pure Components?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-8",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is state in React?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-9",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What are props in React?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-10",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is the difference between state and props?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-11",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is the difference between HTML and React event handling?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-12",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What are synthetic events in React?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-13",
+      "track": "frontend",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What are inline conditional expressions?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-sudheerj-react-14",
+      "track": "frontend",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Core React",
+      "tags": [
+        "React",
+        "Frontend",
+        "GitHub"
+      ],
+      "question": "### What is \"key\" prop and what is the benefit of using it in arrays of elements?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở sudheerj/reactjs-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: sudheerj/reactjs-interview-questions"
+      ],
+      "sourceRepo": "sudheerj/reactjs-interview-questions",
+      "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions"
+    },
+    {
+      "id": "gh-tih-behavioral-1",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Why do you want to work for X company?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-2",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Why do you want to leave your current/last company?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-3",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What are you looking for in your next role?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-4",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Tell me about a time when you had a conflict with a co-worker.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-5",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Tell me about a time in which you had a conflict and needed to influence somebody else.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-6",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What project are you currently working on?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-7",
+      "track": "software",
+      "level": "Fresher",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What is the most challenging aspect of your current project?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-8",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What was the most difficult bug that you fixed in the past 6 months?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-9",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "How do you tackle challenges? Name a difficult challenge you faced while working on a project, how you overcame it, and what you learned.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-10",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What are you excited about?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-11",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Imagine it is your first day here at the company. What do you want to work on? What features would you improve on?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-12",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What are the most interesting projects you have worked on and how might they be relevant to this company's environment?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-13",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "Tell me about a time you had a disagreement with your manager.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-tih-behavioral-14",
+      "track": "software",
+      "level": "Junior",
+      "kind": "behavioral",
+      "topic": "Behavioral & STAR",
+      "tags": [
+        "Behavioral",
+        "STAR",
+        "GitHub"
+      ],
+      "question": "What does your best day of work look like?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở yangshun/tech-interview-handbook.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: yangshun/tech-interview-handbook"
+      ],
+      "sourceRepo": "yangshun/tech-interview-handbook",
+      "sourceUrl": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md"
+    },
+    {
+      "id": "gh-sysdesign-primer-1",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Prep for the system design interview",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How to approach a system design interview question",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-2",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Index of system design topics",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "When to update the cache",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-3",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How much experience you have",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-4",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "What your technical background is",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-5",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "What positions you are interviewing for",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-6",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "Who is going to use it?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-7",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How are they going to use it?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-8",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How many users are there?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-9",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "What does the system do?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-10",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "What are the inputs and outputs of the system?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-11",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How much data do we expect to handle?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-sysdesign-primer-12",
+      "track": "software",
+      "level": "Senior",
+      "kind": "scenario",
+      "topic": "Study guide",
+      "tags": [
+        "System Design",
+        "Scalability",
+        "GitHub"
+      ],
+      "question": "How many requests per second do we expect?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở donnemartin/system-design-primer.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: donnemartin/system-design-primer"
+      ],
+      "sourceRepo": "donnemartin/system-design-primer",
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "id": "gh-devops-exercises-1",
+      "track": "cloud",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Docker Architecture",
+      "tags": [
+        "Docker",
+        "Containers",
+        "Cloud",
+        "GitHub"
+      ],
+      "question": "When the daemon receives the command to create a new container, it makes a call to containerd via gRPC",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở bregman-arie/devops-exercises.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: bregman-arie/devops-exercises"
+      ],
+      "sourceRepo": "bregman-arie/devops-exercises",
+      "sourceUrl": "https://github.com/bregman-arie/devops-exercises/tree/master/topics/containers"
+    },
+    {
+      "id": "gh-devops-k8s-1",
+      "track": "cloud",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "Pods",
+      "tags": [
+        "Kubernetes",
+        "DevOps",
+        "GitHub"
+      ],
+      "question": "When you run `kubectl describe pods ` it will tell whether the container is running:",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở bregman-arie/devops-exercises.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: bregman-arie/devops-exercises"
+      ],
+      "sourceRepo": "bregman-arie/devops-exercises",
+      "sourceUrl": "https://github.com/bregman-arie/devops-exercises/tree/master/topics/kubernetes"
+    },
+    {
+      "id": "gh-devops-k8s-2",
+      "track": "cloud",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "Misc",
+      "tags": [
+        "Kubernetes",
+        "DevOps",
+        "GitHub"
+      ],
+      "question": "What to schedule? It tries to understand the pod-definition specifications",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở bregman-arie/devops-exercises.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: bregman-arie/devops-exercises"
+      ],
+      "sourceRepo": "bregman-arie/devops-exercises",
+      "sourceUrl": "https://github.com/bregman-arie/devops-exercises/tree/master/topics/kubernetes"
+    },
+    {
+      "id": "gh-devops-k8s-3",
+      "track": "cloud",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "Misc",
+      "tags": [
+        "Kubernetes",
+        "DevOps",
+        "GitHub"
+      ],
+      "question": "Which node to schedule? It tries to determine the best node with available resources to spin a pod",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở bregman-arie/devops-exercises.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: bregman-arie/devops-exercises"
+      ],
+      "sourceRepo": "bregman-arie/devops-exercises",
+      "sourceUrl": "https://github.com/bregman-arie/devops-exercises/tree/master/topics/kubernetes"
+    },
+    {
+      "id": "gh-devops-k8s-4",
+      "track": "cloud",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "Troubleshooting Scenarios",
+      "tags": [
+        "Kubernetes",
+        "DevOps",
+        "GitHub"
+      ],
+      "question": "Is the Pod pending? if yes, check for the reason with `kubectl describe pod `",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở bregman-arie/devops-exercises.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: bregman-arie/devops-exercises"
+      ],
+      "sourceRepo": "bregman-arie/devops-exercises",
+      "sourceUrl": "https://github.com/bregman-arie/devops-exercises/tree/master/topics/kubernetes"
+    },
+    {
+      "id": "gh-ds-interviews-1",
+      "track": "data",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Data Science & Statistics",
+      "tags": [
+        "Data Science",
+        "Statistics",
+        "GitHub"
+      ],
+      "question": "Do you know how to answer questions without answers? Please create a PR",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở alexeygrigorev/data-science-interviews.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: alexeygrigorev/data-science-interviews"
+      ],
+      "sourceRepo": "alexeygrigorev/data-science-interviews",
+      "sourceUrl": "https://github.com/alexeygrigorev/data-science-interviews/blob/master/theory.md"
+    },
+    {
+      "id": "gh-ai-eng-1",
+      "track": "ai",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What are foundation models, and how have they changed AI engineering?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-2",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is a Large Language Model (LLM), and how does it work?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-3",
+      "track": "ai",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Answer: Explained in this video: AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization and How does an LLM work?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-4",
+      "track": "ai",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Inside ChatGPT: What Happens After You Hit Enter?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-5",
+      "track": "ai",
+      "level": "Senior",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is the Transformer architecture and how does it work?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-6",
+      "track": "ai",
+      "level": "Senior",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What are the key components of the Transformer architecture?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-7",
+      "track": "ai",
+      "level": "Middle",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Walk me through what happens, step by step, in one forward pass of a decoder-only Transformer.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-8",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is tokenization in LLMs?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-9",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Explain BPE (Byte Pair Encoding).",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-10",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Explain WordPiece and SentencePiece.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-11",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is positional encoding, and why is it needed in Transformers?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-12",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "Explain the Query(Q), Key(K), and Value(V) in attention.",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-13",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is self-attention, and how does it work in Transformers?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-ai-eng-14",
+      "track": "ai",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "LLM Fundamentals",
+      "tags": [
+        "LLM",
+        "RAG",
+        "AI Engineering",
+        "GitHub"
+      ],
+      "question": "What is Cross Attention in Transformers?",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở amitshekhariitbhu/ai-engineering-interview-questions.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: amitshekhariitbhu/ai-engineering-interview-questions"
+      ],
+      "sourceRepo": "amitshekhariitbhu/ai-engineering-interview-questions",
+      "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions"
+    },
+    {
+      "id": "gh-cyber-sec-1",
+      "track": "cyber",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Security & AppSec",
+      "tags": [
+        "Security",
+        "AppSec",
+        "GitHub"
+      ],
+      "question": "\"What is CSRF and how is it different from XSS?\" @webbreacher",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở WebBreacher/offensiveinterview.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: WebBreacher/offensiveinterview"
+      ],
+      "sourceRepo": "WebBreacher/offensiveinterview",
+      "sourceUrl": "https://github.com/WebBreacher/offensiveinterview"
+    },
+    {
+      "id": "gh-cyber-sec-2",
+      "track": "cyber",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Security & AppSec",
+      "tags": [
+        "Security",
+        "AppSec",
+        "GitHub"
+      ],
+      "question": "\"What would you do once you successfully got a shell on a database server?\"",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở WebBreacher/offensiveinterview.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: WebBreacher/offensiveinterview"
+      ],
+      "sourceRepo": "WebBreacher/offensiveinterview",
+      "sourceUrl": "https://github.com/WebBreacher/offensiveinterview"
+    },
+    {
+      "id": "gh-cyber-sec-3",
+      "track": "cyber",
+      "level": "Fresher",
+      "kind": "technical",
+      "topic": "Security & AppSec",
+      "tags": [
+        "Security",
+        "AppSec",
+        "GitHub"
+      ],
+      "question": "\"What is CSRF and how is it different from XSS?\"",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở WebBreacher/offensiveinterview.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: WebBreacher/offensiveinterview"
+      ],
+      "sourceRepo": "WebBreacher/offensiveinterview",
+      "sourceUrl": "https://github.com/WebBreacher/offensiveinterview"
+    },
+    {
+      "id": "gh-cyber-sec-4",
+      "track": "cyber",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Security & AppSec",
+      "tags": [
+        "Security",
+        "AppSec",
+        "GitHub"
+      ],
+      "question": "\"What are the primary differences between and ?\"",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở WebBreacher/offensiveinterview.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: WebBreacher/offensiveinterview"
+      ],
+      "sourceRepo": "WebBreacher/offensiveinterview",
+      "sourceUrl": "https://github.com/WebBreacher/offensiveinterview"
+    },
+    {
+      "id": "gh-cyber-sec-5",
+      "track": "cyber",
+      "level": "Junior",
+      "kind": "technical",
+      "topic": "Security & AppSec",
+      "tags": [
+        "Security",
+        "AppSec",
+        "GitHub"
+      ],
+      "question": "\"You have just compromised a Mac OS X laptop inside a corporate user subnet. Your goal is to exfiltrate Active Directory hashes. How do you accomplish this?\"",
+      "sampleAnswer": "Trình bày theo cấu trúc 3 bước: (1) Định nghĩa/nguyên lý cốt lõi, (2) Trade-off hoặc ví dụ thực tế từ dự án bạn đã làm, (3) Edge-case hoặc cách kiểm chứng/đo lường. Bấm link GitHub gốc để xem tài liệu thảo luận chi tiết.",
+      "explanation": "Câu hỏi thực tế được đồng bộ từ kho mã nguồn mở WebBreacher/offensiveinterview.",
+      "keyPoints": [
+        "Nêu thẳng nguyên lý/câu trả lời cốt lõi trong 1-2 câu đầu",
+        "Đưa ví dụ cụ thể hoặc phân tích trade-off thực tế",
+        "Đề cập edge-case, hiệu năng hoặc bảo mật liên quan"
+      ],
+      "sources": [
+        "GitHub: WebBreacher/offensiveinterview"
+      ],
+      "sourceRepo": "WebBreacher/offensiveinterview",
+      "sourceUrl": "https://github.com/WebBreacher/offensiveinterview"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { IT_TRACKS } from "@/config/tracks";
+import type { StudyContext } from "@/core/cv/study-context";
 import type { BankQuestion, CareerLevel, ITTrackId, QuestionKind } from "@/types";
 
 const KINDS: QuestionKind[] = ["technical", "scenario", "behavioral", "mcq"];
@@ -24,7 +25,7 @@ Trả về DUY NHẤT JSON (không markdown):
   "commonMistakes": ["1-3 lỗi hay gặp"],
   "followups": ["1-2 câu hỏi đào sâu"]
 }]}
-YÊU CẦU: câu hỏi đúng cấp độ và hướng được yêu cầu, không trùng ý các câu đã có, không bịa số liệu. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh.`;
+YÊU CẦU: câu hỏi đúng cấp độ và hướng được yêu cầu, không trùng ý các câu đã có, không bịa số liệu. Nếu có dữ liệu CV, ưu tiên kỹ năng cần củng cố và câu đào sâu về kỹ năng hoặc dự án được nêu. Chỉ dùng tên dự án đúng theo dữ liệu, không suy ra vai trò, kiến trúc hay thành tích. Kỹ năng chưa thấy trong CV nên được hỏi dưới dạng tình huống giả định. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh.`;
 }
 
 export function buildQuestionGenUserPrompt(p: {
@@ -33,6 +34,7 @@ export function buildQuestionGenUserPrompt(p: {
   kind?: QuestionKind;
   count: number;
   existing: string[];
+  cv?: StudyContext;
 }): string {
   const meta = IT_TRACKS[p.track];
   const lines = [
@@ -41,6 +43,7 @@ export function buildQuestionGenUserPrompt(p: {
     `Loại câu hỏi: ${p.kind ?? "trộn technical, scenario, behavioral"}`,
     `Số câu: ${p.count}`,
     `Chủ đề gợi ý: ${meta.hotKeywords.slice(0, 8).join(", ")}`,
+    p.cv ? `Dữ liệu CV tham khảo (skills: kỹ năng đã ghi; gaps: kỹ năng nên ôn; projects: tên dự án): ${JSON.stringify(p.cv)}` : "",
     p.existing.length ? `Đã có (không lặp lại ý):\n- ${p.existing.slice(0, 12).join("\n- ")}` : "",
   ].filter(Boolean);
   return `<request>\n${lines.join("\n").replace(/<\/?request>/gi, "")}\n</request>`;

@@ -1,4 +1,4 @@
-import type { CVAnalysis, InterviewReport, ITTrackId, QuizAttempt } from "@/types";
+import type { CareerLevel, CVAnalysis, InterviewReport, ITTrackId, QuizAttempt } from "@/types";
 
 /** Pure functions: every dashboard number and suggestion is computed here, never by an LLM. */
 
@@ -12,11 +12,11 @@ export function recentAverage(reports: InterviewReport[], n = 5): number | null 
   return slice.length ? Math.round(avg(slice.map((r) => r.totalScore))) : null;
 }
 
-/** Average of the latest `n` minus the average of the `n` before them; null if there is no earlier window. */
+/** Compare two complete, equally sized windows; otherwise do not show a potentially misleading delta. */
 export function recentDelta(reports: InterviewReport[], n = 5): number | null {
   const scored = reports.filter((r) => !r.competencyResults?.noScore);
+  if (n < 1 || scored.length < n * 2) return null;
   const prev = scored.slice(n, n * 2);
-  if (!prev.length) return null;
   return Math.round(avg(scored.slice(0, n).map((r) => r.totalScore)) - avg(prev.map((r) => r.totalScore)));
 }
 
@@ -51,9 +51,10 @@ export function nextActions(input: {
   reports: InterviewReport[];
   latestCv: CVAnalysis | undefined;
   targetTrack: ITTrackId;
+  targetLevel?: CareerLevel;
   limit?: number;
 }): NextAction[] {
-  const { reports, latestCv, targetTrack, limit = 3 } = input;
+  const { reports, latestCv, targetTrack, targetLevel, limit = 3 } = input;
   const out: NextAction[] = [];
 
   if (!latestCv) out.push({ id: "noCv", href: "/cv-analyzer" });
@@ -71,8 +72,8 @@ export function nextActions(input: {
   if (latestCv) {
     if (latestCv.atsScore < LOW_CV_THRESHOLD)
       out.push({ id: "lowCv", href: "/cv-analyzer", vars: { score: latestCv.atsScore } });
-    if (latestCv.missingSkills.length > 0)
-      out.push({ id: "missing", href: "/cv-analyzer", vars: { skills: latestCv.missingSkills.slice(0, 4).join(", ") } });
+    if ((!targetLevel || latestCv.targetLevel === targetLevel) && latestCv.missingSkills.length > 0)
+      out.push({ id: "missing", href: `/roadmaps/${targetTrack}`, vars: { skills: latestCv.missingSkills.slice(0, 4).join(", ") } });
   }
 
   if (out.length === 0) out.push({ id: "more", href: "/interview" });

@@ -1,5 +1,15 @@
 import { BankQuestion } from "@/types";
 import { EXTRA_QUESTIONS } from "./questions-extra";
+import { MCQ_EXPANSION } from "./questions-mcq";
+import githubSnapshot from "./questions-github.json";
+
+export const GITHUB_SNAPSHOT_META = {
+  syncedAt: githubSnapshot.syncedAt,
+  repos: githubSnapshot.repos,
+  count: githubSnapshot.count,
+};
+
+const GITHUB_QUESTIONS = githubSnapshot.questions as BankQuestion[];
 
 const BASE_QUESTIONS: BankQuestion[] = [
   // --- SOFTWARE / BACKEND ---
@@ -229,4 +239,9 @@ const BASE_QUESTIONS: BankQuestion[] = [
   },
 ];
 
-export const QUESTION_BANK: BankQuestion[] = [...BASE_QUESTIONS, ...EXTRA_QUESTIONS];
+export const QUESTION_BANK: BankQuestion[] = [
+  ...BASE_QUESTIONS,
+  ...EXTRA_QUESTIONS,
+  ...MCQ_EXPANSION,
+  ...GITHUB_QUESTIONS,
+];

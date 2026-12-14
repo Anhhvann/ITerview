@@ -1,40 +1,15 @@
 import { createHash, randomUUID } from "node:crypto";
-import { mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { getAppDatabase } from "@/core/db/sqlite";
 import type { InterviewConfig, InterviewReport } from "@/types";
 import type { InterviewState } from "./orchestrator";
-import { sessionMigrations } from "./session-migrations";
 
 const ACTIVE_TTL = 7 * 24 * 60 * 60 * 1000;
 const REPORT_TTL = 60 * 60 * 1000;
 const LEASE_MS = 95_000;
-let current: { file: string; db: DatabaseSync } | undefined;
 let cleanupAfter = 0;
 
-function database(): DatabaseSync {
-  const file = resolve(process.env.INTERVIEW_DB_PATH || ".data/interviews.sqlite");
-  if (current?.file === file) return current.db;
-  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(file);
-  db.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA secure_delete = ON; BEGIN IMMEDIATE");
-  try {
-    const row = db.prepare("PRAGMA user_version").get() as { user_version: number };
-    for (const [i, migration] of sessionMigrations.entries()) {
-      if (i < row.user_version) continue;
-      db.exec(migration);
-      db.exec(`PRAGMA user_version = ${i + 1}`);
-    }
-    db.exec("COMMIT");
-  } catch (error) {
-    db.exec("ROLLBACK");
-    db.close();
-    throw error;
-  }
-  current?.db.close();
-  current = { file, db };
-  cleanupAfter = 0;
-  return db;
+function database() {
+  return getAppDatabase();
 }
 
 export function validSessionAccess(id: string, token: string) {

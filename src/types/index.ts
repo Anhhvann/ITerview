@@ -39,6 +39,18 @@ export interface AIConfig {
   model?: string;
 }
 
+export interface OnboardingSurvey {
+  completedAt: string;
+  goal: "internship" | "first_job" | "switch_role" | "level_up";
+  timelineWeeks: 2 | 4 | 8 | 12;
+  dailyMinutes: 15 | 30 | 60;
+  weakAreas: string[];
+  focusNote?: string;
+  aiPlanSummary?: string;
+  aiWeeklyFocus?: string[];
+  aiEngineUsed?: string;
+}
+
 export interface UserProfile {
   name: string;
   email: string;
@@ -52,6 +64,7 @@ export interface UserProfile {
   solvedChallenges: string[];
   favoriteQuestions: string[];
   wrongQuestions: string[];
+  onboarding?: OnboardingSurvey;
 }
 
 // --- CV Analyzer & ATS ---
@@ -304,6 +317,8 @@ export interface BankQuestion {
   followups?: string[];
   commonMistakes?: string[];
   sources?: string[];
+  sourceRepo?: string;
+  sourceUrl?: string;
 }
 
 export interface QuizAttempt {

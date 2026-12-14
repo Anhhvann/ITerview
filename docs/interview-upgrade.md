@@ -36,6 +36,12 @@ Chạy `npm ci`, sau đó `npm run dev` và mở `http://localhost:3000/intervie
 
 ## Kiểm thử và giới hạn
 
+Phòng phỏng vấn có phần xem trước camera tùy chọn. Luồng hình chỉ gắn vào phần tử video trên trình duyệt và được dừng khi tắt camera hoặc rời phòng. Nút bỏ qua dùng API phiên hiện tại để lưu câu hỏi ở trạng thái chưa trả lời. Gợi ý trong chế độ luyện tập chỉ hướng dẫn cấu trúc trình bày.
+
+Để đo độ trễ, thêm `?debug=1` vào URL phòng. `api` là thời gian chờ máy chủ trả lời và `to-voice` ước tính thời gian từ mốc kết thúc câu trả lời đến sự kiện bắt đầu phát giọng. Lượt tắt tiếng hoặc không phát được trả về `n/a`. Mốc phát là sự kiện trình duyệt, không phải phép đo âm thanh vật lý. Khi thử ở nhiều môi trường, cần báo riêng trung vị và phân vị 95 cho mỗi ngôn ngữ, chế độ giọng và cấu hình nhà cung cấp.
+
+Luồng hiện tại dùng nhận dạng giọng nói của trình duyệt, API theo lượt và phát giọng khi có phản hồi. Mục tiêu 1,2 giây cần đo sau khi thử pipeline truyền luồng. LiveKit có hướng dẫn [phát hiện lượt nói và xử lý ngắt lời](https://docs.livekit.io/agents/logic/turns/). Khi chọn dịch vụ nhận dạng, đối chiếu [bảng ngôn ngữ theo từng mô hình Deepgram](https://developers.deepgram.com/docs/models-languages-overview) và thử bản ghi tiếng Việt thực tế.
+
 Bộ kiểm thử bao gồm CV tiếng Việt, tiếng Anh và song ngữ, thiếu kinh nghiệm, chỉ có kỹ năng, tiêu đề mơ hồ, PDF hai cột và claim thiếu bằng chứng. Kịch bản hội thoại kiểm tra đáp đúng, đúng một phần, sai, không biết, quá ngắn, lạc đề, mâu thuẫn, hỏi lại, thử lại, đào sâu và chuyển chủ đề. Kiểm thử API kiểm tra timeout, JSON lỗi, phát lại theo mã câu trả lời, hai phiên độc lập, khôi phục và báo cáo.
 
 Trình duyệt đã chạy luồng gõ chữ từ tạo phiên đến báo cáo, gồm tải lại giữa buổi. Kiểm thử tự động gọi một endpoint LLM nội bộ dành riêng cho test. Chất lượng trả lời của nhà cung cấp thật và thu/phát trên micro thật chưa được xác minh vì môi trường kiểm tra chưa cấu hình các dịch vụ đó.

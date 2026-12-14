@@ -1,183 +1,406 @@
 "use client";
 
-import React, { useMemo } from "react";
-import Image from "next/image";
-import { Loader2, Mic, MicOff } from "lucide-react";
-import { INTERVIEW_PERSONAS } from "@/config/tracks";
+import {
+  Lightbulb,
+  Mic,
+  MicOff,
+  PhoneOff,
+  SkipForward,
+  Square,
+  Video,
+  VideoOff,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { InterviewPersona } from "@/types";
+import { AudioOrb } from "./AudioOrb";
 import { cn } from "@/lib/utils";
 
-type Persona = (typeof INTERVIEW_PERSONAS)[number];
+const CAPTION_BARS = [35, 65, 95, 55, 80, 45, 90, 60, 40];
 
-const ROLE_LABEL: Record<string, { vi: string; en: string }> = {
-  lead: { vi: "Chủ trì", en: "Chair" },
-  tech: { vi: "Chuyên gia kỹ thuật", en: "Technical" },
-  hr: { vi: "Tuyển dụng", en: "Hiring" },
-};
-
-const kindOf = (p: Persona): "tech" | "hr" => (/recruiter|manager|hr/i.test(p.role) ? "hr" : "tech");
-
-/** Which panel member is speaking: named in the line, otherwise rotate by question. */
-export function pickSpeaker(roster: Persona[], text: string | undefined, idx: number, completed: boolean): number {
-  if (completed || idx === 0) return 0;
-  const t = (text ?? "").toLowerCase();
-  if (/bên kỹ thuật|technical side|from a technical/.test(t)) return Math.max(0, roster.findIndex((p) => kindOf(p) === "tech" && p !== roster[0]));
-  if (/bên tuyển dụng|quản lý|hiring|from a people/.test(t)) return Math.max(0, roster.findIndex((p) => kindOf(p) === "hr"));
-  return idx % roster.length;
-}
-
-const SKIN = ["#e8c4a8", "#d9a98a", "#f0cdb4"];
-const HAIR = ["#2b2623", "#3a2a22", "#1f1b1a"];
-const SHIRT = ["#3b4a63", "#4b3b52", "#2f4f4a"];
-
-function Silhouette({ i, female }: { i: number; female: boolean }) {
+function CandidatePip({
+  lang,
+  label,
+  micOn,
+  camera,
+  videoRef,
+  onToggleCamera,
+}: {
+  lang: "vi" | "en";
+  label: string;
+  micOn: boolean;
+  camera: "off" | "loading" | "on" | "error";
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  onToggleCamera: () => void;
+}) {
+  const vi = lang === "vi";
   return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id={`bg${i}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#262c36" />
-          <stop offset="1" stopColor="#14171d" />
-        </linearGradient>
-      </defs>
-      <rect width="200" height="200" fill={`url(#bg${i})`} />
-      <path d="M20 200c4-44 36-62 80-62s76 18 80 62z" fill={SHIRT[i % 3]} />
-      <rect x="86" y="108" width="28" height="34" rx="12" fill={SKIN[i % 3]} />
-      {female && <path d="M62 84c0-34 18-48 38-48s38 14 38 48v40c-10-8-14-24-14-40H76c0 16-4 32-14 40z" fill={HAIR[i % 3]} />}
-      <ellipse cx="100" cy="84" rx="30" ry="36" fill={SKIN[i % 3]} />
-      {!female && <path d="M70 80c0-26 14-40 30-40s30 14 30 40c-6-14-16-20-30-20s-24 6-30 20z" fill={HAIR[i % 3]} />}
-      <circle cx="89" cy="86" r="2.6" fill="#2b2623" />
-      <circle cx="111" cy="86" r="2.6" fill="#2b2623" />
-      <path d="M92 102q8 5 16 0" stroke="#7a4a3a" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Face({ p, i, className }: { p: Persona; i: number; className?: string }) {
-  const female = p.voiceGender === "female";
-  return (
-    <div className={cn("relative overflow-hidden bg-[var(--surface-2,var(--bg))]", className)}>
-      {i === 0 && female ? (
-        <Image src="/images/interviewer.webp" alt="" fill sizes="(min-width:768px) 560px, 100vw" className="object-cover" priority />
-      ) : (
-        <Silhouette i={i} female={female} />
-      )}
+    <div className="relative w-32 overflow-hidden rounded-[14px] border border-white/15 bg-[#191c27]/90 shadow-lg backdrop-blur-md sm:w-40">
+      <div className="relative grid aspect-[16/10] place-items-center bg-[#12141c]">
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          playsInline
+          className={cn(
+            "absolute inset-0 h-full w-full -scale-x-100 object-cover",
+            camera !== "on" && "invisible"
+          )}
+        />
+        {camera !== "on" && (
+          <div className="flex flex-col items-center gap-1 text-[#8d95ab]">
+            <VideoOff className="h-4 w-4" aria-hidden="true" />
+            <span className="text-[10px]">
+              {camera === "loading" ? (vi ? "Đang mở…" : "Opening…") : label}
+            </span>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={onToggleCamera}
+          disabled={camera === "loading"}
+          aria-pressed={camera === "on"}
+          aria-label={camera === "on" ? (vi ? "Tắt camera" : "Turn camera off") : (vi ? "Bật camera" : "Turn camera on")}
+          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 cursor-pointer"
+        >
+          {camera === "on" ? <VideoOff className="h-3 w-3" /> : <Video className="h-3 w-3" />}
+        </button>
+        <span
+          className={cn(
+            "absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium backdrop-blur-md",
+            micOn ? "bg-[#10b981]/85 text-white" : "bg-black/60 text-white/80"
+          )}
+        >
+          {micOn ? <Mic className="h-2.5 w-2.5" /> : <MicOff className="h-2.5 w-2.5" />}
+          {label}
+        </span>
+      </div>
     </div>
   );
 }
 
-function Wave({ on }: { on: boolean }) {
-  return (
-    <span className="flex h-4 items-end gap-[2px]" aria-hidden="true">
-      {[0, 0.2, 0.4, 0.1, 0.3].map((d, k) => (
-        <span
-          key={k}
-          className={cn("w-[3px] rounded-full bg-[var(--accent)] motion-reduce:animate-none", on ? "anim-wave h-full" : "h-1 opacity-40")}
-          style={{ animationDelay: `${d}s` }}
-        />
-      ))}
-    </span>
-  );
-}
-
-export interface PanelStageProps {
-  lead: Persona;
+interface PanelStageProps {
+  lead: InterviewPersona;
   lang: "vi" | "en";
-  status: string;
   statusText: string;
   aiText?: string;
   showSubtitles: boolean;
   mainIdx: number;
   total: number;
-  completed: boolean;
   listening: boolean;
   speaking: boolean;
-  thinking: boolean;
+  thinking?: boolean;
   bars: number[];
-  elapsed: string;
   youLabel: string;
-  micOn: boolean;
+  completed: boolean;
+  voiceMode: boolean;
+  muted: boolean;
+  composing: boolean;
+  busy: boolean;
+  showHint?: boolean;
+  hintActive?: boolean;
+  canSkip?: boolean;
+  onToggleMic: () => void;
+  onToggleMute: () => void;
+  onStopAi: () => void;
+  onToggleHint?: () => void;
+  onSkip?: () => void;
+  onRequestEnd: () => void;
 }
 
-export function PanelStage(props: PanelStageProps) {
-  const { lead, lang, aiText, mainIdx, total, completed, listening, speaking, thinking, bars } = props;
-  const roster = useMemo(() => [lead, ...INTERVIEW_PERSONAS.filter((p) => p.id !== lead.id)].slice(0, 3), [lead]);
-  const active = pickSpeaker(roster, aiText, mainIdx, completed);
-  const main = roster[active];
-  const others = roster.map((p, i) => ({ p, i })).filter(({ i }) => i !== active);
-  const label = (p: Persona, i: number) => (i === 0 ? ROLE_LABEL.lead[lang] : ROLE_LABEL[kindOf(p)][lang]);
-  const done = Math.min(mainIdx, total);
+export function PanelStage({
+  lead,
+  lang,
+  statusText,
+  aiText,
+  showSubtitles,
+  mainIdx,
+  total,
+  listening,
+  speaking,
+  thinking = false,
+  bars,
+  youLabel,
+  completed,
+  voiceMode,
+  muted,
+  composing,
+  busy,
+  showHint,
+  hintActive,
+  canSkip,
+  onToggleMic,
+  onToggleMute,
+  onStopAi,
+  onToggleHint,
+  onSkip,
+  onRequestEnd,
+}: PanelStageProps) {
+  const vi = lang === "vi";
+  const progress = Math.min(mainIdx, total);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const attemptRef = useRef(0);
+  const [camera, setCamera] = useState<"off" | "loading" | "on" | "error">("off");
+
+  useEffect(() => () => {
+    attemptRef.current++;
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+  }, []);
+
+  const toggleCamera = async () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+      if (videoRef.current) videoRef.current.srcObject = null;
+      setCamera("off");
+      return;
+    }
+    const req = ++attemptRef.current;
+    setCamera("loading");
+    try {
+      const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+      if (req !== attemptRef.current || !videoRef.current) {
+        media.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      streamRef.current = media;
+      videoRef.current.srcObject = media;
+      setCamera("on");
+    } catch {
+      if (req === attemptRef.current) setCamera("error");
+    }
+  };
+
+  const orbMode = listening ? "listening" : thinking ? "thinking" : speaking ? "speaking" : "idle";
+  const micEnergy = bars.length > 0 ? Math.min(100, Math.round((bars.reduce((a, b) => a + b, 0) / bars.length) * 180)) : 0;
 
   return (
-    <section className="overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]" aria-label="panel">
-      {/* top bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5">
-        <span className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text)]">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--danger,#ef4444)] motion-reduce:animate-none" aria-hidden="true" />
-          REC <span className="font-mono tabular-nums text-[var(--text-secondary)]">{props.elapsed}</span>
-        </span>
-        <div className="flex items-center gap-1.5" role="img" aria-label={`${done}/${total}`}>
-          {Array.from({ length: total }).map((_, k) => (
-            <span key={k} className={cn("h-1.5 w-6 rounded-full transition-colors", k < done ? "bg-[var(--accent)]" : k === done && !completed ? "bg-[var(--accent)]/40" : "bg-[var(--border-strong)]")} />
-          ))}
-        </div>
-        <span className="text-[12px] text-[var(--text-secondary)]" role="status" aria-live="polite">
-          {props.statusText}
-        </span>
-      </div>
-
-      <div className="grid gap-3 p-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        {/* active speaker */}
+    <div className="space-y-3">
+      {/* Main Dribbble-style Video/Orb Stage */}
+      <section
+        className="relative overflow-hidden rounded-[20px] border border-[#232634] bg-[#11131b] text-white shadow-[var(--shadow-lg)]"
+        aria-label={vi ? "Sân khấu phỏng vấn" : "Interview stage"}
+      >
+        {/* Subtle top radial ambience */}
         <div
-          className={cn(
-            "relative aspect-video overflow-hidden rounded-[var(--r-md)] border-2 transition-shadow duration-300 motion-reduce:transition-none",
-            speaking ? "border-[var(--accent)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_22%,transparent)]" : "border-[var(--border)]"
-          )}
-        >
-          <Face p={main} i={active} className="absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
-            <div className="flex items-center gap-2 text-white">
-              <span className="text-[14px] font-semibold">{main.name}</span>
-              <span className="rounded-[var(--r-sm)] bg-white/15 px-1.5 py-0.5 text-[11px]">{label(main, active)}</span>
-              <span className="ml-auto flex items-center gap-1.5 text-[11px]">
-                {thinking ? <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Wave on={speaking} />}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 50% at 50% 38%, rgba(224, 79, 38, 0.22), transparent 70%)",
+          }}
+        />
+
+        {/* Top overlay bar */}
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 p-4">
+          <div className="flex flex-col gap-2">
+            {/* Interviewer pill */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-black/40 py-1.5 pl-1.5 pr-3.5 backdrop-blur-md">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[12px] font-bold text-white">
+                {lead.avatarGradient}
+              </span>
+              <div className="leading-tight">
+                <p className="text-[13px] font-semibold text-white">{lead.name}</p>
+                <p className="text-[11px] text-[#a5acc0]">{lead.role}</p>
+              </div>
+            </div>
+
+            {/* Live Recording / Status pill */}
+            <div
+              role="status"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-black/45 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md"
+            >
+              <span
+                className={cn(
+                  "h-2 w-2 rounded-full",
+                  listening
+                    ? "bg-[#ef4444] anim-rec-blink"
+                    : speaking
+                      ? "bg-[#ff7a59] anim-rec-blink"
+                      : thinking
+                        ? "bg-[#f97316] animate-pulse"
+                        : "bg-[#10b981]"
+                )}
+                aria-hidden="true"
+              />
+              <span>{statusText}</span>
+              <span className="text-white/40">·</span>
+              <span className="tabular-nums text-white/75">
+                {progress}/{total}
               </span>
             </div>
           </div>
+
+          {/* Candidate PiP Webcam */}
+          {!completed && (
+            <CandidatePip
+              lang={lang}
+              label={youLabel}
+              micOn={listening}
+              camera={camera}
+              videoRef={videoRef}
+              onToggleCamera={toggleCamera}
+            />
+          )}
         </div>
 
-        {/* side column */}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:grid-rows-3">
-          {others.map(({ p, i }) => (
-            <div key={p.id} className="relative aspect-video overflow-hidden rounded-[var(--r-md)] border border-[var(--border)] md:aspect-auto">
-              <Face p={p} i={i} className="absolute inset-0 opacity-90" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-t from-black/75 to-transparent px-2.5 py-1.5 text-white">
-                <span className="truncate text-[12px] font-semibold">{p.name}</span>
-                <span className="truncate text-[10px] opacity-80">{label(p, i)}</span>
-              </div>
-            </div>
-          ))}
-          {/* self view */}
-          <div className={cn("relative flex items-center justify-center overflow-hidden rounded-[var(--r-md)] border bg-[var(--bg)]", listening ? "border-[var(--accent)]" : "border-[var(--border)]")}>
-            <div className="flex h-10 items-center gap-[2px]" aria-hidden="true">
-              {bars.slice(0, 16).map((b, k) => (
-                <span key={k} className={cn("w-1 rounded-full transition-[height]", listening ? "bg-[var(--accent)]" : "bg-[var(--border-strong)]")} style={{ height: `${Math.max(10, (listening ? b : 0.1) * 100)}%` }} />
-              ))}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-t from-black/60 to-transparent px-2.5 py-1.5 text-white">
-              {props.micOn ? <Mic className="h-3 w-3" aria-hidden="true" /> : <MicOff className="h-3 w-3 opacity-70" aria-hidden="true" />}
-              <span className="text-[12px] font-semibold">{props.youLabel}</span>
-            </div>
+        {/* Left vertical audio level indicator (Dribbble Mẫu 1) */}
+        <div
+          aria-hidden="true"
+          className="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-white/10 bg-black/35 px-2 py-3 backdrop-blur-md sm:flex"
+        >
+          <div className="relative flex h-24 w-1.5 items-end overflow-hidden rounded-full bg-white/15">
+            <div
+              className={cn(
+                "w-full rounded-full transition-[height] duration-100",
+                listening ? "bg-[#10b981]" : "bg-[#ff7a59]"
+              )}
+              style={{ height: `${listening ? Math.max(18, micEnergy) : speaking ? 68 : 22}%` }}
+            />
+          </div>
+          {muted ? (
+            <VolumeX className="h-3.5 w-3.5 text-white/50" />
+          ) : (
+            <Volume2 className="h-3.5 w-3.5 text-white/85" />
+          )}
+        </div>
+
+        {/* Center Audio Orb */}
+        <div className="relative z-10 flex min-h-[210px] items-center justify-center px-6 pb-20 pt-2 sm:min-h-[250px]">
+          <AudioOrb
+            mode={orbMode}
+            bars={bars}
+            name={lead.name}
+            roleLabel={vi ? "Người phỏng vấn AI" : "AI Interviewer"}
+          />
+        </div>
+
+        {/* Floating Glassmorphism Control Bar (Dribbble Mẫu 1) */}
+        <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center px-4">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-2 shadow-xl backdrop-blur-xl">
+            {voiceMode && (
+              <button
+                type="button"
+                onClick={onToggleMic}
+                disabled={!composing || completed}
+                aria-pressed={listening}
+                aria-label={listening ? (vi ? "Tắt micro" : "Mute mic") : (vi ? "Bật micro" : "Unmute mic")}
+                title={listening ? (vi ? "Đang nghe (Space)" : "Listening (Space)") : (vi ? "Nói (Space)" : "Speak (Space)")}
+                className={cn(
+                  "flex h-10 w-10 items-center justify-center rounded-full transition-all cursor-pointer disabled:opacity-40",
+                  listening
+                    ? "bg-[#10b981] text-white shadow-[0_0_16px_rgba(16,185,129,0.55)]"
+                    : "bg-white/15 text-white hover:bg-white/25"
+                )}
+              >
+                {listening ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-pressed={muted}
+              aria-label={muted ? (vi ? "Bật tiếng AI" : "Unmute AI") : (vi ? "Tắt tiếng AI" : "Mute AI")}
+              title={muted ? (vi ? "Bật giọng AI" : "Unmute AI") : (vi ? "Tắt giọng AI" : "Mute AI")}
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-full transition-all cursor-pointer",
+                muted ? "bg-white/10 text-white/60 hover:bg-white/20" : "bg-white/15 text-white hover:bg-white/25"
+              )}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+
+            {speaking && (
+              <button
+                type="button"
+                onClick={onStopAi}
+                aria-label={vi ? "Ngắt lời AI (Esc)" : "Interrupt AI (Esc)"}
+                title={vi ? "Ngắt lời AI (Esc)" : "Interrupt AI (Esc)"}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f97316] text-white transition-all hover:bg-[#ea580c] cursor-pointer"
+              >
+                <Square className="h-3.5 w-3.5 fill-current" />
+              </button>
+            )}
+
+            {/* Center Red Hang-up / End Interview button */}
+            <button
+              type="button"
+              onClick={onRequestEnd}
+              disabled={busy}
+              aria-label={vi ? "Kết thúc phỏng vấn" : "End interview"}
+              title={vi ? "Kết thúc phỏng vấn" : "End interview"}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef4444] text-white shadow-[0_6px_18px_rgba(239,68,68,0.45)] transition-transform hover:scale-105 hover:bg-[#dc2626] cursor-pointer disabled:opacity-40"
+            >
+              <PhoneOff className="h-4 w-4" />
+            </button>
+
+            {showHint && onToggleHint && (
+              <button
+                type="button"
+                onClick={onToggleHint}
+                disabled={busy}
+                aria-pressed={hintActive}
+                aria-label={vi ? "Gợi ý cấu trúc trả lời" : "Answer hint"}
+                title={vi ? "Gợi ý (Hint)" : "Hint"}
+                className={cn(
+                  "flex h-10 w-10 items-center justify-center rounded-full transition-all cursor-pointer disabled:opacity-40",
+                  hintActive
+                    ? "bg-[var(--accent)] text-white"
+                    : "bg-white/15 text-white hover:bg-white/25"
+                )}
+              >
+                <Lightbulb className="h-4 w-4" />
+              </button>
+            )}
+
+            {onSkip && (
+              <button
+                type="button"
+                onClick={onSkip}
+                disabled={!canSkip}
+                aria-label={vi ? "Bỏ qua câu này" : "Skip question"}
+                title={vi ? "Bỏ qua câu này" : "Skip question"}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-all hover:bg-white/25 cursor-pointer disabled:opacity-35"
+              >
+                <SkipForward className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* live caption */}
-      {props.showSubtitles && aiText && (
-        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-3.5">
-          <p className="mx-auto max-w-3xl text-center text-[15px] leading-relaxed text-[var(--text)]" aria-live="off">
-            “{aiText}”
-          </p>
+      {/* Live Waveform + "Conversation now" Caption Strip (Dribbble Mẫu 1) */}
+      {showSubtitles && aiText && (
+        <div className="surface-card flex items-start gap-3.5 px-4 py-3.5">
+          <div className="mt-1 flex h-7 shrink-0 items-center gap-[2.5px]" aria-hidden="true">
+            {CAPTION_BARS.map((h, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "w-[3px] rounded-full bg-[var(--accent)]",
+                  speaking && "anim-wave motion-reduce:animate-none"
+                )}
+                style={{
+                  height: `${speaking ? h : 30 + (i % 3) * 18}%`,
+                  opacity: speaking ? 1 : 0.45,
+                  animationDelay: `${i * 0.08}s`,
+                }}
+              />
+            ))}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+              {vi ? "Câu hỏi hiện tại" : "Conversation now"}
+            </p>
+            <p className="mt-0.5 text-[15px] font-medium leading-relaxed text-[var(--text)]">
+              {aiText}
+            </p>
+          </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }

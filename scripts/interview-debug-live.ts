@@ -12,6 +12,7 @@ import { initialRoomState, roomReducer } from "@/core/interview/room-machine";
 import type { AIConfig, InterviewConfig, InterviewReport, InterviewTurn } from "@/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const expectedEngine = process.env.INTERVIEW_DEBUG_ENGINE || "local";
 process.env.INTERVIEW_DB_PATH = join(mkdtempSync(join(tmpdir(), "iterview-debug-")), "interviews.sqlite");
 if (!process.env.NODE_ENV) Object.assign(process.env, { NODE_ENV: "development" });
 
@@ -88,8 +89,8 @@ const missing: AskedQuestion = {
   followups: ["Bạn kiểm tra thiên lệch sau xử lý bằng cách nào?"], commonMistakes: ["Thay mọi giá trị thiếu bằng 0."],
 };
 
-function seeded(question = missing, prior: InterviewTurn[] = []): InterviewState {
-  return { ...initialInterview(config, Date.now()), phase: "MAIN_QUESTION", mainIdx: 1, turns: [...prior, {
+function seeded(question = missing, prior: InterviewTurn[] = [], profile = config): InterviewState {
+  return { ...initialInterview(profile, Date.now()), phase: "MAIN_QUESTION", mainIdx: 1, turns: [...prior, {
     id: "ai-sample", speaker: "ai", timestamp: new Date().toISOString(), phase: "MAIN_QUESTION", text: question.prompt, asked: question,
   }] };
 }
@@ -143,8 +144,8 @@ async function scoring() {
   const database = current.read()!;
   const scored = report.questionEvaluations.filter((q) => q.score !== null);
   assert.equal(scored.length, 5);
-  assert.equal(database.report?.engineUsed, "local");
-  assert.ok(database.state.turns.some((turn) => turn.inputMode === "voice" && turn.text === answers.sql && turn.assessment?.engine === "local"));
+  assert.equal(database.report?.engineUsed, expectedEngine);
+  assert.ok(database.state.turns.some((turn) => turn.inputMode === "voice" && turn.text === answers.sql && turn.assessment?.engine === expectedEngine));
   emit("scoring", { score: report.totalScore, coverage: report.competencyResults?.coverage, rubric: report.competencyResults?.criterionScores,
     scores: scored.map(({ question, userAnswer, score, feedback, evidence, status }) => ({ question, userAnswer, score, feedback, evidence, status })) });
   emit("voice", { simulatedFinalTranscript: true, storedAndGraded: true });
@@ -164,7 +165,7 @@ async function adaptation() {
     const assessed = state.turns.at(-2)?.assessment;
     emit(`adaptation-${label}`, { intent: assessed?.intent, action: assessed?.nextAction,
       score: assessed?.score, engine: assessed?.engine, response: state.turns.at(-1)?.text });
-    assert.equal(assessed?.engine, "local");
+    assert.equal(assessed?.engine, expectedEngine);
     assert.ok(expected.includes(assessed.nextAction), label);
   }
   const prior: InterviewTurn[] = [
@@ -185,6 +186,66 @@ async function adaptation() {
   assert.match(reply, /PostgreSQL/i);
 }
 
+const benchmarkCases = [
+  {
+    track: "data", topic: "SQL", competencyId: "sql",
+    prompt: "Bạn cần giữ cả khách hàng chưa mua hàng khi kết hợp bảng khách hàng và đơn hàng. Bạn dùng kiểu JOIN nào và đặt bảng nào bên trái?",
+    rubric: ["Dùng LEFT JOIN.", "Đặt khách hàng ở bên trái để giữ khách hàng không có đơn."],
+    answers: [
+      ["Đúng", 7, 10, "Dùng LEFT JOIN với khách hàng ở bên trái và đơn hàng ở bên phải. Nối theo mã khách hàng nên khách chưa mua vẫn có dòng, với cột của đơn hàng là NULL."],
+      ["Thiếu ý", 4, 7, "Em dùng LEFT JOIN."],
+      ["Sai", 0, 3, "Dùng INNER JOIN vì nó giữ cả khách hàng không có bản ghi tương ứng bên đơn hàng."],
+      ["Lạc đề", 0, 2, "Em sẽ đổi màu nút gửi trên giao diện sang màu xanh."],
+    ],
+  },
+  {
+    track: "frontend", topic: "HTML", competencyId: "accessibility",
+    prompt: "Bạn sẽ làm gì để ô nhập email có nhãn mà trình đọc màn hình nhận biết được? Hãy đưa ví dụ ngắn.",
+    rubric: ["Dùng phần tử label liên kết với input.", "Ví dụ có thuộc tính for của label trùng id của input, hoặc đặt input trong label."],
+    answers: [
+      ["Đúng", 7, 10, 'Em dùng <label for="email">Email</label> và <input id="email" type="email">. Giá trị for trùng id giúp nhãn liên kết với ô nhập.'],
+      ["Thiếu ý", 4, 7, "Em dùng thẻ label để đặt tên cho ô nhập nhưng chưa có ví dụ."],
+      ["Sai", 0, 3, "Chỉ cần đặt văn bản Email trong một thẻ div cạnh ô nhập. Trình đọc màn hình luôn tự liên kết hai phần tử."],
+      ["Lạc đề", 0, 2, "Em thường đặt tên nhánh Git theo ngày bắt đầu công việc."],
+    ],
+  },
+  {
+    track: "software", topic: "HTTP", competencyId: "web",
+    prompt: "Theo ngữ nghĩa HTTP, vì sao gửi lại cùng một yêu cầu PUT có thể có tính lũy đẳng dù mã trạng thái ở hai lần khác nhau?",
+    rubric: ["Hiệu lực dự kiến trên máy chủ của nhiều yêu cầu giống với một yêu cầu.", "Mã trạng thái có thể khác, ví dụ tạo mới trả 201 và cập nhật trả 200 hoặc 204."],
+    answers: [
+      ["Đúng", 7, 10, "PUT cùng nội dung vào cùng URI cho ra cùng trạng thái tài nguyên. Lần đầu có thể tạo mới và trả 201, lần sau thay bằng cùng nội dung và trả 200 hoặc 204."],
+      ["Thiếu ý", 4, 7, "Lặp lại yêu cầu PUT đó thì tài nguyên vẫn có cùng trạng thái."],
+      ["Sai", 0, 3, "Lũy đẳng có nghĩa là mọi lần bắt buộc trả cùng mã trạng thái, nên 201 rồi 200 chứng tỏ PUT không có tính lũy đẳng."],
+      ["Lạc đề", 0, 2, "Em dùng dấu cách để căn lề trong hàm sắp xếp."],
+    ],
+  },
+] as const;
+
+async function benchmark() {
+  for (const group of benchmarkCases) {
+    const profile: InterviewConfig = { ...config, track: group.track };
+    const question: AskedQuestion = {
+      ...missing, id: `benchmark-${group.track}`, objective: `benchmark:${group.track}`,
+      prompt: group.prompt, text: group.prompt, topic: group.topic, competencyId: group.competencyId,
+      keyPoints: [...group.rubric], commonMistakes: [], followups: [],
+    };
+    const results = await Promise.all(group.answers.map(async ([label, min, max, answer]) => {
+      const current = session(profile, undefined, seeded(question, [], profile));
+      const { state } = await current.answer(answer);
+      const assessment = state.turns.find((turn) => turn.speaker === "user")?.assessment;
+      const score = assessment?.score ?? null;
+      const fromProvider = assessment?.engine === expectedEngine;
+      const matches = fromProvider && score !== null && score >= min && score <= max &&
+        (label !== "Lạc đề" || assessment?.intent === "off_topic");
+      return { label, min, max, answer, score, matches, engine: assessment?.engine,
+        intent: assessment?.intent, status: assessment?.status, action: assessment?.nextAction,
+        failureReason: assessment?.failureReason, feedback: assessment?.feedback, evidence: assessment?.evidence };
+    }));
+    emit("benchmark", { track: group.track, prompt: group.prompt, rubric: group.rubric, results });
+  }
+}
+
 async function main() {
   const selection = new Set(process.argv.slice(2));
   const run = (label: string) => !selection.size || selection.has(label);
@@ -192,5 +253,6 @@ async function main() {
   if (run("failure")) await failure();
   if (run("scoring")) await scoring();
   if (run("adaptation")) await adaptation();
+  if (selection.has("benchmark")) await benchmark();
 }
 void main().catch((error) => { console.error(error); process.exitCode = 1; });

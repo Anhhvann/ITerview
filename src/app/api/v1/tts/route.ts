@@ -7,6 +7,24 @@ const VOICES: Record<string, { locale: string; name: string }> = {
   en: { locale: "en-US", name: "en-US-JennyNeural" },
 };
 const MAX_CHARS = 700;
+const MAX_SERVER_CACHE = 64;
+const ttsServerCache = new Map<string, ArrayBuffer>();
+
+function getCachedAudio(key: string): ArrayBuffer | undefined {
+  const hit = ttsServerCache.get(key);
+  if (!hit) return undefined;
+  ttsServerCache.delete(key);
+  ttsServerCache.set(key, hit);
+  return hit;
+}
+
+function setCachedAudio(key: string, buf: ArrayBuffer) {
+  if (ttsServerCache.size >= MAX_SERVER_CACHE) {
+    const oldest = ttsServerCache.keys().next().value;
+    if (oldest !== undefined) ttsServerCache.delete(oldest);
+  }
+  ttsServerCache.set(key, buf);
+}
 
 const cfg = () => ({ key: process.env.AZURE_SPEECH_KEY, region: process.env.AZURE_SPEECH_REGION });
 const eleven = () => ({
@@ -36,8 +54,18 @@ export async function POST(req: NextRequest) {
   const text = (body.text ?? "").trim().slice(0, MAX_CHARS);
   if (!text) return NextResponse.json({ error: "empty" }, { status: 400 });
 
+  const langKey = body.lang === "en" ? "en" : "vi";
+  const rateNum = Math.max(0.6, Math.min(1.6, Number(body.rate) || 1));
+  const cacheKey = `${langKey}|${rateNum.toFixed(2)}|${text}`;
+  const cached = getCachedAudio(cacheKey);
+  if (cached) {
+    return new NextResponse(cached.slice(0), {
+      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "private, max-age=3600", "X-TTS-Cache": "HIT" },
+    });
+  }
+
   if (!(key && region) && el.key) {
-    const speed = Math.max(0.7, Math.min(1.2, Number(body.rate) || 1));
+    const speed = Math.max(0.7, Math.min(1.2, rateNum));
     try {
       const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(el.voice)}?output_format=mp3_44100_64`, {
         method: "POST",
@@ -46,15 +74,16 @@ export async function POST(req: NextRequest) {
         signal: AbortSignal.timeout(20000),
       });
       if (!r.ok) return NextResponse.json({ error: "tts_upstream", status: r.status }, { status: 502 });
-      return new NextResponse(r.body, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+      const buf = await r.arrayBuffer();
+      if (text.length <= 240) setCachedAudio(cacheKey, buf);
+      return new NextResponse(buf.slice(0), { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-TTS-Cache": "MISS" } });
     } catch {
       return NextResponse.json({ error: "tts_failed" }, { status: 502 });
     }
   }
 
-  const voice = VOICES[body.lang === "en" ? "en" : "vi"];
-  const rate = Math.max(0.6, Math.min(1.6, Number(body.rate) || 1));
-  const ssml = `<speak version="1.0" xml:lang="${voice.locale}"><voice name="${voice.name}"><prosody rate="${rate.toFixed(2)}">${esc(text)}</prosody></voice></speak>`;
+  const voice = VOICES[langKey];
+  const ssml = `<speak version="1.0" xml:lang="${voice.locale}"><voice name="${voice.name}"><prosody rate="${rateNum.toFixed(2)}">${esc(text)}</prosody></voice></speak>`;
 
   try {
     const r = await fetch(`https://${region!}.tts.speech.microsoft.com/cognitiveservices/v1`, {
@@ -69,7 +98,9 @@ export async function POST(req: NextRequest) {
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) return NextResponse.json({ error: "tts_upstream", status: r.status }, { status: 502 });
-    return new NextResponse(r.body, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+    const buf = await r.arrayBuffer();
+    if (text.length <= 240) setCachedAudio(cacheKey, buf);
+    return new NextResponse(buf.slice(0), { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-TTS-Cache": "MISS" } });
   } catch {
     return NextResponse.json({ error: "tts_failed" }, { status: 502 });
   }

@@ -230,8 +230,10 @@ async function main() {
     const short = validateModelTurn(fixtureAssessment(precise.text, { score: 9 }), precise, q, []);
     assert.equal(short?.assessment.score, 9);
     const rambling = candidate(state, "Em định kể chuyện không liên quan đến câu hỏi hiện tại.");
-    const offTopic = validateModelTurn(fixtureAssessment(rambling.text, { intent: "off_topic" }), rambling, q, []);
+    const offTopic = validateModelTurn(fixtureAssessment(rambling.text, { intent: "off_topic", score: null, criteria: {} }), rambling, q, []);
     assert.equal(offTopic?.assessment.score, 0);
+    assert.deepEqual(offTopic?.assessment.criteria, { completeness: 0 });
+    assert.equal(validateModelTurn(fixtureAssessment("trích dẫn giả", { intent: "off_topic", score: null, criteria: {} }), rambling, q, []), null);
     const claim = candidate(state, "Mosaic chưa từng dùng PostgreSQL.");
     const contradiction = fixtureAssessment(claim.text, { previousEvidence: "Mosaic chạy trên PostgreSQL", currentEvidence: claim.text });
     assert.ok(validateModelTurn(contradiction, claim, q, ["Mosaic chạy trên PostgreSQL trong bản triển khai"])?.assessment.confirmation);

@@ -54,6 +54,7 @@ export type RoomAction =
   | { type: "EDIT_DRAFT"; text: string }
   | { type: "SEND"; t: number }
   | { type: "PRACTICE_RETRY"; t: number; text: string }
+  | { type: "SKIP_QUESTION"; t: number }
   | { type: "SERVER_ROOM"; requestId?: number; saved: PersistedRoom; speak?: boolean }
   | { type: "REQUEST_FAILED"; requestId: number; message: string }
   | { type: "RETRY" }
@@ -189,6 +190,13 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
         timestamp: new Date(a.t).toISOString(), phase: s.phase, retryPrevious: true, inputMode: "text",
       };
       return withRequest({ ...s, status: "thinking", turns: [...s.turns, turn] }, "turn");
+    }
+
+    case "SKIP_QUESTION": {
+      if (!["MAIN_QUESTION", "FOLLOW_UP"].includes(s.phase) || !["asking", "waiting"].includes(s.status) ||
+          s.draft.trim() || s.interim.trim()) return s;
+      const draft = s.language === "vi" ? "Cho em bỏ qua câu này." : "Skip this question.";
+      return roomReducer({ ...s, draft }, { type: "SEND", t: a.t });
     }
 
     case "SEND": {

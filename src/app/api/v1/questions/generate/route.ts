@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { callLLMJson } from "@/core/ai/llm-client";
 import { buildQuestionGenSystemPrompt, buildQuestionGenUserPrompt, sanitizeGeneratedQuestions } from "@/core/ai/question-gen";
 import { IT_TRACKS } from "@/config/tracks";
+import { sanitizeStudyContext } from "@/core/cv/study-context";
 import type { AIConfig, CareerLevel, ITTrackId, QuestionKind } from "@/types";
 
 export const maxDuration = 90;
@@ -17,6 +18,7 @@ export async function POST(req: NextRequest) {
       kind?: QuestionKind;
       count?: number;
       existing?: string[];
+      cv?: unknown;
       aiConfig?: AIConfig;
     };
     if (!(body.track in IT_TRACKS) || !LEVELS.includes(body.level) || (body.kind && !KINDS.includes(body.kind))) {
@@ -30,7 +32,7 @@ export async function POST(req: NextRequest) {
     const out = await callLLMJson(
       {
         systemPrompt: buildQuestionGenSystemPrompt(),
-        userPrompt: buildQuestionGenUserPrompt({ track: body.track, level: body.level, kind: body.kind, count, existing }),
+        userPrompt: buildQuestionGenUserPrompt({ track: body.track, level: body.level, kind: body.kind, count, existing, cv: sanitizeStudyContext(body.cv) }),
         provider: ai.provider,
         apiKey: ai.apiKey,
         baseUrl: ai.baseUrl,

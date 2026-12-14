@@ -14,14 +14,17 @@ import {
 } from "lucide-react";
 import { IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
+import { selectStudyCv, studyContextFromCv } from "@/core/cv/study-context";
 import { LEARNING_ROADMAPS } from "@/data/roadmaps";
 import { CareerLevel, ITTrackId, LearningRoadmap } from "@/types";
 import { Badge, Button, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
 
-const AI_KEY = "intervai_ai_roadmaps_v1";
-const loadAi = (): Record<string, LearningRoadmap> => {
+const aiStorageKey = (userId?: string | null) =>
+  userId ? `intervai_ai_roadmaps_v1_${userId}` : "intervai_ai_roadmaps_v1";
+
+const loadAi = (userId?: string | null): Record<string, LearningRoadmap> => {
   try {
-    return JSON.parse(localStorage.getItem(AI_KEY) || "{}");
+    return JSON.parse(localStorage.getItem(aiStorageKey(userId)) || "{}");
   } catch {
     return {};
   }
@@ -30,11 +33,11 @@ const loadAi = (): Record<string, LearningRoadmap> => {
 export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTrackId }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { profile, toggleLessonComplete, aiConfig, cvHistory } = useAppStore();
+  const { authUser, profile, toggleLessonComplete, aiConfig, cvHistory } = useAppStore();
   const [aiMap, setAiMap] = useState<Record<string, LearningRoadmap>>({});
   const [useAi, setUseAi] = useState(true);
   const [gen, setGen] = useState<"idle" | "loading" | "error">("idle");
-  useEffect(() => setAiMap(loadAi()), []);
+  useEffect(() => setAiMap(loadAi(authUser?.id)), [authUser?.id]);
 
   const initialTrack =
     routeTrack || (searchParams.get("track") as ITTrackId) || profile.targetTrack;
@@ -43,10 +46,17 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
       ? initialTrack
       : "software"
   );
+  useEffect(() => {
+    if (!routeTrack && !searchParams.get("track") && LEARNING_ROADMAPS.some((r) => r.id === profile.targetTrack)) {
+      setActiveTrack(profile.targetTrack);
+    }
+  }, [profile.targetTrack, routeTrack, searchParams]);
   const [openLessonId, setOpenLessonId] = useState<string | null>(null);
 
   const level = (profile.targetLevel as CareerLevel) || "Junior";
-  const aiKey = `${activeTrack}:${level}`;
+  const cvSource = selectStudyCv(cvHistory, activeTrack, level);
+  const cv = studyContextFromCv(cvSource, level);
+  const aiKey = cv ? `${activeTrack}:${level}:${cvSource?.id}` : `${activeTrack}:${level}`;
   const aiRoadmap = aiMap[aiKey];
   const roadmap =
     (useAi && aiRoadmap) || LEARNING_ROADMAPS.find((r) => r.id === activeTrack) || LEARNING_ROADMAPS[0];
@@ -54,16 +64,24 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
   const generate = async () => {
     setGen("loading");
     try {
-      const missing = cvHistory.find((c) => c.targetTrack === activeTrack)?.missingSkills ?? cvHistory[0]?.missingSkills ?? [];
       const res = await fetch("/api/v1/roadmap", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ track: activeTrack, level, missingSkills: missing, aiConfig }),
+        body: JSON.stringify({ track: activeTrack, level, cv, aiConfig }),
       });
       const j = await res.json();
       if (!res.ok || !j.roadmap) throw new Error("gen");
-      const next = { ...loadAi(), [aiKey]: j.roadmap as LearningRoadmap };
-      localStorage.setItem(AI_KEY, JSON.stringify(next));
+      const generated = j.roadmap as LearningRoadmap;
+      const scoped = cvSource && cv ? {
+        ...generated,
+        modules: generated.modules.map((module) => ({
+          ...module,
+          id: `${module.id}-${cvSource.id}`,
+          lessons: module.lessons.map((lesson) => ({ ...lesson, id: `${lesson.id}-${cvSource.id}` })),
+        })),
+      } : generated;
+      const next = { ...loadAi(authUser?.id), [aiKey]: scoped };
+      localStorage.setItem(aiStorageKey(authUser?.id), JSON.stringify(next));
       setAiMap(next);
       setUseAi(true);
       setGen("idle");
@@ -84,13 +102,22 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
 
   return (
     <div className="space-y-6">
-      <div className="pb-4 border-b border-[var(--border)]">
-        <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
-          Lộ trình kiến thức & ôn phỏng vấn IT
-        </h1>
-        <p className="text-[14px] text-[var(--muted)] mt-0.5">
-          Hệ thống bài học theo chuyên ngành kèm khái niệm cốt lõi, mẹo trả lời và tình huống thực tế.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <div>
+          <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
+            {authUser ? `Lộ trình cá nhân của ${profile.name}` : "Lộ trình kiến thức & ôn phỏng vấn IT"}
+          </h1>
+          <p className="text-[14px] text-[var(--muted)] mt-0.5">
+            {authUser
+              ? `Định hướng mục tiêu: ${IT_TRACK_LIST.find((t) => t.id === profile.targetTrack)?.name ?? profile.targetTrack} · ${profile.targetLevel} — Tiến độ lưu riêng theo tài khoản.`
+              : "Hệ thống bài học theo chuyên ngành kèm khái niệm cốt lõi, mẹo trả lời và tình huống thực tế."}
+          </p>
+        </div>
+        {!authUser && (
+          <Button size="sm" variant="secondary" onClick={() => router.push("/login")}>
+            Đăng nhập để lưu lộ trình riêng
+          </Button>
+        )}
       </div>
 
       {/* Track Tabs */}
@@ -118,7 +145,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
       <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
         <Sparkles strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
         <p className="text-[13px] text-[var(--text-secondary)]">
-          {aiRoadmap ? `Lộ trình AI cho ${level}${cvHistory.length ? ", ưu tiên kỹ năng còn thiếu trong CV" : ""}.` : `Tạo lộ trình riêng cho cấp độ ${level}${cvHistory.length ? " dựa trên CV của bạn" : ""}.`}
+          {cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Tạo lộ trình theo hướng và cấp độ ${level}. Thêm CV cùng hướng để cá nhân hóa.`}
         </p>
         <div className="ml-auto flex items-center gap-2">
           {aiRoadmap && (
@@ -128,7 +155,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
           )}
           <Button size="sm" onClick={generate} disabled={gen === "loading"}>
             {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
-            {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Tạo lại" : "Tạo bằng AI"}
+            {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Tạo lại" : cv ? "Tạo từ CV" : "Tạo bằng AI"}
           </Button>
         </div>
         {gen === "error" && <p role="alert" className="w-full text-[12px] text-[var(--danger)]">Chưa tạo được lộ trình. Thử lại sau ít phút.</p>}

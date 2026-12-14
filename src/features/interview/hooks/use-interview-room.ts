@@ -196,15 +196,15 @@ export function useInterviewRoom(session: ActiveSession) {
   const lastAiText = lastAi?.text;
   useEffect(() => {
     if (state.status !== "asking" || !lastAiText) return;
-    const recordLatency = () => {
+    const recordLatency = (audioStarted: boolean) => {
       if (!latencyPending.current) return;
       latencyPending.current = false;
-      const toVoiceMs = marks.current.speechEnd ? Date.now() - marks.current.speechEnd : null;
+      const toVoiceMs = audioStarted && marks.current.speechEnd ? Date.now() - marks.current.speechEnd : null;
       const rec = { at: Date.now(), toVoiceMs, apiMs: marks.current.apiMs };
       setLatencies((l) => [...l.slice(-9), rec]);
     };
     if (muted || !tts.isSupported()) {
-      recordLatency();
+      recordLatency(false);
       const id = setTimeout(() => dispatch({ type: "AI_SPOKEN" }), 0);
       return () => clearTimeout(id);
     }
@@ -212,12 +212,18 @@ export function useInterviewRoom(session: ActiveSession) {
       lang: locale,
       rate: prefs.rate,
       voiceName: prefs.voiceName,
-      onStart: recordLatency,
+      onStart: () => recordLatency(true),
       onEnd: () => dispatch({ type: "AI_SPOKEN" }),
-      onError: () => dispatch({ type: "AI_SPOKEN" }),
+      onError: () => {
+        recordLatency(false);
+        dispatch({ type: "AI_SPOKEN" });
+      },
     });
     // Some engines never fire `end` (stalled queue, missing voice): do not leave the user stuck.
-    const watchdog = setTimeout(() => dispatch({ type: "AI_SPOKEN" }), 5000 + (lastAiText.length * 90) / Math.max(0.5, prefs.rate));
+    const watchdog = setTimeout(() => {
+      recordLatency(false);
+      dispatch({ type: "AI_SPOKEN" });
+    }, 5000 + (lastAiText.length * 90) / Math.max(0.5, prefs.rate));
     return () => {
       clearTimeout(watchdog);
       tts.cancel();
@@ -349,8 +355,13 @@ export function useInterviewRoom(session: ActiveSession) {
   // ---- actions -----------------------------------------------------------------------
   const toggleMic = useCallback(() => {
     if (!voiceMode) return;
+    // Barge-in: if AI is speaking, immediately cancel TTS and open the mic in one tap/keypress.
+    if (stateRef.current.status === "asking") {
+      tts.cancel();
+      dispatch({ type: "STOP_AI" });
+    }
     dispatch({ type: "TOGGLE_MIC", t: Date.now() });
-  }, [voiceMode]);
+  }, [voiceMode, tts]);
   const send = useCallback(() => {
     const t = Date.now();
     marks.current.speechEnd = marks.current.speechEnd || t;
@@ -362,6 +373,11 @@ export function useInterviewRoom(session: ActiveSession) {
   const retry = useCallback(() => dispatch({ type: "RETRY" }), []);
   const finish = useCallback(() => submit("FINISH"), [submit]);
   const practiceRetry = useCallback((text: string) => dispatch({ type: "PRACTICE_RETRY", text, t: Date.now() }), []);
+  const skipQuestion = useCallback(() => {
+    const t = Date.now();
+    marks.current.speechEnd = t;
+    dispatch({ type: "SKIP_QUESTION", t });
+  }, []);
   const cancelAutoSend = useCallback(() => setCancelledAt(stateRef.current.lastActivityAt), []);
 
   return {
@@ -378,6 +394,7 @@ export function useInterviewRoom(session: ActiveSession) {
     latencies,
     reportId,
     practiceRetry,
+    skipQuestion,
     toggleMic,
     send,
     stopAi,

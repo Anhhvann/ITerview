@@ -1,4 +1,5 @@
 import { IT_TRACKS } from "@/config/tracks";
+import type { StudyContext } from "@/core/cv/study-context";
 import type { CareerLevel, ITTrackId, LearningRoadmap, RoadmapLesson, RoadmapModule } from "@/types";
 
 const LEVELS: CareerLevel[] = ["Intern", "Fresher", "Junior", "Middle", "Senior"];
@@ -34,16 +35,17 @@ Trả về DUY NHẤT JSON (không markdown):
     }
   ]
 }
-YÊU CẦU: 4-5 module, mỗi module 2-3 bài, sắp xếp từ nền tảng đến nâng cao theo đúng cấp độ. Nếu có kỹ năng còn thiếu trong CV, ưu tiên đưa vào các module đầu. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh. Không bịa số liệu hay nguồn.`;
+YÊU CẦU: 4-5 module, mỗi module 2-3 bài, sắp xếp từ nền tảng đến nâng cao theo đúng cấp độ. Khi có gaps, trong hai module đầu phải có bài học gọi tên các kỹ năng cần ôn phù hợp nhất với hướng mục tiêu. Khi CV đã nêu ngôn ngữ, framework hoặc hệ quản trị dữ liệu phù hợp, hãy dùng công nghệ đó trong các bài tập thay vì đổi sang hệ công nghệ khác. Chỉ dùng từ khóa chung của hướng để bổ sung khoảng trống. Dùng tên dự án đã nêu để đặt tình huống giả định; không bịa công việc, vai trò, kiến trúc hay kết quả của ứng viên. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh. Không bịa số liệu hay nguồn.`;
 }
 
-export function buildRoadmapUserPrompt(track: ITTrackId, level: CareerLevel, missingSkills: string[]): string {
+export function buildRoadmapUserPrompt(track: ITTrackId, level: CareerLevel, missingSkills: string[], cv?: StudyContext): string {
   const meta = IT_TRACKS[track];
   const profile = [
     `Hướng: ${meta.name}`,
     `Cấp độ mục tiêu: ${level}`,
     `Từ khóa nổi bật của hướng: ${meta.hotKeywords.slice(0, 10).join(", ")}`,
-    `Kỹ năng còn thiếu trong CV: ${missingSkills.length ? missingSkills.join(", ") : "chưa có CV"}`,
+    missingSkills.length ? `Kỹ năng nên ôn từ CV: ${missingSkills.join(", ")}` : "",
+    cv ? `Dữ liệu CV tham khảo (skills: kỹ năng đã ghi; gaps: kỹ năng nên ôn; projects: tên dự án): ${JSON.stringify(cv)}` : "",
   ].join("\n");
   return `<profile>\n${profile.replace(/<\/?profile>/gi, "")}\n</profile>`;
 }
