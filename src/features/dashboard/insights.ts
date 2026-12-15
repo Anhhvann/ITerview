@@ -1,4 +1,4 @@
-import type { CVAnalysis, InterviewReport, ITTrackId, QuizAttempt } from "@/types";
+import type { CareerLevel, CVAnalysis, InterviewReport, ITTrackId, QuizAttempt } from "@/types";
 
 /** Pure functions: every dashboard number and suggestion is computed here, never by an LLM. */
 
@@ -8,15 +8,16 @@ const avg = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.le
 
 /** `reports` must be newest-first (the store order). */
 export function recentAverage(reports: InterviewReport[], n = 5): number | null {
-  const slice = reports.slice(0, n);
+  const slice = reports.filter((r) => !r.competencyResults?.noScore).slice(0, n);
   return slice.length ? Math.round(avg(slice.map((r) => r.totalScore))) : null;
 }
 
-/** Average of the latest `n` minus the average of the `n` before them; null if there is no earlier window. */
+/** Compare two complete, equally sized windows; otherwise do not show a potentially misleading delta. */
 export function recentDelta(reports: InterviewReport[], n = 5): number | null {
-  const prev = reports.slice(n, n * 2);
-  if (reports.length === 0 || prev.length === 0) return null;
-  return Math.round(avg(reports.slice(0, n).map((r) => r.totalScore)) - avg(prev.map((r) => r.totalScore)));
+  const scored = reports.filter((r) => !r.competencyResults?.noScore);
+  if (n < 1 || scored.length < n * 2) return null;
+  const prev = scored.slice(n, n * 2);
+  return Math.round(avg(scored.slice(0, n).map((r) => r.totalScore)) - avg(prev.map((r) => r.totalScore)));
 }
 
 export function practicedCount(reports: InterviewReport[], quizzes: QuizAttempt[]): number {
@@ -27,8 +28,9 @@ export function practicedCount(reports: InterviewReport[], quizzes: QuizAttempt[
 }
 
 export function lowestAxis(report: InterviewReport): { key: RubricKey; score: number } {
-  const entries = Object.entries(report.rubricScores) as [RubricKey, number][];
-  const [key, score] = entries.reduce((lo, cur) => (cur[1] < lo[1] ? cur : lo));
+  const entries = (Object.entries(report.rubricScores) as [RubricKey, number][])
+    .filter(([key]) => !report.competencyResults || report.competencyResults.availableCriteria.includes(key));
+  const [key, score] = entries.reduce((lo, cur) => (cur[1] < lo[1] ? cur : lo), ["communication", Infinity]);
   return { key, score };
 }
 
@@ -49,25 +51,29 @@ export function nextActions(input: {
   reports: InterviewReport[];
   latestCv: CVAnalysis | undefined;
   targetTrack: ITTrackId;
+  targetLevel?: CareerLevel;
   limit?: number;
 }): NextAction[] {
-  const { reports, latestCv, targetTrack, limit = 3 } = input;
+  const { reports, latestCv, targetTrack, targetLevel, limit = 3 } = input;
   const out: NextAction[] = [];
 
   if (!latestCv) out.push({ id: "noCv", href: "/cv-analyzer" });
   if (reports.length === 0) out.push({ id: "noInterview", href: "/interview" });
 
   if (reports.length > 0) {
-    const w = lowestAxis(reports[0]);
-    if (w.score < 70) out.push({ id: "weakAxis", href: "/interview", axis: w.key, vars: { score: Math.round(w.score) } });
+    const scored = reports.find((r) => !r.competencyResults?.noScore);
+    if (scored) {
+      const w = lowestAxis(scored);
+      if (w.score < 70) out.push({ id: "weakAxis", href: "/interview", axis: w.key, vars: { score: Math.round(w.score) } });
+    }
     if (!reports.some((r) => r.config.track === targetTrack)) out.push({ id: "trackGap", href: "/interview" });
   }
 
   if (latestCv) {
     if (latestCv.atsScore < LOW_CV_THRESHOLD)
       out.push({ id: "lowCv", href: "/cv-analyzer", vars: { score: latestCv.atsScore } });
-    if (latestCv.missingSkills.length > 0)
-      out.push({ id: "missing", href: "/cv-analyzer", vars: { skills: latestCv.missingSkills.slice(0, 4).join(", ") } });
+    if ((!targetLevel || latestCv.targetLevel === targetLevel) && latestCv.missingSkills.length > 0)
+      out.push({ id: "missing", href: `/roadmaps/${targetTrack}`, vars: { skills: latestCv.missingSkills.slice(0, 4).join(", ") } });
   }
 
   if (out.length === 0) out.push({ id: "more", href: "/interview" });

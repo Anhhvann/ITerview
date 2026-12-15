@@ -226,6 +226,7 @@ export const INTERVIEW_TYPES: {
   desc: string;
 }[] = [
   { id: "resume", label: "Phỏng vấn theo CV", desc: "Hỏi sâu vào dự án, công nghệ & kinh nghiệm từ CV của bạn" },
+  { id: "hybrid", label: "Kết hợp CV và chuyên môn", desc: "Xen kẽ câu hỏi CV và khung năng lực chuyên ngành" },
   { id: "technical", label: "Technical Chuyên sâu", desc: "Kiến thức chuyên môn, tình huống thực tế & debug" },
   { id: "behavioral", label: "Behavioral (STAR)", desc: "Xử lý xung đột, teamwork, áp lực & tư duy sản phẩm" },
   { id: "system_design", label: "System Design", desc: "Thiết kế kiến trúc hệ thống, mở rộng tải & trade-off" },

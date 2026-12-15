@@ -32,6 +32,7 @@ export interface RoomState {
   nextRequestId: number;
   error: { kind: RequestKind; message: string } | null;
   micError: string | null;
+  finishAfterTurn?: boolean;
   // ---- per-answer speech metrics, measured in code ----
   usedVoice: boolean;
   listenStartedAt: number | null;
@@ -52,9 +53,12 @@ export type RoomAction =
   | { type: "MIC_ERROR"; message: string }
   | { type: "EDIT_DRAFT"; text: string }
   | { type: "SEND"; t: number }
+  | { type: "PRACTICE_RETRY"; t: number; text: string }
+  | { type: "SKIP_QUESTION"; t: number }
+  | { type: "SERVER_ROOM"; requestId?: number; saved: PersistedRoom; speak?: boolean }
   | { type: "REQUEST_FAILED"; requestId: number; message: string }
   | { type: "RETRY" }
-  | { type: "FINISH" }
+  | { type: "FINISH"; t?: number }
   | { type: "FINISHED"; requestId: number }
   | { type: "RESTORE"; saved: PersistedRoom };
 
@@ -65,6 +69,7 @@ export interface PersistedRoom {
   mainIdx: number;
   followUps: number;
   draft: string;
+  finishAfterTurn?: boolean;
 }
 
 const freshAnswer = {
@@ -127,7 +132,7 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
         questionId: a.questionId,
         evaluation: a.evaluation,
       };
-      return {
+      const updated: RoomState = {
         ...s,
         turns: [...s.turns, turn],
         phase: a.nextPhase,
@@ -138,6 +143,7 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
         error: null,
         ...freshAnswer,
       };
+      return s.finishAfterTurn ? withRequest({ ...updated, status: "finishing", finishAfterTurn: false }, "evaluate") : updated;
     }
 
     case "AI_SPOKEN":
@@ -177,10 +183,26 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
       return { ...s, draft: a.text, status: s.status === "asking" ? "waiting" : s.status };
     }
 
+    case "PRACTICE_RETRY": {
+      if (!["waiting", "asking"].includes(s.status) || s.draft.trim()) return s;
+      const turn: InterviewTurn = {
+        id: `t_user_${a.t}_${s.turns.length}`, speaker: "user", text: a.text,
+        timestamp: new Date(a.t).toISOString(), phase: s.phase, retryPrevious: true, inputMode: "text",
+      };
+      return withRequest({ ...s, status: "thinking", turns: [...s.turns, turn] }, "turn");
+    }
+
+    case "SKIP_QUESTION": {
+      if (!["MAIN_QUESTION", "FOLLOW_UP"].includes(s.phase) || !["asking", "waiting"].includes(s.status) ||
+          s.draft.trim() || s.interim.trim()) return s;
+      const draft = s.language === "vi" ? "Cho em bỏ qua câu này." : "Skip this question.";
+      return roomReducer({ ...s, draft }, { type: "SEND", t: a.t });
+    }
+
     case "SEND": {
-      if (s.status !== "waiting" && s.status !== "listening") return s;
+      if (s.status !== "waiting" && s.status !== "listening" && s.status !== "asking") return s;
       if (s.phase === "COMPLETED") return s;
-      const text = `${s.draft} ${s.interim}`.trim();
+      const text = `${s.draft} ${s.interim}`.trim().slice(0, 4000);
       if (!text) return s;
 
       const closed = closeListening(s, a.t);
@@ -218,13 +240,28 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
     }
 
     case "FINISH": {
-      if (s.status === "finishing" || s.status === "done") return s;
-      return withRequest({ ...closeListening(s, 0), status: "finishing", interim: "" }, "evaluate");
+      if (s.status === "finishing" || s.status === "done" || s.status === "thinking") return s;
+      if (s.status === "error" && s.error?.kind === "turn" && s.turns.at(-1)?.speaker === "user") {
+        return withRequest({ ...s, finishAfterTurn: true, status: "thinking" }, "turn");
+      }
+      const submitted = roomReducer(s, { type: "SEND", t: a.t ?? Date.now() });
+      if (submitted !== s) return { ...submitted, finishAfterTurn: true };
+      return withRequest({ ...closeListening(s, a.t ?? Date.now()), status: "finishing", interim: "" }, "evaluate");
     }
 
     case "FINISHED":
       if (!s.request || s.request.id !== a.requestId || s.request.kind !== "evaluate") return s;
       return { ...s, status: "done", request: null };
+
+    case "SERVER_ROOM": {
+      if (a.requestId !== undefined && s.request?.id !== a.requestId) return s;
+      const updated: RoomState = {
+        ...s, turns: a.saved.turns, phase: a.saved.phase, mainIdx: a.saved.mainIdx, followUps: a.saved.followUps,
+        draft: a.saved.draft, interim: "", request: null, status: a.speak ? "asking" : "waiting", error: null, ...freshAnswer,
+      };
+      return (s.finishAfterTurn || a.saved.finishAfterTurn) && !updated.draft && updated.turns.at(-1)?.speaker !== "user"
+        ? withRequest({ ...updated, status: "finishing", finishAfterTurn: false }, "evaluate") : updated;
+    }
 
     case "RESTORE": {
       const last = a.saved.turns[a.saved.turns.length - 1];
@@ -235,6 +272,7 @@ export function roomReducer(s: RoomState, a: RoomAction): RoomState {
         mainIdx: a.saved.mainIdx,
         followUps: a.saved.followUps,
         draft: a.saved.draft,
+        finishAfterTurn: a.saved.finishAfterTurn,
       };
       if (!last) return withRequest({ ...base, status: "thinking" }, "turn");
       if (last.speaker === "user") {

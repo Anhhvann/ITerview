@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { clearActiveSession, loadActiveSession } from "@/core/interview/session-storage";
 import {
   AIConfig,
   CVAnalysis,
@@ -9,7 +10,15 @@ import {
   UserProfile,
 } from "@/types";
 
+export interface AuthUserSummary {
+  id: string;
+  email: string;
+  name: string;
+}
+
 interface AppState {
+  authUser: AuthUserSummary | null;
+  authLoaded: boolean;
   profile: UserProfile;
   cvHistory: CVAnalysis[];
   activeCvId: string | null;
@@ -22,6 +31,8 @@ interface AppState {
 }
 
 interface AppContextValue extends AppState {
+  setAuthenticatedUser: (user: AuthUserSummary, workspace?: Partial<AppState> | null) => void;
+  logoutAccount: () => Promise<void>;
   updateProfile: (patch: Partial<UserProfile>) => void;
   addXp: (amount: number) => void;
   toggleLessonComplete: (lessonId: string) => void;
@@ -33,6 +44,7 @@ interface AppContextValue extends AppState {
   clearAllCVs: () => void;
   setActiveCvId: (id: string | null) => void;
   addInterviewReport: (report: InterviewReport) => void;
+  replaceInterviewReport: (report: InterviewReport) => void;
   deleteInterviewReport: (sessionId: string) => void;
   clearInterviewReports: () => void;
   setQuestionNote: (questionId: string, note: string) => void;
@@ -42,6 +54,7 @@ interface AppContextValue extends AppState {
 }
 
 const STORAGE_KEY = "intervai_platform_state_v1";
+const userStorageKey = (userId: string | null) => (userId ? `intervai_user_state_${userId}` : STORAGE_KEY);
 
 const DEFAULT_PROFILE: UserProfile = {
   name: "Ứng viên IT",
@@ -59,6 +72,8 @@ const DEFAULT_PROFILE: UserProfile = {
 };
 
 const DEFAULT_STATE: AppState = {
+  authUser: null,
+  authLoaded: false,
   profile: DEFAULT_PROFILE,
   cvHistory: [],
   activeCvId: null,
@@ -74,39 +89,114 @@ const DEFAULT_STATE: AppState = {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+function mergeWorkspace(raw: Partial<AppState> | null | undefined, user: AuthUserSummary | null): AppState {
+  const baseProfile: UserProfile = {
+    ...DEFAULT_PROFILE,
+    ...(user ? { name: user.name, email: user.email } : {}),
+    ...(raw?.profile || {}),
+  };
+  return {
+    ...DEFAULT_STATE,
+    ...(raw || {}),
+    authUser: user,
+    authLoaded: true,
+    profile: baseProfile,
+    aiConfig: { ...DEFAULT_STATE.aiConfig, ...(raw?.aiConfig || {}) },
+    hydrated: true,
+  };
+}
+
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(DEFAULT_STATE);
 
   useEffect(() => {
+    let cancelled = false;
+    // Hydrate guest/local cache immediately, then check authenticated session in SQLite
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<AppState>;
-        setState({
-          ...DEFAULT_STATE,
-          ...parsed,
-          profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
-          aiConfig: { ...DEFAULT_STATE.aiConfig, ...(parsed.aiConfig || {}) },
-          hydrated: true,
-        });
+        setState(mergeWorkspace(parsed, null));
       } else {
         setState((prev) => ({ ...prev, hydrated: true }));
       }
     } catch {
       setState((prev) => ({ ...prev, hydrated: true }));
     }
+
+    void fetch("/api/v1/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: AuthUserSummary | null; workspace?: Partial<AppState> | null } | null) => {
+        if (cancelled) return;
+        if (data?.user) {
+          let localBackup: Partial<AppState> | null = null;
+          try {
+            const raw = localStorage.getItem(userStorageKey(data.user.id));
+            if (raw) localBackup = JSON.parse(raw) as Partial<AppState>;
+          } catch {
+            /* ignore */
+          }
+          setState(mergeWorkspace(data.workspace ?? localBackup, data.user));
+        } else {
+          setState((prev) => ({ ...prev, authLoaded: true }));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setState((prev) => ({ ...prev, authLoaded: true }));
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
     if (!state.hydrated) return;
+    const { hydrated: _h, authUser, authLoaded: _al, ...serializable } = state;
+    void _h;
+    void _al;
     try {
-      const { hydrated: _h, ...serializable } = state;
-      void _h;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+      localStorage.setItem(userStorageKey(authUser?.id ?? null), JSON.stringify(serializable));
+      const active = loadActiveSession();
+      if (active?.token && state.interviewReports.some((report) => report.sessionId === active.id)) {
+        clearActiveSession(active.id);
+      }
     } catch {
       // Ignore storage quota errors
     }
+
+    if (!authUser) return;
+    const timer = setTimeout(() => {
+      void fetch("/api/v1/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workspace: serializable }),
+      }).catch(() => undefined);
+    }, 500);
+    return () => clearTimeout(timer);
   }, [state]);
+
+  const setAuthenticatedUser = (user: AuthUserSummary, workspace?: Partial<AppState> | null) => {
+    clearActiveSession();
+    setState(mergeWorkspace(workspace, user));
+  };
+
+  const logoutAccount = async () => {
+    try {
+      await fetch("/api/v1/auth/logout", { method: "POST" });
+    } catch {
+      /* ignore */
+    }
+    clearActiveSession();
+    let guest: Partial<AppState> | null = null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) guest = JSON.parse(saved) as Partial<AppState>;
+    } catch {
+      /* ignore */
+    }
+    setState(mergeWorkspace(guest, null));
+  };
 
   const updateProfile = (patch: Partial<UserProfile>) => {
     setState((prev) => ({
@@ -225,13 +315,20 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       interviewReports: [report, ...prev.interviewReports.filter((r) => r.sessionId !== report.sessionId)].slice(0, 50),
       profile: {
         ...prev.profile,
-        xp: prev.profile.xp + 120,
+        xp: prev.profile.xp + (prev.interviewReports.some((item) => item.sessionId === report.sessionId) ? 0 : 120),
       },
     }));
   };
 
   const deleteInterviewReport = (sessionId: string) => {
     setState((prev) => ({ ...prev, interviewReports: prev.interviewReports.filter((r) => r.sessionId !== sessionId) }));
+  };
+
+  const replaceInterviewReport = (report: InterviewReport) => {
+    setState((prev) => ({
+      ...prev,
+      interviewReports: prev.interviewReports.map((item) => item.sessionId === report.sessionId ? report : item),
+    }));
   };
 
   const clearInterviewReports = () => {
@@ -250,7 +347,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   /** Wipes every key this app owns in localStorage and returns to defaults. */
   const resetAllData = () => {
     try {
-      ["intervai_active_session_v1", "intervai_voice_prefs", "intervai_lang", "intervai_theme"].forEach((k) => localStorage.removeItem(k));
+      clearActiveSession();
+      ["intervai_voice_prefs", "intervai_lang", "intervai_theme"].forEach((k) => localStorage.removeItem(k));
     } catch {
       /* ignore */
     }
@@ -279,6 +377,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     <AppContext.Provider
       value={{
         ...state,
+        setAuthenticatedUser,
+        logoutAccount,
         updateProfile,
         addXp,
         toggleLessonComplete,
@@ -290,6 +390,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         clearAllCVs,
         setActiveCvId,
         addInterviewReport,
+        replaceInterviewReport,
         deleteInterviewReport,
         clearInterviewReports,
         setQuestionNote,

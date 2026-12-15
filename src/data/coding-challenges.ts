@@ -1,6 +1,7 @@
 import { CodingChallenge } from "@/types";
+import { EXTRA_CODING_CHALLENGES } from "./coding-challenges-extra";
 
-export const CODING_CHALLENGES: CodingChallenge[] = [
+const BASE_CODING_CHALLENGES: CodingChallenge[] = [
   {
     id: "cc-two-sum",
     title: "Two Sum — Tìm cặp chỉ số có tổng bằng Target",
@@ -22,15 +23,9 @@ export const CODING_CHALLENGES: CodingChallenge[] = [
     ],
     functionName: "twoSum",
     starterCode: `function twoSum(nums, target) {
-  // Gợi ý: Sử dụng Map để đạt độ phức tạp O(n)
+  // Viết lời giải của bạn (gợi ý: dùng Map để đạt O(n))
   const seen = new Map();
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (seen.has(complement)) {
-      return [seen.get(complement), i];
-    }
-    seen.set(nums[i], i);
-  }
+  // TODO: trả về [i, j]
   return [];
 }`,
     solutionCode: `function twoSum(nums, target) {
@@ -67,15 +62,8 @@ export const CODING_CHALLENGES: CodingChallenge[] = [
     starterCode: `function isValid(s) {
   // Viết lời giải sử dụng Stack (mảng push/pop)
   const stack = [];
-  const pairs = { ")": "(", "]": "[", "}": "{" };
-  for (const ch of s) {
-    if (ch in pairs) {
-      if (stack.pop() !== pairs[ch]) return false;
-    } else {
-      stack.push(ch);
-    }
-  }
-  return stack.length === 0;
+  // TODO: kiểm tra cặp ngoặc đóng mở
+  return false;
 }`,
     solutionCode: `function isValid(s) {
   const stack = [];
@@ -114,18 +102,10 @@ export const CODING_CHALLENGES: CodingChallenge[] = [
     ],
     functionName: "countAllowedRequests",
     starterCode: `function countAllowedRequests(timestamps, limit, windowSec) {
-  const accepted = [];
-  for (const t of timestamps) {
-    // Loại bỏ các timestamp đã nằm ngoài cửa sổ (t - windowSec, t]
-    while (accepted.length > 0 && accepted[0] <= t - windowSec) {
-      accepted.shift();
-    }
-    if (accepted.length < limit) {
-      accepted.push(t);
-    }
-  }
-  // Lưu ý: cần đếm tổng số request đã chấp nhận (không chỉ độ dài cuối của queue)
-  return 0;
+  const queue = [];
+  let totalAccepted = 0;
+  // TODO: loại bỏ request cũ hơn (t - windowSec) và đếm số request hợp lệ
+  return totalAccepted;
 }`,
     solutionCode: `function countAllowedRequests(timestamps, limit, windowSec) {
   const queue = [];
@@ -165,13 +145,8 @@ export const CODING_CHALLENGES: CodingChallenge[] = [
     functionName: "topKSkills",
     starterCode: `function topKSkills(skills, k) {
   const freq = new Map();
-  for (const s of skills) {
-    freq.set(s, (freq.get(s) || 0) + 1);
-  }
-  return [...freq.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, k)
-    .map(([skill]) => skill);
+  // TODO: đếm tần suất, sắp xếp giảm dần theo tần suất (trùng thì theo chữ cái) và lấy k phần tử
+  return [];
 }`,
     solutionCode: `function topKSkills(skills, k) {
   const freq = new Map();
@@ -187,4 +162,9 @@ export const CODING_CHALLENGES: CodingChallenge[] = [
       { input: [["go", "aws", "go", "aws", "rust"], 2], expected: ["aws", "go"], label: "Tie-break alphabetical" },
     ],
   },
+];
+
+export const CODING_CHALLENGES: CodingChallenge[] = [
+  ...BASE_CODING_CHALLENGES,
+  ...EXTRA_CODING_CHALLENGES,
 ];

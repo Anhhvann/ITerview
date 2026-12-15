@@ -1,6 +1,7 @@
 import { INTERVIEW_PERSONAS, IT_TRACKS } from "@/config/tracks";
 import { buildPanelSystemPrompt } from "./panel-prompt";
 import { CareerLevel, ITTrackId, InterviewConfig } from "@/types";
+import { CV_PROFILE_INSTRUCTIONS } from "@/core/cv/profile";
 
 /**
  * Wrap untrusted text (CV, JD, candidate answers) in a tagged block.
@@ -55,13 +56,14 @@ Trả về DUY NHẤT một JSON (không markdown) đúng cấu trúc:
   ],
   "strengths": ["3 điểm mạnh cụ thể"],
   "weaknesses": ["3 điểm yếu cụ thể"],
-  "detectedProjects": ["tên dự án, chép nguyên văn từ CV"],
+  "profile": {"projects":[],"experience":[],"education":[],"certifications":[],"activities":[],"skills":[],"objective":[]},
   "missingSkills": ["tối đa 6 kỹ năng còn thiếu so với ${hasJd ? "JD" : "vị trí"}"],
   "rewrites": [
     {"section": "tên mục", "original": "câu gốc nguyên văn", "improved": "bản viết lại", "reason": "vì sao tốt hơn", "needsInput": ["thông tin cần người dùng bổ sung"]}
   ],
   "suggestedQuestions": ["4 câu hỏi phỏng vấn bám sát dự án và kỹ năng có trong CV"]
 }
+${CV_PROFILE_INSTRUCTIONS}
 Viết bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh.`;
 }
 
@@ -156,7 +158,7 @@ ${ref}
 
 ${wrapUntrusted("candidate_answer", ctx.candidateAnswer)}
 
-CÂU HỎI TIẾP THEO (dùng cho nextReply; nếu có CV đầy đủ thì xem đây là chủ đề gợi ý và tự soạn câu hỏi bám chi tiết CV): ${
+CÂU HỎI TIẾP THEO (dùng cho nextReply; giữ đúng ý và mức độ chắc chắn của câu đã lên kế hoạch): ${
     ctx.closing || !ctx.nextQuestionText
       ? "(không còn câu nào: nextReply là lời cảm ơn ngắn và mời ứng viên bấm kết thúc để xem báo cáo)"
       : ctx.nextQuestionText

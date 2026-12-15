@@ -15,6 +15,7 @@ import {
 } from "@/core/ai/prompts-v2";
 import { CvFacts, computeCvFacts, sanitizeCvText } from "@/core/cv/facts";
 import { extractStructuredCVSignals } from "@/core/cv/parser";
+import { buildStructuralProfile, numberedCv, redactContact, validateSemanticProfile } from "./profile";
 import { IT_TRACKS } from "@/config/tracks";
 import {
   AIProvider,
@@ -42,7 +43,7 @@ interface JudgeOutput {
   criteria: JudgedCriterion[];
   strengths: string[];
   weaknesses: string[];
-  detectedProjects: string[];
+  profile: unknown;
   missingSkills: string[];
   rewrites: {
     section: string;
@@ -118,7 +119,7 @@ function sanitizeJudge(raw: unknown): JudgeOutput | null {
     criteria,
     strengths: asStringArray(raw.strengths, 4, 260),
     weaknesses: asStringArray(raw.weaknesses, 4, 260),
-    detectedProjects: asStringArray(raw.detectedProjects, 5, 200),
+    profile: raw.profile,
     missingSkills: asStringArray(raw.missingSkills, 6, 60),
     rewrites,
     suggestedQuestions: asStringArray(raw.suggestedQuestions, 5, 300),
@@ -237,10 +238,11 @@ export async function analyzeCv(params: {
   ai: AIRequestParams;
 }): Promise<CVAnalysisV2> {
   const { id, fileName, jdText, track, level, ai } = params;
-  const cvText = sanitizeCvText(params.rawText);
+  const cvText = sanitizeCvText(redactContact(params.rawText), 12000);
+  const structuralProfile = buildStructuralProfile(params.rawText);
   const trackMeta = IT_TRACKS[track];
 
-  const facts = computeCvFacts(cvText);
+  const facts = computeCvFacts(sanitizeCvText(params.rawText, 12000));
   const signals = extractStructuredCVSignals(cvText, track);
   const jdUsable = !!jdText && jdText.trim().length > 20;
   const jdSignals = jdUsable ? extractStructuredCVSignals(jdText!, track) : null;
@@ -256,7 +258,7 @@ export async function analyzeCv(params: {
     facts,
     detectedSkillCount: signals.detectedSkills.length,
     trackKeywordCount: trackMeta.hotKeywords.length,
-    projectCount: signals.detectedProjects.length,
+    projectCount: structuralProfile.projects.length,
     jdCoverage,
   });
 
@@ -278,12 +280,13 @@ export async function analyzeCv(params: {
   const judged = await callLLMJson<JudgeOutput>(
     {
       systemPrompt: buildCvJudgeSystemPrompt(track, level, jdUsable),
-      userPrompt: buildCvJudgeUserPrompt(cvText, jdText),
+      userPrompt: buildCvJudgeUserPrompt(numberedCv(params.rawText), redactContact(jdText ?? "")),
       provider: ai.provider,
       apiKey: ai.apiKey,
       baseUrl: ai.baseUrl,
       model: ai.model,
       temperature: 0.1,
+      timeoutMs: 60000,
     },
     sanitizeJudge
   );
@@ -295,6 +298,8 @@ export async function analyzeCv(params: {
         : "AI chưa phản hồi hợp lệ nên điểm dưới đây chỉ dựa trên luật kiểm tra tự động.";
     return {
       ...fallback,
+      profile: structuralProfile,
+      detectedProjects: structuralProfile.projects.flatMap((p) => p.name?.map((c) => c.value) ?? []),
       summary: `${reasonText} ${fallback.summary}`,
       rewriteSuggestions: fallbackRewrites,
       evidence: {},
@@ -349,7 +354,8 @@ export async function analyzeCv(params: {
     }
   }
 
-  const projects = out.detectedProjects.filter((p) => quoteAppearsIn(p, cvText));
+  const profile = validateSemanticProfile(out.profile, params.rawText, structuralProfile);
+  const projects = profile.projects.flatMap((p) => p.name?.map((c) => c.value) ?? []);
   const missingSkills = Array.from(
     new Set([...jdMissing, ...out.missingSkills, ...signals.missingSkills])
   ).slice(0, 6);
@@ -368,12 +374,8 @@ export async function analyzeCv(params: {
     detectedSkills:
       signals.detectedSkills.length > 0 ? signals.detectedSkills : fallback.detectedSkills,
     missingSkills,
-    detectedProjects:
-      projects.length > 0
-        ? projects
-        : signals.detectedProjects.length > 0
-        ? signals.detectedProjects
-        : fallback.detectedProjects,
+    detectedProjects: projects,
+    profile,
     categoryScores,
     strengths: out.strengths.length > 0 ? out.strengths : fallback.strengths,
     weaknesses: out.weaknesses.length > 0 ? out.weaknesses : fallback.weaknesses,

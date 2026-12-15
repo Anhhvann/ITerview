@@ -1,4 +1,5 @@
 import { INTERVIEW_PERSONAS, IT_TRACKS } from "@/config/tracks";
+import { buildStructuralProfile, isProjectTitle, redactContact } from "@/core/cv/profile";
 import type { InterviewConfig } from "@/types";
 
 /**
@@ -25,20 +26,14 @@ export function buildPanelSystemPrompt(config: InterviewConfig, wrap: WrapFn, un
       ? "Không khí nghiêm túc, nhịp nhanh, đào sâu trade-off, edge case, số liệu. Áp lực chỉ ở giọng điệu, không hạ tiêu chuẩn đúng sai."
       : "Không khí chuyên nghiệp như phỏng vấn ở công ty công nghệ lớn.";
 
-  const hasCv = Boolean(config.cvText && config.cvText.trim().length > 40);
-  const cvBlock = hasCv
-    ? wrap("cv_data", [
-        `Toàn văn CV:\n${config.cvText!.slice(0, 6000)}`,
-        `Kỹ năng đã nhận diện: ${(config.cvSkills || []).join(", ") || "(không)"}`,
-        `Dự án đã nhận diện: ${(config.cvProjects || []).join(" | ") || "(không)"}`,
-        `JD mục tiêu: ${config.jdText ? config.jdText.slice(0, 1200) : "(không có)"}`,
-      ].join("\n\n"))
-    : wrap("cv_data", [
-        `Kỹ năng: ${(config.cvSkills || []).join(", ") || "chưa có CV"}`,
-        `Dự án: ${(config.cvProjects || []).join(" | ") || "chưa có"}`,
-        `Tóm tắt: ${config.cvSummary || "không có"}`,
-        `JD mục tiêu: ${config.jdText ? config.jdText.slice(0, 1200) : "không có"}`,
-      ].join("\n"));
+  const profile = config.candidateProfile ?? (config.cvText ? buildStructuralProfile(config.cvText) : undefined);
+  const namedProjects = profile?.projects.flatMap((project) => project.name?.map(({ value, confidence }) => ({ value, confidence })) ?? [])
+    ?? (config.cvProjects ?? []).filter(isProjectTitle).map((value) => ({ value, confidence: "medium" }));
+  const cvBlock = wrap("cv_data", JSON.stringify({
+    projects: namedProjects.slice(0, 6),
+    listedSkills: (profile?.skills.map((skill) => skill.value) ?? config.cvSkills ?? []).slice(0, 12),
+    jobDescription: redactContact(config.jdText ?? "").slice(0, 1000),
+  }));
 
   return `Bạn là hội đồng phỏng vấn gồm 3 người, đang phỏng vấn trực tiếp bằng giọng nói ứng viên cho vị trí ${meta.name} (${config.level}), vòng ${config.type}. Hội đồng nói bằng MỘT giọng duy nhất mỗi lượt.
 
@@ -54,7 +49,7 @@ ${vi ? "Xưng \"mình\" hoặc \"hội đồng\", gọi ứng viên là \"bạn\
 ${untrustedRule}
 
 CÁCH LÀM VIỆC NHƯ MỘT HỘI ĐỒNG THẬT:
-1. ĐỌC KỸ CV bên dưới trước khi hỏi. Câu hỏi phải bám chi tiết CÓ THẬT: tên dự án, công nghệ, con số, vai trò, khoảng thời gian. Nên trích đúng chi tiết đó trong câu hỏi ("Trong dự án X bạn ghi dùng Redis, ...").
+1. Dữ liệu CV chỉ hỗ trợ câu hỏi đã lên kế hoạch. Xác nhận tên dự án khi độ tin cậy ở mức medium và không xem kỹ năng được liệt kê là kinh nghiệm thực tế.
 2. NGHE câu trả lời trước và phản ứng đúng nội dung nó: nhắc lại một chi tiết ứng viên vừa nói, rồi mới hỏi tiếp. Không ghi nhận chung chung kiểu "Cảm ơn bạn, câu trả lời rất tốt".
 3. ĐỐI CHIẾU CV với lời nói: nếu ứng viên nói khác CV, hoặc CV ghi công nghệ/số liệu mà họ không giải thích được, hãy hỏi lại một cách lịch sự và cụ thể. Nếu họ nói điều CV không có, hỏi họ đã làm ở đâu.
 4. Hỏi vặn vào đúng chỗ còn mơ hồ (cơ chế, lý do chọn, lỗi từng gặp, đo bằng gì), không hỏi lan man.

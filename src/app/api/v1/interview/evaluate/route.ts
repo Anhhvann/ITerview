@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildFallbackInterviewReport } from "@/core/ai/fallback-engine";
 import { callLLMJson } from "@/core/ai/llm-client";
+import { asString, asStringArray, isRecord } from "@/core/ai/json-tools";
+import { CAREER_LEVELS, IT_TRACKS } from "@/config/tracks";
+import { redactContact } from "@/core/cv/profile";
+import { gradeSavedAnswer, type AskedQuestion } from "@/core/interview/orchestrator";
+import { buildSessionReport } from "@/core/interview/session-report";
 import {
   DebriefPair,
   buildDebriefSystemPrompt,
@@ -32,6 +37,38 @@ type InterviewReportV2 = InterviewReport & {
   degradedReason?: string;
 };
 
+async function regradeTurn(body: Record<string, unknown>) {
+  const { config, question, answer } = body;
+  if (!isRecord(config) || !isRecord(question) || !isRecord(answer) ||
+    typeof config.track !== "string" || !Object.hasOwn(IT_TRACKS, config.track) ||
+    !CAREER_LEVELS.some((level) => level.id === config.level) ||
+    (config.language !== "en" && config.language !== "vi") ||
+    typeof question.id !== "string" || typeof answer.id !== "string" ||
+    typeof answer.text !== "string" || !answer.text.trim() || answer.text.length > 4000) {
+    return NextResponse.json({ error: "invalid_answer" }, { status: 400 });
+  }
+  const prompt = redactContact(asString(question.prompt, 500));
+  if (!prompt) return NextResponse.json({ error: "invalid_question" }, { status: 400 });
+  const kind = ["theory", "scenario", "troubleshooting", "experience"].find((value) => value === question.kind) as AskedQuestion["kind"];
+  const asked: AskedQuestion = {
+    id: question.id.slice(0, 90), text: prompt, prompt,
+    source: question.source === "cv" ? "cv" : "bank", kind, strategy: "ACKNOWLEDGE",
+    assisted: question.assisted === true, keyPoints: asStringArray(question.keyPoints, 5, 160).map(redactContact),
+    followups: [], commonMistakes: [],
+  };
+  const turn: InterviewTurn = {
+    id: answer.id.slice(0, 90), speaker: "user", text: answer.text, phase: "MAIN_QUESTION", timestamp: "",
+  };
+  const candidateAi = isRecord(body.aiConfig) ? body.aiConfig : {};
+  const ai: Partial<AIConfig> = {
+    provider: (["auto", "local", "gemini", "groq", "openai"] as const).find((provider) => provider === candidateAi.provider),
+    apiKey: asString(candidateAi.apiKey, 1000), baseUrl: asString(candidateAi.baseUrl, 500), model: asString(candidateAi.model, 200),
+  };
+  const result = await gradeSavedAnswer(config as unknown as InterviewConfig, asked, turn, ai);
+  if (!result.ok) return NextResponse.json({ error: result.reason }, { status: 503 });
+  return NextResponse.json({ assessment: { ...result.data, engine: result.engineUsed } });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
@@ -39,7 +76,10 @@ export async function POST(req: NextRequest) {
       config: InterviewConfig;
       transcript: InterviewTurn[];
       aiConfig?: AIConfig;
+      mode?: string;
     };
+
+    if (body.mode === "retry_unavailable_turn" && isRecord(body)) return await regradeTurn(body);
 
     const { sessionId, config, transcript, aiConfig } = body;
 
@@ -67,12 +107,29 @@ export async function POST(req: NextRequest) {
       pairs.map((p) => p.answer).join("\n")
     ).integrityFlags;
 
+    const incomplete = (reason: string) => {
+      const turns = transcript.map((turn, index): InterviewTurn => {
+        const prior = transcript[index - 1];
+        if (turn.speaker === "user" && prior?.speaker === "ai") return {
+          ...turn, questionId: prior.questionId ?? prior.id, evaluationStatus: "EVALUATION_FAILED",
+          assessment: { version: 1, answerId: turn.id, questionId: prior.questionId ?? prior.id, intent: "answer",
+            source: "unavailable", status: "EVALUATION_FAILED", failureReason: reason, score: null, criteria: {}, evidence: [],
+            correctPoints: [], missingPoints: [], misconceptions: [], feedback: "", assisted: false,
+            nextAction: "ACKNOWLEDGE", difficultyAdjustment: "KEEP" },
+        };
+        if (turn.speaker !== "ai" || turn.phase === "COMPLETED") return turn;
+        const ref = matchQuestion(turn.text, plan);
+        const id = turn.questionId ?? turn.id;
+        return { ...turn, questionId: id, asked: { ...ref, id, text: turn.text, prompt: turn.text,
+          source: ref?.source ?? "generic", keyPoints: ref?.keyPoints ?? [], followups: [], commonMistakes: [],
+          strategy: "ACKNOWLEDGE", assisted: false } };
+      });
+      return NextResponse.json({ ...buildSessionReport(sessionId, config, { turns }, Date.now()), integrityFlags,
+        degradedReason: reason } satisfies InterviewReportV2);
+    };
+
     if (pairs.length === 0) {
-      return NextResponse.json({
-        ...fallback,
-        integrityFlags,
-        degradedReason: "no_answers",
-      } satisfies InterviewReportV2);
+      return incomplete("no_answers");
     }
 
     const graded = await callLLMJson(
@@ -90,30 +147,21 @@ export async function POST(req: NextRequest) {
     );
 
     if (!graded.ok) {
-      return NextResponse.json({
-        ...fallback,
-        integrityFlags,
-        degradedReason: graded.reason,
-      } satisfies InterviewReportV2);
+      return incomplete(graded.reason);
     }
 
     const out = graded.data;
 
-    const questionEvaluations: QuestionEvaluation[] = pairs.map((p, i) => {
+    if (!out.evaluations.size) return incomplete("invalid_json");
+    const questionEvaluations: QuestionEvaluation[] = pairs.map((p) => {
       const fromModel = out.evaluations.get(p.index);
-      const base = fromModel ?? {
-        score: Math.min(5, fallback.questionEvaluations[i]?.score ?? 5),
-        technicalAccuracy: 5,
-        depth: 5,
-        clarity: 5,
-        evidence: "",
-        feedback: "Chưa nhận được đánh giá chi tiết cho câu này; điểm chỉ mang tính tham khảo.",
-        improvedAnswer: "",
-      };
       return {
         question: p.question,
         userAnswer: p.answer,
-        ...guardQuestionEvaluation(base, p.answer),
+        ...(fromModel ? { ...guardQuestionEvaluation(fromModel, p.answer), status: "ASSESSED" as const } : {
+          score: null, technicalAccuracy: 0, depth: 0, clarity: 0,
+          feedback: "", evidence: "", improvedAnswer: "", status: "EVALUATION_FAILED" as const,
+        }),
       };
     });
 
@@ -135,7 +183,7 @@ export async function POST(req: NextRequest) {
 
     const agg = aggregateScores({
       rubricScores: out.rubricScores,
-      questionScores: questionEvaluations.map((q) => q.score),
+      questionScores: questionEvaluations.flatMap((q) => q.score ?? []),
       communicationScore,
       avgAnswerWords,
     });
@@ -152,8 +200,8 @@ export async function POST(req: NextRequest) {
       rubricScores: agg.rubricScores,
       starChecklist: out.starChecklist,
       speechMetrics,
-      strengths: out.strengths.length > 0 ? out.strengths : fallback.strengths,
-      weaknesses: out.weaknesses.length > 0 ? out.weaknesses : fallback.weaknesses,
+      strengths: out.strengths,
+      weaknesses: out.weaknesses,
       questionEvaluations,
       nextSteps: out.nextSteps.length > 0 ? out.nextSteps : fallback.nextSteps,
       transcript,

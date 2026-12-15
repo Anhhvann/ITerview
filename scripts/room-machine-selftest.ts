@@ -17,6 +17,19 @@ const reply = (requestId: number, text = "Hello, tell me about yourself please."
 /** A room that already has the greeting spoken and is waiting for the candidate. */
 const waiting = (): RoomState => run(initialRoomState("vi"), { type: "START", t: 0 }, reply(1), { type: "AI_SPOKEN" });
 
+test("skip only submits once during a question and preserves an unfinished answer", () => {
+  const intro = waiting();
+  const skip = { type: "SKIP_QUESTION", t: 2500 } as const;
+  assert.equal(roomReducer(intro, skip), intro);
+  const question: RoomState = { ...intro, phase: "MAIN_QUESTION", mainIdx: 1 };
+  const drafting = roomReducer(question, { type: "EDIT_DRAFT", text: "Em đang trả lời" });
+  assert.equal(roomReducer(drafting, skip), drafting);
+  const submitted = roomReducer(question, skip);
+  assert.equal(submitted.turns.at(-1)?.text, "Cho em bỏ qua câu này.");
+  assert.equal(submitted.request?.kind, "turn");
+  assert.equal(roomReducer(submitted, skip), submitted);
+});
+
 test("START issues exactly one greeting request, even if dispatched twice", () => {
   const s = run(initialRoomState("vi"), { type: "START", t: 0 }, { type: "START", t: 1 });
   assert.equal(s.status, "thinking");

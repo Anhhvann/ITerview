@@ -8,7 +8,7 @@ export interface VoicePrefs {
   voiceName?: string;
 }
 
-export const DEFAULT_VOICE_PREFS: VoicePrefs = { silenceMs: 1500, subtitles: true, rate: 1 };
+export const DEFAULT_VOICE_PREFS: VoicePrefs = { silenceMs: 2200, subtitles: true, rate: 1 };
 
 const KEY = "intervai_voice_prefs";
 

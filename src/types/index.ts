@@ -1,4 +1,6 @@
 // ============================================================================
+import type { CandidateProfile } from "@/core/cv/profile";
+import type { AnswerAssessment, AskedQuestion } from "@/core/interview/orchestrator";
 // IntervAI — Domain Types (Single Source of Truth)
 // ============================================================================
 
@@ -20,6 +22,7 @@ export type CareerLevel =
 export type InterviewType =
   | "technical"
   | "resume"
+  | "hybrid"
   | "behavioral"
   | "system_design"
   | "hr";
@@ -36,6 +39,18 @@ export interface AIConfig {
   model?: string;
 }
 
+export interface OnboardingSurvey {
+  completedAt: string;
+  goal: "internship" | "first_job" | "switch_role" | "level_up";
+  timelineWeeks: 2 | 4 | 8 | 12;
+  dailyMinutes: 15 | 30 | 60;
+  weakAreas: string[];
+  focusNote?: string;
+  aiPlanSummary?: string;
+  aiWeeklyFocus?: string[];
+  aiEngineUsed?: string;
+}
+
 export interface UserProfile {
   name: string;
   email: string;
@@ -49,6 +64,7 @@ export interface UserProfile {
   solvedChallenges: string[];
   favoriteQuestions: string[];
   wrongQuestions: string[];
+  onboarding?: OnboardingSurvey;
 }
 
 // --- CV Analyzer & ATS ---
@@ -81,6 +97,7 @@ export interface CVAnalysis {
   detectedSkills: string[];
   missingSkills: string[];
   detectedProjects: string[];
+  profile?: CandidateProfile;
   categoryScores: CVCategoryScore[];
   strengths: string[];
   weaknesses: string[];
@@ -123,16 +140,29 @@ export interface InterviewConfig {
   pressure: PressureLevel;
   personaId: string;
   questionCount: number;
+  feedbackMode?: "practice" | "mock";
+  durationMinutes?: number;
+  candidateProfile?: CandidateProfile;
   cvId?: string;
   cvSummary?: string;
   /** Full CV text so the interviewer can read it, not just a summary. */
   cvText?: string;
   /** User-generated AI questions mixed into the plan (server cannot read browser storage). */
   extraQuestions?: BankQuestion[];
+  recentQuestions?: InterviewQuestionHistory[];
   cvSkills?: string[];
   cvProjects?: string[];
   jdText?: string;
 }
+
+export interface InterviewQuestionHistory {
+  prompt: string;
+  objective?: string;
+  competencyId?: string;
+  score?: number | null;
+}
+
+export type EvaluationStatus = "ASSESSED" | "PARTIALLY_ASSESSED" | "NOT_ASKED" | "UNANSWERED" | "EVALUATION_FAILED" | "PENDING";
 
 export interface InterviewTurn {
   id: string;
@@ -150,7 +180,12 @@ export interface InterviewTurn {
   silenceSec?: number;
   /** AI turn only: question id from the plan and the server-side evaluation of the previous answer. Never shown during the interview. */
   questionId?: string;
+  sessionId?: string;
+  evaluationStatus?: EvaluationStatus;
   evaluation?: unknown;
+  assessment?: AnswerAssessment;
+  asked?: AskedQuestion;
+  retryPrevious?: boolean;
 }
 
 export interface SpeechMetrics {
@@ -166,13 +201,25 @@ export interface SpeechMetrics {
 export interface QuestionEvaluation {
   question: string;
   userAnswer: string;
-  score: number; // 0-10
+  score: number | null; // 0-10 when evaluated
   technicalAccuracy: number;
   depth: number;
   clarity: number;
   evidence: string;
   feedback: string;
   improvedAnswer: string;
+  topic?: string;
+  assisted?: boolean;
+  scored?: boolean;
+  excluded?: boolean;
+  correctPoints?: string[];
+  missingPoints?: string[];
+  misconceptions?: string[];
+  criteria?: Record<string, number>;
+  status?: EvaluationStatus;
+  failureReason?: string;
+  skipped?: boolean;
+  improvement?: string;
 }
 
 export interface StarChecklist {
@@ -205,6 +252,19 @@ export interface InterviewReport {
   nextSteps: string[];
   transcript: InterviewTurn[];
   engineUsed: "viettel-qwen" | "gemini" | "openai" | "local" | "groq" | "smart-fallback";
+  competencyResults?: {
+    topics: { topic: string; score: number | null; observed: number; assisted: number; status?: EvaluationStatus }[];
+    topicsToPractice: string[];
+    assessed: number;
+    unassessed: number;
+    availableCriteria: string[];
+    criterionScores: Record<string, number>;
+    noScore: boolean;
+    status?: EvaluationStatus;
+    coverage?: { assessed: number; asked: number; total: number };
+    provisional?: boolean;
+    assistedOnly?: boolean;
+  };
 }
 
 // --- Knowledge Roadmaps ---
@@ -257,6 +317,8 @@ export interface BankQuestion {
   followups?: string[];
   commonMistakes?: string[];
   sources?: string[];
+  sourceRepo?: string;
+  sourceUrl?: string;
 }
 
 export interface QuizAttempt {

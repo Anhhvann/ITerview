@@ -59,18 +59,12 @@ export function StatCard({
         ? "text-[var(--success)]"
         : "text-[var(--danger)]";
   return (
-    <div className={cn("surface-card card-lift group relative overflow-hidden p-4", className)}>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-[0.12] blur-2xl transition-opacity group-hover:opacity-25"
-        style={{ background: color }}
-      />
+    <div className={cn("surface-card p-5", className)}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-[13px] font-medium text-[var(--muted)]">{label}</p>
         {Icon && (
           <span
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px]"
-            style={{ background: `color-mix(in srgb, ${color} 14%, transparent)`, color }}
+            className="grid h-8 w-8 shrink-0 place-items-center text-[var(--muted)]"
           >
             <Icon strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
           </span>

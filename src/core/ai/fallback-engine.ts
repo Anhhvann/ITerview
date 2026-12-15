@@ -363,7 +363,7 @@ export function buildFallbackInterviewReport(params: {
 
   const avgQScore =
     questionEvaluations.length > 0
-      ? questionEvaluations.reduce((acc, q) => acc + q.score, 0) /
+      ? questionEvaluations.reduce((acc, q) => acc + (q.score ?? 0), 0) /
         questionEvaluations.length
       : 6.5;
 
