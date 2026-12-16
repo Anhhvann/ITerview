@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const id = `ai-cc-${Date.now()}`;
 
     // The model's tests can be wrong, so allow a couple of tries and keep only verified ones.
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       const out = await callLLMJson<CodingChallenge>(
         {
           systemPrompt: buildChallengeSystemPrompt(),
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         (raw) => sanitizeChallenge(raw, body.track, body.difficulty, id)
       );
       if (!out.ok) {
-        if (attempt === 1) return NextResponse.json({ error: out.reason }, { status: 502 });
+        if (attempt === 2) return NextResponse.json({ error: out.reason }, { status: 502 });
         continue;
       }
       const verified = verifyChallenge(out.data);
