@@ -95,8 +95,8 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
       requiresConfirmation: confirm,
       topic: isVi ? "Kinh nghiệm dự án" : "Project experience",
       text: isVi
-        ? confirm ? `Mình đọc thấy cụm “${project}” trong CV. Bạn có thể xác nhận đó là dự án bạn tham gia không?` : `Trong dự án “${project}”, bạn trực tiếp phụ trách phần nào?`
-        : confirm ? `I saw “${project}” in your CV. Could you confirm whether you contributed to that project?` : `What part of “${project}” were you personally responsible for?`,
+        ? confirm ? `Trong CV mình thấy có “${project}”. Bạn kể mình nghe dự án này làm gì và phần nào do bạn trực tiếp làm nhé?` : `Trong dự án “${project}”, bạn trực tiếp phụ trách phần nào?`
+        : confirm ? `I see “${project}” in your CV. Tell me what that project does and which part you personally built.` : `What part of “${project}” were you personally responsible for?`,
     });
   });
 

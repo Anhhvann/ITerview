@@ -481,7 +481,7 @@ export async function advanceInterview(
     return next(vi ? "Mình bắt đầu vào phần chính nhé." : "Let's get into the main interview.", state.difficulty);
   }
   const current = recentQuestion.asked;
-  if (current.requiresConfirmation && !localIntent(answer.text)) {
+  if (current.requiresConfirmation && !localIntent(answer.text) && answer.text.trim().length < 40) {
     const assessment = baseAssessment(answer.id, current, "answer", "control");
     assessment.nextAction = "CLARIFICATION";
     assessment.status = "UNANSWERED";
