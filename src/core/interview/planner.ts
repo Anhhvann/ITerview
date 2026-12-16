@@ -42,6 +42,12 @@ const CV_KEY_POINTS_EN = [
   "Measurable result",
 ];
 
+function seededHash(seed: number, key: string): number {
+  let h = (seed ^ 0x9e3779b9) >>> 0;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 2654435761) >>> 0;
+  return h;
+}
+
 function fromBank(q: BankQuestion): PlannedQuestion {
   return {
     id: q.id,
@@ -211,10 +217,15 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
     const forTrack = [...(config.extraQuestions ?? []), ...QUESTION_BANK].map((q, idx) => ({ q, idx })).filter(
       ({ q }) => q.track === config.track
     );
+    // Questions asked in earlier sessions go last; ties are broken by a per-session seed so the
+    // same few questions do not open every interview.
+    const seen = new Set((config.recentQuestions ?? []).map((r) => r.prompt.toLowerCase().replace(/\s+/g, " ").trim()));
+    const wasAsked = (q: BankQuestion) => seen.has(q.question.toLowerCase().replace(/\s+/g, " ").trim());
+    const order = (q: BankQuestion, idx: number) => (config.seed === undefined ? idx : seededHash(config.seed, q.id));
     const byLevel = (a: { q: BankQuestion; idx: number }, b: { q: BankQuestion; idx: number }) => {
       const da = Math.abs(LEVEL_RANK[a.q.level] - target);
       const db = Math.abs(LEVEL_RANK[b.q.level] - target);
-      return da - db || a.idx - b.idx;
+      return Number(wasAsked(a.q)) - Number(wasAsked(b.q)) || da - db || order(a.q, a.idx) - order(b.q, b.idx);
     };
     const tier1 = forTrack.filter(({ q }) => q.kind !== "mcq" && kinds.includes(q.kind)).sort(byLevel);
     const tier2 = forTrack.filter(({ q }) => q.kind !== "mcq" && !kinds.includes(q.kind)).sort(byLevel);

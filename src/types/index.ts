@@ -150,6 +150,8 @@ export interface InterviewConfig {
   /** User-generated AI questions mixed into the plan (server cannot read browser storage). */
   extraQuestions?: BankQuestion[];
   recentQuestions?: InterviewQuestionHistory[];
+  /** Random per session so bank questions rotate instead of always starting with the same ones. */
+  seed?: number;
   cvSkills?: string[];
   cvProjects?: string[];
   jdText?: string;

@@ -191,6 +191,7 @@ export function InterviewSetupView() {
       candidateProfile,
       extraQuestions: aiQuestionsForSession(track, 30, authUser?.id),
       recentQuestions: recentQuestionHistory(interviewReports, track, level),
+      seed: Math.floor(Math.random() * 2147483647),
       cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
       jdText: jd.trim() || selectedCv?.jdText,
     };

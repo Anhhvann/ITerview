@@ -342,6 +342,7 @@ export function sanitizeInterviewConfig(config: InterviewConfig): InterviewConfi
     cvId: usesCv && typeof config.cvId === "string" ? config.cvId.slice(0, 80) : undefined,
     candidateProfile,
     extraQuestions,
+    seed: Number.isInteger(config.seed) ? Math.abs(Number(config.seed)) % 2147483647 : undefined,
     recentQuestions: Array.isArray(config.recentQuestions) ? config.recentQuestions.slice(0, 60).flatMap((item) => {
       if (!isRecord(item)) return [];
       const prompt = redactContact(asString(item.prompt, 315));
