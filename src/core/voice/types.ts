@@ -33,6 +33,9 @@ export interface TtsOptions {
   lang: string;
   rate: number;
   voiceName?: string;
+  /** Interviewer persona: gender and slot (index among personas) pick a distinct voice. */
+  gender?: "female" | "male";
+  slot?: number;
   onStart?: () => void;
   onEnd?: () => void;
   onError?: () => void;

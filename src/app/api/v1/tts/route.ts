@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const VOICES: Record<string, { locale: string; name: string }> = {
-  vi: { locale: "vi-VN", name: "vi-VN-HoaiMyNeural" },
-  en: { locale: "en-US", name: "en-US-JennyNeural" },
+const VOICES: Record<string, { locale: string; female: string; male: string }> = {
+  vi: { locale: "vi-VN", female: "vi-VN-HoaiMyNeural", male: "vi-VN-NamMinhNeural" },
+  en: { locale: "en-US", female: "en-US-JennyNeural", male: "en-US-GuyNeural" },
 };
+/** Small pitch offsets so personas of the same gender still sound different. */
+const SLOT_PITCH = ["+0%", "-6%", "+8%"];
 const MAX_CHARS = 700;
 const MAX_SERVER_CACHE = 64;
 const ttsServerCache = new Map<string, ArrayBuffer>();
@@ -30,6 +32,7 @@ const cfg = () => ({ key: process.env.AZURE_SPEECH_KEY, region: process.env.AZUR
 const eleven = () => ({
   key: process.env.ELEVENLABS_API_KEY,
   voice: process.env.ELEVENLABS_VOICE_ID || "21m00Tcm4TlvDq8ikWAM",
+  maleVoice: process.env.ELEVENLABS_VOICE_ID_MALE || "pNInz6obpgDQGcFmaJgB",
 });
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -45,7 +48,7 @@ export async function POST(req: NextRequest) {
   const el = eleven();
   if (!(key && region) && !el.key) return NextResponse.json({ error: "tts_not_configured" }, { status: 501 });
 
-  let body: { text?: string; lang?: string; rate?: number };
+  let body: { text?: string; lang?: string; rate?: number; gender?: string; slot?: number };
   try {
     body = await req.json();
   } catch {
@@ -56,7 +59,9 @@ export async function POST(req: NextRequest) {
 
   const langKey = body.lang === "en" ? "en" : "vi";
   const rateNum = Math.max(0.6, Math.min(1.6, Number(body.rate) || 1));
-  const cacheKey = `${langKey}|${rateNum.toFixed(2)}|${text}`;
+  const gender = body.gender === "male" ? "male" : "female";
+  const slot = Math.max(0, Math.min(SLOT_PITCH.length - 1, Math.round(Number(body.slot)) || 0));
+  const cacheKey = `${langKey}|${rateNum.toFixed(2)}|${gender}${slot}|${text}`;
   const cached = getCachedAudio(cacheKey);
   if (cached) {
     return new NextResponse(cached.slice(0), {
@@ -67,7 +72,7 @@ export async function POST(req: NextRequest) {
   if (!(key && region) && el.key) {
     const speed = Math.max(0.7, Math.min(1.2, rateNum));
     try {
-      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(el.voice)}?output_format=mp3_44100_64`, {
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(gender === "male" ? el.maleVoice : el.voice)}?output_format=mp3_44100_64`, {
         method: "POST",
         headers: { "xi-api-key": el.key, "Content-Type": "application/json" },
         body: JSON.stringify({ text, model_id: "eleven_multilingual_v2", voice_settings: { speed } }),
@@ -83,7 +88,8 @@ export async function POST(req: NextRequest) {
   }
 
   const voice = VOICES[langKey];
-  const ssml = `<speak version="1.0" xml:lang="${voice.locale}"><voice name="${voice.name}"><prosody rate="${rateNum.toFixed(2)}">${esc(text)}</prosody></voice></speak>`;
+  const voiceName = gender === "male" ? voice.male : voice.female;
+  const ssml = `<speak version="1.0" xml:lang="${voice.locale}"><voice name="${voiceName}"><prosody rate="${rateNum.toFixed(2)}" pitch="${SLOT_PITCH[slot]}">${esc(text)}</prosody></voice></speak>`;
 
   try {
     const r = await fetch(`https://${region!}.tts.speech.microsoft.com/cognitiveservices/v1`, {

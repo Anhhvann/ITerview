@@ -44,15 +44,15 @@ export function probeServerTts(): Promise<void> | undefined {
 
 export const serverTtsEnabled = () => enabled === true;
 
-async function fetchChunk(sentence: string, lang: string, rate: number, controller: AbortController): Promise<Blob> {
-  const key = `${lang}|${rate.toFixed(2)}|${sentence}`;
+async function fetchChunk(sentence: string, lang: string, rate: number, controller: AbortController, gender = "female", slot = 0): Promise<Blob> {
+  const key = `${lang}|${rate.toFixed(2)}|${gender}${slot}|${sentence}`;
   const cached = cacheGet(key);
   if (cached) return cached;
 
   const res = await fetch("/api/v1/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: sentence, lang, rate }),
+    body: JSON.stringify({ text: sentence, lang, rate, gender, slot }),
     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]),
   });
   if (!res.ok) throw new Error("tts");
@@ -114,7 +114,7 @@ export async function speakServer(text: string, opts: TtsOptions): Promise<void>
   const startFetch = (sentence: string) => {
     const controller = new AbortController();
     activeControllers.push(controller);
-    return fetchChunk(sentence, lang, rate, controller).finally(() => {
+    return fetchChunk(sentence, lang, rate, controller, opts.gender, opts.slot).finally(() => {
       activeControllers = activeControllers.filter((c) => c !== controller);
     });
   };

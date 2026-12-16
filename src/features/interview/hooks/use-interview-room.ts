@@ -7,6 +7,7 @@ import type { InterviewState } from "@/core/interview/orchestrator";
 import { useAppStore } from "@/core/store/app-store";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { loadVoicePrefs, type VoicePrefs } from "@/core/voice/prefs";
+import { INTERVIEW_PERSONAS } from "@/config/tracks";
 import { getSttProvider, getTtsProvider, voiceLocale, type SttSession } from "@/core/voice";
 import type { InterviewReport } from "@/types";
 
@@ -208,10 +209,13 @@ export function useInterviewRoom(session: ActiveSession) {
       const id = setTimeout(() => dispatch({ type: "AI_SPOKEN" }), 0);
       return () => clearTimeout(id);
     }
+    const personaIdx = Math.max(0, INTERVIEW_PERSONAS.findIndex((p) => p.id === config.personaId));
     tts.speak(lastAiText, {
       lang: locale,
       rate: prefs.rate,
       voiceName: prefs.voiceName,
+      gender: INTERVIEW_PERSONAS[personaIdx].voiceGender,
+      slot: personaIdx,
       onStart: () => recordLatency(true),
       onEnd: () => dispatch({ type: "AI_SPOKEN" }),
       onError: () => {
