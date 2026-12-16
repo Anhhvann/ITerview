@@ -375,14 +375,17 @@ Return compact JSON only in ${config.language === "vi" ? "Vietnamese" : "English
  * repeating it. One short plain-text call; null means "fall back to the scripted wording".
  */
 async function interject(
-  config: InterviewConfig, ai: Partial<AIConfig>, mode: "rephrase" | "candidate_question" | "follow_up",
+  config: InterviewConfig, ai: Partial<AIConfig>, mode: "rephrase" | "candidate_question" | "follow_up" | "react",
   current: AskedQuestion, candidateText: string, recent: InterviewTurn[],
   trace: { sessionId?: string; answerId: string; questionId: string },
   extra: { focus?: string; asked?: string[] } = {},
 ): Promise<string | null> {
   const vi = config.language === "vi";
   const persona = INTERVIEW_PERSONAS.find((p) => p.id === config.personaId) ?? INTERVIEW_PERSONAS[0];
-  const task = mode === "follow_up"
+  const task = mode === "react"
+    ? (vi ? "Hãy phản ứng như người thật bằng MỘT câu ngắn (tối đa 20 từ) với điều ứng viên vừa nói. Nếu họ thú nhận chưa biết hoặc chưa nghĩ tới: ghi nhận thẳng thắn, trấn an nhẹ (ví dụ nhiều người cũng hay bỏ sót chỗ này). Nếu họ nói chuyện ngoài lề: đáp lại thân thiện bằng vài từ rồi nhẹ nhàng đưa về buổi phỏng vấn. KHÔNG đặt câu hỏi, KHÔNG khen đáp án, KHÔNG tiết lộ đáp án."
+        : "React like a real person in ONE short sentence (max 20 words). If they admit not knowing or not having thought of something: acknowledge it candidly and reassure lightly. If they went off-topic: respond warmly in a few words, then gently steer back. NO question, NO praising an answer, NO revealing the answer.")
+    : mode === "follow_up"
     ? (vi ? "Hãy hỏi MỘT câu hỏi đào sâu ngắn gọn, bám đúng một chi tiết cụ thể ứng viên vừa nói (nhắc lại công nghệ, con số hoặc quyết định họ nêu), để làm rõ điểm còn thiếu trong 'focus'. Không tiết lộ đáp án, không lặp lại câu đã hỏi trong 'alreadyAsked', không khen chung chung. Có thể mở đầu bằng vài từ ghi nhận đúng nội dung họ nói. Chỉ MỘT dấu ?, kết thúc bằng ?."
         : "Ask ONE short probing question grounded in a specific detail the candidate just said (echo their technology, number or decision) to clarify the gap in 'focus'. Do not reveal the answer, do not repeat 'alreadyAsked', no generic praise. A few words of genuine acknowledgement are fine. Exactly one ?, ending with ?.")
     : mode === "rephrase"
@@ -404,6 +407,7 @@ async function interject(
   if (!r.ok) return null;
   const text = r.result.text.replace(/[*#`"“”]/g, "").replace(/\s+/g, " ").trim();
   if (text.length < 8 || text.length > 420) return null;
+  if (mode === "react") return /[?？]/.test(text) || text.length > 160 ? null : text;
   if (mode === "rephrase" || mode === "follow_up") return /[?？]\s*$/.test(text) && (text.match(/[?？]/g)?.length ?? 0) === 1 ? text : null;
   return /[?？]/.test(text) ? text.replace(/[?？]/g, ".") : text;
 }
@@ -649,7 +653,9 @@ export async function advanceInterview(
       interviewLog("[AI] Follow-up generated", { ...ids, action, generated: Boolean(generated) });
       const grounded = namedDatabase && !prompt.toLowerCase().includes(namedDatabase.toLowerCase())
         ? (vi ? `Lấy ví dụ về ${namedDatabase} mà bạn nhắc tới lúc trước nhé.` : `Let's use the ${namedDatabase} example you mentioned earlier.`) : "";
-      const lead = controlQuestion ? (humanLead || model?.candidateReply) : [grounded || acknowledge, coaching || (action === "HINT" ? model?.coaching : "")].filter(Boolean).join(" ");
+      const reaction = !controlQuestion && !grounded && !acknowledge && (assessment.intent === "unknown" || assessment.intent === "off_topic")
+        ? await interject(config, ai, "react", current, answer.text, state.turns.slice(0, -1), ids) : null;
+      const lead = controlQuestion ? (humanLead || model?.candidateReply) : [reaction, grounded || acknowledge, coaching || (action === "HINT" ? model?.coaching : "")].filter(Boolean).join(" ");
       return reply([lead, prompt].filter(Boolean).join(" "), "FOLLOW_UP", q, state.mainIdx, state.followUps + (controlQuestion ? 0 : 1), difficulty);
     }
   }
@@ -658,7 +664,10 @@ export async function advanceInterview(
     ? vi ? "AI chưa thể chấm lượt này. Câu trả lời đã được lưu và có thể chấm lại trong báo cáo."
       : "AI could not grade this turn. Your answer was saved and can be graded again in the report."
     : "";
-  const brief = [model?.candidateReply || acknowledge, coaching, degraded].filter(Boolean).join(" ");
+  const spoken = model?.candidateReply || acknowledge;
+  const reaction = !spoken && (assessment.intent === "unknown" || assessment.intent === "off_topic")
+    ? await interject(config, ai, "react", current, answer.text, state.turns.slice(0, -1), ids) : null;
+  const brief = [spoken || reaction, coaching, degraded].filter(Boolean).join(" ");
   return next(brief, difficulty, model);
 }
 
