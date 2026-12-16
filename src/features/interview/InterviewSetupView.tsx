@@ -14,12 +14,12 @@ import { loadActiveSession, saveActiveSession, clearActiveSession, newSessionId,
 import { buildStructuralProfile } from "@/core/cv/profile";
 import { startMicMeter, type MicMeter } from "@/core/voice/mic-meter";
 import { getSttProvider } from "@/core/voice";
-import { aiQuestionsForSession } from "@/core/ai/ai-question-store";
+import { aiQuestionsForSession, loadAiQuestions, saveAiQuestions } from "@/core/ai/ai-question-store";
 import { recentQuestionHistory } from "@/core/interview/dynamic-plan";
 import { VoiceNotice } from "./VoiceNotice";
 import { GreenRoomPreview } from "./GreenRoomPreview";
 import { cn } from "@/lib/utils";
-import type { CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
+import type { BankQuestion, CareerLevel, InterviewConfig, InterviewLanguage, InterviewType, ITTrackId, PressureLevel } from "@/types";
 
 const LENGTHS = [5, 8, 12];
 const BARS = 24;
@@ -100,7 +100,7 @@ export function InterviewSetupView() {
   const { t, lang } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
-  const { authUser, profile, cvHistory, activeCvId, hydrated, interviewReports } = useAppStore();
+  const { authUser, profile, cvHistory, activeCvId, hydrated, interviewReports, aiConfig } = useAppStore();
 
   const track: ITTrackId = profile.targetTrack;
   const level: CareerLevel = profile.targetLevel;
@@ -173,10 +173,36 @@ export function InterviewSetupView() {
   const cv = cvHistory.find((c) => c.id === cvId);
   const voiceBlocked = mode === "voice" && micState !== "ok" && micState !== "testing";
 
-  const start = () => {
+  const start = async () => {
     stopMeter();
     setStarting(true);
     const selectedCv = type === "resume" || type === "hybrid" ? cv : undefined;
+    const recent = recentQuestionHistory(interviewReports, track, level);
+    // Fresh AI questions for every session so interviews do not rely on the small static bank.
+    // Best effort: on timeout or error we fall back to stored + bank questions.
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      const res = await fetch("/api/v1/questions/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          track,
+          level,
+          kind: type === "behavioral" || type === "hr" ? "behavioral" : type === "system_design" ? "scenario" : "technical",
+          count: 6,
+          existing: recent.map((r) => r.prompt).slice(0, 12),
+          aiConfig,
+        }),
+      }).finally(() => clearTimeout(timer));
+      const data = (await res.json().catch(() => null)) as { questions?: BankQuestion[] } | null;
+      if (res.ok && data?.questions?.length) {
+        saveAiQuestions([...data.questions, ...loadAiQuestions(authUser?.id)], authUser?.id);
+      }
+    } catch {
+      /* offline or slow gateway: continue with what we have */
+    }
     const candidateProfile = selectedCv?.profile ?? (selectedCv?.rawText ? buildStructuralProfile(selectedCv.rawText) : undefined);
     const config: InterviewConfig = {
       track,
@@ -190,7 +216,7 @@ export function InterviewSetupView() {
       cvId: selectedCv?.id,
       candidateProfile,
       extraQuestions: aiQuestionsForSession(track, 30, authUser?.id),
-      recentQuestions: recentQuestionHistory(interviewReports, track, level),
+      recentQuestions: recent,
       seed: Math.floor(Math.random() * 2147483647),
       cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
       jdText: jd.trim() || selectedCv?.jdText,

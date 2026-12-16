@@ -221,7 +221,10 @@ export function buildQuestionPlan(config: InterviewConfig): PlannedQuestion[] {
     // same few questions do not open every interview.
     const seen = new Set((config.recentQuestions ?? []).map((r) => r.prompt.toLowerCase().replace(/\s+/g, " ").trim()));
     const wasAsked = (q: BankQuestion) => seen.has(q.question.toLowerCase().replace(/\s+/g, " ").trim());
-    const order = (q: BankQuestion, idx: number) => (config.seed === undefined ? idx : seededHash(config.seed, q.id));
+    const extraIds = new Set((config.extraQuestions ?? []).map((q) => q.id));
+    // AI-generated questions are fresher than the static bank: they win ties, then the seed shuffles within each group.
+    const order = (q: BankQuestion, idx: number) =>
+      (extraIds.has(q.id) ? 0 : 2 ** 31) + (config.seed === undefined ? idx : seededHash(config.seed, q.id) / 2);
     const byLevel = (a: { q: BankQuestion; idx: number }, b: { q: BankQuestion; idx: number }) => {
       const da = Math.abs(LEVEL_RANK[a.q.level] - target);
       const db = Math.abs(LEVEL_RANK[b.q.level] - target);
