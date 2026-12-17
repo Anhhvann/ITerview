@@ -171,7 +171,7 @@ export function usesLocalLLM(connection: LLMConnection): boolean {
 export async function callLLMDetailed(req: LLMRequest): Promise<LLMDetailedResult> {
   const primary = resolveTarget(req);
   const fallbackUrl = process.env.LOCAL_LLM_BASE_URL?.trim();
-  if (!primary || primary.provider !== "viettel-qwen" || !fallbackUrl || req.provider || req.baseUrl || req.apiKey) {
+  if (!primary || primary.provider !== "viettel-qwen" || !fallbackUrl || (req.provider && req.provider !== "auto") || req.baseUrl || req.apiKey) {
     return callLLMOnce(req);
   }
   const total = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
