@@ -22,6 +22,8 @@ Mở `http://localhost:3000/interview`. Tạo `.env.local` ở thư mục gốc 
 
 Có thể chạy `npm run build` rồi `npm start` để kiểm tra bản production. Khi chưa cấu hình LLM, phòng phỏng vấn mới dùng câu hỏi từ khung năng lực và báo thiếu dữ liệu chấm điểm ở những lượt tương ứng.
 
+Dùng máy chủ Ollama dùng chung (không cần key): đặt `LOCAL_LLM_BASE_URL=http://154.66.198.247:11434/v1` và `LOCAL_LLM_MODEL=qwen3-coder:30b` trong `.env.local`, hoặc nhập cùng hai giá trị trong Cài đặt → AI (nhà cung cấp "local", để trống key).
+
 Trên máy Windows đã có bản AI cục bộ của ITerview, chạy `npm run ai:local` để khởi động lại mô hình sau khi khởi động Windows. Trong `.env.local`, cấu hình `LOCAL_LLM_BASE_URL=http://127.0.0.1:18080/v1` và `LOCAL_LLM_MODEL=iterview-qwen3-4b`. Mô hình và bộ chạy nằm trong `%LOCALAPPDATA%\ITerview\local-ai`.
 
 Nếu một phiên đã kết thúc trong lúc AI chưa hoạt động, mở báo cáo và bấm **Chấm lại lượt còn thiếu**. Ứng dụng sẽ cập nhật các lượt đủ dữ liệu ngay trong báo cáo đã lưu.
