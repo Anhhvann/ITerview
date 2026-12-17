@@ -22,6 +22,35 @@ export function SettingsView() {
   const [baseUrl, setBaseUrl] = useState(aiConfig.baseUrl ?? "");
   const [model, setModel] = useState(aiConfig.model ?? "");
   const [savedToast, setSavedToast] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const testConnection = async () => {
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const res = await fetch("/api/v1/ai/test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          aiConfig: {
+            provider,
+            apiKey: apiKey.trim(),
+            baseUrl: provider === "local" ? baseUrl.trim() : undefined,
+            model: model.trim() || undefined,
+          },
+        }),
+      });
+      const data = (await res.json()) as { ok: boolean; engine?: string; reply?: string; reason?: string; ms?: number };
+      setTestResult(data.ok
+        ? { ok: true, text: `Kết nối được (${data.engine}, ${((data.ms ?? 0) / 1000).toFixed(1)}s): “${data.reply}”` }
+        : { ok: false, text: `Không kết nối được: ${data.reason} sau ${((data.ms ?? 0) / 1000).toFixed(1)}s. Kiểm tra Base URL (có đuôi /v1), tên model và máy chủ đang chạy.` });
+    } catch {
+      setTestResult({ ok: false, text: "Không gọi được máy chủ web." });
+    } finally {
+      setTesting(false);
+    }
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -193,6 +222,14 @@ export function SettingsView() {
             />
           </div>
         )}
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="button" variant="secondary" onClick={testConnection} disabled={testing}>
+            {testing ? "Đang kiểm tra…" : "Kiểm tra kết nối AI"}
+          </Button>
+          {testResult && (
+            <span className={`text-[13px] ${testResult.ok ? "text-[var(--success)]" : "text-[var(--danger,#e5484d)]"}`}>{testResult.text}</span>
+          )}
+        </div>
       </SurfaceCard>
 
       <div className="flex items-center gap-4">

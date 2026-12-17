@@ -42,6 +42,16 @@ function stripThinkingTags(text: string): string {
 
 type LLMConnection = Pick<LLMRequest, "provider" | "apiKey" | "baseUrl" | "model">;
 
+/** Ollama's OpenAI endpoint lives under /v1; users often paste just host:port. */
+function withV1(url: string): string {
+  const trimmed = url.trim().replace(/\/+$/, "");
+  try {
+    return new URL(trimmed).pathname === "/" || new URL(trimmed).pathname === "" ? `${trimmed}/v1` : trimmed;
+  } catch {
+    return trimmed;
+  }
+}
+
 function resolveTarget(req: LLMConnection): {
   provider: "viettel-qwen" | "gemini" | "openai" | "local" | "groq";
   apiKey: string;
@@ -55,11 +65,11 @@ function resolveTarget(req: LLMConnection): {
     return {
       provider: "local",
       apiKey: key || "ollama",
-      baseUrl: (
+      baseUrl: withV1(
         req.baseUrl ||
         process.env.LOCAL_LLM_BASE_URL ||
         "http://localhost:11434/v1"
-      ).replace(/\/+$/, ""),
+      ),
       model: req.model || process.env.LOCAL_LLM_MODEL || "qwen3:8b",
     };
   }
