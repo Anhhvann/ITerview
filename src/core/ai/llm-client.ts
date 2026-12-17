@@ -186,7 +186,8 @@ export async function callLLMDetailed(req: LLMRequest): Promise<LLMDetailedResul
     apiKey: "",
     baseUrl: fallbackUrl,
     model: process.env.LOCAL_LLM_MODEL || undefined,
-    timeoutMs: Math.max(30000, total - (Date.now() - startedAt)),
+    // The shared Ollama box runs on CPU (~20 tokens/s), so a full CV judgement needs ~90 s.
+    timeoutMs: Math.max(150000, total - (Date.now() - startedAt)),
   });
 }
 
