@@ -321,6 +321,12 @@ async function main() {
       for await (const chunk of req) chunks.push(Buffer.from(chunk));
       const request = JSON.parse(Buffer.concat(chunks).toString());
       const prompt = request.messages.at(-1).content as string;
+      if (!request.response_format) {
+        // Conversational asides (intro/bridge reactions) are plain text and are not graded turns.
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ message: { content: "Mình thấy bạn đang tập trung vào thiết kế API." } }] }));
+        return;
+      }
       received.push(prompt);
       if (received.length === 1) {
         serverReceived();

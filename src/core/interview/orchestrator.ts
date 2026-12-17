@@ -376,14 +376,20 @@ Return compact JSON only in ${config.language === "vi" ? "Vietnamese" : "English
  * repeating it. One short plain-text call; null means "fall back to the scripted wording".
  */
 async function interject(
-  config: InterviewConfig, ai: Partial<AIConfig>, mode: "rephrase" | "candidate_question" | "follow_up" | "react",
+  config: InterviewConfig, ai: Partial<AIConfig>, mode: "rephrase" | "candidate_question" | "follow_up" | "react" | "bridge" | "intro",
   current: AskedQuestion, candidateText: string, recent: InterviewTurn[],
   trace: { sessionId?: string; answerId: string; questionId: string },
-  extra: { focus?: string; asked?: string[] } = {},
+  extra: { focus?: string; asked?: string[]; quality?: string } = {},
 ): Promise<string | null> {
   const vi = config.language === "vi";
   const persona = INTERVIEW_PERSONAS.find((p) => p.id === config.personaId) ?? INTERVIEW_PERSONAS[0];
-  const task = mode === "react"
+  const task = mode === "bridge"
+    ? (vi ? "Hãy nói MỘT câu ngắn (tối đa 22 từ) như người thật phản hồi đúng điều ứng viên vừa nói: nhắc lại cụ thể một chi tiết, công nghệ hoặc quyết định trong lời họ (diễn đạt lại, không chép nguyên văn). Dựa vào 'quality' để giữ giọng trung thực: strong = ghi nhận cụ thể điều họ làm tốt; partial = ghi nhận phần đúng và nói nhẹ là còn thiếu chút nữa; weak = trung tính, không khen, không chê gay gắt. Không khen chung chung (kiểu 'Rất tốt', 'Hay lắm'), KHÔNG đặt câu hỏi, KHÔNG tiết lộ đáp án."
+        : "Say ONE short sentence (max 22 words) like a real person reacting to exactly what the candidate said: echo one concrete detail, technology or decision in your own words. Use 'quality' to stay honest: strong = acknowledge something specific they did well; partial = acknowledge the right part and lightly note something is still missing; weak = neutral, no praise, no harshness. No generic praise ('Great', 'Nice'), NO question, NO revealing the answer.")
+    : mode === "intro"
+    ? (vi ? "Ứng viên vừa tự giới thiệu. Hãy đáp lại bằng MỘT câu ngắn (tối đa 22 từ), tự nhiên, nhắc đúng một điều cụ thể họ nói (hướng chuyên môn, công nghệ hoặc dự án), rồi dừng. Tuyệt đối không dùng dấu chấm hỏi và không hỏi gì thêm. Không khen chung chung, không mở đầu bằng \"Bạn nói\". Ví dụ giọng điệu: \"Ồ, backend với Node.js và PostgreSQL à, nghe hợp với hướng này đấy.\""
+        : "The candidate just introduced themselves. Reply in ONE short natural sentence (max 22 words) that echoes one specific thing they said (focus area, technology or project). Do NOT ask anything. No generic praise.")
+    : mode === "react"
     ? (vi ? "Hãy phản ứng như người thật bằng MỘT câu ngắn (tối đa 20 từ) với điều ứng viên vừa nói. Nếu họ thú nhận chưa biết hoặc chưa nghĩ tới: ghi nhận thẳng thắn, trấn an nhẹ (ví dụ nhiều người cũng hay bỏ sót chỗ này). Nếu họ nói chuyện ngoài lề: đáp lại thân thiện bằng vài từ rồi nhẹ nhàng đưa về buổi phỏng vấn. KHÔNG đặt câu hỏi, KHÔNG khen đáp án, KHÔNG tiết lộ đáp án."
         : "React like a real person in ONE short sentence (max 20 words). If they admit not knowing or not having thought of something: acknowledge it candidly and reassure lightly. If they went off-topic: respond warmly in a few words, then gently steer back. NO question, NO praising an answer, NO revealing the answer.")
     : mode === "follow_up"
@@ -401,13 +407,25 @@ async function interject(
       currentQuestion: current.prompt,
       recent: recent.slice(-4).map((t) => ({ who: t.speaker === "ai" ? "interviewer" : "candidate", text: t.text.slice(0, 300) })),
       candidateMessage: candidateText.slice(0, 400),
-      focus: extra.focus, alreadyAsked: extra.asked?.slice(-8),
+      focus: extra.focus, alreadyAsked: extra.asked?.slice(-8), quality: extra.quality,
     }),
-    temperature: 0.5, timeoutMs: 12000, maxOutputTokens: 220, trace,
+    temperature: 0.5, timeoutMs: mode === "bridge" || mode === "intro" ? 20000 : 12000, strictTimeout: true, maxOutputTokens: mode === "bridge" || mode === "intro" ? 90 : 220, trace,
   });
   if (!r.ok) return null;
   const text = r.result.text.replace(/[*#`"“”]/g, "").replace(/\s+/g, " ").trim();
   if (text.length < 8 || text.length > 420) return null;
+  if (mode === "bridge" || mode === "intro") {
+    // Models sometimes tack a question on; keep only the statement sentences.
+    const sentences = text.split(/(?<=[.!?？])\s+/u).filter(Boolean);
+    let kept = sentences.filter((x) => !/[?？]/.test(x)).join(" ").trim();
+    if (!kept) {
+      // One sentence mixing a remark and a question: keep the remark before its last comma.
+      const q = sentences.find((x) => /[?？]/.test(x)) ?? "";
+      const comma = q.lastIndexOf(",");
+      kept = comma > 0 ? `${q.slice(0, comma).trim()}.` : "";
+    }
+    return kept.length >= 8 && kept.length <= 170 ? kept : null;
+  }
   if (mode === "react") return /[?？]/.test(text) || text.length > 160 ? null : text;
   if (mode === "rephrase" || mode === "follow_up") return /[?？]\s*$/.test(text) && (text.match(/[?？]/g)?.length ?? 0) === 1 ? text : null;
   return /[?？]/.test(text) ? text.replace(/[?？]/g, ".") : text;
@@ -479,7 +497,10 @@ export async function advanceInterview(
   }
   if (!recentQuestion.asked) {
     state.turns[state.turns.length - 1] = { ...answer, evaluationStatus: "UNANSWERED" };
-    return next(vi ? "Mình bắt đầu vào phần chính nhé." : "Let's get into the main interview.", state.difficulty);
+    const hello = await interject(config, ai, "intro", recentQuestion.asked ?? ({ prompt: recentQuestion.text } as AskedQuestion), answer.text,
+      state.turns.slice(0, -1), { sessionId: answer.sessionId, answerId: answer.id, questionId: "intro" });
+    const goOn = vi ? "Mình bắt đầu vào phần chính nhé." : "Let's get into the main interview.";
+    return next(hello ? `${hello} ${goOn}` : goOn, state.difficulty);
   }
   const current = recentQuestion.asked;
   if (current.requiresConfirmation && !localIntent(answer.text) && answer.text.trim().length < 40) {
@@ -656,7 +677,10 @@ export async function advanceInterview(
         ? (vi ? `Lấy ví dụ về ${namedDatabase} mà bạn nhắc tới lúc trước nhé.` : `Let's use the ${namedDatabase} example you mentioned earlier.`) : "";
       const reaction = !controlQuestion && !grounded && !acknowledge && (assessment.intent === "unknown" || assessment.intent === "off_topic")
         ? await interject(config, ai, "react", current, answer.text, state.turns.slice(0, -1), ids) : null;
-      const lead = controlQuestion ? (humanLead || model?.candidateReply) : [reaction, grounded || acknowledge, coaching || (action === "HINT" ? model?.coaching : "")].filter(Boolean).join(" ");
+      const quality = score === null ? "weak" : score >= 8 ? "strong" : score >= 5 ? "partial" : "weak";
+      const bridge = !controlQuestion && !reaction && !grounded && !acknowledge && !humanPrompt && answer.text.length >= 25
+        ? await interject(config, ai, "bridge", current, answer.text, state.turns.slice(0, -1), ids, { quality }) : null;
+      const lead = controlQuestion ? (humanLead || model?.candidateReply) : [reaction, grounded || acknowledge || bridge, coaching || (action === "HINT" ? model?.coaching : "")].filter(Boolean).join(" ");
       return reply([lead, prompt].filter(Boolean).join(" "), "FOLLOW_UP", q, state.mainIdx, state.followUps + (controlQuestion ? 0 : 1), difficulty);
     }
   }
@@ -668,7 +692,10 @@ export async function advanceInterview(
   const spoken = model?.candidateReply || acknowledge;
   const reaction = !spoken && (assessment.intent === "unknown" || assessment.intent === "off_topic")
     ? await interject(config, ai, "react", current, answer.text, state.turns.slice(0, -1), ids) : null;
-  const brief = [spoken || reaction, coaching, degraded].filter(Boolean).join(" ");
+  const quality = score === null ? "weak" : score >= 8 ? "strong" : score >= 5 ? "partial" : "weak";
+  const bridge = !spoken && !reaction && !degraded && answer.text.length >= 25
+    ? await interject(config, ai, "bridge", current, answer.text, state.turns.slice(0, -1), ids, { quality }) : null;
+  const brief = [spoken || reaction || bridge, coaching, degraded].filter(Boolean).join(" ");
   return next(brief, difficulty, model);
 }
 

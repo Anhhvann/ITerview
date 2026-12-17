@@ -14,6 +14,8 @@ export interface LLMRequest {
   timeoutMs?: number;
   /** Optional extra time for model inference on the local machine. */
   localTimeoutMs?: number;
+  /** Optional extras (e.g. a conversational aside) must not stall a turn: skip the slow-CPU timeout floor. */
+  strictTimeout?: boolean;
   maxOutputTokens?: number;
   jsonSchema?: Record<string, unknown>;
   trace?: { sessionId?: string; answerId: string; questionId: string };
@@ -209,7 +211,7 @@ async function callLLMOnce(
 
   const baseTimeout = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
   // CPU-hosted Ollama generates ~20 tokens/s: a full JSON judgement needs ~90 s.
-  const timeoutMs = target.provider === "local" ? Math.max(baseTimeout, req.jsonMode ? 150000 : 90000) : baseTimeout;
+  const timeoutMs = target.provider === "local" && !req.strictTimeout ? Math.max(baseTimeout, req.jsonMode ? 150000 : 90000) : baseTimeout;
   const signal = AbortSignal.timeout(timeoutMs);
   const start = Date.now();
   const usage = (httpStatus: number, inputTokens?: number, outputTokens?: number) => {
