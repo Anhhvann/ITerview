@@ -197,7 +197,9 @@ async function callLLMOnce(
   const target = resolveTarget(req);
   if (!target) return { ok: false, reason: "no_provider" };
 
-  const timeoutMs = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
+  const baseTimeout = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
+  // CPU-hosted Ollama generates ~20 tokens/s: a full JSON judgement needs ~90 s.
+  const timeoutMs = target.provider === "local" ? Math.max(baseTimeout, req.jsonMode ? 150000 : 90000) : baseTimeout;
   const signal = AbortSignal.timeout(timeoutMs);
   const start = Date.now();
   const usage = (httpStatus: number, inputTokens?: number, outputTokens?: number) => {
