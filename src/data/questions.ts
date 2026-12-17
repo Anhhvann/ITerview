@@ -2,6 +2,7 @@ import { BankQuestion } from "@/types";
 import { EXTRA_QUESTIONS } from "./questions-extra";
 import { MCQ_EXPANSION } from "./questions-mcq";
 import githubSnapshot from "./questions-github.json";
+import aiSeed from "./questions-ai-seed.json";
 
 export const GITHUB_SNAPSHOT_META = {
   syncedAt: githubSnapshot.syncedAt,
@@ -244,4 +245,5 @@ export const QUESTION_BANK: BankQuestion[] = [
   ...EXTRA_QUESTIONS,
   ...MCQ_EXPANSION,
   ...GITHUB_QUESTIONS,
+  ...(aiSeed.questions as BankQuestion[]),
 ];

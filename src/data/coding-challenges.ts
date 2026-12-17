@@ -1,5 +1,6 @@
 import { CodingChallenge } from "@/types";
 import { EXTRA_CODING_CHALLENGES } from "./coding-challenges-extra";
+import aiSeed from "./coding-ai-seed.json";
 
 const BASE_CODING_CHALLENGES: CodingChallenge[] = [
   {
@@ -167,4 +168,5 @@ const BASE_CODING_CHALLENGES: CodingChallenge[] = [
 export const CODING_CHALLENGES: CodingChallenge[] = [
   ...BASE_CODING_CHALLENGES,
   ...EXTRA_CODING_CHALLENGES,
+  ...(aiSeed.challenges as unknown as CodingChallenge[]),
 ];

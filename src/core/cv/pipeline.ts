@@ -6,7 +6,7 @@ import {
   isRecord,
   quoteAppearsIn,
 } from "@/core/ai/json-tools";
-import { callLLMJson } from "@/core/ai/llm-client";
+import { callLLMJson, usesLocalLLM } from "@/core/ai/llm-client";
 import {
   CV_CRITERIA,
   CvCriterionId,
@@ -80,6 +80,14 @@ export interface AIRequestParams {
 // ---------------------------------------------------------------------------
 // Sanitizing the judge output
 // ---------------------------------------------------------------------------
+
+/** The shared Ollama server has a ~4k context and CPU speed: keep prompts within it, cutting on line boundaries. */
+function fitForLocal(text: string, local: boolean, max: number): string {
+  if (!local || text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const nl = cut.lastIndexOf("\n");
+  return nl > max * 0.6 ? cut.slice(0, nl) : cut;
+}
 
 function sanitizeJudge(raw: unknown): JudgeOutput | null {
   if (!isRecord(raw) || !Array.isArray(raw.criteria)) return null;
@@ -280,13 +288,17 @@ export async function analyzeCv(params: {
   const judged = await callLLMJson<JudgeOutput>(
     {
       systemPrompt: buildCvJudgeSystemPrompt(track, level, jdUsable),
-      userPrompt: buildCvJudgeUserPrompt(numberedCv(params.rawText), redactContact(jdText ?? "")),
+      userPrompt: buildCvJudgeUserPrompt(
+        fitForLocal(numberedCv(params.rawText), usesLocalLLM(ai), 4200),
+        fitForLocal(redactContact(jdText ?? ""), usesLocalLLM(ai), 1200)
+      ),
       provider: ai.provider,
       apiKey: ai.apiKey,
       baseUrl: ai.baseUrl,
       model: ai.model,
       temperature: 0.1,
       timeoutMs: 60000,
+      localTimeoutMs: 230000,
     },
     sanitizeJudge
   );

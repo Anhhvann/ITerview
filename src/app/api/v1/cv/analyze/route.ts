@@ -3,7 +3,7 @@ import { extractTextFromUploadedFile } from "@/core/cv/parser";
 import { analyzeCv } from "@/core/cv/pipeline";
 import { AIProvider, CareerLevel, ITTrackId } from "@/types";
 
-export const maxDuration = 240;
+export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
   try {

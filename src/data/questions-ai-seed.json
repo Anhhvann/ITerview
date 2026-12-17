@@ -1,0 +1,203 @@
+{
+ "questions": [
+  {
+   "id": "seed-data-intern-te-1",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "SQL Basic",
+   "tags": [
+    "sql",
+    "query",
+    "joins",
+    "analytics"
+   ],
+   "question": "Trong một bảng có cột `created_at` kiểu datetime, bạn muốn lọc các bản ghi tạo trong ngày hôm nay. Câu lệnh SQL nào là đúng?",
+   "sampleAnswer": "Câu lệnh đúng là: SELECT * FROM table WHERE created_at >= CURRENT_DATE AND created_at < DATE_ADD(CURRENT_DATE, INTERVAL 1 DAY). Cách này đảm bảo lấy đầy đủ dữ liệu trong ngày hôm nay mà không bị ảnh hưởng bởi thời gian trong trường hợp timestamp có chứa giờ phút giây.",
+   "explanation": "Việc sử dụng datetime để lọc dữ liệu cần chú ý đến phạm vi thời gian chính xác. Tránh dùng `= CURRENT_DATE` vì nó chỉ so sánh ngày cụ thể mà không bao gồm thời gian.",
+   "keyPoints": [
+    "Lọc dữ liệu theo ngày trong SQL",
+    "Sử dụng các hàm xử lý datetime phù hợp với hệ thống",
+    "Phân biệt giữa các kiểu dữ liệu datetime và date",
+    "Chú ý độ chính xác thời gian khi truy vấn"
+   ],
+   "commonMistakes": [
+    "Dùng `= CURRENT_DATE` cho trường hợp có timestamp",
+    "Quên bỏ qua giây phút khi so sánh datetime",
+    "Sử dụng hàm chuyển đổi không phù hợp với DBMS đang dùng"
+   ],
+   "followups": [
+    "Nếu dữ liệu được lưu trong múi giờ khác nhau, bạn sẽ điều chỉnh như thế nào?",
+    "Bạn có thể tối ưu câu truy vấn này bằng cách nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-te-2",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "Python for Data Engineering",
+   "tags": [
+    "python",
+    "pandas",
+    "data cleaning",
+    "etl"
+   ],
+   "question": "Bạn đang xử lý dữ liệu từ một file CSV trong một pipeline ETL, và phát hiện có cột chứa giá trị null. Bạn nên làm gì để xử lý giá trị đó?",
+   "sampleAnswer": "Giá trị null nên được xử lý ngay tại bước ETL. Tùy vào ngữ cảnh, bạn có thể thay thế bằng 'Unknown', 0, hoặc giá trị đặc biệt phù hợp với dữ liệu. Việc để nguyên có thể gây lỗi khi tính toán sau này.",
+   "explanation": "Xử lý null là một phần quan trọng của Data Quality. Việc thay thế đúng cách giúp dữ liệu dễ phân tích và tránh lỗi trong các mô hình ML hay báo cáo.",
+   "keyPoints": [
+    "Kiểm tra và xử lý dữ liệu thiếu trước khi đưa vào hệ thống",
+    "Phù hợp với ngữ cảnh của dữ liệu và việc sử dụng sau này",
+    "Đảm bảo tính nhất quán giữa các bước trong pipeline ETL"
+   ],
+   "commonMistakes": [
+    "Bỏ qua giá trị null mà không xử lý",
+    "Dùng trung bình để thay thế toàn bộ null trong cột có phân phối lệch",
+    "Thiếu kế hoạch xử lý dữ liệu thiếu trước khi đưa vào warehouse"
+   ],
+   "followups": [
+    "Bạn sẽ sử dụng loại hàm nào để tính giá trị trung bình trong pandas?",
+    "Đối với dữ liệu định tính, bạn xử lý null như thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-te-3",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "Apache Spark Basics",
+   "tags": [
+    "spark",
+    "pyspark",
+    "rdd",
+    "dataframe"
+   ],
+   "question": "Hãy cho biết điểm khác biệt chính giữa DataFrame và RDD trong Apache Spark.",
+   "sampleAnswer": "DataFrame trong Spark có schema tĩnh, còn RDD thì không. DataFrame cung cấp API để xử lý dữ liệu có cấu trúc một cách tối ưu hơn, hỗ trợ nhiều phép toán nâng cao như SQL.",
+   "explanation": "DataFrame là lớp trừu tượng trên RDD với tính năng tối ưu hóa và schema định nghĩa rõ ràng, giúp dễ quản lý và hiệu suất tốt hơn.",
+   "keyPoints": [
+    "Sự khác biệt giữa RDD và DataFrame",
+    "Tính năng và ưu điểm của DataFrame",
+    "Tối ưu hóa query trong Spark sử dụng Catalyst Optimizer"
+   ],
+   "commonMistakes": [
+    "Cho rằng RDD có thể thay thế hoàn toàn DataFrame",
+    "Chưa hiểu rõ về schema trong DataFrame",
+    "Sai lệch giữa ngữ nghĩa giữa RDD và DataFrame"
+   ],
+   "followups": [
+    "Khi nào bạn chọn dùng RDD thay vì DataFrame?",
+    "DataFrame có hỗ trợ SQL không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-te-4",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "Data Warehouse Design",
+   "tags": [
+    "warehouse",
+    "star schema",
+    "facts",
+    "dimensions"
+   ],
+   "question": "Trong thiết kế hệ thống Data Warehouse, bạn nên sử dụng loại schema nào để tối ưu cho việc phân tích dữ liệu?",
+   "sampleAnswer": "Star schema là lựa chọn phổ biến nhất trong Data Warehouse vì nó đơn giản, dễ hiểu và tối ưu cho việc phân tích dữ liệu. Nó gồm một bảng Fact và nhiều bảng Dimension.",
+   "explanation": "Star schema giúp tối ưu truy vấn, giảm số lượng join, phù hợp với các công cụ BI và hỗ trợ các báo cáo thường xuyên.",
+   "keyPoints": [
+    "Sự khác biệt giữa Star và Snowflake Schema",
+    "Lợi ích của việc tối ưu truy vấn trong DW",
+    "Kỹ thuật thiết kế để phục vụ cho phân tích dữ liệu"
+   ],
+   "commonMistakes": [
+    "Chọn schema không phù hợp với mục đích báo cáo",
+    "Quá phức tạp hóa kiến trúc",
+    "Không hiểu rõ sự khác biệt giữa các dạng schema"
+   ],
+   "followups": [
+    "Nếu dữ liệu có nhiều mối quan hệ phức tạp, bạn sẽ chọn schema nào?",
+    "Khi nào bạn cần áp dụng Galaxy schema thay vì Star schema?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-te-5",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "BigQuery vs Snowflake",
+   "tags": [
+    "bigquery",
+    "snowflake",
+    "cloud",
+    "data warehouse"
+   ],
+   "question": "Bạn cần xử lý dữ liệu lớn (100TB), và yêu cầu độ trễ thấp trong truy vấn. Trong số hai hệ thống này, bạn sẽ chọn công cụ nào?",
+   "sampleAnswer": "Snowflake là lựa chọn phù hợp hơn khi cần xử lý dữ liệu lớn với độ trễ thấp. Nó hỗ trợ tính năng tự động phân tán dữ liệu và quản lý tài nguyên tốt hơn trong môi trường phân tán.",
+   "explanation": "Snowflake nổi bật với khả năng tự động mở rộng, tách biệt compute và storage, cho phép tối ưu hiệu suất với lượng dữ liệu lớn.",
+   "keyPoints": [
+    "So sánh hai hệ thống Cloud Data Warehouse phổ biến",
+    "Đặc điểm kỹ thuật ảnh hưởng đến hiệu suất truy vấn",
+    "Kỹ năng đánh giá công cụ dựa trên bài toán thực tế"
+   ],
+   "commonMistakes": [
+    "Chọn công cụ theo xu hướng thay vì nhu cầu sử dụng thật",
+    "Không nắm rõ đặc điểm tối ưu của mỗi hệ thống",
+    "Dựa vào tiêu chí đơn giản như tên thương hiệu"
+   ],
+   "followups": [
+    "Bạn sẽ cấu hình gì để tối ưu hiệu suất trong Snowflake?",
+    "BigQuery có thể thay thế Snowflake trong trường hợp nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-te-6",
+   "track": "data",
+   "level": "Intern",
+   "kind": "technical",
+   "topic": "ETL Process Monitoring",
+   "tags": [
+    "etl",
+    "monitoring",
+    "data pipeline",
+    "airflow"
+   ],
+   "question": "Trong pipeline ETL mà bạn đang xây dựng, bạn phát hiện có một task không chạy được. Bạn nên làm gì đầu tiên?",
+   "sampleAnswer": "Đầu tiên, bạn cần kiểm tra log chi tiết để xác định nguyên nhân lỗi. Việc này giúp bạn hiểu được lỗi là do dữ liệu không đúng, code có vấn đề hay môi trường thiếu tài nguyên.",
+   "explanation": "Kiểm tra log đầu tiên giúp nhanh chóng xác định vấn đề và đưa ra hướng xử lý phù hợp, giúp tránh lãng phí thời gian trong các bước tiếp theo.",
+   "keyPoints": [
+    "Xác định lỗi thông qua log hoặc output",
+    "Phân tích nguyên nhân gốc rễ của sự cố",
+    "Quy trình xử lý khi pipeline gặp lỗi"
+   ],
+   "commonMistakes": [
+    "Thiết lập lại toàn bộ pipeline thay vì tìm lỗi cụ thể",
+    "Bỏ qua kiểm tra log và trực tiếp báo lỗi",
+    "Chờ đợi tự động khôi phục mà không kiểm tra"
+   ],
+   "followups": [
+    "Bạn có sử dụng công cụ nào để theo dõi pipeline ETL?",
+    "Khi nào bạn gửi cảnh báo cho nhóm kỹ thuật?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  }
+ ]
+}
