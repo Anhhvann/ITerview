@@ -163,7 +163,34 @@ export function usesLocalLLM(connection: LLMConnection): boolean {
   return resolveTarget(connection)?.provider === "local";
 }
 
-export async function callLLMDetailed(
+/**
+ * Primary gateway (Viettel Netmind) with automatic failover to the shared Ollama server
+ * (LOCAL_LLM_BASE_URL) when the gateway times out, is unreachable, rate limits or returns 5xx.
+ * Only applies to the server-configured gateway, never to a user-supplied provider.
+ */
+export async function callLLMDetailed(req: LLMRequest): Promise<LLMDetailedResult> {
+  const primary = resolveTarget(req);
+  const fallbackUrl = process.env.LOCAL_LLM_BASE_URL?.trim();
+  if (!primary || primary.provider !== "viettel-qwen" || !fallbackUrl || req.provider || req.baseUrl || req.apiKey) {
+    return callLLMOnce(req);
+  }
+  const total = req.timeoutMs ?? (req.jsonMode ? 60000 : 35000);
+  const startedAt = Date.now();
+  const first = await callLLMOnce({ ...req, timeoutMs: Math.min(total, 30000) });
+  const retryable = !first.ok && (/^(network|timeout|empty)$/.test(first.reason) || /^http_(429|5\d\d)$/.test(first.reason));
+  if (first.ok || !retryable) return first;
+  console.warn(`[llm] primary gateway failed (${first.reason}); failing over to local Ollama`);
+  return callLLMOnce({
+    ...req,
+    provider: "local",
+    apiKey: "",
+    baseUrl: fallbackUrl,
+    model: process.env.LOCAL_LLM_MODEL || undefined,
+    timeoutMs: Math.max(30000, total - (Date.now() - startedAt)),
+  });
+}
+
+async function callLLMOnce(
   req: LLMRequest
 ): Promise<LLMDetailedResult> {
   const target = resolveTarget(req);
