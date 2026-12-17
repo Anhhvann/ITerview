@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callLLMJson } from "@/core/ai/llm-client";
+import { callLLMJson, pickModel } from "@/core/ai/llm-client";
 import { IT_TRACKS } from "@/config/tracks";
 import type { AIConfig, CareerLevel, ITTrackId } from "@/types";
 
@@ -145,7 +145,7 @@ ${attempt.slice(0, 2000)}
         provider: ai.provider,
         apiKey: ai.apiKey,
         baseUrl: ai.baseUrl,
-        model: ai.model,
+        model: pickModel(ai, "generate"),
         temperature: 0.3,
         timeoutMs: 25_000,
       },

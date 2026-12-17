@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildFallbackInterviewReport } from "@/core/ai/fallback-engine";
-import { callLLMJson } from "@/core/ai/llm-client";
+import { callLLMJson, pickModel } from "@/core/ai/llm-client";
 import { asString, asStringArray, isRecord } from "@/core/ai/json-tools";
 import { CAREER_LEVELS, IT_TRACKS } from "@/config/tracks";
 import { redactContact } from "@/core/cv/profile";
@@ -62,7 +62,7 @@ async function regradeTurn(body: Record<string, unknown>) {
   const candidateAi = isRecord(body.aiConfig) ? body.aiConfig : {};
   const ai: Partial<AIConfig> = {
     provider: (["auto", "local", "gemini", "groq", "openai"] as const).find((provider) => provider === candidateAi.provider),
-    apiKey: asString(candidateAi.apiKey, 1000), baseUrl: asString(candidateAi.baseUrl, 500), model: asString(candidateAi.model, 200),
+    apiKey: asString(candidateAi.apiKey, 1000), baseUrl: asString(candidateAi.baseUrl, 500), model: pickModel({ model: asString(candidateAi.model, 200), taskModels: isRecord(candidateAi.taskModels) ? candidateAi.taskModels as AIConfig["taskModels"] : undefined }, "interview"),
   };
   const result = await gradeSavedAnswer(config as unknown as InterviewConfig, asked, turn, ai);
   if (!result.ok) return NextResponse.json({ error: result.reason }, { status: 503 });
@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
         provider: aiConfig?.provider,
         apiKey: aiConfig?.apiKey,
         baseUrl: aiConfig?.baseUrl,
-        model: aiConfig?.model,
+        model: pickModel(aiConfig, "interview"),
         temperature: 0.1,
         timeoutMs: 80000,
       },

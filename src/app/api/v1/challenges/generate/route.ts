@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callLLMJson } from "@/core/ai/llm-client";
+import { callLLMJson, pickModel } from "@/core/ai/llm-client";
 import { buildChallengeSystemPrompt, buildChallengeUserPrompt, DIFFICULTIES, sanitizeChallenge, type Difficulty } from "@/core/ai/challenge-gen";
 import { verifyChallenge } from "@/core/ai/challenge-verify";
 import { IT_TRACKS } from "@/config/tracks";
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
           provider: ai.provider,
           apiKey: ai.apiKey,
           baseUrl: ai.baseUrl,
-          model: ai.model,
+          model: pickModel(ai, "generate"),
           temperature: 0.6,
           timeoutMs: 90000,
         },

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { CheckCircle2, KeyRound, Save, UserCircle2 } from "lucide-react";
 import { CAREER_LEVELS, IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
-import { AIProvider, CareerLevel, ITTrackId } from "@/types";
+import { AIProvider, AITask, CareerLevel, ITTrackId } from "@/types";
 import { Badge, Button, SurfaceCard } from "@/components/ui/primitives";
 import { SettingsExtras } from "./SettingsExtras";
 
@@ -22,6 +22,13 @@ export function SettingsView() {
   const [baseUrl, setBaseUrl] = useState(aiConfig.baseUrl ?? "");
   const [model, setModel] = useState(aiConfig.model ?? "");
   const [savedToast, setSavedToast] = useState(false);
+  const [taskModels, setTaskModels] = useState<Partial<Record<AITask, string>>>(aiConfig.taskModels ?? {});
+  const TASKS: { id: AITask; label: string; hint: string }[] = [
+    { id: "interview", label: "Phỏng vấn & chấm câu trả lời", hint: "Cần nhanh và hiểu tiếng Việt tốt" },
+    { id: "cv", label: "Chấm CV", hint: "Prompt dài, cần model đọc tốt" },
+    { id: "generate", label: "Sinh câu hỏi, bài code, lộ trình", hint: "Cần chính xác, có thể chậm hơn" },
+    { id: "assistant", label: "Trợ lý chat", hint: "Hỏi đáp nhanh" },
+  ];
   const [models, setModels] = useState<string[]>([]);
   const [modelsMsg, setModelsMsg] = useState("");
   const [loadingModels, setLoadingModels] = useState(false);
@@ -46,7 +53,7 @@ export function SettingsView() {
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const testConnection = async () => {
+  const testConnection = async (task: AITask = "interview") => {
     setTesting(true);
     setTestResult(null);
     try {
@@ -54,11 +61,13 @@ export function SettingsView() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          task,
           aiConfig: {
             provider,
             apiKey: apiKey.trim(),
             baseUrl: provider === "local" ? baseUrl.trim() : undefined,
             model: model.trim() || undefined,
+            taskModels,
           },
         }),
       });
@@ -81,6 +90,7 @@ export function SettingsView() {
       apiKey: apiKey.trim(),
       baseUrl: provider === "local" ? baseUrl.trim() : undefined,
       model: model.trim() || undefined,
+      taskModels: Object.fromEntries(Object.entries(taskModels).filter(([, v]) => v && v.trim()).map(([k, v]) => [k, v!.trim()])) as Partial<Record<AITask, string>>,
     });
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 3000);
@@ -253,8 +263,30 @@ export function SettingsView() {
             />
           </div>
         )}
+        <div className="space-y-2 rounded-[10px] border border-[var(--border)] p-3">
+          <p className="text-[12px] font-medium text-[var(--text-secondary)]">
+            Model riêng cho từng tác vụ (để trống = dùng “Tên Model” ở trên)
+          </p>
+          {TASKS.map((task) => (
+            <div key={task.id} className="grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto]">
+              <div>
+                <div className="text-[13px] text-[var(--text)]">{task.label}</div>
+                <div className="text-[11px] text-[var(--muted)]">{task.hint}</div>
+              </div>
+              <input
+                value={taskModels[task.id] ?? ""}
+                onChange={(e) => setTaskModels((prev) => ({ ...prev, [task.id]: e.target.value }))}
+                placeholder={model || "mặc định"}
+                list="ai-model-list"
+                aria-label={`Model cho ${task.label}`}
+                className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] font-mono text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              />
+              <Button type="button" variant="ghost" onClick={() => testConnection(task.id)} disabled={testing}>Thử</Button>
+            </div>
+          ))}
+        </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" variant="secondary" onClick={testConnection} disabled={testing}>
+          <Button type="button" variant="secondary" onClick={() => testConnection("interview")} disabled={testing}>
             {testing ? "Đang kiểm tra…" : "Kiểm tra kết nối AI"}
           </Button>
           {testResult && (

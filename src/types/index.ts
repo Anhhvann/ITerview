@@ -37,7 +37,11 @@ export interface AIConfig {
   apiKey: string;
   baseUrl?: string;
   model?: string;
+  /** Optional per-task model overrides; falls back to `model`. */
+  taskModels?: Partial<Record<AITask, string>>;
 }
+
+export type AITask = "cv" | "interview" | "generate" | "assistant";
 
 export interface OnboardingSurvey {
   completedAt: string;

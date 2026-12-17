@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildFallbackInterviewTurn } from "@/core/ai/fallback-engine";
-import { callLLMDetailed, callLLMJson } from "@/core/ai/llm-client";
+import { callLLMDetailed, callLLMJson, pickModel } from "@/core/ai/llm-client";
 import {
   buildInterviewerSystemPromptV2,
   buildSpeakUserPrompt,
@@ -60,7 +60,7 @@ async function speak(
     provider: ai.provider,
     apiKey: ai.apiKey,
     baseUrl: ai.baseUrl,
-    model: ai.model,
+    model: pickModel(ai, "interview"),
     temperature: 0.6,
     timeoutMs: 25000,
   });
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
         provider: ai.provider,
         apiKey: ai.apiKey,
         baseUrl: ai.baseUrl,
-        model: ai.model,
+        model: pickModel(ai, "interview"),
         temperature: 0.4,
         timeoutMs: 45000,
       },

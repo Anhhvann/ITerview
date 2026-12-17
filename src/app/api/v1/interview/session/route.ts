@@ -1,3 +1,4 @@
+import { pickModel } from "@/core/ai/llm-client";
 import { NextRequest, NextResponse } from "next/server";
 import { isRecord } from "@/core/ai/json-tools";
 import { IT_TRACKS, CAREER_LEVELS, INTERVIEW_TYPES, PRESSURE_LEVELS } from "@/config/tracks";
@@ -105,7 +106,8 @@ export async function POST(req: NextRequest) {
     const { config } = snapshot;
     let { state } = snapshot;
     if (snapshot.report) return publicSnapshot(snapshot);
-    const aiConfig = isRecord(body.aiConfig) ? body.aiConfig as Partial<AIConfig> : {};
+    const rawAi = isRecord(body.aiConfig) ? body.aiConfig as Partial<AIConfig> : {};
+    const aiConfig: Partial<AIConfig> = { ...rawAi, model: pickModel(rawAi, "interview") };
     const queued = state.turns.at(-1)?.evaluationStatus === "PENDING" ? state.turns.at(-1) : undefined;
     const processQueued = async () => {
       if (!queued) return;

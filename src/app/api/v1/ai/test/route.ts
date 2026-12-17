@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callLLMDetailed } from "@/core/ai/llm-client";
-import type { AIConfig } from "@/types";
+import { callLLMDetailed, pickModel } from "@/core/ai/llm-client";
+import type { AIConfig, AITask } from "@/types";
 
 export const maxDuration = 180;
 
 /** Connection check for the AI settings: runs one tiny prompt with the same resolution the app uses. */
 export async function POST(req: NextRequest) {
-  const body = (await req.json().catch(() => ({}))) as { aiConfig?: Partial<AIConfig> };
+  const body = (await req.json().catch(() => ({}))) as { aiConfig?: Partial<AIConfig>; task?: AITask };
   const ai = body.aiConfig ?? {};
   const started = Date.now();
   const out = await callLLMDetailed({
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     provider: ai.provider,
     apiKey: ai.apiKey,
     baseUrl: ai.baseUrl,
-    model: ai.model,
+    model: pickModel(ai, body.task ?? "interview"),
     maxOutputTokens: 30,
     timeoutMs: 60000,
   });

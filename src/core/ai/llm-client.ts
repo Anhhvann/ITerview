@@ -1,4 +1,4 @@
-import { AIProvider } from "@/types";
+import type { AIProvider, AITask } from "@/types";
 import { interviewLog } from "@/core/interview/diagnostics";
 
 export interface LLMRequest {
@@ -169,6 +169,12 @@ function resolveTarget(req: LLMConnection): {
   }
 
   return null;
+}
+
+/** Model for a task: the task-specific override if set, else the general model. */
+export function pickModel(ai: { model?: string; taskModels?: Partial<Record<AITask, string>> } | undefined, task: AITask): string | undefined {
+  const t = ai?.taskModels?.[task];
+  return (typeof t === "string" && t.trim() ? t.trim().slice(0, 200) : undefined) || ai?.model || undefined;
 }
 
 /** Resolved OpenAI-compatible endpoint for a connection (used to list models). Null for providers without one. */

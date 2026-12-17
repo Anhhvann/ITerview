@@ -1,3 +1,4 @@
+import { pickModel } from "@/core/ai/llm-client";
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -80,6 +81,7 @@ export function useCvAnalyze() {
         if (aiConfig.apiKey) fd.append("aiApiKey", aiConfig.apiKey);
         if (aiConfig.baseUrl) fd.append("aiBaseUrl", aiConfig.baseUrl);
         if (aiConfig.model) fd.append("aiModel", aiConfig.model);
+        if (aiConfig.taskModels) fd.append("aiTaskModels", JSON.stringify(aiConfig.taskModels));
 
         const res = await fetch("/api/v1/cv/analyze", { method: "POST", body: fd });
         const data = (await res.json().catch(() => null)) as (CVAnalysis & { error?: string }) | null;

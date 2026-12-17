@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callLLMJson } from "@/core/ai/llm-client";
+import { callLLMJson, pickModel } from "@/core/ai/llm-client";
 import { buildRoadmapSystemPrompt, buildRoadmapUserPrompt, sanitizeRoadmap } from "@/core/ai/roadmap-gen";
 import { IT_TRACKS } from "@/config/tracks";
 import { sanitizeStudyContext } from "@/core/cv/study-context";
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
         provider: ai.provider,
         apiKey: ai.apiKey,
         baseUrl: ai.baseUrl,
-        model: ai.model,
+        model: pickModel(ai, "generate"),
         temperature: 0.4,
         timeoutMs: 80000,
       },

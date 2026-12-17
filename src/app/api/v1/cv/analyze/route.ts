@@ -1,7 +1,8 @@
+import { pickModel } from "@/core/ai/llm-client";
 import { NextRequest, NextResponse } from "next/server";
 import { extractTextFromUploadedFile } from "@/core/cv/parser";
 import { analyzeCv } from "@/core/cv/pipeline";
-import { AIProvider, CareerLevel, ITTrackId } from "@/types";
+import { AIConfig, AIProvider, CareerLevel, ITTrackId } from "@/types";
 
 export const maxDuration = 300;
 
@@ -16,7 +17,9 @@ export async function POST(req: NextRequest) {
     const provider = ((formData.get("aiProvider") as string) || "auto") as AIProvider;
     const apiKey = (formData.get("aiApiKey") as string | null) || "";
     const baseUrl = (formData.get("aiBaseUrl") as string | null) || "";
-    const model = (formData.get("aiModel") as string | null) || "";
+    let taskModels: AIConfig["taskModels"];
+    try { taskModels = JSON.parse((formData.get("aiTaskModels") as string | null) || "{}"); } catch { taskModels = undefined; }
+    const model = pickModel({ model: (formData.get("aiModel") as string | null) || "", taskModels }, "cv") || "";
 
     let rawText = pastedText.trim();
     let fileName = "CV_Text_Input.txt";

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callLLM } from "@/core/ai/llm-client";
+import { callLLM, pickModel } from "@/core/ai/llm-client";
 import { buildAssistantSystemPrompt } from "@/core/ai/prompts";
 import { IT_TRACKS } from "@/config/tracks";
 import { QUESTION_BANK } from "@/data/questions";
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       provider: aiConfig?.provider,
       apiKey: aiConfig?.apiKey,
       baseUrl: aiConfig?.baseUrl,
-      model: aiConfig?.model,
+      model: pickModel(aiConfig, "assistant"),
       temperature: 0.5,
     });
 
