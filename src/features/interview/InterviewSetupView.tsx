@@ -108,6 +108,14 @@ export function InterviewSetupView() {
   const [language, setLanguage] = useState<InterviewLanguage>(lang === "en" ? "en" : "vi");
   const [pressure, setPressure] = useState<PressureLevel>("standard");
   const [personaId, setPersonaId] = useState(INTERVIEW_PERSONAS[0].id);
+  const PREF_KEY = "intervai_interviewer_prefs_v1";
+  const savedPrefs = (() => {
+    try { return typeof localStorage === "undefined" ? {} : JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch { return {}; }
+  })() as { customInstruction?: string; followUpDepth?: number; replyStyle?: "brief" | "normal" };
+  const [customInstruction, setCustomInstruction] = useState(savedPrefs.customInstruction ?? "");
+  const [followUpDepth, setFollowUpDepth] = useState<"auto" | "0" | "1" | "2" | "3">(
+    savedPrefs.followUpDepth === undefined ? "auto" : (String(savedPrefs.followUpDepth) as "0" | "1" | "2" | "3"));
+  const [replyStyle, setReplyStyle] = useState<"brief" | "normal">(savedPrefs.replyStyle ?? "normal");
   const [questionCount, setQuestionCount] = useState(8);
   const [durationMinutes, setDurationMinutes] = useState(25);
   const studyTopic = params.get("topic");
@@ -218,9 +226,16 @@ export function InterviewSetupView() {
       extraQuestions: aiQuestionsForSession(track, 30, authUser?.id),
       recentQuestions: recent,
       seed: Math.floor(Math.random() * 2147483647),
+      customInstruction: customInstruction.trim() || undefined,
+      followUpDepth: followUpDepth === "auto" ? undefined : (Number(followUpDepth) as 0 | 1 | 2 | 3),
+      replyStyle,
       cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
       jdText: jd.trim() || selectedCv?.jdText,
     };
+    try {
+      localStorage.setItem(PREF_KEY, JSON.stringify({ customInstruction: customInstruction.trim(),
+        followUpDepth: followUpDepth === "auto" ? undefined : Number(followUpDepth), replyStyle }));
+    } catch { /* storage unavailable */ }
     const id = newSessionId();
     if (resumable) clearActiveSession(resumable.id);
     saveActiveSession({
@@ -385,6 +400,43 @@ export function InterviewSetupView() {
                 onChange={setPressure}
                 options={PRESSURE_LEVELS.map((p) => ({ id: p.id, label: t(`iv.style.${p.id}` as never), hint: p.desc }))}
               />
+            </Field>
+            <Field label={vi ? "Mức đào sâu (số câu hỏi tiếp cho mỗi câu chính)" : "Probing depth (follow-ups per main question)"}>
+              <Segmented
+                label="follow-up depth"
+                value={followUpDepth}
+                onChange={setFollowUpDepth}
+                options={[
+                  { id: "auto", label: vi ? "Tự động" : "Auto", hint: vi ? "Theo độ nghiêm" : "By strictness" },
+                  { id: "0", label: vi ? "Không" : "None" },
+                  { id: "1", label: "1" },
+                  { id: "2", label: "2" },
+                  { id: "3", label: "3" },
+                ]}
+              />
+            </Field>
+            <Field label={vi ? "Độ dài lời AI nói" : "AI reply length"}>
+              <Segmented
+                label="reply style"
+                value={replyStyle}
+                onChange={setReplyStyle}
+                options={[
+                  { id: "normal", label: vi ? "Tự nhiên" : "Natural" },
+                  { id: "brief", label: vi ? "Ngắn gọn" : "Brief" },
+                ]}
+              />
+            </Field>
+            <Field label={vi ? "Dặn riêng cho người phỏng vấn (tùy chọn)" : "Custom guidance for the interviewer (optional)"}>
+              <Textarea
+                value={customInstruction}
+                onChange={(e) => setCustomInstruction(e.target.value.slice(0, 300))}
+                placeholder={vi
+                  ? "Ví dụ: hỏi nhiều về system design, đừng gợi ý, hỏi xoáy khi mình trả lời chung chung, nói chuyện thân thiện hơn…"
+                  : "e.g. focus on system design, give no hints, push back on vague answers, keep a friendly tone…"}
+                rows={2}
+                className="rounded-[12px]"
+              />
+              <p className="mt-1 text-[11px] text-[var(--muted)]">{customInstruction.length}/300</p>
             </Field>
             <Field label={t("iv.f.persona")}>
               <Segmented

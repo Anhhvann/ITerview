@@ -22,6 +22,27 @@ export function SettingsView() {
   const [baseUrl, setBaseUrl] = useState(aiConfig.baseUrl ?? "");
   const [model, setModel] = useState(aiConfig.model ?? "");
   const [savedToast, setSavedToast] = useState(false);
+  const [models, setModels] = useState<string[]>([]);
+  const [modelsMsg, setModelsMsg] = useState("");
+  const [loadingModels, setLoadingModels] = useState(false);
+  const loadModels = async () => {
+    setLoadingModels(true);
+    setModelsMsg("");
+    try {
+      const res = await fetch("/api/v1/ai/models", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aiConfig: { provider, apiKey: apiKey.trim(), baseUrl: provider === "local" ? baseUrl.trim() : undefined } }),
+      });
+      const data = (await res.json()) as { ok: boolean; models: string[]; reason?: string };
+      setModels(data.models);
+      setModelsMsg(data.ok ? `Tìm thấy ${data.models.length} model — chọn trong ô Tên Model.` : `Không tải được danh sách (${data.reason}). Kiểm tra Base URL có đuôi /v1.`);
+    } catch {
+      setModelsMsg("Không gọi được máy chủ web.");
+    } finally {
+      setLoadingModels(false);
+    }
+  };
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -191,8 +212,18 @@ export function SettingsView() {
                   ? "llama-3.3-70b-versatile"
                   : "Để trống để dùng model mặc định"
               }
+              list="ai-model-list"
               className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] font-mono text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
             />
+            <datalist id="ai-model-list">
+              {models.map((m) => <option key={m} value={m} />)}
+            </datalist>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <Button type="button" variant="ghost" onClick={loadModels} disabled={loadingModels}>
+                {loadingModels ? "Đang tải…" : "Tải danh sách model từ máy chủ"}
+              </Button>
+              {modelsMsg && <span className="text-[12px] text-[var(--muted)]">{modelsMsg}</span>}
+            </div>
           </div>
         </div>
 

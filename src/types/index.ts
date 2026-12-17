@@ -152,6 +152,10 @@ export interface InterviewConfig {
   recentQuestions?: InterviewQuestionHistory[];
   /** Random per session so bank questions rotate instead of always starting with the same ones. */
   seed?: number;
+  /** User preferences for the interviewer (free text style guidance, probing depth, reply length). */
+  customInstruction?: string;
+  followUpDepth?: 0 | 1 | 2 | 3;
+  replyStyle?: "brief" | "normal";
   cvSkills?: string[];
   cvProjects?: string[];
   jdText?: string;

@@ -171,6 +171,13 @@ function resolveTarget(req: LLMConnection): {
   return null;
 }
 
+/** Resolved OpenAI-compatible endpoint for a connection (used to list models). Null for providers without one. */
+export function openAiCompatibleTarget(connection: LLMConnection): { baseUrl: string; apiKey: string; provider: string; model?: string } | null {
+  const t = resolveTarget(connection);
+  if (!t || !t.baseUrl || t.provider === "gemini") return null;
+  return { baseUrl: t.baseUrl, apiKey: t.apiKey, provider: t.provider, model: t.model };
+}
+
 export function usesLocalLLM(connection: LLMConnection): boolean {
   return resolveTarget(connection)?.provider === "local";
 }
