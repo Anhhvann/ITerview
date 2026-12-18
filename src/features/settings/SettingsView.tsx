@@ -101,10 +101,10 @@ export function SettingsView() {
     <form onSubmit={handleSave} className="space-y-6 max-w-3xl">
       <div className="pb-4 border-b border-[var(--border)]">
         <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
-          Hồ sơ nghề nghiệp & Cấu hình AI
+          Hồ sơ và kết nối AI
         </h1>
         <p className="text-[14px] text-[var(--muted)] mt-0.5">
-          Cập nhật mục tiêu vị trí IT và kết nối Local LLM (Ollama/LM Studio với Qwen 8B/27B) hoặc Gemini / Groq / OpenAI.
+          Vị trí bạn đang nhắm tới và mô hình AI dùng để phỏng vấn, chấm CV.
         </p>
       </div>
 
@@ -174,7 +174,7 @@ export function SettingsView() {
         <div className="flex items-center justify-between">
           <h2 className="text-[15px] font-semibold text-[var(--text)] flex items-center gap-2">
             <KeyRound strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
-            Kết nối mô hình AI (Local Qwen / Cloud API)
+            Mô hình AI
           </h2>
           <Badge variant={provider === "local" || apiKey.trim() ? "success" : "neutral"}>
             {provider === "local"
@@ -186,8 +186,7 @@ export function SettingsView() {
         </div>
 
         <p className="text-[13px] text-[var(--muted)] leading-relaxed">
-          Chọn <strong>Local LLM (Ollama / LM Studio / vLLM)</strong> để chạy miễn phí với Qwen 8B/27B trên máy bạn (tự động lọc thẻ{" "}
-          <code className="font-mono text-[12px]">&lt;think&gt;</code> khi đọc giọng nói), hoặc dùng API Key của Gemini / Groq (miễn phí) / OpenAI.
+          Để “Theo máy chủ” nếu bạn không chắc. Chọn “Máy chủ riêng” khi có Ollama hoặc LM Studio, rồi bấm tải danh sách model. Với Gemini, Groq, OpenAI bạn cần tự nhập API key; key được lưu trên trình duyệt này và trong tài khoản nếu bạn đã đăng nhập.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-4">
@@ -200,17 +199,17 @@ export function SettingsView() {
               onChange={(e) => setProvider(e.target.value as AIProvider)}
               className="w-full rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
             >
-              <option value="auto">Tự động (cấu hình máy chủ hoặc API Key)</option>
-              <option value="local">Local LLM — Ollama / LM Studio / vLLM (Free)</option>
-              <option value="gemini">Google Gemini API (Free tier)</option>
-              <option value="groq">Groq Cloud API (Free tier siêu nhanh)</option>
-              <option value="openai">OpenAI API</option>
+              <option value="auto">Theo máy chủ (mặc định)</option>
+              <option value="local">Máy chủ riêng: Ollama, LM Studio, vLLM</option>
+              <option value="gemini">Google Gemini (cần API key)</option>
+              <option value="groq">Groq (cần API key)</option>
+              <option value="openai">OpenAI (cần API key)</option>
             </select>
           </div>
 
           <div>
             <label className="block text-[12px] font-medium text-[var(--text-secondary)] mb-1">
-              Tên Model
+              Tên model
             </label>
             <input
               value={model}
@@ -240,7 +239,7 @@ export function SettingsView() {
         {provider === "local" ? (
           <div>
             <label className="block text-[12px] font-medium text-[var(--text-secondary)] mb-1">
-              Local OpenAI-Compatible Base URL
+              Địa chỉ máy chủ (Base URL)
             </label>
             <input
               value={baseUrl}

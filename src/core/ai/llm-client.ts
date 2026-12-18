@@ -367,6 +367,8 @@ export async function callLLMJson<T>(
     const r = await callLLMDetailed({
       ...req,
       timeoutMs: timeLeft,
+      // A caller that set localTimeoutMs already budgeted for a slow local model; keep its deadline.
+      strictTimeout: req.strictTimeout || (target?.provider === "local" && req.localTimeoutMs !== undefined),
       jsonMode: true,
       temperature: attempt === 0 ? req.temperature ?? 0.2 : 0,
       systemPrompt:

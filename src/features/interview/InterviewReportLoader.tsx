@@ -637,7 +637,7 @@ export function InterviewReportLoader({ id }: { id: string }) {
       for (const [attempt, { answer, question, index }] of pending.entries()) {
         setGradingMessage(en ? `Grading ${attempt + 1}/${pending.length}` : `Đang chấm lượt ${attempt + 1}/${pending.length}`);
         const response = await fetch("/api/v1/interview/evaluate", {
-          method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(75_000),
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(100_000),
           body: JSON.stringify({
             mode: "retry_unavailable_turn", config: eligibleReport.config, aiConfig, question,
             answer: { id: answer.id, text: answer.text },

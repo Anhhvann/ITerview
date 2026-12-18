@@ -260,10 +260,10 @@ export function PracticeView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <h1 className="text-[24px] font-bold text-[var(--text)] tracking-tight">
-            Luyện tập cá nhân: {profile.name} ({trackDisplay} · {profile.targetLevel})
+            Luyện tập · {trackDisplay} · {profile.targetLevel}
           </h1>
           <p className="text-[14px] text-[var(--muted)] mt-0.5">
-            Bộ đề trắc nghiệm {allMcqs.length} câu và {allChallenges.length} bài code sandbox — có thể sinh đề AI riêng theo CV &amp; hướng của bạn.
+            {allMcqs.length} câu trắc nghiệm và {allChallenges.length} bài code chạy thử ngay trên trình duyệt. Hết bài thì bấm soạn thêm theo hướng và CV của bạn.
           </p>
         </div>
 
@@ -365,7 +365,7 @@ export function PracticeView() {
                 onClick={handleGeneratePersonalMcq}
               >
                 {genQuizBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
-                {genQuizBusy ? "Đang tạo đề…" : "Sinh 5 câu AI theo CV"}
+                {genQuizBusy ? "Đang tạo đề…" : "Soạn thêm 5 câu theo CV"}
               </Button>
               {quizSubmitted && (
                 <Button
@@ -398,7 +398,7 @@ export function PracticeView() {
                       {q.question}
                     </p>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      {q.id.startsWith("ai-") && <Badge variant="accent">AI riêng</Badge>}
+                      {q.id.startsWith("ai-") && <Badge variant="accent">Soạn riêng</Badge>}
                       {q.topic && (
                         <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)]">
                           {q.topic}
@@ -484,7 +484,7 @@ export function PracticeView() {
           <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div>
               <p className="text-[13.5px] font-semibold text-[var(--text)]">
-                Sinh bài thuật toán mới bằng AI cho hướng {trackDisplay}
+                Soạn thêm bài code cho hướng {trackDisplay}
               </p>
               <p className="text-[12px] text-[var(--muted)]">
                 AI tự viết đề bài, starter code và chạy kiểm chứng 5-7 test case trước khi đưa vào trình soạn thảo của bạn.

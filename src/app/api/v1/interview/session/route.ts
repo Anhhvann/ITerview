@@ -13,7 +13,7 @@ import { interviewLog } from "@/core/interview/diagnostics";
 import type { AIConfig, InterviewConfig, InterviewTurn } from "@/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 90;
+export const maxDuration = 150;
 
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { "Cache-Control": "no-store" } });
 const error = (code: string, status: number) => json({ error: code }, status);

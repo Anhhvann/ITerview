@@ -118,12 +118,12 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
       <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
-            {authUser ? `Lộ trình cá nhân của ${profile.name}` : "Lộ trình kiến thức & ôn phỏng vấn IT"}
+            {authUser ? `Lộ trình của ${profile.name}` : "Lộ trình ôn phỏng vấn"}
           </h1>
           <p className="text-[14px] text-[var(--muted)] mt-0.5">
             {authUser
-              ? `Định hướng mục tiêu: ${IT_TRACK_LIST.find((t) => t.id === profile.targetTrack)?.name ?? profile.targetTrack} · ${profile.targetLevel} — Tiến độ lưu riêng theo tài khoản.`
-              : "Hệ thống bài học theo chuyên ngành kèm khái niệm cốt lõi, mẹo trả lời và tình huống thực tế."}
+              ? `${IT_TRACK_LIST.find((t) => t.id === profile.targetTrack)?.name ?? profile.targetTrack} · ${profile.targetLevel}. Tiến độ được lưu theo tài khoản.`
+              : "Mỗi bài có khái niệm cần nắm, mẹo khi trả lời và một tình huống phỏng vấn để tự luyện."}
           </p>
         </div>
         {!authUser && (
@@ -183,17 +183,17 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
       <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
         <Sparkles strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
         <p className="text-[13px] text-[var(--text-secondary)]">
-          {cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Tạo lộ trình AI riêng theo hướng & cấp độ ${level}, kết hợp Active Recall + Feynman.`}
+          {cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Muốn lộ trình sát hơn? Soạn một bản riêng cho cấp ${level}, ưu tiên phần CV của bạn còn thiếu.`}
         </p>
         <div className="ml-auto flex items-center gap-2">
           {aiRoadmap && (
             <Button size="sm" variant="secondary" className="rounded-full" onClick={() => setUseAi(!useAi)}>
-              {useAi ? "Xem lộ trình mẫu" : "Xem lộ trình AI"}
+              {useAi ? "Xem lộ trình chung" : "Xem bản soạn riêng"}
             </Button>
           )}
           <Button size="sm" className="rounded-full" onClick={generate} disabled={gen === "loading"}>
             {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
-            {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Tạo lại bằng AI" : cv ? "Tạo lộ trình từ CV" : "Tạo lộ trình AI riêng"}
+            {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Soạn lại" : cv ? "Soạn theo CV" : "Soạn lộ trình riêng"}
           </Button>
           <Button
             size="sm"
@@ -202,7 +202,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
             onClick={() => router.push(`/interview?topic=${encodeURIComponent(roadmap.title)}`)}
           >
             <Mic className="h-3.5 w-3.5" />
-            Mock AI ngay
+            Phỏng vấn thử chủ đề này
           </Button>
         </div>
         {gen === "error" && <p role="alert" className="w-full text-[12px] text-[var(--danger)]">Chưa tạo được lộ trình. Thử lại sau ít phút.</p>}
@@ -239,7 +239,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
           <SurfaceCard key={mod.id} className="p-5 space-y-4">
             <div className="border-b border-[var(--border)] pb-3">
               <p className="font-mono text-[11px] font-semibold uppercase text-[var(--muted)]">
-                Module 0{mIdx + 1}
+                Phần {mIdx + 1}
               </p>
               <h3 className="text-[16px] font-semibold text-[var(--text)] mt-0.5">
                 {mod.title}

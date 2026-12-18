@@ -318,7 +318,7 @@ export function InterviewSetupView() {
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,1fr)]">
         {/* Left 65%: 3-step configuration cards */}
         <div className="space-y-5">
-          <StepCard step={1} title={vi ? "Vị trí & Cấu trúc buổi phỏng vấn" : "Role & Interview Structure"} icon={Briefcase}>
+          <StepCard step={1} title={vi ? "Buổi phỏng vấn" : "Interview format"} icon={Briefcase}>
             <Field label={t("iv.f.type")}>
               <Segmented
                 label={t("iv.f.type")}
@@ -354,7 +354,7 @@ export function InterviewSetupView() {
             <VoiceNotice language={language} />
           </StepCard>
 
-          <StepCard step={2} title={vi ? "Hồ sơ CV & Job Description (JD)" : "Resume (CV) & Job Description"} icon={FileText}>
+          <StepCard step={2} title={vi ? "CV và mô tả công việc" : "CV and job description"} icon={FileText}>
             <Field label={t("iv.f.cv")}>
               <select
                 value={cvId}
@@ -381,7 +381,7 @@ export function InterviewSetupView() {
             </Field>
           </StepCard>
 
-          <StepCard step={3} title={vi ? "Tính cách AI & Chế độ chấm điểm" : "AI Persona & Feedback Mode"} icon={Sparkles}>
+          <StepCard step={3} title={vi ? "Người phỏng vấn" : "Interviewer"} icon={Sparkles}>
             <Field label={t("iv.feedbackMode")}>
               <Segmented
                 label={t("iv.feedbackMode")}

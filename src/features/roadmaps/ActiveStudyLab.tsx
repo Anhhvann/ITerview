@@ -53,13 +53,13 @@ export function ActiveStudyLab({
       id: `c-${idx}`,
       prompt: `Bạn hiểu «${concept}» là gì, cơ chế hoạt động ra sao và dùng khi nào?`,
       answer: `${lesson.summary}\n\nMẹo phỏng vấn: ${lesson.interviewTip}`,
-      badge: "Active Recall · Khái niệm",
+      badge: "Khái niệm",
     })),
     {
       id: "scenario",
       prompt: lesson.scenarioQuestion,
       answer: lesson.scenarioAnswer,
-      badge: "Tình huống thực tế (Scenario)",
+      badge: "Tình huống",
     },
   ];
   const [cardIdx, setCardIdx] = useState(0);
@@ -129,9 +129,9 @@ export function ActiveStudyLab({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex flex-wrap gap-1 rounded-full bg-[var(--surface-subtle)] p-1">
           {[
-            { id: "recall" as const, label: "1. Active Recall (Lật thẻ)", icon: Brain },
-            { id: "feynman" as const, label: "2. Phương pháp Feynman (AI chấm)", icon: MessageSquareText },
-            { id: "notes" as const, label: "3. Tóm tắt & Tình huống", icon: Lightbulb },
+            { id: "recall" as const, label: "1. Tự nhớ lại (lật thẻ)", icon: Brain },
+            { id: "feynman" as const, label: "2. Giảng lại bằng lời của bạn", icon: MessageSquareText },
+            { id: "notes" as const, label: "3. Tóm tắt và tình huống", icon: Lightbulb },
           ].map((t) => {
             const Icon = t.icon;
             const active = method === t.id;
@@ -247,10 +247,10 @@ export function ActiveStudyLab({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-[14px] font-semibold text-[var(--text)]">
-                Phương pháp Feynman: Giải thích lại bằng lời của chính bạn
+                Giảng lại bằng lời của bạn
               </p>
               <p className="text-[12px] text-[var(--muted)]">
-                Chọn giải thích khái niệm tổng quát hoặc trả lời tình huống phỏng vấn — AI sẽ chấm xem bạn thiếu ý nào.
+                Giải thích khái niệm hoặc trả lời một tình huống, rồi xem bạn còn thiếu ý nào.
               </p>
             </div>
             <div className="flex gap-1 rounded-full bg-[var(--surface)] p-1 border border-[var(--border)]">

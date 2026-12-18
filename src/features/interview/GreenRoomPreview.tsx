@@ -77,7 +77,7 @@ export function GreenRoomPreview({
         <div className="mb-3 flex items-center justify-between">
           <div>
             <p className="text-[14px] font-semibold text-[var(--text)]">
-              {vi ? "Phòng chờ (Green Room)" : "Green Room Check"}
+              {vi ? "Kiểm tra trước khi vào" : "Pre-interview check"}
             </p>
             <p className="text-[12px] text-[var(--muted)]">
               {vi ? "Kiểm tra camera & micro trước khi vào phòng" : "Check camera & mic before joining"}

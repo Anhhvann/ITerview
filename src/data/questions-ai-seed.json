@@ -198,6 +198,1720 @@
    "sources": [
     "AI"
    ]
+  },
+  {
+   "id": "seed-data-intern-sc-7",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "SQL - Truy vấn dữ liệu",
+   "tags": [
+    "SQL",
+    "query",
+    "filtering",
+    "datetime"
+   ],
+   "question": "Bạn đang làm việc với một bảng `sales` có các cột `product_id`, `sale_date`, và `amount`. Bạn muốn tìm ra các sản phẩm có doanh số cao nhất trong tháng trước. Bạn sẽ viết câu lệnh SQL như thế nào?",
+   "sampleAnswer": "Tôi sẽ sử dụng nhóm `GROUP BY` để tính tổng số lượng bán cho mỗi sản phẩm, sau đó dùng `ORDER BY` và `LIMIT` để tìm ra sản phẩm có doanh số cao nhất trong tháng trước. Cụ thể: SELECT product_id, SUM(amount) as total_sales FROM sales WHERE sale_date >= DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH) GROUP BY product_id ORDER BY total_sales DESC LIMIT 1;",
+   "explanation": "Câu hỏi kiểm tra khả năng sử dụng SQL trong phân tích dữ liệu thực tế và tư duy logic trong việc xử lý dữ liệu theo thời gian.",
+   "keyPoints": [
+    "Biết cách lọc dữ liệu theo khoảng thời gian",
+    "Kỹ năng nhóm dữ liệu và tính tổng",
+    "Hiểu cách sử dụng ORDER BY và LIMIT để lấy kết quả tối ưu"
+   ],
+   "commonMistakes": [
+    "Quên lọc ngày tháng hoặc không dùng đúng hàm lấy ngày hiện tại",
+    "Sai cú pháp GROUP BY nếu không có hàm aggregate",
+    "Không hiểu rõ yêu cầu 'tháng trước' nên đưa ra khoảng thời gian sai"
+   ],
+   "followups": [
+    "Bạn có thể áp dụng hàm RANK() hoặc DENSE_RANK() để tìm sản phẩm có doanh số cao nhất trong từng tuần không?",
+    "Nếu bạn muốn hiển thị doanh số theo từng tháng, bạn sẽ thay đổi câu lệnh như thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-sc-8",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "Python - Data Processing",
+   "tags": [
+    "Python",
+    "pandas",
+    "dataframe",
+    "cleaning"
+   ],
+   "question": "Bạn đang làm việc với một DataFrame trong pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định (ví dụ: 0) cho tất cả các cột, nhưng chỉ áp dụng với các cột có kiểu dữ liệu là số. Bạn sẽ làm gì?",
+   "sampleAnswer": "Tôi sẽ sử dụng `select_dtypes()` để chọn những cột có kiểu dữ liệu số, sau đó dùng `fillna()` để điền giá trị 0. Cụ thể: df_num = df.select_dtypes(include=['number']); df_num.fillna(0, inplace=True);",
+   "explanation": "Kiểm tra khả năng xử lý dữ liệu thực tế với Python trong môi trường cụ thể, đặc biệt là làm việc với các dữ liệu không hoàn chỉnh.",
+   "keyPoints": [
+    "Biết cách chọn cột theo kiểu dữ liệu",
+    "Sử dụng đúng phương pháp điền giá trị cho cột số",
+    "Hiểu cách thay đổi dữ liệu trong DataFrame"
+   ],
+   "commonMistakes": [
+    "Điền NaN cho toàn bộ bảng mà không phân biệt kiểu dữ liệu",
+    "Dùng `fillna()` trên toàn bộ dữ liệu mà không kiểm tra trước",
+    "Không sử dụng `inplace=True` nên không thay đổi DataFrame gốc"
+   ],
+   "followups": [
+    "Nếu bạn muốn thay thế giá trị NaN bằng trung bình của cột, bạn sẽ làm gì?",
+    "Làm thế nào để bạn kiểm tra số lượng giá trị NaN trong từng cột một cách hiệu quả?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-sc-9",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "Spark - Data Processing",
+   "tags": [
+    "Spark",
+    "RDD",
+    "DataFrame",
+    "performance"
+   ],
+   "question": "Bạn đang xử lý dữ liệu bằng Spark và có một RDD chứa hàng triệu bản ghi. Bạn nhận thấy hiệu suất xử lý chậm. Bạn nên thực hiện bước nào đầu tiên để tối ưu?",
+   "sampleAnswer": "Trước tiên, tôi sẽ kiểm tra kích thước của RDD và cấu hình memory, executor, số lượng partition. Tôi cũng sẽ xem xét liệu có thể chuyển sang DataFrame API không vì nó tối ưu hơn trong nhiều trường hợp. Ngoài ra, tôi có thể dùng `cache()` để lưu RDD vào bộ nhớ nếu dữ liệu được sử dụng nhiều.",
+   "explanation": "Đánh giá kỹ năng phân tích hiệu suất khi làm việc với dữ liệu lớn và lựa chọn công cụ phù hợp trong Spark.",
+   "keyPoints": [
+    "Hiểu cách tối ưu hóa hiệu suất Spark",
+    "Biết cách chọn giữa RDD và DataFrame",
+    "Có kỹ năng kiểm tra cấu hình và phân tích hiệu suất"
+   ],
+   "commonMistakes": [
+    "Bỏ qua việc kiểm tra cấu hình cluster, trực tiếp thay đổi code",
+    "Chuyển mọi thứ sang DataFrame mà không tính đến ngữ cảnh",
+    "Không cache dữ liệu nếu cần dùng nhiều lần"
+   ],
+   "followups": [
+    "Bạn có thể mô tả cách bạn kiểm tra số lượng partition trong RDD?",
+    "Bạn sẽ sử dụng `coalesce()` hay `repartition()` để điều chỉnh số lượng partition, và khi nào nên sử dụng từng hàm?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-sc-10",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "Airflow - Orchestration",
+   "tags": [
+    "Airflow",
+    "ETL",
+    "pipeline",
+    "monitoring"
+   ],
+   "question": "Bạn đang xây dựng một pipeline ETL trong Airflow với nhiều task, và task `transform_data` bị fail mà không có log cụ thể. Bạn sẽ làm gì để khắc phục?",
+   "sampleAnswer": "Tôi sẽ kiểm tra task instance logs trong Airflow UI, đảm bảo rằng các biến môi trường được cấu hình đúng. Sau đó tôi sẽ thêm logging vào các bước xử lý trong task để dễ dàng debug hơn. Nếu không có lỗi rõ ràng, tôi sẽ thử chạy lại task với mode debug hoặc kiểm tra file config của DAG.",
+   "explanation": "Kiến thức về cách debug và theo dõi pipeline ETL trong môi trường Airflow là kỹ năng cần thiết cho việc đảm bảo dữ liệu được xử lý đúng.",
+   "keyPoints": [
+    "Hiểu cách đọc log trong Airflow",
+    "Biết cách thêm logging vào task để dễ theo dõi",
+    "Có khả năng kiểm tra cấu hình và biến môi trường"
+   ],
+   "commonMistakes": [
+    "Chỉ kiểm tra GUI mà không tìm đến log file chi tiết",
+    "Không kiểm tra các task phụ thuộc trước đó khiến việc debug khó khăn",
+    "Thiếu logging nên không dễ xác định lỗi"
+   ],
+   "followups": [
+    "Bạn có thể mô tả cách bạn cấu hình logging cho một DAG trong Airflow?",
+    "Bạn sẽ sử dụng các công cụ nào để monitor hiệu suất của pipelines trong Airflow?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-sc-11",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "dbt - Data Transformation",
+   "tags": [
+    "dbt",
+    "transformation",
+    "model",
+    "SQL"
+   ],
+   "question": "Bạn đang dùng dbt để xây dựng một model `customer_summary` mà sử dụng dữ liệu từ nhiều table khác nhau. Bạn nhận thấy một số dữ liệu bị trùng lặp khi chạy model. Bạn sẽ kiểm tra điều gì đầu tiên?",
+   "sampleAnswer": "Tôi sẽ kiểm tra các table input có chứa dữ liệu trùng lặp hoặc không đảm bảo unique key không. Tôi cũng sẽ xem xét logic join trong model và chắc chắn rằng không có record bị lặp sau khi join.",
+   "explanation": "Câu hỏi đánh giá khả năng phân tích và xử lý dữ liệu trong môi trường dbt, nơi việc duy trì tính nhất quán là rất quan trọng.",
+   "keyPoints": [
+    "Hiểu rõ logic của các model trong dbt",
+    "Kiến thức về cách kiểm tra dữ liệu trùng lặp",
+    "Biết cách kiểm tra mối quan hệ giữa các bảng"
+   ],
+   "commonMistakes": [
+    "Chỉ tập trung vào model mà bỏ qua dữ liệu đầu vào",
+    "Không hiểu rõ logic join trong SQL nên dễ đánh mất dữ liệu",
+    "Bỏ qua việc kiểm tra key và unique constraints"
+   ],
+   "followups": [
+    "Bạn sẽ áp dụng hàm nào để loại bỏ duplicate khi viết model dbt?",
+    "Bạn có thể mô tả cách bạn kiểm tra dữ liệu đầu vào trước khi build model trong dbt không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-intern-sc-12",
+   "track": "data",
+   "level": "Intern",
+   "kind": "scenario",
+   "topic": "BigQuery - Data Warehouse",
+   "tags": [
+    "BigQuery",
+    "data warehouse",
+    "query optimization",
+    "performance"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn BigQuery với dữ liệu hàng triệu bản ghi và nhận thấy thời gian xử lý quá lâu. Bạn nên tối ưu điều gì đầu tiên?",
+   "sampleAnswer": "Tôi sẽ kiểm tra xem có sử dụng partitioning và clustering không, vì chúng rất quan trọng để tối ưu hóa hiệu suất. Sau đó, tôi sẽ đánh giá lại việc tạo index và lựa chọn cột cần truy vấn.",
+   "explanation": "Kiến thức về cách tối ưu BigQuery là cần thiết khi làm việc với các hệ thống Data Warehouse quy mô lớn.",
+   "keyPoints": [
+    "Hiểu cách tối ưu hiệu suất trong BigQuery",
+    "Biết cách sử dụng partitioning và clustering",
+    "Có kỹ năng phân tích hiệu suất query"
+   ],
+   "commonMistakes": [
+    "Quên kiểm tra việc phân vùng dữ liệu",
+    "Không hiểu rõ các công cụ tối ưu như clustering",
+    "Dùng câu lệnh không có điều kiện lọc dẫn đến scan toàn bộ bảng"
+   ],
+   "followups": [
+    "Bạn chọn partition key dựa trên tiêu chí gì khi thiết kế schema trong BigQuery?",
+    "Nếu bạn cần truy vấn theo ngày, bạn có nên dùng clustering theo ngày không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-13",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "SQL - Câu truy vấn cơ bản",
+   "tags": [
+    "SQL",
+    "query",
+    "filtering",
+    "datetime"
+   ],
+   "question": "Bạn có một bảng `sales` với cột `sale_date` kiểu DATE. Hãy viết câu lệnh SQL để lấy tất cả các bản ghi trong tháng 5 năm 2023.",
+   "sampleAnswer": "SELECT * FROM sales WHERE sale_date >= '2023-05-01' AND sale_date <= '2023-05-31'. Câu lệnh này sử dụng điều kiện lọc theo ngày để chọn các bản ghi trong khoảng thời gian từ đầu đến cuối tháng 5 năm 2023.",
+   "explanation": "Câu hỏi kiểm tra khả năng dùng điều kiện WHERE và toán tử so sánh trong SQL. Nhà tuyển dụng đánh giá khả năng xử lý dữ liệu theo thời gian trong các bảng có cột datetime hoặc date.",
+   "keyPoints": [
+    "Sử dụng toán tử so sánh",
+    "Lọc theo khoảng ngày",
+    "Kiểu dữ liệu DATE trong SQL"
+   ],
+   "commonMistakes": [
+    "Sử dụng hàm MONTH() mà không kiểm tra đúng kiểu dữ liệu",
+    "Không sử dụng đúng định dạng ngày tháng"
+   ],
+   "followups": [
+    "Bạn có thể tối ưu câu truy vấn này bằng cách nào nếu bảng lớn?",
+    "Nếu bạn muốn nhóm theo tháng, bạn sẽ thêm gì vào câu lệnh?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-14",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "Python - Pandas cơ bản",
+   "tags": [
+    "Python",
+    "pandas",
+    "dataframe",
+    "filtering"
+   ],
+   "question": "Bạn có một DataFrame `df` trong pandas với cột `age`. Hãy viết đoạn code để lọc các hàng có giá trị age lớn hơn 30.",
+   "sampleAnswer": "df[df['age'] > 30]. Đoạn code này áp dụng điều kiện boolean trong pandas để lọc các hàng thỏa mãn điều kiện. Đây là một kỹ năng cơ bản nhưng rất phổ biến trong xử lý dữ liệu.",
+   "explanation": "Câu hỏi kiểm tra khả năng sử dụng điều kiện lọc dữ liệu trong pandas, kỹ năng cần thiết cho người mới làm Data Analyst hoặc Data Engineer.",
+   "keyPoints": [
+    "Sử dụng boolean indexing",
+    "Truy xuất cột DataFrame",
+    "Điều kiện lọc dữ liệu"
+   ],
+   "commonMistakes": [
+    "Sử dụng toán tử == thay vì >",
+    "Quên dấu [] khi truy cập cột"
+   ],
+   "followups": [
+    "Bạn có thể áp dụng điều kiện nhiều hơn như age > 30 và salary < 50000?",
+    "Nếu bạn muốn giữ lại các hàng không thỏa mãn điều kiện, bạn sẽ làm gì?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-15",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "Spark - DataFrame API",
+   "tags": [
+    "Spark",
+    "DataFrame",
+    "filtering",
+    "processing"
+   ],
+   "question": "Trong Spark, nếu bạn có một DataFrame `df` và muốn lọc các bản ghi có cột `status` bằng 'active', bạn sẽ dùng phương thức nào?",
+   "sampleAnswer": "df.filter(df['status'] == 'active') hoặc df.where(df['status'] == 'active'). Cả hai cách này đều là cách phổ biến để lọc dữ liệu trong Spark DataFrame.",
+   "explanation": "Kiểm tra khả năng sử dụng các phương thức phổ biến trong Spark DataFrame API, đặc biệt là filter và where để thực hiện lọc dữ liệu.",
+   "keyPoints": [
+    "Sử dụng filter() hoặc where()",
+    "Cách viết điều kiện trong Spark",
+    "Phương thức xử lý dữ liệu trong Spark"
+   ],
+   "commonMistakes": [
+    "Quên sử dụng cú pháp cột DataFrame của Spark",
+    "Dùng == thay vì = để so sánh"
+   ],
+   "followups": [
+    "Bạn sẽ làm gì nếu muốn lọc các bản ghi có giá trị không null?",
+    "Nếu bạn cần lọc nhiều điều kiện, bạn sẽ viết như thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-16",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "Airflow - Task Scheduling",
+   "tags": [
+    "Airflow",
+    "DAG",
+    "scheduling",
+    "task"
+   ],
+   "question": "Trong Airflow, nếu bạn muốn một DAG chạy mỗi ngày vào 8 giờ sáng, bạn sẽ cấu hình gì?",
+   "sampleAnswer": "Bạn sẽ sử dụng cron expression '0 8 * * *' trong thuộc tính start_date hoặc schedule_interval. Cấu hình này đảm bảo DAG sẽ chạy vào đúng thời điểm mỗi ngày.",
+   "explanation": "Kiểm tra kiến thức về cách cấu hình thời gian chạy DAG trong Airflow, một khía cạnh quan trọng trong xây dựng pipeline ETL.",
+   "keyPoints": [
+    "Cron expression",
+    "Schedule interval trong Airflow",
+    "Thiết lập tự động cho DAG"
+   ],
+   "commonMistakes": [
+    "Sử dụng định dạng không đúng cho cron",
+    "Quên cấu hình start_date"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý nếu có lỗi trong một task của DAG?",
+    "Nếu bạn muốn chạy vào 8h tối thay vì sáng, bạn sẽ sửa gì?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-17",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "dbt - Transformation Layer",
+   "tags": [
+    "dbt",
+    "transformation",
+    "modeling",
+    "SQL"
+   ],
+   "question": "Bạn đang làm việc với dbt và có một model tên là `stg_users`. Trong file SQL của nó, bạn sử dụng lệnh SELECT từ một table có tên nào?",
+   "sampleAnswer": "Bạn sẽ SELECT FROM source('schema_name', 'table_name'). Trong dbt, để truy xuất dữ liệu từ các bảng nguồn, bạn cần dùng cú pháp này.",
+   "explanation": "Câu hỏi kiểm tra kiến thức cơ bản về cách truy cập dữ liệu trong dbt model - kỹ năng cần thiết để xây dựng các layer transformation hiệu quả.",
+   "keyPoints": [
+    "Sử dụng lệnh SELECT FROM trong dbt",
+    "Cấu trúc bảng nguồn trong dbt",
+    "Kỹ thuật liên kết dữ liệu trong mô hình"
+   ],
+   "commonMistakes": [
+    "Quên dùng cú pháp source",
+    "Dùng tên bảng trực tiếp thay vì qua dbt"
+   ],
+   "followups": [
+    "Bạn có thể viết thêm điều kiện WHERE trong model không?",
+    "Giả sử bạn muốn thêm cột calculated field, bạn sẽ làm thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-te-18",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "technical",
+   "topic": "BigQuery - Query Optimization",
+   "tags": [
+    "BigQuery",
+    "performance",
+    "optimization",
+    "query"
+   ],
+   "question": "Bạn có một bảng trong BigQuery với 10 triệu bản ghi, và bạn muốn lọc theo cột có giá trị duy nhất (ví dụ cột `user_id`). Bạn nên áp dụng gì để tối ưu hiệu suất truy vấn?",
+   "sampleAnswer": "Bạn nên thêm một partition key hoặc clustering column cho cột `user_id`. Việc phân vùng hoặc clusetering giúp BigQuery tối ưu hiệu suất truy vấn.",
+   "explanation": "Kiến thức về tối ưu hóa BigQuery, đặc biệt là cách sử dụng partition và clustering để tăng tốc độ truy vấn với dữ liệu lớn.",
+   "keyPoints": [
+    "Phân vùng dữ liệu (partitioning)",
+    "Clustering column",
+    "Tối ưu truy vấn trong BigQuery"
+   ],
+   "commonMistakes": [
+    "Không hiểu vai trò của partition key",
+    "Quên kiểm tra cấu trúc bảng trước khi truy vấn"
+   ],
+   "followups": [
+    "Bạn có thể áp dụng clustering cho nhiều cột không?",
+    "Nếu bạn cần truy vấn theo khoảng thời gian, bạn sẽ chọn phân vùng theo ngày hay tháng?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-19",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "SQL Optimization",
+   "tags": [
+    "sql",
+    "bigquery",
+    "performance",
+    "query"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn trên bảng có hơn 50 triệu bản ghi trong BigQuery và nhận thấy thời gian xử lý quá lâu. Bạn đã kiểm tra rằng bảng được phân vùng theo ngày và có một cột `created_date` kiểu DATE. Trong trường hợp này, bạn sẽ làm gì để tối ưu truy vấn?",
+   "sampleAnswer": "Đầu tiên, tôi sẽ xác minh xem có sử dụng điều kiện lọc trên cột phân vùng (`created_date`) trong câu lệnh WHERE hay không. Nếu chưa, tôi sẽ bổ sung điều kiện đó để BigQuery chỉ đọc các phân vùng phù hợp. Tiếp theo, nếu bảng cũng được phân cụm (clustering) theo một hoặc nhiều cột khác, tôi sẽ xem xét thêm cách tối ưu hóa bằng cách sử dụng các cột này trong mệnh đề WHERE. Cuối cùng, tôi cũng có thể cân nhắc việc sử dụng materialized views hoặc partitioning với các điều kiện lọc phù hợp để giảm số lượng dữ liệu cần truy xuất.",
+   "explanation": "Câu hỏi đánh giá khả năng tối ưu truy vấn SQL trong môi trường BigQuery. Câu trả lời sẽ đo lường việc hiểu biết về phân vùng, phân cụm và cách tối ưu hóa hiệu suất dữ liệu lớn.",
+   "keyPoints": [
+    "Hiểu về phân vùng (partitioning) trong BigQuery",
+    "Áp dụng đúng điều kiện WHERE trên các cột phân vùng",
+    "Sử dụng phân cụm (clustering) để tối ưu truy vấn",
+    "Tối ưu hóa dữ liệu bằng cách chọn lọc đúng dữ liệu",
+    "Kiến thức về hiệu suất và chi phí truy vấn"
+   ],
+   "commonMistakes": [
+    "Bỏ qua việc sử dụng điều kiện WHERE trên cột phân vùng",
+    "Không hiểu rõ lợi ích của việc phân cụm (clustering)",
+    "Thiếu khả năng xác định các cách tối ưu hiệu suất"
+   ],
+   "followups": [
+    "Bạn sẽ áp dụng chiến lược nào nếu dữ liệu không có cột thời gian?",
+    "Khi nào bạn nên sử dụng materialized views thay vì truy vấn bình thường?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-20",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "ETL Pipeline Design",
+   "tags": [
+    "airflow",
+    "etl",
+    "data pipeline",
+    "monitoring"
+   ],
+   "question": "Bạn đang xây dựng một pipeline ETL trong Airflow với nhiều task và bạn thấy task `transform_data` bị fail mà không có log cụ thể. Bạn sẽ làm gì để tìm và khắc phục lỗi?",
+   "sampleAnswer": "Đầu tiên, tôi sẽ kiểm tra log chi tiết của task trong Airflow UI hoặc qua CLI để xác định nguyên nhân lỗi. Nếu không rõ ràng, tôi sẽ thêm logging vào đoạn code để ghi lại các bước xử lý. Sau đó, nếu lỗi liên quan đến dữ liệu đầu vào, tôi có thể thêm kiểm tra dữ liệu (data validation) trước khi thực hiện transform. Cuối cùng, tôi cũng có thể cấu hình task retry với các tham số phù hợp để tự động thử lại sau khi có lỗi.",
+   "explanation": "Đánh giá khả năng xử lý sự cố trong môi trường ETL, đặc biệt là khi log không hiển thị đầy đủ thông tin. Khả năng làm việc với Airflow và xử lý lỗi là yếu tố quan trọng.",
+   "keyPoints": [
+    "Kiểm tra và phân tích log lỗi trong Airflow",
+    "Thêm logging để theo dõi từng bước trong pipeline",
+    "Xử lý lỗi dữ liệu đầu vào",
+    "Cấu hình retry hoặc task recovery",
+    "Tăng cường khả năng giám sát pipeline"
+   ],
+   "commonMistakes": [
+    "Bỏ qua kiểm tra log chi tiết",
+    "Không thêm log kiểm tra trong mã nguồn",
+    "Không cấu hình retry cho các task có nguy cơ thất bại"
+   ],
+   "followups": [
+    "Bạn có kiểm tra các task trước đó không?",
+    "Bạn sẽ thiết kế gì để tránh lỗi tương tự trong tương lai?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-21",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "Data Modeling",
+   "tags": [
+    "data warehouse",
+    "schema design",
+    "snowflake",
+    "dimensional modeling"
+   ],
+   "question": "Nhóm phân tích cần báo cáo doanh thu theo ngày, sản phẩm và khu vực. Bạn sẽ thiết kế schema cho kho dữ liệu như thế nào để tối ưu hiệu suất?",
+   "sampleAnswer": "Tôi sẽ sử dụng mô hình star schema với một fact table chứa các trường đo lường (ví dụ: doanh thu) và các dimension table (ngày, sản phẩm, khu vực). Các cột phân vùng trong fact table sẽ giúp tối ưu truy vấn theo ngày. Tôi cũng sẽ áp dụng phân cụm (clustering) trên các cột thường dùng trong truy vấn như product_id, region_id để tăng hiệu suất. Ngoài ra, tôi có thể tạo một bảng materialized view nếu việc tính toán doanh thu yêu cầu nhiều phép join phức tạp.",
+   "explanation": "Câu hỏi đánh giá kiến thức về thiết kế kho dữ liệu và tối ưu hóa truy vấn. Kiến thức về các mô hình như star schema, phân vùng và phân cụm là rất quan trọng khi làm việc với hệ thống lớn.",
+   "keyPoints": [
+    "Thiết kế schema theo mô hình star hoặc snowflake",
+    "Sử dụng phân vùng (partitioning) cho cột thời gian",
+    "Áp dụng phân cụm (clustering) để tối ưu truy vấn",
+    "Tối ưu hóa hiệu suất với materialized views nếu cần",
+    "Hiểu cách tối ưu dữ liệu theo nhu cầu báo cáo"
+   ],
+   "commonMistakes": [
+    "Chọn mô hình không phù hợp cho các trường hợp phân tích cụ thể",
+    "Không tính đến việc phân vùng hoặc phân cụm dữ liệu",
+    "Bỏ qua việc lên kế hoạch cho hiệu suất truy vấn"
+   ],
+   "followups": [
+    "Bạn sẽ sử dụng cột nào để phân vùng và phân cụm?",
+    "Bạn có nghĩ rằng việc tạo các bảng báo cáo tổng hợp giúp tối ưu không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-22",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "Spark DataFrame",
+   "tags": [
+    "spark",
+    "pyspark",
+    "dataframe",
+    "performance"
+   ],
+   "question": "Bạn đang làm việc với DataFrame trong Spark và phát hiện hiệu suất xử lý chậm. Bạn có thể áp dụng những kỹ thuật nào để cải thiện hiệu suất?",
+   "sampleAnswer": "Tôi sẽ xem xét việc sử dụng broadcast join nếu một trong hai bảng nhỏ hơn, kiểm tra lại cách phân vùng dữ liệu, và tối ưu hóa số lượng partition bằng cách điều chỉnh `spark.sql.adaptive.enabled`. Ngoài ra, tôi cũng nên tránh dùng `collect()` trong vòng lặp hoặc làm nhiều shuffle. Việc áp dụng caching nếu dữ liệu được dùng nhiều lần cũng rất hữu ích để giảm thời gian xử lý.",
+   "explanation": "Đánh giá khả năng tối ưu hiệu suất trong Spark. Câu trả lời phản ánh hiểu biết về các kỹ thuật tối ưu như broadcast join, partitioning, caching và cấu hình Spark.",
+   "keyPoints": [
+    "Áp dụng broadcast join cho bảng nhỏ",
+    "Sử dụng shuffle optimization và adaptive query execution",
+    "Tối ưu hóa số lượng partition",
+    "Tránh hàm collect() và shuffle không cần thiết",
+    "Sử dụng caching khi dữ liệu được sử dụng nhiều"
+   ],
+   "commonMistakes": [
+    "Không kiểm tra lại kích thước bảng trước khi áp dụng join",
+    "Lạm dụng `collect()` hoặc shuffle trong quá trình xử lý",
+    "Không hiểu rõ sự ảnh hưởng của việc phân vùng đến hiệu suất"
+   ],
+   "followups": [
+    "Bạn có thể áp dụng cách nào để giảm số lượng partition?",
+    "Khi nào nên sử dụng `cache()` và khi nào nên dùng `persist()`?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-23",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "Python Data Processing",
+   "tags": [
+    "python",
+    "pandas",
+    "data cleaning",
+    "etl"
+   ],
+   "question": "Bạn đang xử lý dữ liệu từ file CSV với pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định vào các ô này. Bạn sẽ chọn cách nào?",
+   "sampleAnswer": "Nếu dữ liệu là số, tôi sẽ sử dụng `fillna(0)` hoặc `fillna(method='ffill')` để điền giá trị từ hàng trước. Nếu dữ liệu là chuỗi, tôi có thể dùng `fillna('Unknown')`. Tuy nhiên, tôi cũng sẽ phân tích thêm nguyên nhân NaN xuất hiện (nguồn dữ liệu không đầy đủ, lỗi khi nhập liệu, v.v.) và có thể dùng các phương pháp như `interpolate()` hoặc `dropna()` nếu phù hợp. Tôi cũng sẽ ghi log khi xử lý để đảm bảo tính minh bạch.",
+   "explanation": "Câu hỏi kiểm tra khả năng xử lý dữ liệu không đầy đủ trong Python, đặc biệt với pandas. Câu trả lời thể hiện hiểu biết về cách điền giá trị thiếu và tác động của các phương pháp khác nhau.",
+   "keyPoints": [
+    "Hiểu cách sử dụng `fillna()` để điền giá trị thiếu",
+    "Phân tích nguyên nhân NaN xuất hiện",
+    "Sử dụng kỹ thuật xử lý phù hợp như `interpolate()` hoặc `dropna()`",
+    "Ghi log khi xử lý dữ liệu để bảo đảm minh bạch",
+    "Đánh giá ảnh hưởng của việc điền giá trị đến phân tích"
+   ],
+   "commonMistakes": [
+    "Dùng `fillna()` với giá trị mặc định không phù hợp với kiểu dữ liệu",
+    "Không phân tích nguồn gốc NaN trước khi xử lý",
+    "Lạm dụng `dropna()` làm mất quá nhiều dữ liệu hữu ích"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý các giá trị thiếu như thế nào nếu chúng là dữ liệu số?",
+    "Dữ liệu có bị ảnh hưởng bởi việc điền giá trị mặc định không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-fresher-sc-24",
+   "track": "data",
+   "level": "Fresher",
+   "kind": "scenario",
+   "topic": "Data Warehouse Technology",
+   "tags": [
+    "snowflake",
+    "bigquery",
+    "data warehouse",
+    "performance"
+   ],
+   "question": "Bạn cần xử lý dữ liệu lớn (100TB) và yêu cầu độ trễ thấp trong truy vấn. Trong số hai hệ thống này, bạn sẽ chọn công cụ nào và vì sao?",
+   "sampleAnswer": "Tôi sẽ chọn Snowflake nếu yêu cầu về hiệu suất cao và dễ dàng mở rộng trong khi không bị ảnh hưởng bởi dữ liệu quá lớn. Mặc dù BigQuery cũng mạnh về tính toán và phân tích, nhưng với 100TB dữ liệu, tôi cần đảm bảo rằng hệ thống có khả năng quản lý tài nguyên tốt và phân vùng chính xác. Ngoài ra, Snowflake hỗ trợ tính năng virtual warehouses để điều chỉnh tài nguyên theo nhu cầu, nên phù hợp hơn cho các yêu cầu truy vấn nhanh.",
+   "explanation": "Câu hỏi đánh giá khả năng lựa chọn công cụ phù hợp cho bài toán xử lý dữ liệu lớn. Sự hiểu biết về ưu điểm của từng nền tảng và khả năng mở rộng là yếu tố quan trọng.",
+   "keyPoints": [
+    "Hiểu biệt về hiệu suất giữa Snowflake và BigQuery",
+    "Phân tích yêu cầu xử lý và độ trễ thấp",
+    "Tính năng quản lý tài nguyên trong các nền tảng khác nhau",
+    "Khả năng mở rộng của hệ thống dữ liệu",
+    "Cấu hình phù hợp với quy mô dữ liệu lớn"
+   ],
+   "commonMistakes": [
+    "Chọn công cụ không phù hợp với yêu cầu hiệu suất cao",
+    "Không phân tích tính năng quản lý tài nguyên của từng nền tảng",
+    "Bỏ qua yếu tố mở rộng khi lựa chọn nền tảng"
+   ],
+   "followups": [
+    "Bạn có xem xét các kỹ thuật phân vùng hay phân cụm trong hệ thống bạn chọn không?",
+    "Bạn sẽ áp dụng gì để tối ưu hiệu suất truy vấn với lượng dữ liệu lớn như vậy?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-25",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "SQL Optimization",
+   "tags": [
+    "sql",
+    "performance",
+    "bigquery"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn trên bảng có hơn 50 triệu bản ghi trong BigQuery và nhận thấy thời gian xử lý quá lâu. Bạn muốn tối ưu hiệu suất mà không thay đổi cấu trúc dữ liệu. Bạn sẽ làm gì đầu tiên?",
+   "sampleAnswer": "Đầu tiên, bạn nên xác định xem dữ liệu có được phân vùng (partitioned) hay không. Nếu có, bạn có thể tối ưu hóa query bằng cách thêm điều kiện lọc phù hợp với partition key để giảm lượng dữ liệu cần đọc. Ngoài ra, nếu bảng không được clustering, việc sử dụng clustering trên các cột thường được truy vấn sẽ giúp tăng hiệu suất truy vấn.",
+   "explanation": "Trong BigQuery, tối ưu hiệu suất truy vấn chủ yếu bắt nguồn từ cách dữ liệu được lưu trữ và phân vùng. Việc áp dụng partitioning và clustering là biện pháp tối ưu hiệu quả nhất mà không cần thay đổi cấu trúc dữ liệu ban đầu.",
+   "keyPoints": [
+    "Phân vùng dữ liệu (partitioning) giúp giảm lượng dữ liệu đọc",
+    "Clustering giúp tăng tốc độ truy vấn bằng cách tổ chức dữ liệu vật lý",
+    "Tối ưu query dựa trên phân tích plan execution của BigQuery",
+    "Không nên thay đổi cấu trúc dữ liệu nếu không cần thiết"
+   ],
+   "commonMistakes": [
+    "Chọn cache hoặc tăng tài nguyên trước khi tối ưu hóa query",
+    "Lọc dữ liệu ở tầng application thay vì tại DB level",
+    "Không xem xét các thuộc tính phân vùng của bảng"
+   ],
+   "followups": [
+    "Nếu không có partitioning, bạn sẽ đề xuất gì để tối ưu truy vấn?",
+    "Bạn có nghĩ rằng việc áp dụng materialized view có thể giúp tăng hiệu suất?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-26",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "Python for Data Processing",
+   "tags": [
+    "python",
+    "pandas",
+    "data cleaning"
+   ],
+   "question": "Bạn đang xử lý dữ liệu từ file CSV với pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định là 0 cho các trường bị thiếu. Câu lệnh nào là đúng?",
+   "sampleAnswer": "Câu lệnh df.fillna(0) là đúng. Hàm fillna cho phép bạn điền giá trị mặc định vào các ô NaN. Trong trường hợp này, bạn có thể truyền tham số 0 để điền giá trị mặc định.",
+   "explanation": "Hàm fillna trong pandas dùng để lấp đầy các giá trị thiếu (NaN) với một giá trị đã cho. Các lựa chọn khác như replace hay dropna không phù hợp với việc điền giá trị mặc định.",
+   "keyPoints": [
+    "fillna() là phương pháp chính để điền giá trị mặc định cho NaN",
+    "replace() dùng để thay thế giá trị cụ thể thay vì điền mặc định",
+    "dropna() chỉ loại bỏ các hàng có NaN, không điền giá trị",
+    "Cần kiểm tra các cột bị thiếu trước khi xử lý"
+   ],
+   "commonMistakes": [
+    "Sử dụng replace thay cho fillna để điền giá trị mặc định",
+    "Không kiểm tra kiểu dữ liệu của cột trước khi điền",
+    "Quên kiểm tra xem có cần giữ lại các giá trị NaN không"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý trường hợp nào nếu giá trị mặc định là một giá trị trung bình?",
+    "Có cách nào khác để xử lý dữ liệu thiếu ngoài fillna?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-27",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "ETL with Airflow",
+   "tags": [
+    "airflow",
+    "etl",
+    "orchestration"
+   ],
+   "question": "Bạn đang dùng dbt để xây dựng một model `customer_summary` mà sử dụng dữ liệu từ nhiều table khác nhau. Bạn nhận thấy một số dữ liệu bị thiếu trong bảng input. Trong Airflow, bạn nên làm gì để đảm bảo pipeline vẫn hoạt động?",
+   "sampleAnswer": "Để đảm bảo pipeline hoạt động ổn định, bạn nên thêm logic kiểm tra dữ liệu trực tiếp trong model dbt. Điều này cho phép bạn xử lý dữ liệu thiếu theo cách phù hợp, đảm bảo rằng các task không bị dừng do thiếu dữ liệu.",
+   "explanation": "Trong dbt, việc kiểm tra dữ liệu và xử lý dữ liệu thiếu nên được thực hiện ở tầng model thay vì ở tầng orchestration như Airflow. Điều này giúp giảm độ phức tạp và tăng tính ổn định của pipeline.",
+   "keyPoints": [
+    "Kiểm tra dữ liệu nên được thực hiện trong mô hình dbt",
+    "Không nên dừng pipeline nếu dữ liệu thiếu",
+    "Sensor có thể bị chậm và không phù hợp cho xử lý dữ liệu nhỏ",
+    "Giữ cho các task trong Airflow độc lập và ổn định"
+   ],
+   "commonMistakes": [
+    "Sử dụng sensor thay vì kiểm tra logic trực tiếp trong model",
+    "Dừng pipeline khi gặp dữ liệu thiếu",
+    "Không xử lý dữ liệu thiếu ở tầng dbt"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý trường hợp dữ liệu bị missing không?",
+    "Bạn có thể sử dụng các notification nếu dữ liệu thiếu không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-28",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "Data Warehouse Design",
+   "tags": [
+    "data warehouse",
+    "schema design",
+    "snowflake"
+   ],
+   "question": "Nhóm phân tích cần báo cáo doanh thu theo ngày, sản phẩm và khu vực. Bạn sẽ thiết kế schema cho kho dữ liệu như thế nào?",
+   "sampleAnswer": "Bạn nên thiết kế theo mô hình star schema hoặc snowflake schema với fact table chứa các số liệu và dim tables chứa thông tin chi tiết. Điều này hỗ trợ hiệu năng truy vấn tốt và dễ bảo trì.",
+   "explanation": "Mô hình star schema giúp tối ưu truy vấn và giảm complexity, đặc biệt trong môi trường data warehouse. Việc tách dữ liệu thành fact và dimension table là chuẩn mực.",
+   "keyPoints": [
+    "Dùng star hoặc snowflake schema cho DW",
+    "Fact table chứa các số liệu (fact)",
+    "Dim table chứa thông tin chi tiết (dimensions)",
+    "Các bảng nên được liên kết qua foreign key"
+   ],
+   "commonMistakes": [
+    "Tạo bảng duy nhất chứa tất cả dữ liệu",
+    "Không phân biệt giữa fact và dim",
+    "Không thiết kế schema phù hợp với mô hình truy vấn"
+   ],
+   "followups": [
+    "Bạn sẽ dùng cluster key hay partition key cho fact table?",
+    "Nếu cần thêm dữ liệu từ nhiều nguồn, bạn sẽ xây dựng như thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-29",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Tối ưu hóa truy vấn SQL trong BigQuery",
+   "tags": [
+    "BigQuery",
+    "SQL",
+    "Performance"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn SQL trong BigQuery để phân tích dữ liệu khách hàng, và nhận thấy thời gian xử lý lâu. Trong trường hợp bạn có một bảng chứa hơn 100 triệu bản ghi và bạn chỉ muốn lấy dữ liệu từ cột `user_id` và `signup_date`, bạn nên thực hiện hành động nào để cải thiện hiệu năng?",
+   "sampleAnswer": "Bạn nên sử dụng phân vùng (partitioning) hoặc clustering trên cột `signup_date` để tối ưu hóa truy vấn. Ngoài ra, nếu không cần thiết, nên tránh sử dụng `SELECT *`, thay vào đó chỉ chọn các cột cần thiết như `user_id` và `signup_date`. Việc này giúp giảm lượng dữ liệu cần đọc từ đĩa và tăng tốc độ xử lý.",
+   "explanation": "Đây là câu hỏi kiểm tra sự hiểu biết về tối ưu hóa truy vấn trong BigQuery, một kỹ năng cần thiết cho người làm Data Engineering. Việc phân vùng và clustering giúp cải thiện hiệu suất truy vấn rất nhiều.",
+   "keyPoints": [
+    "Hiểu cách hoạt động của BigQuery Storage",
+    "Sử dụng phân vùng (partitioning) hoặc clustering để tối ưu truy vấn",
+    "Tránh sử dụng `SELECT *` để giảm lượng dữ liệu xử lý"
+   ],
+   "commonMistakes": [
+    "Quên rằng BigQuery đã tối ưu hóa tự động, nhưng vẫn không tối ưu tốt nếu không có phân vùng"
+   ],
+   "followups": [
+    "Bạn sẽ làm gì nếu bảng không có cột phù hợp để phân vùng?",
+    "Có khi nào việc sử dụng clustering lại không hiệu quả?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-30",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Xử lý dữ liệu trong Spark",
+   "tags": [
+    "Spark",
+    "DataFrame",
+    "ETL"
+   ],
+   "question": "Bạn đang làm việc với một DataFrame trong Spark chứa nhiều cột và bạn muốn tạo một bản sao của DataFrame mà chỉ giữ lại các cột có tên bắt đầu bằng 'user'. Làm thế nào để thực hiện điều này mà không cần liệt kê từng cột?",
+   "sampleAnswer": "Bạn có thể dùng hàm `filter` trên danh sách cột để lọc những cột bắt đầu bằng 'user', sau đó áp dụng `select` với danh sách cột đã lọc. Một cách khác là sử dụng `select(*[col for col in df.columns if col.startswith('user')])` trong PySpark để tự động lọc cột.",
+   "explanation": "Câu hỏi này kiểm tra khả năng xử lý dữ liệu của ứng viên trong Spark và hiểu biết về cách lựa chọn cột động trong DataFrame.",
+   "keyPoints": [
+    "Sử dụng list comprehension hoặc filter trên các tên cột",
+    "Có thể dùng PySpark để thực hiện lựa chọn cột động",
+    "Hiểu rõ cách làm việc với DataFrame API trong Spark"
+   ],
+   "commonMistakes": [
+    "Sử dụng `select` thủ công thay vì động",
+    "Không kiểm tra tên cột có đúng định dạng không trước khi lọc"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý nếu tên cột chứa khoảng trắng?",
+    "Liệu bạn có thể tối ưu cách này hơn bằng việc sử dụng Spark SQL?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-31",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Đảm bảo chất lượng dữ liệu với dbt",
+   "tags": [
+    "dbt",
+    "Data Quality",
+    "Model"
+   ],
+   "question": "Bạn đang xây dựng một model `customer_summary` trong dbt, sử dụng dữ liệu từ các table khác và nhận thấy có một số hàng bị null trong cột `email`. Bạn muốn kiểm tra xem có bao nhiêu phần trăm dữ liệu bị thiếu trong cột này. Làm thế nào để thực hiện điều này trong SQL của dbt?",
+   "sampleAnswer": "Bạn có thể viết một câu truy vấn sử dụng `COUNT(*)` và `COUNT(email)` để tính tổng số hàng và số hàng không null, sau đó chia tỷ lệ để biết phần trăm dữ liệu thiếu. Ví dụ: `SELECT 100 * (COUNT(*) - COUNT(email)) / COUNT(*) AS missing_percentage`.",
+   "explanation": "Đây là kỹ năng quan trọng trong việc đảm bảo chất lượng dữ liệu khi làm việc với dbt, yêu cầu hiểu biết về kiểm tra và xử lý các giá trị thiếu.",
+   "keyPoints": [
+    "Tính toán tỷ lệ dữ liệu thiếu trong một cột",
+    "Sử dụng `COUNT()` và phép chia để tính phần trăm",
+    "Đánh giá chất lượng dữ liệu trước khi đưa vào model"
+   ],
+   "commonMistakes": [
+    "Quên kiểm tra giá trị null khi thiết kế model",
+    "Sử dụng `COUNT(email)` thay vì `COUNT(*)` trong tính toán"
+   ],
+   "followups": [
+    "Bạn sẽ xử lý những bản ghi có email bị thiếu?",
+    "Có cách nào tự động cảnh báo khi dữ liệu thiếu quá mức cho phép?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-32",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Lập trình ETL với Airflow",
+   "tags": [
+    "Airflow",
+    "ETL",
+    "Task Management"
+   ],
+   "question": "Bạn đang chạy một pipeline ETL trong Airflow với task `clean_data`, nhưng task này không có log cụ thể và lỗi không rõ ràng. Bạn cần xác định nguyên nhân lỗi, bạn sẽ làm gì đầu tiên?",
+   "sampleAnswer": "Bạn sẽ kiểm tra log chi tiết của task bằng cách xem các log từ Airflow UI hoặc dùng lệnh `airflow tasks run`. Ngoài ra, bạn cũng nên kiểm tra lại cấu hình của task, file DAG, và các dependency có thể gây lỗi.",
+   "explanation": "Câu hỏi thử thách khả năng phân tích lỗi trong môi trường ETL phức tạp như Airflow, cần kỹ năng quản lý và xử lý vấn đề trong hệ thống tự động hóa dữ liệu.",
+   "keyPoints": [
+    "Xác định lỗi qua log trong Airflow",
+    "Kiểm tra cấu hình task và DAG liên quan",
+    "Phân tích các dependency và resource có thể gây lỗi"
+   ],
+   "commonMistakes": [
+    "Bỏ qua kiểm tra log chi tiết",
+    "Không kiểm tra lại các dependency trước khi xử lý"
+   ],
+   "followups": [
+    "Bạn sẽ thêm logging để dễ phát hiện lỗi hơn?",
+    "Liệu bạn có nên dùng `try-except` trong DAG không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-33",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Cấu trúc và hiệu suất dữ liệu trong BigQuery",
+   "tags": [
+    "BigQuery",
+    "Columnar Storage",
+    "Performance"
+   ],
+   "question": "Bạn đang phân tích một bảng dữ liệu lớn trong BigQuery, và bạn thấy rằng một số truy vấn chậm. Bảng đó được lưu trữ dưới dạng Parquet (storage column-oriented). Bạn sẽ làm gì để kiểm tra xem việc lưu trữ này có đúng như mong đợi không?",
+   "sampleAnswer": "Bạn nên kiểm tra lại cấu trúc dữ liệu với `SELECT *` và dùng lệnh `SHOW CREATE TABLE` hoặc xem thông tin bảng trong BigQuery UI. Ngoài ra, bạn có thể đo lường hiệu suất truy vấn khi sử dụng các cột khác nhau để xác định liệu việc lưu trữ theo cột có mang lại lợi ích thực sự hay không.",
+   "explanation": "Đây là câu hỏi kiểm tra hiểu biết về cấu trúc lưu trữ dữ liệu và ảnh hưởng của nó đến hiệu suất truy vấn trong BigQuery.",
+   "keyPoints": [
+    "Hiểu về columnar storage và lợi ích của nó",
+    "Kiểm tra cấu trúc bảng với các công cụ BigQuery",
+    "So sánh hiệu suất giữa các loại truy vấn"
+   ],
+   "commonMistakes": [
+    "Không hiểu rõ cấu trúc Parquet",
+    "Không kiểm tra lại hiệu năng thực tế sau khi thay đổi cấu trúc"
+   ],
+   "followups": [
+    "Bạn sẽ điều chỉnh cấu trúc bảng nếu thấy hiệu suất không như mong đợi?",
+    "Liệu việc sử dụng partitioning có giúp cải thiện hiệu suất truy vấn?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-sc-34",
+   "track": "data",
+   "level": "Junior",
+   "kind": "scenario",
+   "topic": "Sử dụng Python với dữ liệu lớn",
+   "tags": [
+    "Python",
+    "Pandas",
+    "Data Cleaning"
+   ],
+   "question": "Bạn đang xử lý một file CSV sử dụng pandas và nhận thấy có nhiều hàng chứa giá trị NaN. bạn muốn điền giá trị mặc định (ví dụ: 0) cho tất cả các cột có chứa NaN. Làm thế nào để thực hiện điều này hiệu quả nhất?",
+   "sampleAnswer": "Bạn có thể dùng hàm `fillna(0)` trong pandas, hoặc sử dụng `df.fillna(0, inplace=True)` nếu muốn thay đổi trực tiếp DataFrame. Nếu bạn chỉ muốn điền cho một số cột cụ thể, bạn có thể chọn từng cột với `df[columns_with_nan].fillna(0)`.",
+   "explanation": "Câu hỏi kiểm tra khả năng xử lý dữ liệu thiếu trong Python, kỹ năng cần thiết khi làm việc với các dữ liệu thực tế.",
+   "keyPoints": [
+    "Sử dụng phương thức `fillna()` của Pandas để xử lý NaN",
+    "Biết cách sử dụng `inplace=True` để thay đổi trực tiếp",
+    "Có thể điền giá trị cho từng cột nếu cần thiết"
+   ],
+   "commonMistakes": [
+    "Không áp dụng `fillna()` đúng cách, dẫn đến không có giá trị nào được điền",
+    "Lúc nào cũng dùng `inplace=True` mà không kiểm tra hiệu quả"
+   ],
+   "followups": [
+    "Nếu bạn muốn điền NaN với giá trị trung bình của cột, bạn sẽ làm sao?",
+    "Liệu bạn nên xử lý dữ liệu thiếu trong một file lớn bằng cách chunking không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-35",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "SQL Window Functions",
+   "tags": [
+    "SQL",
+    "window function",
+    "analytics"
+   ],
+   "question": "Bạn đang viết một truy vấn SQL để phân tích doanh số bán hàng theo tháng, và muốn hiển thị doanh số tháng trước đó cho mỗi record. Bạn nên sử dụng hàm nào trong SQL?",
+   "sampleAnswer": "Bạn nên sử dụng hàm LAG() để lấy giá trị từ hàng trước đó trong cùng một cột. Hàm này rất hữu ích khi bạn cần so sánh dữ liệu theo thời gian như doanh số tháng trước, tháng sau.",
+   "explanation": "LAG() là hàm window function được dùng để truy xuất giá trị từ hàng trước trong kết quả truy vấn. Các lựa chọn khác như ROW_NUMBER, RANK hoặc SUM không phù hợp để lấy dữ liệu từ hàng trước khi xử lý theo từng nhóm.",
+   "keyPoints": [
+    "LAG() dùng để lấy giá trị hàng trước",
+    "Window function trong SQL rất hữu ích cho phân tích dữ liệu theo thời gian",
+    "Cần hiểu các hàm window function cơ bản như LAG, LEAD, ROW_NUMBER"
+   ],
+   "commonMistakes": [
+    "Sử dụng ROW_NUMBER() để lấy giá trị hàng trước",
+    "Quan tâm đến các hàm tính tổng thay vì truy xuất dữ liệu hàng trước",
+    "Lúc chưa hiểu rõ cấu trúc dữ liệu nên chọn hàm không phù hợp"
+   ],
+   "followups": [
+    "Bạn có thể áp dụng LAG() khi nào trong ETL pipeline?",
+    "Nếu bạn cần lấy giá trị từ hàng sau, bạn sẽ dùng hàm gì?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-36",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "Data Engineering with Spark",
+   "tags": [
+    "Spark",
+    "performance optimization",
+    "RDD"
+   ],
+   "question": "Bạn đang làm việc với RDD trong Spark và có một RDD chứa hàng triệu bản ghi. Bạn nhận thấy hiệu suất xử lý chậm, bạn nên thực hiện hành động nào để tối ưu?",
+   "sampleAnswer": "Bạn nên chuyển sang sử dụng DataFrame hoặc Dataset API để tối ưu hiệu suất. Spark DataFrame cung cấp nhiều tính năng tối ưu hóa như Catalyst Optimizer, giúp tăng tốc độ xử lý hiệu quả hơn so với RDD.",
+   "explanation": "DataFrame API được tối ưu hóa tốt hơn qua Catalyst Optimizer và có nhiều tính năng như columnar storage, tự động optimize các phép toán, nên thường nhanh hơn RDD. Việc không thay đổi hoặc tăng partition mà chưa tối ưu cấu hình sẽ không giải quyết được vấn đề.",
+   "keyPoints": [
+    "DataFrame API hiệu quả hơn RDD",
+    "Catalyst Optimizer là yếu tố tối ưu trong Spark",
+    "Tối ưu hóa nên dùng các tính năng mới của Spark"
+   ],
+   "commonMistakes": [
+    "Không nắm rõ sự khác biệt giữa RDD và DataFrame",
+    "Tăng số lượng partition mà không tối ưu cấu hình",
+    "Chọn hành động sai khi gặp hiệu suất thấp"
+   ],
+   "followups": [
+    "Bạn cần làm gì nếu bạn cần tối ưu một job Spark chạy lâu?",
+    "Spark SQL có cung cấp những tính năng nào để tăng hiệu suất xử lý?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-37",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "Airflow Task Handling",
+   "tags": [
+    "Airflow",
+    "ETL",
+    "monitoring"
+   ],
+   "question": "Bạn đang chạy một pipeline ETL trong Airflow với task `clean_data`, nhưng task này không có log cụ thể và lỗi không rõ ràng. Bạn nên thực hiện hành động gì?",
+   "sampleAnswer": "Bạn nên thêm logging chi tiết vào trong đoạn code của task `clean_data`. Logging sẽ giúp bạn theo dõi lỗi, dễ dàng kiểm tra và debug hơn. Ngoài ra, bạn có thể cấu hình log level để kiểm soát lượng log xuất ra.",
+   "explanation": "Log là công cụ chính để debug và giám sát task trong Airflow. Việc thêm logging vào code sẽ cho phép ta có đủ thông tin khi task thất bại, điều này không dễ dàng thực hiện nếu chỉ dựa vào thông báo lỗi chung.",
+   "keyPoints": [
+    "Log là công cụ chính để debug lỗi",
+    "Airflow hỗ trợ logging chi tiết trong task",
+    "Thiết lập log level phù hợp giúp giảm bớt noise"
+   ],
+   "commonMistakes": [
+    "Không hiểu rõ vai trò của logging khi xử lý lỗi",
+    "Chọn hành động không liên quan đến nguyên nhân lỗi",
+    "Tăng số lượng worker để thay thế việc thêm thông tin debug"
+   ],
+   "followups": [
+    "Làm sao để bạn kiểm tra log trong Airflow?",
+    "Bạn có thể cấu hình gì để tự động gửi cảnh báo khi task thất bại?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-38",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "BigQuery Performance Optimization",
+   "tags": [
+    "BigQuery",
+    "SQL",
+    "performance"
+   ],
+   "question": "Trong một bảng có hàng triệu bản ghi trong BigQuery, bạn đang thực hiện một truy vấn SQL và nhận thấy thời gian xử lý lâu. Bạn nên làm gì để tối ưu?",
+   "sampleAnswer": "Bạn nên sử dụng Partitioning và Clustering để tối ưu hiệu suất truy vấn. Việc phân vùng dữ liệu giúp BigQuery chỉ đọc các partition liên quan, và clustering cải thiện khả năng lọc dữ liệu nhanh hơn.",
+   "explanation": "Partitioning và Clustering là tính năng nổi bật của BigQuery, giúp giảm số lượng dữ liệu cần đọc trong mỗi truy vấn. Các lựa chọn khác không mang lại hiệu quả tối ưu trực tiếp như cách này.",
+   "keyPoints": [
+    "BigQuery nên dùng Partitioning và Clustering",
+    "Tối ưu hóa dữ liệu giúp tăng hiệu suất truy vấn",
+    "Hiệu quả lớn khi dữ liệu được cấu trúc tốt"
+   ],
+   "commonMistakes": [
+    "Không hiểu rõ cách phân vùng trong BigQuery",
+    "Gán lỗi cho phần cứng thay vì cách tổ chức dữ liệu",
+    "Chọn giải pháp phức tạp như Spark khi có giải pháp tốt hơn sẵn có"
+   ],
+   "followups": [
+    "Bạn cần thêm cái gì vào cấu trúc bảng để tối ưu truy vấn?",
+    "Bạn có thể áp dụng clustering cho mọi kiểu dữ liệu không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-39",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "dbt Model Design",
+   "tags": [
+    "dbt",
+    "modeling",
+    "data warehouse"
+   ],
+   "question": "Bạn đang làm việc với dbt và có một model tên là `stg_users`. Trong file SQL của nó, bạn sử dụng lệnh SELECT từ một table có tên là `raw_user_data`. Bạn cần đảm bảo dữ liệu được xử lý đúng chuẩn trước khi đưa vào model. Bạn nên làm gì?",
+   "sampleAnswer": "Bạn nên tạo một staging model để chuẩn hóa và xử lý dữ liệu đầu vào trước khi đưa vào các model khác. Điều này đảm bảo dữ liệu sạch, chuẩn hóa và dễ quản lý hơn trong toàn bộ pipeline của bạn.",
+   "explanation": "Staging model là một phần thiết yếu trong dbt để chuẩn hóa, chuyển đổi dữ liệu từ raw thành chuẩn. Việc không xử lý dữ liệu đầu vào sẽ dẫn đến sai lệch trong các model phụ thuộc sau này.",
+   "keyPoints": [
+    "Staging model giúp xử lý dữ liệu trước khi đưa vào warehouse",
+    "Cẩn trọng với dữ liệu thô (raw data)",
+    "Đảm bảo dữ liệu đầu vào chuẩn hóa để dễ phân tích"
+   ],
+   "commonMistakes": [
+    "Không hiểu vai trò của staging trong dbt",
+    "Bỏ qua việc xử lý dữ liệu thô",
+    "Tạo model không phù hợp với quy trình ETL"
+   ],
+   "followups": [
+    "Bạn nên đặt tên như thế nào cho model staging trong dbt?",
+    "Dữ liệu đầu vào nên được kiểm tra ở đâu khi sử dụng dbt?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-te-40",
+   "track": "data",
+   "level": "Middle",
+   "kind": "technical",
+   "topic": "Spark DataFrame Optimization",
+   "tags": [
+    "Spark",
+    "DataFrame",
+    "performance"
+   ],
+   "question": "Bạn đang làm việc với DataFrame trong Spark và phát hiện hiệu suất xử lý chậm. Bạn có thể áp dụng những kỹ thuật nào để tối ưu?",
+   "sampleAnswer": "Bạn nên sử dụng broadcast join nếu một trong hai bảng có kích thước nhỏ. Broadcast join giúp tiết kiệm dữ liệu truyền qua mạng và tăng hiệu suất. Ngoài ra, bạn cũng có thể tối ưu phân vùng dữ liệu, cấu hình cache phù hợp.",
+   "explanation": "Broadcast join là kỹ thuật tối ưu hiệu quả khi bảng nhỏ được truyền đến tất cả executor. Việc thay đổi sang RDD hoặc không làm gì đều không giải quyết vấn đề hiệu suất.",
+   "keyPoints": [
+    "Broadcast join tốt cho dữ liệu nhỏ",
+    "Phân vùng dữ liệu có thể ảnh hưởng tới tốc độ truy vấn",
+    "Cấu hình cache phù hợp là yếu tố quan trọng"
+   ],
+   "commonMistakes": [
+    "Không nhận biết được loại join phù hợp với kích thước bảng",
+    "Chọn phương pháp tối ưu không hiệu quả",
+    "Quên kiểm tra cấu hình Spark mặc định"
+   ],
+   "followups": [
+    "Bạn nên lưu ý gì khi chọn bảng để broadcast?",
+    "Khi nào bạn nên dùng cache trong DataFrame?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-41",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Tối ưu hóa truy vấn SQL trên BigQuery",
+   "tags": [
+    "BigQuery",
+    "SQL",
+    "performance"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn SQL trong BigQuery để phân tích dữ liệu khách hàng và nhận thấy thời gian xử lý quá lâu. Trong các lựa chọn sau, bạn nên thực hiện bước nào đầu tiên để tối ưu hiệu suất?",
+   "sampleAnswer": "Bạn nên bắt đầu bằng việc sử dụng LIMIT để kiểm tra số lượng bản ghi và xác định xem dữ liệu có bị quá tải không. Điều này giúp bạn hiểu rõ vấn đề trước khi thực hiện các thay đổi phức tạp hơn như chia partition hay cấu hình tài khoản.",
+   "explanation": "Việc dùng LIMIT đầu tiên giúp kiểm tra nhanh đối tượng gây chậm, từ đó lựa chọn giải pháp tối ưu phù hợp nhất. Đây là cách tiếp cận hiệu quả trong môi trường BigQuery.",
+   "keyPoints": [
+    "Kiểm tra dữ liệu trước khi tối ưu",
+    "Tối ưu hóa hiệu suất SQL là bước đầu tiên cần thực hiện",
+    "Sử dụng LIMIT để xác định vấn đề gốc"
+   ],
+   "commonMistakes": [
+    "Bỏ qua việc kiểm tra dữ liệu đầu vào",
+    "Thay đổi cấu hình tài khoản mà chưa phân tích nguyên nhân cụ thể"
+   ],
+   "followups": [
+    "Bạn có áp dụng phân mảnh dữ liệu (partitioning) không?",
+    "Có nên tạo thêm index trên bảng để tăng hiệu suất không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-42",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Quản lý task trong Airflow khi bị fail",
+   "tags": [
+    "Airflow",
+    "ETL",
+    "monitoring"
+   ],
+   "question": "Bạn đang xây dựng một pipeline ETL trong Airflow với nhiều task, và task `transform_data` bị fail mà không có log cụ thể. Bạn nên thực hiện bước nào để điều tra vấn đề?",
+   "sampleAnswer": "Tôi sẽ kiểm tra các log của task trước và sau task đó để xác định xem lỗi có phát sinh từ đầu vào hay không. Sau đó, tôi sẽ kích hoạt lại task với debug mode hoặc thêm logging detail để theo dõi chi tiết hơn.",
+   "explanation": "Việc kiểm tra chuỗi các task giúp xác định điểm khởi phát của lỗi. Việc thêm log chi tiết trong quá trình xử lý là cách hiệu quả để tăng khả năng theo dõi và xử lý sự cố.",
+   "keyPoints": [
+    "Kiểm tra chuỗi task trước và sau",
+    "Tăng cường log detail khi thiết kế pipeline",
+    "Sử dụng debug mode để kiểm tra lỗi"
+   ],
+   "commonMistakes": [
+    "Bỏ qua việc kiểm tra dữ liệu đầu vào của task",
+    "Không bật chế độ debug trong Airflow"
+   ],
+   "followups": [
+    "Bạn có áp dụng cơ chế retry không?",
+    "Làm thế nào bạn xử lý lỗi khi pipeline không tự động recover?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-43",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Xử lý dữ liệu lớn trong Spark",
+   "tags": [
+    "Spark",
+    "data engineering",
+    "performance"
+   ],
+   "question": "Bạn đang xử lý một RDD có hàng triệu bản ghi trong Spark, và nhận thấy hiệu suất quá chậm. Bạn nên làm gì đầu tiên để cải thiện hiệu suất?",
+   "sampleAnswer": "Tôi sẽ kiểm tra xem liệu RDD đã được phân tán đều trên các executor hay chưa. Một khi đã xác định được bottleneck, tôi sẽ xem xét việc cache RDD hoặc sử dụng DataFrame API thay vì RDD để tối ưu hóa.",
+   "explanation": "Phân tán dữ liệu không đều là nguyên nhân phổ biến gây chậm hiệu suất trong Spark. Việc kiểm tra partition và cache giúp cải thiện đáng kể tốc độ xử lý dữ liệu.",
+   "keyPoints": [
+    "Kiểm tra phân tán dữ liệu trên các executor",
+    "Sử dụng chức năng cache khi cần thiết",
+    "Tối ưu hóa qua DataFrame API thay vì RDD"
+   ],
+   "commonMistakes": [
+    "Không kiểm tra cách phân tán dữ liệu",
+    "Tiếp tục sử dụng RDD mà không tối ưu hóa"
+   ],
+   "followups": [
+    "Bạn có sử dụng broadcast variable để tăng hiệu suất không?",
+    "Các thay đổi trong cấu hình memory có ảnh hưởng đến hiệu suất không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-44",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Xây dựng model trong dbt với nhiều bảng nguồn",
+   "tags": [
+    "dbt",
+    "SQL",
+    "data modeling"
+   ],
+   "question": "Bạn đang sử dụng dbt để xây dựng một model `customer_summary` mà sử dụng dữ liệu từ nhiều bảng khác nhau. Bạn nhận thấy một số bản ghi bị trùng lặp trong kết quả cuối cùng. Bạn nên làm gì đầu tiên?",
+   "sampleAnswer": "Tôi sẽ kiểm tra các bảng nguồn để xác định nguyên nhân trùng lặp, kiểm tra các key join và cột có thể tạo ra bản ghi trùng. Sau đó, tôi sẽ thêm điều kiện lọc hoặc sử dụng DISTINCT để đảm bảo dữ liệu đầu ra chính xác.",
+   "explanation": "Việc kiểm tra dữ liệu nguồn là bước cần thiết khi phát hiện lỗi logic trong model. Giúp bạn tránh được việc xử lý sai lệch trong toàn bộ pipeline.",
+   "keyPoints": [
+    "Kiểm tra dữ liệu đầu vào trước khi build model",
+    "Phát hiện và loại bỏ bản ghi trùng lặp",
+    "Sử dụng DISTINCT hoặc điều kiện lọc khi cần thiết"
+   ],
+   "commonMistakes": [
+    "Bỏ qua kiểm tra dữ liệu nguồn",
+    "Không áp dụng DISTINCT đúng cách"
+   ],
+   "followups": [
+    "Bạn có áp dụng biến môi trường để kiểm soát dữ liệu không?",
+    "Có nên thêm constraint vào bảng để tránh trùng lặp trong tương lai không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-45",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Thiết kế pipeline ETL cho dữ liệu dòng chảy",
+   "tags": [
+    "ETL",
+    "streaming",
+    "architecture"
+   ],
+   "question": "Bạn đang thiết kế một pipeline ETL cho việc xử lý dữ liệu từ hệ thống thanh toán trực tuyến. Bạn cần đưa ra lựa chọn giữa batch và streaming, bạn nên xem xét những yếu tố nào để lựa chọn giải pháp phù hợp?",
+   "sampleAnswer": "Tôi sẽ đánh giá độ trễ yêu cầu, lượng dữ liệu, nhu cầu xử lý thời gian thực, và khả năng mở rộng. Nếu dữ liệu cần phản hồi ngay lập tức thì streaming là lựa chọn tốt hơn, ngược lại nếu có thể chấp nhận độ trễ ngắn thì batch phù hợp hơn.",
+   "explanation": "Lựa chọn giữa streaming và batch phụ thuộc vào yêu cầu kinh doanh cụ thể. Việc đánh giá đúng các yếu tố giúp tối ưu hiệu suất và chi phí hệ thống.",
+   "keyPoints": [
+    "Độ trễ mong muốn của dữ liệu",
+    "Tốc độ xử lý và khả năng mở rộng",
+    "Yêu cầu thời gian thực hoặc batch"
+   ],
+   "commonMistakes": [
+    "Không phân tích rõ yêu cầu kinh doanh",
+    "Chọn lựa giải pháp dựa trên công nghệ thay vì nhu cầu"
+   ],
+   "followups": [
+    "Bạn có sử dụng Kafka hay pub/sub để xử lý streaming không?",
+    "Khi nào bạn sẽ chuyển đổi giữa batch và streaming?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-middle-sc-46",
+   "track": "data",
+   "level": "Middle",
+   "kind": "scenario",
+   "topic": "Xử lý dữ liệu null trong ETL pipeline",
+   "tags": [
+    "ETL",
+    "data quality",
+    "pipeline"
+   ],
+   "question": "Trong một pipeline ETL, bạn đang xử lý dữ liệu từ file CSV và phát hiện có cột chứa giá trị null. Bạn nên làm gì để đảm bảo chất lượng dữ liệu?",
+   "sampleAnswer": "Tôi sẽ xác định nguyên nhân của các giá trị null (có thể do dữ liệu chưa nhập hoặc lỗi hệ thống), sau đó đưa ra chiến lược xử lý cụ thể như bỏ qua, điền giá trị mặc định, hoặc báo lỗi.",
+   "explanation": "Xử lý giá trị null đúng cách là yếu tố quan trọng trong pipeline ETL. Việc phân tích nguyên nhân giúp bạn chọn chiến lược phù hợp và duy trì độ tin cậy của dữ liệu cuối cùng.",
+   "keyPoints": [
+    "Phân tích nguyên nhân của dữ liệu null",
+    "Áp dụng chiến lược xử lý phù hợp (ignore, default, alert)",
+    "Đảm bảo dữ liệu đầu ra có chất lượng cao"
+   ],
+   "commonMistakes": [
+    "Bỏ qua việc phân tích giá trị null",
+    "Không có cơ chế cảnh báo khi phát hiện giá trị thiếu"
+   ],
+   "followups": [
+    "Bạn có thêm kiểm tra logic trước khi ghi dữ liệu vào warehouse không?",
+    "Cấu hình nào để tự động cảnh báo khi dữ liệu thiếu?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-47",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "SQL Optimization",
+   "tags": [
+    "BigQuery",
+    "performance",
+    "query"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn SQL trong BigQuery với bảng có 50 triệu bản ghi và một cột `user_id` được sử dụng để filter. Trong trường hợp này, bạn nên áp dụng kỹ thuật gì để tối ưu hiệu suất truy vấn?",
+   "sampleAnswer": "Bạn nên đánh index hoặc phân vùng (partition) dữ liệu theo cột `user_id` nếu dữ liệu được sử dụng thường xuyên. Trong BigQuery, việc phân vùng bảng theo cột có giá trị duy nhất sẽ giúp hệ thống chỉ đọc các phân vùng liên quan đến truy vấn thay vì toàn bộ bảng.",
+   "explanation": "Đây là kỹ năng cơ bản cần thiết trong Data Engineering để đảm bảo hiệu suất của ETL/ELT pipeline. Tối ưu truy vấn có thể tiết kiệm chi phí và thời gian xử lý dữ liệu.",
+   "keyPoints": [
+    "Hiểu cách BigQuery xử lý dữ liệu theo phân vùng",
+    "Có hiểu biết về indexing hoặc clustering",
+    "Áp dụng tối ưu hóa hiệu suất khi làm việc với dữ liệu lớn"
+   ],
+   "commonMistakes": [
+    "Quên đánh dấu phân vùng cho bảng trước khi truy vấn",
+    "Sử dụng JOIN không có điều kiện filter phù hợp dẫn đến scan toàn bộ dữ liệu",
+    "Không hiểu rõ cấu trúc dữ liệu nên chọn giải pháp không hiệu quả"
+   ],
+   "followups": [
+    "Bạn đã từng gặp trường hợp nào cần thiết lập phân vùng trong BigQuery chưa?",
+    "Trong một dự án gần đây, bạn có áp dụng kỹ thuật gì để tối ưu hóa truy vấn không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-48",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "Spark DataFrame",
+   "tags": [
+    "Spark",
+    "pandas",
+    "dataframe"
+   ],
+   "question": "Trong Spark, bạn có một DataFrame `df` và muốn chuyển nó sang dạng Pandas DataFrame để xử lý dữ liệu nhỏ hơn. Bạn nên dùng phương thức nào để thực hiện điều này?",
+   "sampleAnswer": "Phương thức `df.toPandas()` là cách đúng nhất để chuyển DataFrame từ Spark sang Pandas. Tuy nhiên, bạn cần lưu ý rằng việc chuyển này có thể dẫn đến tình trạng OutOfMemory nếu toàn bộ dữ liệu quá lớn.",
+   "explanation": "Đây là kỹ năng cần thiết khi làm việc với cả Spark và Pandas. Hiểu rõ cách chuyển đổi giữa hai khung dữ liệu giúp tối ưu hiệu suất xử lý và tránh lỗi khi xử lý dữ liệu.",
+   "keyPoints": [
+    "Biết cách chuyển DataFrame Spark sang Pandas",
+    "Hiểu rủi ro khi chuyển dữ liệu lớn",
+    "Biết cách kiểm soát bộ nhớ khi làm việc với dữ liệu phân tán"
+   ],
+   "commonMistakes": [
+    "Sử dụng `df.collect()` mà không kiểm soát kích thước dữ liệu",
+    "Gọi `toPandas()` trong môi trường Spark nhiều node gây OutOfMemory",
+    "Chỉ chuyển dữ liệu khi không cần thiết trong pipeline xử lý phân tán"
+   ],
+   "followups": [
+    "Bạn có gặp trường hợp cần chuyển từ Spark sang Pandas không? Kết quả ra sao?",
+    "Trong khi làm việc với Spark, bạn có ưu tiên sử dụng DataFrame API hay RDD không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-49",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "ETL Pipeline",
+   "tags": [
+    "Airflow",
+    "ETL",
+    "monitoring"
+   ],
+   "question": "Bạn đang xây dựng một pipeline ETL trong Airflow với nhiều task. Khi task `transform_data` bị fail mà không có log cụ thể, bạn nên kiểm tra yếu tố nào đầu tiên?",
+   "sampleAnswer": "Bạn nên kiểm tra log và output của task trước đó, vì khi task phụ thuộc không thành công hoặc trả về dữ liệu không đúng định dạng thì task có thể fail mà không tạo log rõ ràng. Việc xem xét luồng dữ liệu giữa các task là rất quan trọng trong ETL.",
+   "explanation": "Đây là kỹ năng thiết yếu trong debugging pipeline ETL. Việc hiểu cách Airflow xử lý dependencies và logs giúp giảm thời gian debug cho các task fail không rõ nguyên nhân.",
+   "keyPoints": [
+    "Hiểu mối quan hệ giữa các task trong Airflow",
+    "Biết cách đọc log chi tiết để debug",
+    "Kiểm tra input đầu vào từ task trước"
+   ],
+   "commonMistakes": [
+    "Chỉ kiểm tra log của task hiện tại mà bỏ qua các task phụ thuộc",
+    "Không kiểm tra điều kiện dữ liệu đầu vào",
+    "Gán log không đầy đủ hoặc không rõ ràng trong từng task"
+   ],
+   "followups": [
+    "Bạn có từng gặp lỗi không rõ nguyên nhân trong Airflow không?",
+    "Bạn thường sử dụng công cụ nào để theo dõi pipeline ETL?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-50",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "Python Data Processing",
+   "tags": [
+    "pandas",
+    "data cleaning",
+    "dataframe"
+   ],
+   "question": "Bạn đang làm việc với một DataFrame trong pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định vào các ô bị thiếu. Phương pháp nào là hợp lý nhất?",
+   "sampleAnswer": "Phương pháp `df.fillna(0)` là phù hợp nếu bạn muốn điền giá trị mặc định là 0 cho các ô NaN. Tuy nhiên, việc điền giá trị cụ thể phụ thuộc vào ngữ cảnh dữ liệu, ví dụ như điền trung bình cộng hoặc giá trị trước đó nếu phù hợp.",
+   "explanation": "Kỹ năng xử lý dữ liệu thiếu là điều cần thiết trong quá trình ETL. Việc chọn phương pháp điền giá trị hợp lý giúp duy trì tính nhất quán và độ chính xác trong phân tích.",
+   "keyPoints": [
+    "Hiểu cách xử lý giá trị NaN trong pandas",
+    "Biết lựa chọn phương pháp phù hợp với ngữ cảnh dữ liệu",
+    "Hiểu các phương pháp fillna phổ biến như forward fill, backward fill, hoặc giá trị mặc định"
+   ],
+   "commonMistakes": [
+    "Dùng `fillna(0)` không kiểm tra ngữ cảnh dữ liệu",
+    "Sử dụng `dropna()` khi dữ liệu thiếu là thông tin quan trọng",
+    "Chọn phương pháp không phù hợp dẫn đến mất độ chính xác hoặc làm sai lệch dữ liệu"
+   ],
+   "followups": [
+    "Bạn thường sử dụng giá trị nào để điền vào ô NaN trong dự án thực tế?",
+    "Bạn có từng gặp trường hợp cần xử lý NaN theo kiểu cụ thể (ví dụ: lấy trung bình nhóm)?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-junior-te-51",
+   "track": "data",
+   "level": "Junior",
+   "kind": "technical",
+   "topic": "Spark Performance",
+   "tags": [
+    "Spark",
+    "performance",
+    "dataframe"
+   ],
+   "question": "Bạn đang làm việc với DataFrame trong Spark và phát hiện hiệu suất xử lý chậm. Bạn có thể áp dụng những kỹ thuật nào để cải thiện?",
+   "sampleAnswer": "Các kỹ thuật như phân vùng dữ liệu, cache lại DataFrame nếu sử dụng nhiều lần, sử dụng broadcast join để tối ưu các bảng nhỏ, tăng số lượng executor là những cách hiệu quả. Tuy nhiên việc lựa chọn phương pháp phụ thuộc vào từng tình huống xử lý cụ thể.",
+   "explanation": "Hiệu suất là một yếu tố quan trọng trong Spark. Việc hiểu và áp dụng các kỹ thuật tối ưu như cache, phân vùng hay broadcast join giúp tăng tốc độ xử lý dữ liệu trong pipeline ETL.",
+   "keyPoints": [
+    "Hiểu các kỹ thuật cache, partition, broadcast join trong Spark",
+    "Biết cách đánh giá hiệu suất thực tế của Spark job",
+    "Có thể lựa chọn giải pháp tối ưu phù hợp với từng tình huống"
+   ],
+   "commonMistakes": [
+    "Không kiểm tra cấu hình executor trước khi tăng số lượng",
+    "Áp dụng cache không cần thiết gây lãng phí bộ nhớ",
+    "Không hiểu rõ các loại join dẫn đến lựa chọn sai thuật toán xử lý"
+   ],
+   "followups": [
+    "Bạn đã từng áp dụng cache trong Spark chưa? Kết quả ra sao?",
+    "Bạn có gặp trường hợp join dữ liệu lớn mà hiệu suất kém không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-te-52",
+   "track": "data",
+   "level": "Senior",
+   "kind": "technical",
+   "topic": "SQL Optimization in BigQuery",
+   "tags": [
+    "BigQuery",
+    "SQL",
+    "performance"
+   ],
+   "question": "Bạn đang thực hiện một truy vấn SQL trên bảng có hơn 50 triệu bản ghi trong BigQuery và thấy thời gian xử lý quá lâu. Bạn nên làm gì đầu tiên để tối ưu hiệu suất?",
+   "sampleAnswer": "Đầu tiên, bạn nên kiểm tra phân vùng (partitioning) và indexing của bảng. Nếu bảng không được phân vùng theo một cột quan trọng như ngày tháng, hãy xem xét phân vùng dữ liệu. Sau đó, kiểm tra xem truy vấn có sử dụng đúng các cột đã phân vùng hay không. Cuối cùng, kiểm tra các clause WHERE và JOIN để đảm bảo hiệu quả.",
+   "explanation": "Việc tối ưu hóa BigQuery bắt đầu từ việc hiểu rõ cấu trúc bảng và cách query được thực thi. Phân vùng dữ liệu là yếu tố quan trọng giúp giảm số lượng dữ liệu đọc trong truy vấn, từ đó tăng hiệu suất.",
+   "keyPoints": [
+    "Kiểm tra phân vùng (partitioning) của bảng",
+    "Đảm bảo truy vấn sử dụng cột được phân vùng",
+    "Tối ưu hóa clause WHERE và JOIN",
+    "Sử dụng BigQuery UI hoặc API để xem execution plan"
+   ],
+   "commonMistakes": [
+    "Không kiểm tra cấu trúc bảng trước khi tối ưu hóa",
+    "Áp dụng các kỹ thuật tối ưu không phù hợp với schema dữ liệu",
+    "Bỏ qua việc sử dụng cache hoặc materialized views"
+   ],
+   "followups": [
+    "Bạn có sử dụng clustering không? Nếu có, điều đó ảnh hưởng như thế nào đến hiệu suất?",
+    "Trong trường hợp truy vấn không dùng được phân vùng, bạn sẽ xử lý thế nào?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-te-53",
+   "track": "data",
+   "level": "Senior",
+   "kind": "technical",
+   "topic": "Python Data Handling with Pandas",
+   "tags": [
+    "pandas",
+    "Python",
+    "data cleaning"
+   ],
+   "question": "Bạn đang xử lý dữ liệu từ file CSV với pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định cho các cột chứa NaN. Hãy viết đoạn code để thực hiện điều này.",
+   "sampleAnswer": "Bạn có thể dùng `fillna()` trong pandas, ví dụ: `df.fillna({'column1': 0, 'column2': 'N/A'}, inplace=True)`. Ngoài ra, nếu bạn muốn điền giá trị trung bình hoặc mode, bạn có thể viết một hàm để tự động cập nhật từng cột dựa trên loại dữ liệu.",
+   "explanation": "Điều này đòi hỏi kiến thức cơ bản về xử lý dữ liệu trong pandas. Việc hiểu cách `fillna()` hoạt động sẽ giúp cải thiện hiệu quả xử lý dữ liệu trước khi đưa vào pipeline ETL hoặc phân tích.",
+   "keyPoints": [
+    "Sử dụng `fillna()` để điền giá trị mặc định cho NaN",
+    "Có thể điền giá trị cụ thể hoặc dùng trung bình, mode theo cột",
+    "Dùng `inplace=True` để thay đổi trực tiếp DataFrame gốc",
+    "Kiểm tra dữ liệu trước khi áp dụng fillna để tránh lỗi"
+   ],
+   "commonMistakes": [
+    "Điền giá trị mặc định mà không kiểm tra dữ liệu trước",
+    "Không xác định đúng cột cần điền giá trị",
+    "Sử dụng `fillna()` không đúng kiểu dữ liệu (ví dụ: điền số cho cột chữ)"
+   ],
+   "followups": [
+    "Liệu bạn có thể dùng hàm `interpolate()` để điền giá trị theo xu hướng?",
+    "Bạn có kiểm tra phân bố dữ liệu trước khi điền không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-te-54",
+   "track": "data",
+   "level": "Senior",
+   "kind": "technical",
+   "topic": "dbt Model Optimization",
+   "tags": [
+    "dbt",
+    "SQL",
+    "model"
+   ],
+   "question": "Bạn đang sử dụng dbt để xây dựng một model `customer_summary` mà sử dụng dữ liệu từ nhiều bảng khác nhau. Bạn nhận thấy model chạy quá lâu. Bạn nên làm gì đầu tiên để cải thiện hiệu suất?",
+   "sampleAnswer": "Đầu tiên, bạn nên xem xét lại các cột được dùng trong `JOIN` và đảm bảo chúng đã được index hoặc có phân vùng phù hợp. Sau đó, kiểm tra xem liệu bạn có thể tối ưu lại logic SQL trong model, ví dụ như loại bỏ các bảng không cần thiết trong JOIN hoặc sử dụng CTE để giảm số lần truy vấn.",
+   "explanation": "Trong dbt, hiệu suất của model phụ thuộc rất nhiều vào cách viết SQL và cấu trúc dữ liệu đầu vào. Việc tối ưu hóa từ phía SQL là bước quan trọng đầu tiên.",
+   "keyPoints": [
+    "Kiểm tra index trên các cột JOIN",
+    "Tối ưu logic SQL, bỏ các bảng không cần thiết",
+    "Sử dụng CTE hoặc subquery hợp lý để giảm số lần truy vấn",
+    "Phân tích execution plan của model bằng dbt debug"
+   ],
+   "commonMistakes": [
+    "Chưa tối ưu query SQL trong model trước khi kiểm tra dữ liệu đầu vào",
+    "Không kiểm tra lại các join condition và điều kiện WHERE",
+    "Sử dụng các function phức tạp trong CTE mà không cần thiết"
+   ],
+   "followups": [
+    "Bạn có sử dụng materialized view hay incremental model không?",
+    "Bạn đã thử phân vùng dữ liệu trước khi build model chưa?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-sc-55",
+   "track": "data",
+   "level": "Senior",
+   "kind": "scenario",
+   "topic": "Xử lý dữ liệu thiếu trong ETL",
+   "tags": [
+    "etl",
+    "data quality",
+    "pandas"
+   ],
+   "question": "Bạn đang xử lý dữ liệu từ file CSV với pandas và phát hiện có nhiều hàng chứa giá trị NaN. Bạn muốn điền giá trị mặc định cho các cột bị thiếu. Bạn sẽ áp dụng chiến lược nào để đảm bảo tính nhất quán của dữ liệu?",
+   "sampleAnswer": "Tôi sẽ sử dụng phương pháp `fillna()` với giá trị phù hợp dựa trên business logic, ví dụ như điền trung bình, mode hoặc một giá trị đặc biệt như 'Unknown'. Nếu dữ liệu có phân bố theo nhóm, tôi có thể điền giá trị theo từng nhóm. Trong một số trường hợp, tôi sẽ sử dụng `interpolate()` nếu dữ liệu là chuỗi thời gian.",
+   "explanation": "Câu hỏi kiểm tra khả năng xử lý data quality, hiểu biết về cách xử lý dữ liệu thiếu trong ETL và sự tư duy logic khi đưa ra quyết định.",
+   "keyPoints": [
+    "Hiểu rõ cách pandas xử lý NaN",
+    "Biết cách điền giá trị phù hợp theo ngữ cảnh dữ liệu",
+    "Có chiến lược xử lý để đảm bảo tính nhất quán"
+   ],
+   "commonMistakes": [
+    "Điền tất cả NaN bằng cùng một giá trị mặc định",
+    "Không kiểm tra phân bố dữ liệu trước khi điền giá trị",
+    "Sử dụng phương pháp `fillna(0)` hoặc `fillna('')` không phù hợp với business logic"
+   ],
+   "followups": [
+    "Bạn có sử dụng các công cụ hay thư viện nào hỗ trợ xác định và xử lý null values?",
+    "Làm thế nào bạn kiểm tra lại rằng việc điền giá trị không làm sai lệch phân tích sau này?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-sc-56",
+   "track": "data",
+   "level": "Senior",
+   "kind": "scenario",
+   "topic": "Tối ưu hóa hiệu suất Spark",
+   "tags": [
+    "spark",
+    "performance",
+    "rdd"
+   ],
+   "question": "Bạn đang xử lý dữ liệu bằng Spark và có một RDD chứa hàng triệu bản ghi. Bạn nhận thấy hiệu suất xử lý chậm. Bạn nên thực hiện bước nào để cải thiện hiệu suất?",
+   "sampleAnswer": "Tôi sẽ bắt đầu bằng cách kiểm tra số lượng partition của RDD, có thể tăng partition nếu quá ít. Sau đó xem xét dùng `cache()` hoặc `persist()` cho RDD được sử dụng nhiều lần. Tránh việc sử dụng `collect()` trên toàn bộ dữ liệu, và kiểm tra lại các phép toán như `groupByKey` thay vì `reduceByKey` để tránh shuffle dữ liệu không cần thiết.",
+   "explanation": "Câu hỏi đánh giá khả năng tối ưu hiệu suất trong Spark, hiểu biết về cơ chế hoạt động của RDD và phân tích hiệu suất thực tế.",
+   "keyPoints": [
+    "Hiểu rõ cách Spark quản lý partition",
+    "Biết cách cache dữ liệu khi cần tái sử dụng",
+    "Kiểm soát các hành vi gây lỗi shuffle và hiệu suất"
+   ],
+   "commonMistakes": [
+    "Không kiểm tra số lượng partition trước khi tối ưu",
+    "Sử dụng `collect()` quá nhiều lần trong pipeline",
+    "Không hiểu rõ sự khác biệt giữa `groupByKey` và `reduceByKey`"
+   ],
+   "followups": [
+    "Bạn có từng gặp trường hợp dữ liệu bị shuffle không cần thiết không? Làm thế nào để phát hiện?",
+    "Khi tối ưu hiệu suất RDD, bạn có sử dụng các hàm như `coalesce()` hay `repartition()` không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-sc-57",
+   "track": "data",
+   "level": "Senior",
+   "kind": "scenario",
+   "topic": "Debug Airflow task",
+   "tags": [
+    "airflow",
+    "etl",
+    "monitoring"
+   ],
+   "question": "Bạn đang chạy một pipeline ETL trong Airflow với task `clean_data`, nhưng task này không có log cụ thể và lỗi không rõ ràng. Bạn sẽ làm gì để debug?",
+   "sampleAnswer": "Tôi sẽ kiểm tra file log của task, thêm các lệnh logging để ghi lại các bước chính trong quá trình xử lý dữ liệu. Nếu chưa có, tôi sẽ mở rộng `PythonOperator` để bao bọc logic trong try-except và log chi tiết khi gặp lỗi. Ngoài ra, dùng Airflow UI để xem trạng thái và trace thông tin về task.",
+   "explanation": "Kiểm tra khả năng xử lý sự cố trong ETL pipeline, kỹ năng debug một task trong môi trường Airflow phức tạp.",
+   "keyPoints": [
+    "Biết cách sử dụng logging trong Airflow",
+    "Có thể kiểm tra lỗi từ log và UI",
+    "Áp dụng pattern try-except để phát hiện lỗi rõ ràng"
+   ],
+   "commonMistakes": [
+    "Không sử dụng logging để ghi lại trạng thái task",
+    "Không tìm hiểu cách đọc log trong Airflow UI",
+    "Chỉ đơn giản restart task thay vì debug chi tiết"
+   ],
+   "followups": [
+    "Bạn có từng gặp lỗi không rõ nguyên nhân trong task ETL không? Cách bạn xử lý?",
+    "Trong pipeline của bạn, bạn có sử dụng các công cụ theo dõi như Grafana hay ELK không?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-sc-58",
+   "track": "data",
+   "level": "Senior",
+   "kind": "scenario",
+   "topic": "Kiểm soát chất lượng dữ liệu",
+   "tags": [
+    "data quality",
+    "etl",
+    "monitoring"
+   ],
+   "question": "Bạn đang làm việc với một pipeline ETL hằng ngày và muốn đảm bảo chất lượng dữ liệu. Bạn sẽ thiết lập kiểm tra nào để phát hiện lỗi sớm?",
+   "sampleAnswer": "Tôi sẽ thêm các kiểm tra như so sánh số lượng bản ghi giữa source và destination, kiểm tra null values, range validation, uniqueness constraint. Tôi có thể sử dụng các thư viện như Great Expectations hoặc viết script kiểm tra dữ liệu trong pipeline trước khi load vào warehouse.",
+   "explanation": "Kiểm tra khả năng thiết lập data quality check trong ETL pipeline, tư duy phòng ngừa lỗi và đảm bảo độ tin cậy của dữ liệu đầu ra.",
+   "keyPoints": [
+    "Biết cách thiết lập các kiểm tra dữ liệu trước khi ghi",
+    "Sử dụng công cụ hoặc script để tự động hóa quá trình kiểm tra",
+    "Kiểm tra các khía cạnh như完整性, uniqueness và logic"
+   ],
+   "commonMistakes": [
+    "Không có kiểm tra dữ liệu trong pipeline",
+    "Chỉ kiểm tra số lượng bản ghi mà không kiểm tra nội dung",
+    "Sử dụng phương pháp kiểm tra không rõ ràng hoặc không tự động hóa"
+   ],
+   "followups": [
+    "Bạn có sử dụng các framework như Great Expectations hay Deequ để kiểm tra dữ liệu không?",
+    "Bạn có thiết lập cảnh báo khi có lỗi dữ liệu không và ai sẽ nhận được cảnh báo đó?"
+   ],
+   "sources": [
+    "AI"
+   ]
+  },
+  {
+   "id": "seed-data-senior-sc-59",
+   "track": "data",
+   "level": "Senior",
+   "kind": "scenario",
+   "topic": "Quản lý dữ liệu lớn với Spark",
+   "tags": [
+    "spark",
+    "data engineering",
+    "scalability"
+   ],
+   "question": "Bạn đang làm việc với một dataset có kích thước hàng trăm GB trong Apache Spark, và cần trích xuất một số cột để phân tích. Bạn nên chọn phương pháp nào?",
+   "sampleAnswer": "Tôi sẽ sử dụng `select()` để chỉ lấy các cột cần thiết, tránh `collect()` trên toàn bộ dữ liệu. Nếu dữ liệu quá lớn, tôi có thể chia nhỏ hoặc sử dụng `coalesce()` để giảm số partition. Trong trường hợp cần xử lý nhiều lần, tôi sẽ cache lại RDD hoặc DataFrame phù hợp.",
+   "explanation": "Kiểm tra kĩ năng xử lý dữ liệu lớn trong Spark, sự hiểu biết về cách tối ưu truy vấn và quản lý bộ nhớ hiệu quả.",
+   "keyPoints": [
+    "Hiểu cách lựa chọn cột trước khi đọc dữ liệu",
+    "Biết cách giảm số lượng partition và cache dữ liệu nếu cần",
+    "Không thu thập toàn bộ dữ liệu vào memory"
+   ],
+   "commonMistakes": [
+    "Sử dụng `select('*')` khi chỉ cần vài cột",
+    "Không kiểm soát kích thước dữ liệu trước khi trích xuất",
+    "Chạy quá nhiều `collect()` trong pipeline"
+   ],
+   "followups": [
+    "Bạn có từng gặp lỗi OutOfMemoryError khi xử lý dataset lớn không? Cách bạn xử lý?",
+    "Trong Spark, bạn có sử dụng broadcast variable hay not broadcast để tối ưu truy vấn không?"
+   ],
+   "sources": [
+    "AI"
+   ]
   }
  ]
 }

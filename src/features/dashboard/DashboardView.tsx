@@ -134,7 +134,7 @@ export function DashboardView() {
                 <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[var(--accent)]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
-                    {vi ? `Không gian AI cá nhân hóa của ${profile.name}` : `${profile.name}'s Personalized AI Workspace`}
+                    {vi ? `Kế hoạch ôn của ${profile.name}` : `${profile.name}'s study plan`}
                   </span>
                   <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)] border border-[var(--border)]">
                     {profile.onboarding.timelineWeeks} {vi ? "tuần" : "wks"} · {profile.onboarding.dailyMinutes} {vi ? "phút/ngày" : "min/day"}
@@ -171,13 +171,13 @@ export function DashboardView() {
               <p className="flex items-center gap-2 text-[14px] font-bold text-[var(--text)]">
                 <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 {vi
-                  ? "Làm khảo sát đầu vào 30 giây để AI dựng trang riêng cho bạn"
-                  : "Take a 30s survey to generate your personalized AI workspace"}
+                  ? "Cho biết bạn đang chuẩn bị cho vị trí nào"
+                  : "Tell us which role you are preparing for"}
               </p>
               <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
                 {vi
-                  ? "AI sẽ tạo kế hoạch luyện tập, lộ trình học riêng và bộ câu hỏi tập trung vào điểm yếu của bạn."
-                  : "AI will tailor a study plan, custom roadmap, and targeted questions around your weak areas."}
+                  ? "Bốn câu hỏi ngắn về thời gian còn lại, mục tiêu và phần bạn thấy yếu. Từ đó có kế hoạch ôn theo tuần và bộ câu hỏi đầu tiên."
+                  : "Four short questions about your timeline, goal and weak spots. You get a weekly plan and a first set of questions."}
               </p>
             </div>
             <Button asChild size="sm" className="rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]">

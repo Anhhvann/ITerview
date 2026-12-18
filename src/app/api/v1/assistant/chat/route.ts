@@ -5,6 +5,8 @@ import { IT_TRACKS } from "@/config/tracks";
 import { QUESTION_BANK } from "@/data/questions";
 import { AIConfig, CareerLevel, ITTrackId } from "@/types";
 
+export const maxDuration = 120;
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
@@ -37,23 +39,16 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Smart domain-aware fallback
+    // No model answered: say so plainly and, when possible, point to a related bank question.
     const lower = message.toLowerCase();
     const matchedQ = QUESTION_BANK.find(
-      (q) =>
-        q.tags.some((t) => lower.includes(t.toLowerCase())) ||
-        lower.includes(q.track)
+      (q) => q.track === track && q.tags.some((t) => t.length > 2 && lower.includes(t.toLowerCase()))
     );
     const trackMeta = IT_TRACKS[track];
-
-    let reply = "";
-    if (matchedQ) {
-      reply = `### Góc nhìn phỏng vấn (${trackMeta.shortName} - ${level})\n\n**Câu hỏi liên quan hay gặp:** ${matchedQ.question}\n\n**Cách trả lời ghi điểm:**\n${matchedQ.sampleAnswer}\n\n**Ý chính nhà tuyển dụng tìm kiếm:**\n${matchedQ.keyPoints.map((k) => `- ${k}`).join("\n")}\n\n💡 *Mẹo:* Khi trả lời, hãy gắn thêm một ví dụ từ dự án thật của bạn và nêu rõ đánh đổi (trade-off).`;
-    } else {
-      reply = `### Trợ lý Mentor ${trackMeta.shortName} (${level})\n\nVới chủ đề **"${message.slice(0, 80)}"**, để trả lời thuyết phục trong phỏng vấn IT bạn nên đi theo cấu trúc 4 bước:\n\n1. **Định nghĩa bản chất (What & Why):** Nêu vấn đề công nghệ này giải quyết trong 1–2 câu súc tích.\n2. **Cơ chế hoạt động (How):** Trình bày luồng dữ liệu hoặc kiến trúc cốt lõi (${trackMeta.hotKeywords.slice(0, 4).join(", ")}).\n3. **Trade-off & Edge Cases:** Phân tích ưu/nhược điểm và rủi ro khi scale lớn.\n4. **Kinh nghiệm thực tế:** Liên hệ với dự án trong CV của bạn kèm số liệu đo lường.\n\n*Gợi ý: Bạn có thể nhập Gemini API Key hoặc OpenAI API Key trong mục **Cài đặt** để mở khóa trả lời LLM chuyên sâu cho mọi đoạn code và câu hỏi mở!*`;
-    }
-
-    return NextResponse.json({ reply, engineUsed: "smart-fallback" });
+    const reply = matchedQ
+      ? `Hiện chưa gọi được mô hình AI nên mình chưa trả lời riêng câu này được.\n\nTrong ngân hàng ${trackMeta.shortName} có một câu gần chủ đề bạn hỏi:\n\n**${matchedQ.question}**\n\n${matchedQ.sampleAnswer}\n\nÝ chính:\n${matchedQ.keyPoints.map((k) => `- ${k}`).join("\n")}`
+      : "Hiện chưa gọi được mô hình AI nên mình chưa trả lời được. Bạn thử gửi lại sau ít phút, hoặc vào Cài đặt bấm \"Kiểm tra kết nối AI\" để xem lỗi.";
+    return NextResponse.json({ reply, engineUsed: "unavailable" });
   } catch (err) {
     console.error("Assistant chat error:", err);
     return NextResponse.json(

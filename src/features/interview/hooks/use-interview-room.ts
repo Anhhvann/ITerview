@@ -114,7 +114,7 @@ export function useInterviewRoom(session: ActiveSession) {
         try {
           const res = await sessionRequest(session, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body), signal: AbortSignal.timeout(90_000),
+            body: JSON.stringify(body), signal: AbortSignal.timeout(150_000),
           });
           const data = await res.json().catch(() => null) as ServerRoom | null;
           if (stateRef.current.request?.id !== req.id) return;

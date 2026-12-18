@@ -38,7 +38,7 @@ const PAGE_SIZE = 16;
 const COPY = {
   vi: {
     title: "Ngân hàng câu hỏi",
-    desc: "Tổng hợp câu hỏi thực tế đồng bộ từ các kho GitHub mở, trắc nghiệm chuẩn hóa và câu hỏi sinh theo CV của bạn.",
+    desc: "Câu hỏi lấy từ các kho phỏng vấn mở trên GitHub, câu trắc nghiệm do nhóm biên soạn và câu soạn riêng theo CV của bạn.",
     search: "Tìm câu hỏi, chủ đề, thẻ hoặc tên repo GitHub…",
     allTracks: "Tất cả hướng",
     allLevels: "Mọi cấp độ",
@@ -46,7 +46,7 @@ const COPY = {
     allSources: "Mọi nguồn",
     srcGithub: "GitHub cộng đồng",
     srcCurated: "Biên soạn & MCQ",
-    srcAi: "Sinh bởi AI",
+    srcAi: "Soạn riêng cho bạn",
     kinds: { mcq: "Trắc nghiệm", technical: "Kỹ thuật", scenario: "Tình huống", behavioral: "Hành vi" } as Record<QuestionKind, string>,
     favOnly: "Đã đánh dấu",
     groupByTopic: "Nhóm theo chủ đề",
@@ -68,7 +68,7 @@ const COPY = {
     unfav: "Bỏ đánh dấu",
     correct: "Chính xác",
     wrong: "Chưa đúng",
-    gen: "Tạo thêm bằng AI",
+    gen: "Soạn thêm câu hỏi",
     generating: "Đang soạn…",
     genErr: "Chưa tạo được câu hỏi. Kiểm tra cấu hình AI ở Cài đặt rồi thử lại.",
     syncGithub: "Đồng bộ GitHub",
@@ -194,6 +194,11 @@ function QuestionCard({
               {q.topic && (
                 <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[var(--muted)]">
                   {q.topic}
+                </span>
+              )}
+              {lang === "vi" && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(q.question) && (
+                <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--muted)]" title="Câu hỏi gốc bằng tiếng Anh">
+                  EN
                 </span>
               )}
               {q.sourceRepo && (
@@ -833,7 +838,7 @@ export function QuestionsView() {
         <span className="flex items-center gap-1.5">
           <Github className="h-3.5 w-3.5" aria-hidden="true" />
           {lang === "vi"
-            ? `Nguồn mở: ${GITHUB_SNAPSHOT_META.repos.length} kho GitHub phỏng vấn hàng đầu`
+            ? `Lấy từ ${GITHUB_SNAPSHOT_META.repos.length} kho câu hỏi phỏng vấn trên GitHub`
             : `Open sources: ${GITHUB_SNAPSHOT_META.repos.length} top GitHub interview repos`}
         </span>
       </div>

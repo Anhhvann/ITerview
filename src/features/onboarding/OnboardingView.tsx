@@ -74,7 +74,7 @@ export function OnboardingView() {
   const handleFinishAndGenerate = async () => {
     setStep(4);
     setGenerating(true);
-    setGenStatus(["Đang phân tích khảo sát & thiết kế chiến lược cá nhân bằng AI…"]);
+    setGenStatus(["Đang xếp kế hoạch ôn theo câu trả lời của bạn…"]);
 
     const parsedSkills = skillsInput
       .split(",")
@@ -127,7 +127,7 @@ export function OnboardingView() {
           cv: parsedSkills.length ? { skills: parsedSkills, gaps: weakAreas, projects: [] } : undefined,
           aiConfig,
         }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(120_000),
       });
       const rmData = (await rmRes.json().catch(() => null)) as { roadmap?: LearningRoadmap } | null;
       if (rmRes.ok && rmData?.roadmap) {
@@ -140,7 +140,7 @@ export function OnboardingView() {
       /* fallback to static track roadmap if AI provider offline */
     }
 
-    setGenStatus((s) => [...s, "Đang cá nhân hóa ngân hàng câu hỏi đầu vào cho bạn…"]);
+    setGenStatus((s) => [...s, "Đang soạn bộ câu hỏi đầu tiên…"]);
     try {
       const qRes = await fetch("/api/v1/questions/generate", {
         method: "POST",
@@ -152,7 +152,7 @@ export function OnboardingView() {
           cv: parsedSkills.length || weakAreas.length ? { skills: parsedSkills, gaps: weakAreas, projects: [] } : undefined,
           aiConfig,
         }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(120_000),
       });
       const qData = (await qRes.json().catch(() => null)) as { questions?: BankQuestion[] } | null;
       if (qRes.ok && qData?.questions?.length) {
@@ -195,13 +195,13 @@ export function OnboardingView() {
       <div className="space-y-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Khảo sát đầu vào · Thiết kế trang riêng bằng AI
+          Khảo sát đầu vào
         </span>
         <h1 className="text-[28px] font-bold tracking-tight text-[var(--text)]">
-          Chào {profile.name}, hãy cho AI biết mục tiêu của bạn
+          Chào {profile.name}, bạn đang chuẩn bị cho vị trí nào?
         </h1>
         <p className="text-[14px] text-[var(--text-secondary)]">
-          Chỉ mất 30 giây — AI sẽ tự động dựng không gian Dashboard, Lộ trình học và Bộ câu hỏi riêng biệt phù hợp nhất cho bạn.
+          Bốn bước, khoảng một phút. Câu trả lời dùng để xếp lịch ôn theo tuần, chọn lộ trình và soạn bộ câu hỏi đầu tiên.
         </p>
 
         {/* Step Indicator */}
@@ -369,7 +369,7 @@ export function OnboardingView() {
               4. Bạn muốn AI tập trung cải thiện phần nào nhất? (chọn tối đa 4)
             </p>
             <p className="mb-3 text-[12.5px] text-[var(--muted)]">
-              AI sẽ ưu tiên sinh câu hỏi và lộ trình xoay quanh các điểm này.
+              Câu hỏi và lộ trình sẽ tập trung vào những phần này trước.
             </p>
             <div className="flex flex-wrap gap-2">
               {WEAK_AREAS_BY_TRACK[targetTrack].map((area) => {

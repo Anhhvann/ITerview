@@ -1,6 +1,7 @@
-import { LearningRoadmap } from "@/types";
+import { LearningRoadmap, RoadmapModule } from "@/types";
+import roadmapSeed from "./roadmaps-ai-seed.json";
 
-export const LEARNING_ROADMAPS: LearningRoadmap[] = [
+const BASE_ROADMAPS: LearningRoadmap[] = [
   {
     id: "software",
     title: "Software & Backend Engineering",
@@ -322,3 +323,15 @@ export const LEARNING_ROADMAPS: LearningRoadmap[] = [
     ],
   },
 ];
+
+/** Hand-written modules first, then the extra modules from the offline content builder. */
+const EXTRA_MODULES = roadmapSeed as Record<string, RoadmapModule[]>;
+
+export const LEARNING_ROADMAPS: LearningRoadmap[] = BASE_ROADMAPS.map((roadmap) => {
+  const extra = EXTRA_MODULES[roadmap.id] ?? [];
+  if (!extra.length) return roadmap;
+  const modules = [...roadmap.modules, ...extra];
+  const minutes = modules.flatMap((m) => m.lessons).reduce((sum, l) => sum + l.durationMin, 0);
+  // Assume about three hours of focused study a week.
+  return { ...roadmap, modules, estimatedWeeks: Math.max(roadmap.estimatedWeeks, Math.ceil(minutes / 180)) };
+});

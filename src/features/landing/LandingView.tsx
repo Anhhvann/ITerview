@@ -23,124 +23,130 @@ import { useI18n } from "@/core/i18n";
 const COPY = {
   vi: {
     nav: ["Phỏng vấn", "Chấm CV", "Vào app"],
-    eyebrow: "Phỏng vấn thử bằng AI cho dân IT",
-    title: "Luyện phỏng vấn IT với người phỏng vấn AI hiểu rõ CV của bạn",
-    sub: "Nói chuyện trực tiếp như buổi phỏng vấn thật, hỏi xoáy theo câu trả lời và nhận báo cáo chỉ rõ từng điểm cần sửa.",
-    cta: ["Bắt đầu phỏng vấn thử", "Chấm CV chuẩn ATS"],
-    facts: ["6 hướng IT", "Intern đến Senior", "Tiếng Việt & English"],
+    eyebrow: "Phỏng vấn thử cho sinh viên và kỹ sư IT",
+    title: "Tập phỏng vấn kỹ thuật trước khi vào phòng thật",
+    sub: "Người phỏng vấn đọc CV của bạn, hỏi theo đúng hướng bạn ứng tuyển và hỏi tiếp vào chỗ bạn trả lời còn mơ hồ. Xong buổi, bạn biết câu nào ổn, câu nào cần ôn lại.",
+    cta: ["Vào phỏng vấn thử", "Chấm CV"],
+    facts: ["Backend, Frontend, Data, Cloud, Bảo mật, AI", "Từ thực tập đến Senior", "Hỏi bằng tiếng Việt hoặc tiếng Anh"],
     room: {
       q: "Câu 2/5",
-      who: "Minh Anh · Staff Backend Engineer",
-      ask: "Bảng orders có 20 triệu bản ghi và query mất 3 giây. Bạn tối ưu thế nào?",
+      who: "Minh Anh · Backend Lead",
+      ask: "API đặt hàng bị client gửi lại sau timeout. Làm sao để đơn không bị tạo hai lần?",
     },
     floatCv: "Điểm ATS",
-    floatAns: "Đánh giá lượt",
-    floatAnsNote: "Thiếu số liệu đo lường",
+    floatAns: "Câu vừa trả lời",
+    floatAnsNote: "Đúng hướng, chưa nói tới race condition",
     stripTitle: "Cho mọi hướng trong ngành IT",
     rows: [
       {
-        tag: "Phỏng vấn trực tiếp",
-        t: "Như một buổi phỏng vấn kỹ thuật thật",
-        d: "Người phỏng vấn lắng nghe câu trả lời của bạn rồi hỏi xoáy đúng chỗ còn thiếu. Điểm được ẩn trong chế độ thi thật để bạn tập trung tối đa.",
-        points: ["Nói trực tiếp (Voice) hoặc gõ chữ", "Hỏi sâu dựa trên câu vừa trả lời", "Tự lưu tiến độ, mở lại được nếu gián đoạn"],
+        tag: "Phỏng vấn",
+        t: "Hỏi tiếp theo câu bạn vừa nói",
+        d: "Bạn trả lời chung chung thì bị hỏi lại cho cụ thể. Bạn nói chưa nghĩ tới thì được gợi một bước nhỏ. Ở chế độ thi thử, điểm chỉ hiện khi kết thúc buổi.",
+        points: ["Nói qua micro hoặc gõ phím", "Tự chọn độ khó, số câu hỏi tiếp và giọng người phỏng vấn", "Mất mạng giữa chừng vẫn mở lại được buổi đang làm"],
       },
       {
-        tag: "Chấm CV chuẩn ATS",
-        t: "Điểm đi kèm bằng chứng nguyên văn",
-        d: "Mỗi tiêu chí trích dẫn đúng dòng trong CV của bạn. Chỗ nào thiếu số liệu tác động, hệ thống chỉ rõ và gợi ý viết lại sắc nét hơn.",
-        points: ["Chấm chuẩn ATS và so khớp JD", "Gợi ý viết lại từng dòng cụ thể", "So sánh tiến bộ qua các phiên bản CV"],
+        tag: "Chấm CV",
+        t: "Mỗi điểm trừ chỉ ra đúng dòng trong CV",
+        d: "Năm tiêu chí: bố cục, từ khóa, số liệu tác động, độ sâu dự án và độ khớp với JD. Dòng nào yếu thì có câu viết lại, phần số liệu để trống cho bạn tự điền.",
+        points: ["Dán JD để so khớp từ khóa", "Gợi ý viết lại từng dòng", "So điểm giữa hai lần chấm cùng một CV"],
       },
       {
-        tag: "Báo cáo chi tiết",
-        t: "Biết chính xác cần ôn tập gì tiếp theo",
-        d: "Cuối buổi bạn nhận tổng điểm, biểu đồ năng lực theo 5 tiêu chí, nhận xét từng câu kèm câu trả lời mẫu để học theo.",
-        points: ["Biểu đồ Radar & điểm 5 tiêu chí", "Câu trả lời mẫu gợi ý cho từng câu", "Lộ trình ôn tập & ngân hàng câu hỏi"],
+        tag: "Sau buổi phỏng vấn",
+        t: "Biết nên ôn gì cho buổi sau",
+        d: "Mỗi câu có nhận xét, phần bạn nói đúng, phần còn thiếu và một câu trả lời mẫu. Chủ đề yếu được đưa sang ngân hàng câu hỏi và lộ trình học.",
+        points: ["Điểm theo từng năng lực", "Câu trả lời mẫu cho từng câu", "Gợi ý câu hỏi và bài code để luyện tiếp"],
       },
     ],
-    stepsTitle: "Bắt đầu trong 3 bước",
+    stepsTitle: "Một buổi luyện gồm ba bước",
     steps: [
-      { n: "01", title: "Chọn vị trí & tải CV", desc: "Chọn hướng IT, cấp độ và dán JD để cá nhân hóa bộ câu hỏi." },
-      { n: "02", title: "Phỏng vấn tương tác", desc: "Trả lời bằng giọng nói hoặc gõ chữ với người phỏng vấn AI hỏi xoáy thực tế." },
-      { n: "03", title: "Nhận báo cáo & cải thiện", desc: "Xem điểm theo từng tiêu chí, đọc câu trả lời mẫu và luyện lại điểm yếu." },
+      { n: "01", title: "Chọn vị trí", desc: "Chọn hướng, cấp độ, tải CV nếu muốn bị hỏi về dự án của mình, dán JD nếu đang ứng tuyển một vị trí cụ thể." },
+      { n: "02", title: "Trả lời", desc: "Khoảng 20 đến 30 phút, 5 đến 12 câu chính. Bạn có thể hỏi lại, xin nhắc lại câu hỏi hoặc bỏ qua." },
+      { n: "03", title: "Xem lại", desc: "Đọc nhận xét từng câu, so với câu trả lời mẫu, rồi luyện lại đúng chủ đề còn yếu." },
     ],
-    tracks: "Chọn hướng chuyên môn của bạn",
-    endTitle: "Sẵn sàng cho buổi phỏng vấn tiếp theo?",
-    endSub: "Không cần đăng ký tài khoản. Dữ liệu và lịch sử luyện tập lưu an toàn ngay trên máy bạn.",
-    endCta: "Vào phòng phỏng vấn",
+    tracks: "Các hướng đang có",
+    endTitle: "Có lịch phỏng vấn sắp tới?",
+    endSub: "Dùng thử không cần tài khoản, dữ liệu nằm trên trình duyệt của bạn. Đăng nhập nếu muốn giữ lịch sử khi đổi máy.",
+    endCta: "Bắt đầu một buổi",
     youSaid: "Bạn",
     ai: "Minh Anh · AI",
-    youLine: "Em thêm composite index trên (user_id, created_at) để tránh full table scan.",
-    aiLine: "Tốt. Nếu query lọc theo status trước rồi mới sort theo created_at thì thứ tự cột index cần đổi thế nào?",
+    youLine: "Em cho client gửi kèm idempotency key, server lưu key vào bảng có unique index rồi trả lại kết quả cũ nếu trùng.",
+    aiLine: "Unique index thì ổn. Nếu hai request cùng key tới gần như cùng lúc, request thứ hai sẽ thấy gì?",
     cvLine: "Responsible for fixing bugs and helping the backend team.",
-    cvRewrite: "Giảm 42% lỗi production bằng cách chuẩn hóa bộ integration test cho 18 API thanh toán.",
-    cvNote: "Thiếu số liệu đo lường · Tác động 1/4",
+    cvRewrite: "Viết integration test cho [số] API thanh toán, giảm lỗi production từ [x] xuống [y] mỗi tháng.",
+    cvNote: "Không có kết quả đo được · Tác động 1/4",
     crit: [
       { label: "Định dạng ATS", score: 88 },
       { label: "Từ khóa JD", score: 76 },
-      { label: "Tác động (Impact)", score: 45 },
-      { label: "Chiều sâu kỹ thuật", score: 82 },
+      { label: "Số liệu tác động", score: 45 },
+      { label: "Độ sâu dự án", score: 82 },
     ],
     rep: [
-      { label: "Chính xác kỹ thuật", score: 86 },
-      { label: "Chiều sâu hệ thống", score: 78 },
-      { label: "Giao tiếp & Cấu trúc", score: 88 },
+      { label: "API và idempotency", score: 82 },
+      { label: "Cơ sở dữ liệu", score: 64 },
+      { label: "Trình bày", score: 76 },
     ],
-    next: "Đề xuất ôn tập tiếp theo",
-    nextLines: ["Ôn Keyset Pagination", "Luyện 3 câu về Database Transaction", "Tối ưu Composite Index"],
+    next: "Nên ôn tiếp",
+    liveQ: "Câu hỏi",
+    followDepth: "Đã hỏi tiếp 1/2",
+    voiceReady: "Micro đang bật",
+    atsAudit: "Chấm CV",
+    readiness: "Mức sẵn sàng",
+    hireSignal: "Gần đạt Junior",
+    nextLines: ["Mức cô lập transaction", "Xử lý race condition khi ghi", "3 câu hỏi về khóa dòng trong PostgreSQL"],
   },
   en: {
     nav: ["Interview", "CV Check", "Open App"],
-    eyebrow: "AI mock interviews built for engineers",
-    title: "Practice IT interviews with an AI interviewer who knows your CV",
-    sub: "Talk live like a real technical round, handle adaptive follow-ups, and get a report pinpointing every answer to fix.",
-    cta: ["Start mock interview", "Check ATS CV"],
-    facts: ["6 IT tracks", "Intern to Senior", "Vietnamese & English"],
+    eyebrow: "Mock interviews for IT students and engineers",
+    title: "Rehearse the technical interview before the real one",
+    sub: "The interviewer reads your CV, asks about the role you are applying for and follows up wherever your answer is vague. Afterwards you know which answers held up and which to revisit.",
+    cta: ["Start a mock interview", "Check my CV"],
+    facts: ["Backend, Frontend, Data, Cloud, Security, AI", "Intern to Senior", "Vietnamese or English"],
     room: {
       q: "Question 2/5",
-      who: "Minh Anh · Staff Backend Engineer",
-      ask: "The orders table has 20M rows and a query takes 3 seconds. How do you optimize it?",
+      who: "Minh Anh · Backend Lead",
+      ask: "A client retries the order API after a timeout. How do you avoid creating the order twice?",
     },
     floatCv: "ATS Score",
-    floatAns: "Turn Review",
-    floatAnsNote: "Missing measurable results",
+    floatAns: "Last answer",
+    floatAnsNote: "Right idea, race condition not covered",
     stripTitle: "Built for every track in tech",
     rows: [
       {
-        tag: "Live Interview",
-        t: "Feels like a real technical screen",
-        d: "The interviewer listens to your answer and probes what is missing. Scores stay hidden in mock mode so you stay focused.",
-        points: ["Voice or text mode", "Adaptive follow-ups based on your answer", "Autosaved and resumable anytime"],
+        tag: "Interview",
+        t: "Follow-ups based on what you just said",
+        d: "Vague answers get a request for specifics. Say you have not thought about it and you get a smaller first step. In mock mode scores only appear at the end.",
+        points: ["Speak or type", "Choose difficulty, follow-up depth and interviewer tone", "Resume a session after a dropped connection"],
       },
       {
-        tag: "ATS CV Check",
-        t: "Every score backed by verbatim evidence",
-        d: "Each criterion quotes directly from your resume. Where measurable impact is missing, it flags the line and drafts a stronger rewrite.",
-        points: ["ATS format & JD keyword match", "Line-by-line rewrite suggestions", "Compare score improvements across versions"],
+        tag: "CV check",
+        t: "Every deduction points to a line in your CV",
+        d: "Five criteria: layout, keywords, measurable impact, project depth and JD fit. Weak lines get a rewrite with blanks for numbers only you know.",
+        points: ["Paste a JD to match keywords", "Line-by-line rewrites", "Compare two checks of the same CV"],
       },
       {
-        tag: "Actionable Report",
-        t: "Know exactly what to practice next",
-        d: "Finish with a full breakdown across 5 rubric criteria, question-by-question feedback, and sample model answers.",
-        points: ["Radar profile & 5-criterion scoring", "Model answer for every question", "Targeted study roadmap & question bank"],
+        tag: "After the interview",
+        t: "Know what to study before the next one",
+        d: "Each question shows what you got right, what was missing and a sample answer. Weak topics feed into the question bank and your roadmap.",
+        points: ["Scores per competency", "A sample answer for every question", "Suggested questions and coding drills"],
       },
     ],
-    stepsTitle: "Start in 3 simple steps",
+    stepsTitle: "One practice round, three steps",
     steps: [
-      { n: "01", title: "Pick track & upload CV", desc: "Choose your IT track, seniority level, and paste a JD to tailor questions." },
-      { n: "02", title: "Run live interview", desc: "Answer by voice or text with realistic probing follow-ups." },
-      { n: "03", title: "Review report & improve", desc: "Inspect criterion scores, sample answers, and drill weak topics." },
+      { n: "01", title: "Pick the role", desc: "Choose a track and level, upload your CV to be asked about your projects, paste a JD for a specific opening." },
+      { n: "02", title: "Answer", desc: "20 to 30 minutes, 5 to 12 main questions. Ask for clarification, a repeat, or skip." },
+      { n: "03", title: "Review", desc: "Read feedback per question, compare with the sample answer, then drill the weak topics." },
     ],
-    tracks: "Choose your engineering track",
-    endTitle: "Ready for your next technical interview?",
-    endSub: "No sign-up required. Your sessions and CV history stay private on your device.",
-    endCta: "Enter interview room",
+    tracks: "Available tracks",
+    endTitle: "Interview coming up?",
+    endSub: "Try it without an account; data stays in your browser. Sign in to keep your history across devices.",
+    endCta: "Start a session",
     youSaid: "You",
     ai: "Minh Anh · AI",
-    youLine: "I would add a composite index on (user_id, created_at) to avoid a full table scan.",
-    aiLine: "Good start. If the query filters by status first and sorts by created_at, how should the column order change?",
+    youLine: "The client sends an idempotency key; the server stores it under a unique index and returns the earlier result on a repeat.",
+    aiLine: "The unique index works. If two requests with the same key arrive almost together, what does the second one see?",
     cvLine: "Responsible for fixing bugs and helping the backend team.",
-    cvRewrite: "Cut production defects by 42% by adding automated integration tests across 18 checkout APIs.",
-    cvNote: "Missing metrics · Impact 1/4",
+    cvRewrite: "Wrote integration tests for [n] payment APIs, cutting production bugs from [x] to [y] a month.",
+    cvNote: "No measurable result · Impact 1/4",
     crit: [
       { label: "ATS Format", score: 88 },
       { label: "JD Keywords", score: 76 },
@@ -148,12 +154,18 @@ const COPY = {
       { label: "Technical Depth", score: 82 },
     ],
     rep: [
-      { label: "Technical Accuracy", score: 86 },
-      { label: "System Depth", score: 78 },
-      { label: "Communication", score: 88 },
+      { label: "APIs & idempotency", score: 82 },
+      { label: "Databases", score: 64 },
+      { label: "Communication", score: 76 },
     ],
-    next: "Recommended next steps",
-    nextLines: ["Review Keyset Pagination", "Practice 3 Transaction questions", "Composite Index ordering"],
+    next: "Study next",
+    liveQ: "Question",
+    followDepth: "Follow-up 1/2",
+    voiceReady: "Mic on",
+    atsAudit: "CV check",
+    readiness: "Readiness",
+    hireSignal: "Close to Junior bar",
+    nextLines: ["Transaction isolation levels", "Race conditions on writes", "3 questions on row locks in PostgreSQL"],
   },
 } as const;
 
@@ -197,7 +209,7 @@ function TopBar({ c }: { c: Copy }) {
   );
 }
 
-/** Authentic SaaS product preview window (replaces cartoon AI image) */
+/** Product preview window for the hero. */
 function HeroProductShowcase({ c }: { c: Copy }) {
   return (
     <div className="relative mx-auto w-full max-w-[560px] pb-6 pt-4">
@@ -283,7 +295,7 @@ function HeroProductShowcase({ c }: { c: Copy }) {
           {/* Live Caption Box */}
           <div className="relative z-10 rounded-[14px] border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-md">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-[#ff9276]">
-              Live Question
+              {c.liveQ}
             </p>
             <p className="mt-1 text-[14px] font-medium leading-relaxed text-white">
               &ldquo;{c.room.ask}&rdquo;
@@ -345,10 +357,10 @@ function FeatureInterviewCard({ c }: { c: Copy }) {
       <div className="mt-4 flex items-center justify-between rounded-[12px] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[12px] text-[var(--muted)]">
         <span className="flex items-center gap-2 font-medium text-[var(--text-secondary)]">
           <Mic className="h-3.5 w-3.5 text-[var(--accent)]" />
-          Follow-up depth · 1/2
+          {c.followDepth}
         </span>
         <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-          Voice Ready
+          {c.voiceReady}
         </span>
       </div>
     </div>
@@ -361,7 +373,7 @@ function FeatureCvCard({ c }: { c: Copy }) {
     <div className="surface-card space-y-4 p-5 shadow-[var(--shadow-lg)]">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-wider text-[var(--muted)]">ATS Audit</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wider text-[var(--muted)]">{c.atsAudit}</p>
           <p className="text-[15px] font-bold text-[var(--text)]">Backend_Engineer_CV.pdf</p>
         </div>
         <ScoreRing score={74} size={58} strokeWidth={6} label="" showPercent color="#10b981" />
@@ -409,11 +421,11 @@ function FeatureReportCard({ c }: { c: Copy }) {
     <div className="surface-card space-y-4 p-5 shadow-[var(--shadow-lg)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] pb-3.5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Readiness Score</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">{c.readiness}</p>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-[36px] font-extrabold leading-none text-[#10b981] tabular-nums">84%</span>
+            <span className="text-[36px] font-extrabold leading-none text-[#10b981] tabular-nums">74%</span>
             <span className="rounded-full bg-[var(--success-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[#10b981]">
-              Strong Hire Signal
+              {c.hireSignal}
             </span>
           </div>
         </div>

@@ -126,13 +126,13 @@ export function AuthView() {
         <div className="space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12.5px] font-semibold text-[var(--accent)]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            {vi ? "Trải nghiệm cá nhân hóa theo từng ứng viên" : "Personalized workspace per engineer"}
+            {vi ? "Tài khoản IntervAI" : "IntervAI account"}
           </span>
 
           <h1 className="text-[32px] font-bold leading-tight tracking-tight sm:text-[42px]">
             {vi
-              ? "Mỗi người một định hướng, một lộ trình phỏng vấn riêng"
-              : "Your own track, your own roadmap, your own history"}
+              ? "Giữ lịch sử luyện tập khi đổi máy"
+              : "Keep your practice history across devices"}
           </h1>
 
           <p className="max-w-lg text-[16px] leading-relaxed text-[var(--text-secondary)]">

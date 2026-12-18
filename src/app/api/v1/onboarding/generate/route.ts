@@ -4,7 +4,7 @@ import { IT_TRACKS } from "@/config/tracks";
 import type { AIConfig, CareerLevel, ITTrackId } from "@/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const LEVELS: CareerLevel[] = ["Intern", "Fresher", "Junior", "Middle", "Senior"];
 const GOALS = ["internship", "first_job", "switch_role", "level_up"] as const;
@@ -92,12 +92,13 @@ export async function POST(req: NextRequest) {
 
     const ai = body.aiConfig ?? ({} as Partial<AIConfig>);
 
-    const systemPrompt = `Bạn là cố vấn nghề nghiệp IT cao cấp. Hãy phân tích kết quả khảo sát đầu vào của ứng viên để tạo kế hoạch luyện phỏng vấn cá nhân hóa bằng tiếng Việt.
+    const systemPrompt = `Bạn là một kỹ sư IT nhiều năm phỏng vấn ứng viên. Đọc kết quả khảo sát và viết kế hoạch ôn phỏng vấn bằng tiếng Việt cho đúng người này.
 Trả về DUY NHẤT JSON:
 {
   "summary": "đoạn tóm tắt chiến lược 2-3 câu xưng hô trực tiếp với ứng viên theo tên, sát hướng IT, cấp độ và quỹ thời gian",
   "weeklyFocus": ["4 đầu việc cụ thể, ngắn gọn theo từng giai đoạn trong lộ trình"]
-}`;
+}
+Giọng văn: như một người hướng dẫn nói chuyện thẳng thắn, câu ngắn, cụ thể. Không dùng emoji, không dùng từ sáo rỗng ("toàn diện", "tối ưu hóa", "nâng tầm", "bứt phá", "chinh phục"), không hứa kết quả, không bịa số liệu. Mỗi đầu việc nêu rõ làm gì và trong bao lâu, ví dụ "Tuần 1-2: ôn index và transaction trong PostgreSQL, mỗi ngày làm 3 câu trong ngân hàng".`;
 
     const userPrompt = `Tên: ${name}
 Hướng IT: ${trackMeta.name}

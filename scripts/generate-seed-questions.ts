@@ -13,7 +13,8 @@ import type { BankQuestion, CareerLevel, ITTrackId, QuestionKind } from "@/types
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 const FILE = "src/data/questions-ai-seed.json";
 const LEVELS: CareerLevel[] = ["Intern", "Fresher", "Junior", "Middle", "Senior"];
-const KINDS: QuestionKind[] = ["technical", "scenario"];
+const KINDS = (process.env.SEED_KINDS || "technical,scenario").split(",") as QuestionKind[];
+const PER = Number(process.env.SEED_PER) || 5;
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 (async () => {
@@ -24,7 +25,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").tri
   let n = seed.questions.length;
   for (const track of tracks) for (const level of LEVELS) for (const kind of KINDS) {
     const have = seed.questions.filter((q) => q.track === track && q.level === level && q.kind === kind).length;
-    if (have >= 5) continue;
+    if (have >= PER) continue;
     const pool = [...QUESTION_BANK, ...seed.questions].filter((q) => q.track === track);
     const existing = pool.sort(() => Math.random() - 0.5).slice(0, 12).map((q) => q.question.slice(0, 120));
     const t = Date.now();
@@ -36,7 +37,8 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").tri
     if (!out.ok) { console.log(`FAIL ${track}/${level}/${kind}: ${out.reason}`); continue; }
     let added = 0;
     for (const q of out.data) {
-      if (q.kind === "mcq" || seen.has(norm(q.question))) continue;
+      if (q.kind !== kind || seen.has(norm(q.question))) continue;
+      if (kind === "mcq" && (!Array.isArray(q.options) || q.options.length !== 4 || typeof q.correctOptionIndex !== "number")) continue;
       seen.add(norm(q.question));
       seed.questions.push({ ...q, id: `seed-${track}-${level.toLowerCase()}-${kind.slice(0, 2)}-${++n}` });
       added++;

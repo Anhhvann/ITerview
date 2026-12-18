@@ -25,7 +25,7 @@ Trả về DUY NHẤT JSON (không markdown):
   "commonMistakes": ["1-3 lỗi hay gặp"],
   "followups": ["1-2 câu hỏi đào sâu"]
 }]}
-YÊU CẦU: câu hỏi đúng cấp độ và hướng được yêu cầu, không trùng ý các câu đã có, không bịa số liệu. Nếu có dữ liệu CV, ưu tiên kỹ năng cần củng cố và câu đào sâu về kỹ năng hoặc dự án được nêu. Chỉ dùng tên dự án đúng theo dữ liệu, không suy ra vai trò, kiến trúc hay thành tích. Kỹ năng chưa thấy trong CV nên được hỏi dưới dạng tình huống giả định. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh.`;
+YÊU CẦU: câu hỏi đúng cấp độ và hướng được yêu cầu, không trùng ý các câu đã có, không bịa số liệu. Nếu có dữ liệu CV, ưu tiên kỹ năng cần củng cố và câu đào sâu về kỹ năng hoặc dự án được nêu. Chỉ dùng tên dự án đúng theo dữ liệu, không suy ra vai trò, kiến trúc hay thành tích. Kỹ năng chưa thấy trong CV nên được hỏi dưới dạng tình huống giả định. Viết tiếng Việt, giữ thuật ngữ IT tiếng Anh. Văn phong như một kỹ sư thật viết cho đồng nghiệp: câu ngắn, cụ thể, có ví dụ kỹ thuật thật; không emoji, không từ sáo rỗng (toàn diện, tối ưu hóa, nâng tầm, bứt phá, chinh phục, sắc nét), không bịa số liệu.`;
 }
 
 export function buildQuestionGenUserPrompt(p: {

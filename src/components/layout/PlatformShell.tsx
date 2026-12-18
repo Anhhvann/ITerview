@@ -116,7 +116,7 @@ function SidebarUserFooter({ onNavigate }: { onNavigate?: () => void }) {
         >
           <span className="flex items-center gap-2 truncate">
             <LogIn className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span className="truncate">{vi ? "Đăng nhập / Lưu lộ trình" : "Sign in / Save path"}</span>
+            <span className="truncate">{vi ? "Đăng nhập để giữ tiến độ" : "Sign in to keep progress"}</span>
           </span>
         </Link>
       )}
