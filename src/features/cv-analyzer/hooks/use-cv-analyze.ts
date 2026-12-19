@@ -1,4 +1,3 @@
-import { pickModel } from "@/core/ai/llm-client";
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";

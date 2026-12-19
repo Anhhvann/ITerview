@@ -55,6 +55,7 @@ export function useInterviewRoom(session: ActiveSession) {
   const fired = useRef(new Set<number>());
   const marks = useRef({ speechEnd: 0, apiMs: 0 });
   const latencyPending = useRef(false);
+  const autoRetried = useRef("");
   const complete = (report: InterviewReport, requestId?: number) => {
     addInterviewReport(report);
     if (requestId !== undefined) dispatch({ type: "FINISHED", requestId });
@@ -98,7 +99,15 @@ export function useInterviewRoom(session: ActiveSession) {
     if (!req || fired.current.has(req.id)) return;
     fired.current.add(req.id);
 
-    const fail = (message: string) => dispatch({ type: "REQUEST_FAILED", requestId: req.id, message });
+    const fail = (message: string) => {
+      dispatch({ type: "REQUEST_FAILED", requestId: req.id, message });
+      // A slow model is usually fine on a second try: retry once automatically before asking the user.
+      const turnKey = `${state.turns.length}:${state.turns.at(-1)?.id ?? ""}`;
+      if (message === "interviewer_busy" && autoRetried.current !== turnKey) {
+        autoRetried.current = turnKey;
+        setTimeout(() => dispatch({ type: "RETRY" }), 1500);
+      }
+    };
 
     if (session.token) {
       const started = Date.now();

@@ -21,6 +21,7 @@ import { selectStudyCv, studyContextFromCv } from "@/core/cv/study-context";
 import type { InterviewReport, ITTrackId } from "@/types";
 import { nextActions, practicedCount, recentAverage, recentDelta, type NextAction } from "./insights";
 import { OccupationSkills } from "./OccupationSkills";
+import { JourneyCard } from "./JourneyCard";
 
 type Filter = ITTrackId | "all";
 
@@ -126,6 +127,7 @@ export function DashboardView() {
 
   const header = (
     <div className="space-y-4">
+      {hydrated && <JourneyCard vi={vi} />}
       {hydrated && (
         profile.onboarding ? (
           <section className="surface-card border-[var(--accent-border)] bg-gradient-to-br from-[var(--accent-soft)]/70 via-[var(--surface)] to-[var(--surface)] p-5 sm:p-6">

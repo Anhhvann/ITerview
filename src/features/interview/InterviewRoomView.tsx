@@ -316,6 +316,8 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                   ? t("iv.err.interrupted")
                   : state.error.message === "network"
                     ? t("iv.err.network")
+                    : state.error.message === "interviewer_busy"
+                      ? (vi ? "Người phỏng vấn AI chưa soạn kịp câu tiếp theo (máy chủ mô hình đang chậm). Câu trả lời của bạn đã được lưu, bấm thử lại để AI soạn tiếp." : "The AI interviewer could not write the next line in time (the model server is slow). Your answer is saved; retry to continue.")
                     : ["answer_pending", "session_busy"].includes(state.error.message)
                       ? (vi ? "Câu trả lời trước đang được xử lý. Bạn có thể thử lại sau giây lát." : "The previous answer is still being processed. Try again shortly.")
                       : state.error.message}

@@ -186,9 +186,10 @@ export function InterviewSetupView() {
     setStarting(true);
     const selectedCv = type === "resume" || type === "hybrid" ? cv : undefined;
     const recent = recentQuestionHistory(interviewReports, track, level);
-    // Fresh AI questions for every session so interviews do not rely on the small static bank.
-    // Best effort: on timeout or error we fall back to stored + bank questions.
-    try {
+    // The interviewer writes every question live; pre-generated questions only serve as extra topic hints,
+    // so skip that slow call when the learner's assessment already gives the topics.
+    const hasFocus = profile.assessment?.track === track && profile.assessment.weakAreas.length > 0;
+    if (!hasFocus) try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 20000);
       const res = await fetch("/api/v1/questions/generate", {
@@ -231,6 +232,8 @@ export function InterviewSetupView() {
       replyStyle,
       cvSkills: [...new Set([...profile.skills, ...(candidateProfile?.skills.map((skill) => skill.value) ?? cv?.detectedSkills ?? [])])],
       jdText: jd.trim() || selectedCv?.jdText,
+      // Weak areas from the placement test, CV and earlier interviews become the interviewer's priority topics.
+      focusTopics: profile.assessment?.track === track ? profile.assessment.weakAreas.map((w) => w.topic).slice(0, 6) : undefined,
     };
     try {
       localStorage.setItem(PREF_KEY, JSON.stringify({ customInstruction: customInstruction.trim(),

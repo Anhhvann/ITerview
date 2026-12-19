@@ -69,6 +69,35 @@ export interface UserProfile {
   favoriteQuestions: string[];
   wrongQuestions: string[];
   onboarding?: OnboardingSurvey;
+  /** Result of the placement test, CV check and interviews; drives the roadmap and interview focus. */
+  assessment?: SkillAssessment;
+}
+
+export type WeakAreaSource = "test" | "cv" | "interview" | "self";
+
+export interface WeakArea {
+  topic: string;
+  source: WeakAreaSource;
+  /** Score in percent when the source measured one (test accuracy, interview score). */
+  score?: number;
+  detail?: string;
+}
+
+export interface SkillAssessment {
+  updatedAt: string;
+  track: ITTrackId;
+  level: CareerLevel;
+  placement?: {
+    takenAt: string;
+    correct: number;
+    total: number;
+    byTopic: { topic: string; correct: number; total: number }[];
+  };
+  cv?: { analysisId: string; atsScore: number; jdMatchScore: number; missingSkills: string[]; detectedSkills: string[]; projects: string[] };
+  interview?: { sessionId: string; at: string; totalScore: number; topics: { topic: string; score: number }[] };
+  weakAreas: WeakArea[];
+  /** How the weak-area list changed over time (one entry per rebuild). */
+  history: { at: string; reason: "onboarding" | "interview" | "manual"; weakAreas: string[] }[];
 }
 
 // --- CV Analyzer & ATS ---
@@ -163,6 +192,8 @@ export interface InterviewConfig {
   cvSkills?: string[];
   cvProjects?: string[];
   jdText?: string;
+  /** Weak areas from the placement test / roadmap that the interviewer should cover. */
+  focusTopics?: string[];
 }
 
 export interface InterviewQuestionHistory {

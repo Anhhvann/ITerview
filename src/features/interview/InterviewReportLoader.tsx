@@ -1,5 +1,6 @@
 "use client";
 
+import { RebuildRoadmapCard } from "./RebuildRoadmapCard";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -534,6 +535,7 @@ export function ReportBody({ report, onDelete, regrade }: {
             </Block>
           </div>
         )}
+        <RebuildRoadmapCard report={report} />
         <div className="mt-4 flex flex-wrap gap-2 print:hidden">
           <Button asChild size="sm" variant="outline" className="rounded-full">
             <Link href={`/questions?track=${report.config.track}`}>{TRACK_META[report.config.track].short[lang]} · {lang === "en" ? "Question bank" : "Ngân hàng câu hỏi"}</Link>

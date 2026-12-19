@@ -184,6 +184,11 @@ export function openAiCompatibleTarget(connection: LLMConnection): { baseUrl: st
   return { baseUrl: t.baseUrl, apiKey: t.apiKey, provider: t.provider, model: t.model };
 }
 
+/** True when some model (user-supplied or server-configured) can be called at all. */
+export function hasLLM(connection: LLMConnection): boolean {
+  return resolveTarget(connection) !== null;
+}
+
 export function usesLocalLLM(connection: LLMConnection): boolean {
   return resolveTarget(connection)?.provider === "local";
 }

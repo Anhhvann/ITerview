@@ -312,6 +312,7 @@ async function main() {
 
   await check("API chấm thật qua giao thức provider kiểm thử và chỉ công bố điểm sau khi kết thúc", async () => {
     const received: string[] = [];
+    let composed = 0;
     let serverReceived!: () => void;
     let allowResponse!: () => void;
     const pendingReached = new Promise<void>((resolve) => { serverReceived = resolve; });
@@ -325,6 +326,17 @@ async function main() {
         // Conversational asides (intro/bridge reactions) are plain text and are not graded turns.
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ choices: [{ message: { content: "Mình thấy bạn đang tập trung vào thiết kế API." } }] }));
+        return;
+      }
+      const system = request.messages[0]?.content as string;
+      if (system.includes("exactly one question ending with ?")) {
+        // The interviewer composes every main question itself; answer with a fresh question each time.
+        composed += 1;
+        const topics = ["idempotency key trong API thanh toán", "phân trang cho danh sách đơn hàng", "xử lý retry khi gọi dịch vụ ngoài", "cache cho endpoint đọc nhiều"];
+        const fixture = { lead: "Mình chuyển sang một tình huống khác.", question: `Bạn sẽ thiết kế ${topics.at(composed % topics.length)} như thế nào trong dự án gần nhất của bạn?`,
+          keyPoints: ["Nêu ràng buộc chính", "Cách kiểm chứng"], topic: "Thiết kế API" };
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(fixture) } }] }));
         return;
       }
       received.push(prompt);

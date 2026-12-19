@@ -6,7 +6,7 @@ import {
   claimInterview, createInterview, deleteInterview, getInterview, releaseInterview, saveInterview, validSessionAccess,
   type SessionSnapshot,
 } from "@/core/interview/session-db";
-import { advanceInterview, initialInterview, sanitizeInterviewConfig } from "@/core/interview/orchestrator";
+import { advanceInterview, initialInterview, InterviewAIUnavailable, sanitizeInterviewConfig } from "@/core/interview/orchestrator";
 import { buildSessionReport } from "@/core/interview/session-report";
 import { redactContact } from "@/core/cv/profile";
 import { interviewLog } from "@/core/interview/diagnostics";
@@ -146,6 +146,10 @@ export async function POST(req: NextRequest) {
     return publicSnapshot({ config, state: advanced });
   } catch (err) {
     if (err instanceof SyntaxError) return error("bad_request", 400);
+    if (err instanceof InterviewAIUnavailable) {
+      interviewLog("[AI] Interviewer unavailable", { sessionId: id, reason: err.reason });
+      return error("interviewer_busy", 503);
+    }
     console.error("[interview session] operation failed", err instanceof Error ? err.name : "unknown");
     return error("session_storage", 503);
   } finally {

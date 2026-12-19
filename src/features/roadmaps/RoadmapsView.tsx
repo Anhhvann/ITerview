@@ -18,6 +18,7 @@ import { selectStudyCv, studyContextFromCv } from "@/core/cv/study-context";
 import { LEARNING_ROADMAPS } from "@/data/roadmaps";
 import { dueSrsCards, loadSrsMap, scheduleSrsReview, type RecallRating, type SrsCardState } from "@/core/study/spaced-repetition";
 import { ActiveStudyLab } from "./ActiveStudyLab";
+import { buildJourneyRoadmap, journeyRoadmapKey, loadRoadmapMap } from "@/core/journey/roadmap-client";
 import { CareerLevel, ITTrackId, LearningRoadmap } from "@/types";
 import { Badge, Button, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
 
@@ -63,12 +64,25 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
   const cvSource = selectStudyCv(cvHistory, activeTrack, level);
   const cv = studyContextFromCv(cvSource, level);
   const aiKey = cv ? `${activeTrack}:${level}:${cvSource?.id}` : `${activeTrack}:${level}`;
-  const aiRoadmap = aiMap[aiKey];
+  const assessment = profile.assessment?.track === activeTrack ? profile.assessment : undefined;
+  const journeyRoadmap = assessment ? aiMap[journeyRoadmapKey(activeTrack, assessment.level)] : undefined;
+  const aiRoadmap = journeyRoadmap ?? aiMap[aiKey];
   const roadmap =
     (useAi && aiRoadmap) || LEARNING_ROADMAPS.find((r) => r.id === activeTrack) || LEARNING_ROADMAPS[0];
 
   const generate = async () => {
     setGen("loading");
+    if (assessment) {
+      try {
+        await buildJourneyRoadmap({ assessment, userId: authUser?.id, aiConfig, skills: profile.skills, completedLessons: profile.completedLessons });
+        setAiMap(loadRoadmapMap(authUser?.id));
+        setUseAi(true);
+        setGen("idle");
+      } catch {
+        setGen("error");
+      }
+      return;
+    }
     try {
       const res = await fetch("/api/v1/roadmap", {
         method: "POST",
@@ -179,11 +193,47 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
         </div>
       )}
 
+      {/* Where this roadmap comes from: the learner's own assessment */}
+      {assessment ? (
+        <div className="surface-card space-y-3 px-4 py-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[14px] font-semibold text-[var(--text)]">Lộ trình này dựng từ kết quả đánh giá của bạn</p>
+              <p className="text-[12.5px] text-[var(--muted)]">
+                {assessment.placement ? `Bài test ${assessment.placement.correct}/${assessment.placement.total} câu đúng` : "Chưa làm bài test"}
+                {assessment.cv ? ` · CV ATS ${assessment.cv.atsScore}/100` : ""}
+                {assessment.interview ? ` · phỏng vấn gần nhất ${assessment.interview.totalScore}/100` : ""}
+                {` · cập nhật ${new Date(assessment.updatedAt).toLocaleDateString("vi-VN")}`}
+              </p>
+            </div>
+            <Button size="sm" className="rounded-full" onClick={() => router.push("/interview?focus=assessment")}>
+              <Mic className="h-3.5 w-3.5" /> Phỏng vấn AI về các phần này
+            </Button>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {assessment.weakAreas.map((w) => (
+              <span key={w.topic} className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] text-[var(--text-secondary)]">
+                {w.topic}{w.score !== undefined ? ` · ${w.score}%` : ""}
+              </span>
+            ))}
+          </div>
+          {!journeyRoadmap && (
+            <p className="text-[12.5px] text-[var(--text-secondary)]">Lộ trình theo đánh giá chưa được dựng xong. Bấm “Soạn lại” bên dưới để dựng.</p>
+          )}
+        </div>
+      ) : authUser && profile.targetTrack === activeTrack ? (
+        <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <p className="text-[13px] text-[var(--text-secondary)]">Chưa có đánh giá đầu vào. Làm bài test ngắn và gửi CV để lộ trình bám đúng phần bạn còn yếu.</p>
+          <Button size="sm" className="rounded-full" onClick={() => router.push("/onboarding")}>Làm đánh giá đầu vào</Button>
+        </div>
+      ) : null}
+
       {/* Personalised roadmap */}
       <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
         <Sparkles strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
         <p className="text-[13px] text-[var(--text-secondary)]">
-          {cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Muốn lộ trình sát hơn? Soạn một bản riêng cho cấp ${level}, ưu tiên phần CV của bạn còn thiếu.`}
+          {assessment ? "Kết quả đánh giá thay đổi? Soạn lại để lộ trình bám các phần yếu hiện tại; bài đã học xong được giữ lại."
+            : cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Muốn lộ trình sát hơn? Soạn một bản riêng cho cấp ${level}, ưu tiên phần CV của bạn còn thiếu.`}
         </p>
         <div className="ml-auto flex items-center gap-2">
           {aiRoadmap && (
