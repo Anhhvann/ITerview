@@ -11,7 +11,7 @@ import {
   Mic,
   MicOff,
   Send,
-  Sparkles,
+  Compass,
   User,
   BarChart3,
 } from "lucide-react";
@@ -178,12 +178,12 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--accent)]">
+          <span className="rounded-[5px] bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--accent)]">
             {question}
             {state.phase === "FOLLOW_UP" && ` · ${t("iv.room.followUp")}`}
           </span>
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-[12px] font-semibold tabular-nums text-[var(--text)]"
+            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-[12px] font-semibold tabular-nums text-[var(--text)]"
             aria-label={config.durationMinutes ? t("iv.timeRemaining") : "timer"}
           >
             <Clock className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
@@ -244,7 +244,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           />
 
           {completed && (
-            <div className="rounded-[14px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-center text-[13px] font-medium text-[var(--success)]">
+            <div className="rounded-[10px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-center text-[13px] font-medium text-[var(--success)]">
               {t("iv.room.completed")}
             </div>
           )}
@@ -255,7 +255,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           {showHint && hintFor === lastAi?.id && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-[14px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-[13px] text-[var(--text)]"
+              className="flex items-start gap-2.5 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-[13px] text-[var(--text)]"
             >
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <p>
@@ -271,10 +271,10 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
             <section key={lastUser?.id} className="surface-card space-y-2.5 p-4 text-[13px]">
               <div className="flex items-center justify-between gap-2">
                 <p className="flex items-center gap-1.5 font-semibold text-[var(--accent)]">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <Compass className="h-4 w-4" aria-hidden="true" />
                   {t("iv.practice.feedback")}
                 </p>
-                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent)] tabular-nums">
+                <span className="rounded-[5px] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent)] tabular-nums">
                   {latestFeedback.score}/100
                 </span>
               </div>
@@ -288,7 +288,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-full"
+                className="rounded-[6px]"
                 onClick={() => room.practiceRetry(t("iv.practice.retryText"))}
                 disabled={Boolean(text.trim()) || !["asking", "waiting"].includes(state.status)}
               >
@@ -298,7 +298,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           )}
 
           {providerFailed && !busy && (
-            <p role="status" className="rounded-[14px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-[13px] text-[var(--danger)]">
+            <p role="status" className="rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-[13px] text-[var(--danger)]">
               {vi
                 ? "AI chưa thể chấm câu vừa rồi. Câu trả lời đã lưu và có thể chấm lại trong báo cáo."
                 : "AI could not grade the last answer. It is saved for retry in the report."}
@@ -307,7 +307,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
           {/* Error state */}
           {state.status === "error" && state.error && (
-            <div role="alert" className="rounded-[16px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
+            <div role="alert" className="rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
               <p className="text-[14px] font-semibold text-[var(--danger)]">
                 {state.error.kind === "evaluate" ? t("iv.err.evalTitle") : t("iv.err.turnTitle")}
               </p>
@@ -327,7 +327,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                   <span className="font-semibold">{t("iv.err.yourAnswer")}</span> {lastUser.text}
                 </p>
               )}
-              <Button className="mt-3 rounded-full" size="sm" onClick={room.retry}>
+              <Button className="mt-3 " size="sm" onClick={room.retry}>
                 {state.error.kind === "evaluate" ? t("iv.err.retryEval") : t("iv.err.retry")}
               </Button>
             </div>
@@ -337,7 +337,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           {showLiveMetrics && <LiveScorePanel turns={state.turns} lang={lang === "en" ? "en" : "vi"} />}
 
           {debug && (
-            <aside className="rounded-[12px] border border-dashed border-[var(--border-strong)] p-3 font-mono text-[11px] text-[var(--text-secondary)]">
+            <aside className="rounded-[8px] border border-dashed border-[var(--border-strong)] p-3 font-mono text-[11px] text-[var(--text-secondary)]">
               <p className="font-semibold">{t("iv.debug.title")}</p>
               <p>status={state.status} phase={state.phase} idx={state.mainIdx} fu={state.followUps} stt={room.sttProviderId} tts={String(room.ttsSupported)}</p>
               {room.latencies.map((l, i) => (
@@ -435,7 +435,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                           </span>
                           <div
                             className={cn(
-                              "max-w-[90%] rounded-[14px] px-3.5 py-2.5 text-[13px] leading-relaxed",
+                              "max-w-[90%] rounded-[10px] px-3.5 py-2.5 text-[13px] leading-relaxed",
                               isUser
                                 ? "rounded-br-[4px] bg-[var(--accent)] text-white"
                                 : "rounded-bl-[4px] bg-[var(--surface-subtle)] text-[var(--text)]"
@@ -468,7 +468,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                             ? "Gõ câu trả lời của bạn…"
                             : "Type your answer…"
                       }
-                      className="resize-none rounded-[12px] border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[13px]"
+                      className="resize-none rounded-[8px] border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[13px]"
                     />
 
                     {state.interim && (
@@ -508,7 +508,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
                       <Button
                         size="sm"
-                        className="rounded-full bg-[var(--accent)] px-4 text-white hover:bg-[var(--accent-hover)]"
+                        className="rounded-[5px] bg-[var(--accent)] px-4 text-white hover:bg-[var(--accent-hover)]"
                         onClick={room.send}
                         disabled={busy || completed || !text.trim() || !composing}
                       >
@@ -529,7 +529,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={vi ? "- Situation:\n- Task:\n- Action:\n- Result:" : "- Situation:\n- Task:\n- Action:\n- Result:"}
-                  className="font-mono text-[12px] rounded-[12px]"
+                  className="font-mono text-[12px] rounded-[8px]"
                 />
               </div>
             )}
@@ -544,8 +544,8 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
             <DialogDescription>{userAnswers > 0 ? t("iv.room.endConfirmDesc") : t("iv.room.endConfirmDescNone")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" className="rounded-full" onClick={() => setConfirmEnd(false)}>{t("iv.room.cancel")}</Button>
-            <Button className="rounded-full" onClick={endSession}>{userAnswers > 0 ? t("iv.room.endConfirm") : t("iv.room.endDiscard")}</Button>
+            <Button variant="outline" className=" " onClick={() => setConfirmEnd(false)}>{t("iv.room.cancel")}</Button>
+            <Button className=" " onClick={endSession}>{userAnswers > 0 ? t("iv.room.endConfirm") : t("iv.room.endDiscard")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -560,7 +560,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
               <li
                 key={x.id}
                 className={cn(
-                  "rounded-[14px] p-3 text-[13px]",
+                  "rounded-[10px] p-3 text-[13px]",
                   x.speaker === "ai"
                     ? "bg-[var(--surface-subtle)] text-[var(--text)]"
                     : "bg-[var(--accent)] text-white"

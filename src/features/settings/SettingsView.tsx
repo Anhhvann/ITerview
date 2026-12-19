@@ -100,7 +100,7 @@ export function SettingsView() {
     <>
     <form onSubmit={handleSave} className="space-y-6 max-w-3xl">
       <div className="pb-4 border-b border-[var(--border)]">
-        <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
+        <h1 className="font-display text-[30px] text-[var(--text)]">
           Hồ sơ và kết nối AI
         </h1>
         <p className="text-[14px] text-[var(--muted)] mt-0.5">

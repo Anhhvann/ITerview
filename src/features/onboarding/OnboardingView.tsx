@@ -12,7 +12,7 @@ import {
   FileText,
   Loader2,
   RotateCcw,
-  Sparkles,
+  
   Target,
   Upload,
   XCircle,
@@ -238,17 +238,17 @@ export function OnboardingView() {
 
   const q = test.questions[qIdx];
   const answeredAll = test.questions.length > 0 && test.questions.every((x) => answers[x.id] !== undefined);
-  const chip = (active: boolean) => cn("cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-medium",
+  const chip = (active: boolean) => cn("cursor-pointer rounded-[5px] border px-3.5 py-1.5 text-[13px] font-medium",
     active ? "border-[var(--accent)] bg-[var(--accent)] font-semibold text-white" : "border-[var(--border)] text-[var(--text-secondary)]");
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-4">
       <div className="space-y-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
+          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
           Đánh giá đầu vào
         </span>
-        <h1 className="text-[28px] font-bold tracking-tight text-[var(--text)]">Chào {profile.name}, mình cần biết bạn đang ở đâu</h1>
+        <h1 className="font-display text-[30px] text-[var(--text)]">Chào {profile.name}, mình cần biết bạn đang ở đâu</h1>
         <p className="text-[14px] text-[var(--text-secondary)]">
           Chọn mục tiêu, làm bài test ngắn và gửi CV nếu có. Kết quả dùng để tìm phần bạn còn yếu và dựng lộ trình riêng; sau mỗi buổi phỏng vấn AI, lộ trình được cập nhật lại.
         </p>
@@ -275,7 +275,7 @@ export function OnboardingView() {
                 const active = targetTrack === id;
                 return (
                   <button key={id} type="button" onClick={() => handleTrackChange(id)}
-                    className={cn("flex cursor-pointer items-center gap-2.5 rounded-[14px] border p-3 text-left transition-all",
+                    className={cn("flex cursor-pointer items-center gap-2.5 rounded-[10px] border p-3 text-left transition-all",
                       active ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
                         : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]")}>
                     <Icon className="h-4 w-4 shrink-0" style={{ color: active ? "var(--accent)" : m.solid }} />
@@ -299,7 +299,7 @@ export function OnboardingView() {
                 const active = goal === g.id;
                 return (
                   <button key={g.id} type="button" onClick={() => setGoal(g.id)}
-                    className={cn("cursor-pointer rounded-[14px] border p-3.5 text-left transition-all",
+                    className={cn("cursor-pointer rounded-[10px] border p-3.5 text-left transition-all",
                       active ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]")}>
                     <p className={cn("text-[13.5px] font-semibold", active ? "text-[var(--accent)]" : "text-[var(--text)]")}>{g.title}</p>
                     <p className="mt-0.5 text-[12px] text-[var(--text-secondary)]">{g.desc}</p>
@@ -309,7 +309,7 @@ export function OnboardingView() {
             </div>
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={() => setStep(2)} className="rounded-full px-6">Tiếp theo <ArrowRight className="h-4 w-4" /></Button>
+            <Button onClick={() => setStep(2)} className="rounded-[5px] px-6">Tiếp theo <ArrowRight className="h-4 w-4" /></Button>
           </div>
         </section>
       )}
@@ -337,7 +337,7 @@ export function OnboardingView() {
           </div>
           <div>
             <label htmlFor="ob-skills" className="mb-1.5 block text-[14px] font-semibold text-[var(--text)]">Công nghệ bạn đã dùng (cách nhau bằng dấu phẩy)</label>
-            <Input id="ob-skills" value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="VD: TypeScript, React, PostgreSQL, Docker" className="h-11 rounded-[12px]" />
+            <Input id="ob-skills" value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="VD: TypeScript, React, PostgreSQL, Docker" className="h-11 rounded-[8px]" />
           </div>
           <div>
             <p className="mb-1 text-[14px] font-semibold text-[var(--text)]">Phần bạn tự thấy còn yếu (không bắt buộc, tối đa 4)</p>
@@ -347,7 +347,7 @@ export function OnboardingView() {
                 const active = weakAreas.includes(area);
                 return (
                   <button key={area} type="button" onClick={() => toggleWeakArea(area)}
-                    className={cn("inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors",
+                    className={cn("inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border px-3.5 py-2 text-[13px] font-medium transition-colors",
                       active ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]")}>
                     {active && <Check className="h-3.5 w-3.5" />}
                     {area}
@@ -359,11 +359,11 @@ export function OnboardingView() {
           <div>
             <label htmlFor="ob-note" className="mb-1.5 block text-[14px] font-semibold text-[var(--text)]">Ghi chú thêm (không bắt buộc)</label>
             <Textarea id="ob-note" rows={2} value={focusNote} onChange={(e) => setFocusNote(e.target.value)}
-              placeholder="VD: tuần sau phỏng vấn Backend Node.js, hay lúng túng khi giải thích thiết kế hệ thống" className="rounded-[12px]" />
+              placeholder="VD: tuần sau phỏng vấn Backend Node.js, hay lúng túng khi giải thích thiết kế hệ thống" className="rounded-[8px]" />
           </div>
           <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => setStep(1)} className="rounded-full"><ArrowLeft className="h-4 w-4" /> Quay lại</Button>
-            <Button onClick={goToTest} className="rounded-full px-6">Làm bài test <ArrowRight className="h-4 w-4" /></Button>
+            <Button variant="outline" onClick={() => setStep(1)} className=" "><ArrowLeft className="h-4 w-4" /> Quay lại</Button>
+            <Button onClick={goToTest} className="rounded-[5px] px-6">Làm bài test <ArrowRight className="h-4 w-4" /></Button>
           </div>
         </section>
       )}
@@ -384,17 +384,17 @@ export function OnboardingView() {
               <Loader2 className="h-7 w-7 animate-spin text-[var(--accent)]" aria-hidden="true" />
               <p className="text-[14px] font-medium text-[var(--text)]">AI đang soạn {TEST_SIZE} câu trắc nghiệm theo hướng và cấp độ bạn chọn…</p>
               <p className="text-[12.5px] text-[var(--muted)]">Máy chủ AI chạy CPU nên thường mất 30–90 giây.</p>
-              {test.status === "idle" && <Button size="sm" onClick={() => void loadTest()} className="rounded-full">Bắt đầu soạn đề</Button>}
+              {test.status === "idle" && <Button size="sm" onClick={() => void loadTest()} className=" ">Bắt đầu soạn đề</Button>}
             </div>
           )}
 
           {test.status === "error" && (
-            <div role="alert" className="space-y-3 rounded-[14px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
+            <div role="alert" className="space-y-3 rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
               <p className="text-[14px] font-semibold text-[var(--danger)]">{test.error}</p>
               <p className="text-[13px] text-[var(--text-secondary)]">Bạn có thể thử lại, hoặc làm đề có sẵn trong ngân hàng câu hỏi của hướng này.</p>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" onClick={() => void loadTest()} className="rounded-full"><RotateCcw className="h-3.5 w-3.5" /> Thử lại</Button>
-                <Button size="sm" variant="outline" onClick={pickBankTest} className="rounded-full">Dùng đề có sẵn</Button>
+                <Button size="sm" onClick={() => void loadTest()} className=" "><RotateCcw className="h-3.5 w-3.5" /> Thử lại</Button>
+                <Button size="sm" variant="outline" onClick={pickBankTest} className=" ">Dùng đề có sẵn</Button>
               </div>
             </div>
           )}
@@ -403,7 +403,7 @@ export function OnboardingView() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-[12.5px] text-[var(--muted)]">
                 <span className="font-semibold text-[var(--text)]">Câu {qIdx + 1}/{test.questions.length}</span>
-                {q.topic && <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5">{q.topic}</span>}
+                {q.topic && <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-0.5">{q.topic}</span>}
               </div>
               <p className="text-[15.5px] font-medium leading-relaxed text-[var(--text)]">{q.question}</p>
               <div className="grid gap-2" role="radiogroup" aria-label={`Lựa chọn cho câu ${qIdx + 1}`}>
@@ -411,7 +411,7 @@ export function OnboardingView() {
                   const chosen = answers[q.id] === i;
                   return (
                     <button key={i} type="button" role="radio" aria-checked={chosen} onClick={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
-                      className={cn("flex cursor-pointer items-start gap-3 rounded-[12px] border p-3 text-left text-[14px] transition-colors",
+                      className={cn("flex cursor-pointer items-start gap-3 rounded-[8px] border p-3 text-left text-[14px] transition-colors",
                         chosen ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]")}>
                       <span className={cn("mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold",
                         chosen ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border-strong)]")}>{String.fromCharCode(65 + i)}</span>
@@ -433,13 +433,13 @@ export function OnboardingView() {
           )}
 
           <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => (test.status === "ready" && qIdx > 0 ? setQIdx(qIdx - 1) : setStep(2))} className="rounded-full">
+            <Button variant="outline" onClick={() => (test.status === "ready" && qIdx > 0 ? setQIdx(qIdx - 1) : setStep(2))} className=" ">
               <ArrowLeft className="h-4 w-4" /> Quay lại
             </Button>
             {test.status === "ready" && (qIdx < test.questions.length - 1 ? (
-              <Button onClick={() => setQIdx(qIdx + 1)} disabled={answers[q?.id ?? ""] === undefined} className="rounded-full px-6">Câu tiếp <ArrowRight className="h-4 w-4" /></Button>
+              <Button onClick={() => setQIdx(qIdx + 1)} disabled={answers[q?.id ?? ""] === undefined} className="rounded-[5px] px-6">Câu tiếp <ArrowRight className="h-4 w-4" /></Button>
             ) : (
-              <Button onClick={() => setStep(4)} disabled={!answeredAll} className="rounded-full px-6">Nộp bài <ArrowRight className="h-4 w-4" /></Button>
+              <Button onClick={() => setStep(4)} disabled={!answeredAll} className="rounded-[5px] px-6">Nộp bài <ArrowRight className="h-4 w-4" /></Button>
             ))}
           </div>
         </section>
@@ -455,7 +455,7 @@ export function OnboardingView() {
               AI chấm CV theo hướng {TRACK_META[targetTrack].short.vi}, tìm kỹ năng còn thiếu so với JD và dùng dự án trong CV để đặt câu hỏi phỏng vấn sau này. Chưa có CV thì bỏ qua, đánh giá sẽ dựa trên bài test.
             </p>
           </div>
-          <label className={cn("flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border border-dashed p-6 text-center transition-colors",
+          <label className={cn("flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border border-dashed p-6 text-center transition-colors",
             cvFile ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--border-strong)] hover:border-[var(--accent)]")}>
             <Upload className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
             <span className="text-[14px] font-medium text-[var(--text)]">{cvFile ? cvFile.name : "Chọn file CV (PDF hoặc DOCX, tối đa 5 MB)"}</span>
@@ -470,13 +470,13 @@ export function OnboardingView() {
           <div>
             <label htmlFor="ob-jd" className="mb-1.5 block text-[14px] font-semibold text-[var(--text)]">Mô tả công việc đang nhắm tới (không bắt buộc)</label>
             <Textarea id="ob-jd" rows={4} value={jdText} onChange={(e) => setJdText(e.target.value)}
-              placeholder="Dán phần yêu cầu của tin tuyển dụng để AI so khớp kỹ năng" className="rounded-[12px]" />
+              placeholder="Dán phần yêu cầu của tin tuyển dụng để AI so khớp kỹ năng" className="rounded-[8px]" />
           </div>
           <div className="flex flex-wrap justify-between gap-2 pt-2">
-            <Button variant="outline" onClick={() => setStep(3)} className="rounded-full"><ArrowLeft className="h-4 w-4" /> Quay lại</Button>
+            <Button variant="outline" onClick={() => setStep(3)} className=" "><ArrowLeft className="h-4 w-4" /> Quay lại</Button>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => void finish(false)} className="rounded-full">Bỏ qua CV</Button>
-              <Button onClick={() => void finish(true)} disabled={!cvFile} className="rounded-full px-6"><Sparkles className="h-4 w-4" /> Đánh giá và dựng lộ trình</Button>
+              <Button variant="outline" onClick={() => void finish(false)} className=" ">Bỏ qua CV</Button>
+              <Button onClick={() => void finish(true)} disabled={!cvFile} className="rounded-[5px] px-6"><Compass className="h-4 w-4" /> Đánh giá và dựng lộ trình</Button>
             </div>
           </div>
         </section>
@@ -496,7 +496,7 @@ export function OnboardingView() {
 
           <ul className="space-y-2" aria-live="polite">
             {progress.map((p) => (
-              <li key={p.id} className="flex items-center gap-2.5 rounded-[12px] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--text)]">
+              <li key={p.id} className="flex items-center gap-2.5 rounded-[8px] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--text)]">
                 {p.state === "run" ? <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--accent)]" aria-hidden="true" />
                   : p.state === "done" ? <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
                   : <XCircle className="h-4 w-4 shrink-0 text-[var(--danger)]" aria-hidden="true" />}
@@ -542,7 +542,7 @@ export function OnboardingView() {
                   <li key={w.topic} className="flex flex-wrap items-center gap-2 text-[13.5px] text-[var(--text)]">
                     <span className="w-5 text-right tabular-nums text-[var(--muted)]">{i + 1}.</span>
                     <span className="font-medium">{w.topic}</span>
-                    <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[11.5px] text-[var(--text-secondary)]">
+                    <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11.5px] text-[var(--text-secondary)]">
                       {w.source === "test" ? "bài test" : w.source === "cv" ? "CV/JD" : w.source === "interview" ? "phỏng vấn" : "bạn tự chọn"}
                       {w.detail ? ` · ${w.detail}` : ""}
                     </span>
@@ -553,9 +553,9 @@ export function OnboardingView() {
           )}
 
           {roadmapError && !running && (
-            <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-[13px] text-[var(--text-secondary)]">
+            <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-[13px] text-[var(--text-secondary)]">
               <span>{roadmapError}</span>
-              <Button size="sm" onClick={async () => { if (result) { setRunning(true); await buildRoadmap(result); setRunning(false); } }} className="rounded-full">
+              <Button size="sm" onClick={async () => { if (result) { setRunning(true); await buildRoadmap(result); setRunning(false); } }} className=" ">
                 <RotateCcw className="h-3.5 w-3.5" /> Dựng lại lộ trình
               </Button>
             </div>
@@ -563,8 +563,8 @@ export function OnboardingView() {
 
           {result && !running && (
             <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--border)] pt-4">
-              <Button variant="outline" onClick={() => router.push("/dashboard")} className="rounded-full">Về trang tổng quan</Button>
-              <Button onClick={() => router.push("/roadmaps")} className="rounded-full px-6">Bắt đầu học theo lộ trình <ArrowRight className="h-4 w-4" /></Button>
+              <Button variant="outline" onClick={() => router.push("/dashboard")} className=" ">Về trang tổng quan</Button>
+              <Button onClick={() => router.push("/roadmaps")} className="rounded-[5px] px-6">Bắt đầu học theo lộ trình <ArrowRight className="h-4 w-4" /></Button>
             </div>
           )}
         </section>

@@ -61,7 +61,7 @@ export function StatCard({
   return (
     <div className={cn("surface-card p-5", className)}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[13px] font-medium text-[var(--muted)]">{label}</p>
+        <p className="label-mono">{label}</p>
         {Icon && (
           <span
             className="grid h-8 w-8 shrink-0 place-items-center text-[var(--muted)]"
@@ -71,9 +71,9 @@ export function StatCard({
         )}
       </div>
       <div className="mt-2 flex items-end justify-between gap-2">
-        <p className="flex items-baseline gap-1 font-mono text-[32px] font-semibold leading-none tracking-tight text-[var(--text)]">
+        <p className="flex items-baseline gap-1 font-display num text-[38px] leading-none text-[var(--text)]">
           {value}
-          {unit && <span className="text-[14px] font-normal text-[var(--muted)]">{unit}</span>}
+          {unit && <span className="font-sans text-[13px] text-[var(--muted)]">{unit}</span>}
         </p>
         {spark && <Sparkline data={spark} color={color} />}
       </div>

@@ -34,7 +34,7 @@ export function RebuildRoadmapCard({ report }: { report: InterviewReport }) {
   };
 
   return (
-    <div className="mt-4 rounded-[14px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4 print:hidden">
+    <div className="mt-4 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4 print:hidden">
       <p className="text-[14px] font-semibold text-[var(--text)]">
         {vi ? "Cập nhật lộ trình theo buổi phỏng vấn này" : "Update your roadmap from this interview"}
       </p>
@@ -47,11 +47,11 @@ export function RebuildRoadmapCard({ report }: { report: InterviewReport }) {
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {state === "done" ? (
-          <Button size="sm" className="rounded-full" onClick={() => router.push(`/roadmaps/${report.config.track}`)}>
+          <Button size="sm" className=" " onClick={() => router.push(`/roadmaps/${report.config.track}`)}>
             {vi ? "Xem lộ trình mới" : "Open the new roadmap"}
           </Button>
         ) : (
-          <Button size="sm" className="rounded-full" disabled={state === "busy"} onClick={() => void run()}>
+          <Button size="sm" className=" " disabled={state === "busy"} onClick={() => void run()}>
             {state === "busy" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
             {state === "busy" ? (vi ? "Đang dựng lại lộ trình…" : "Rebuilding…") : applied ? (vi ? "Dựng lại lần nữa" : "Rebuild again") : (vi ? "Dựng lại lộ trình" : "Rebuild roadmap")}
           </Button>

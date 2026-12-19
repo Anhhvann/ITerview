@@ -61,7 +61,7 @@ export function LiveScorePanel({ turns, lang }: LiveScorePanelProps) {
               {vi ? `Trung bình qua ${graded.length} câu trả lời` : `Average across ${graded.length} answer(s)`}
             </p>
           </div>
-          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent)] tabular-nums">
+          <span className="rounded-[5px] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent)] tabular-nums">
             {avgOverall}%
           </span>
         </div>

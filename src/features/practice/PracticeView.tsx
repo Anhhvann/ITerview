@@ -9,7 +9,7 @@ import {
   Loader2,
   Play,
   RotateCcw,
-  Sparkles,
+  Compass,
   Trophy,
   XCircle,
 } from "lucide-react";
@@ -26,7 +26,7 @@ import { runInWorker, type TestResult } from "./run-in-worker";
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
-    <div className="h-[320px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] flex items-center justify-center text-[13px] text-[var(--muted)]">
+    <div className="h-[320px] w-full rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] flex items-center justify-center text-[13px] text-[var(--muted)]">
       Đang tải Monaco Code Editor...
     </div>
   ),
@@ -259,7 +259,7 @@ export function PracticeView() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
-          <h1 className="text-[24px] font-bold text-[var(--text)] tracking-tight">
+          <h1 className="font-display text-[30px] text-[var(--text)]">
             Luyện tập · {trackDisplay} · {profile.targetLevel}
           </h1>
           <p className="text-[14px] text-[var(--muted)] mt-0.5">
@@ -279,7 +279,7 @@ export function PracticeView() {
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-all duration-150 cursor-pointer ${
+                className={`flex items-center gap-1.5 rounded-[5px] px-4 py-1.5 text-[12.5px] font-semibold transition-all duration-150 cursor-pointer ${
                   tab === item.id
                     ? "bg-[var(--accent)] text-white shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text)]"
@@ -309,7 +309,7 @@ export function PracticeView() {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
                   }}
-                  className={`rounded-full border px-3 py-1 text-[12px] font-medium cursor-pointer ${
+                  className={`rounded-[5px] border px-3 py-1 text-[12px] font-medium cursor-pointer ${
                     quizTrack === "all"
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
                       : "border-[var(--border)] text-[var(--text-secondary)]"
@@ -328,7 +328,7 @@ export function PracticeView() {
                         setQuizAnswers({});
                         setQuizSubmitted(false);
                       }}
-                      className={`rounded-full border px-3 py-1 text-[12px] font-medium cursor-pointer ${
+                      className={`rounded-[5px] border px-3 py-1 text-[12px] font-medium cursor-pointer ${
                         quizTrack === t.id
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
                           : "border-[var(--border)] text-[var(--text-secondary)]"
@@ -350,7 +350,7 @@ export function PracticeView() {
                   setQuizAnswers({});
                   setQuizSubmitted(false);
                 }}
-                className="h-9 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[12.5px] text-[var(--text)]"
+                className="h-9 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[12.5px] text-[var(--text)]"
               >
                 <option value={5}>5 câu</option>
                 <option value={10}>10 câu</option>
@@ -364,14 +364,14 @@ export function PracticeView() {
                 disabled={genQuizBusy}
                 onClick={handleGeneratePersonalMcq}
               >
-                {genQuizBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                {genQuizBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Compass className="h-3.5 w-3.5" />}
                 {genQuizBusy ? "Đang tạo đề…" : "Soạn thêm 5 câu theo CV"}
               </Button>
               {quizSubmitted && (
                 <Button
                   size="sm"
                   variant="secondary"
-                  className="rounded-full"
+                  className="rounded-[6px]"
                   onClick={() => {
                     setQuizAnswers({});
                     setQuizSubmitted(false);
@@ -389,7 +389,7 @@ export function PracticeView() {
             {mcqPool.map((q, idx) => {
               const picked = quizAnswers[q.id];
               return (
-                <div key={q.id} className="rounded-[14px] border border-[var(--border)] p-4 space-y-3">
+                <div key={q.id} className="rounded-[10px] border border-[var(--border)] p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[14px] font-medium text-[var(--text)]">
                       <span className="font-mono text-[var(--accent)] mr-2 font-bold">
@@ -400,7 +400,7 @@ export function PracticeView() {
                     <div className="flex shrink-0 items-center gap-1.5">
                       {q.id.startsWith("ai-") && <Badge variant="accent">Soạn riêng</Badge>}
                       {q.topic && (
-                        <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)]">
+                        <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)]">
                           {q.topic}
                         </span>
                       )}
@@ -434,7 +434,7 @@ export function PracticeView() {
                               [q.id]: optIdx,
                             }))
                           }
-                          className={`rounded-[12px] border p-3 text-left text-[13px] transition-colors duration-150 cursor-pointer ${cls}`}
+                          className={`rounded-[8px] border p-3 text-left text-[13px] transition-colors duration-150 cursor-pointer ${cls}`}
                         >
                           <span className="font-mono font-semibold mr-2">
                             {String.fromCharCode(65 + optIdx)}.
@@ -456,11 +456,11 @@ export function PracticeView() {
           </div>
 
           {!quizSubmitted ? (
-            <Button onClick={handleQuizSubmit} size="lg" className="rounded-full">
+            <Button onClick={handleQuizSubmit} size="lg" className=" ">
               Nộp bài &amp; Chấm điểm
             </Button>
           ) : (
-            <div className="rounded-[14px] bg-[var(--accent-soft)] border border-[var(--accent-border)] p-4 flex items-center justify-between">
+            <div className="rounded-[10px] bg-[var(--accent-soft)] border border-[var(--accent-border)] p-4 flex items-center justify-between">
               <div>
                 <p className="text-[14px] font-semibold text-[var(--text)]">
                   Kết quả:{" "}
@@ -495,7 +495,7 @@ export function PracticeView() {
                 value={genDifficulty}
                 aria-label="Độ khó bài AI"
                 onChange={(e) => setGenDifficulty(e.target.value as "Easy" | "Medium" | "Hard")}
-                className="h-9 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[12.5px] text-[var(--text)]"
+                className="h-9 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[12.5px] text-[var(--text)]"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -507,7 +507,7 @@ export function PracticeView() {
                 disabled={genChallengeBusy}
                 onClick={handleGeneratePersonalChallenge}
               >
-                {genChallengeBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                {genChallengeBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Compass className="h-3.5 w-3.5" />}
                 {genChallengeBusy ? "Đang tạo & kiểm thử…" : "Tạo bài Code AI mới"}
               </Button>
             </div>
@@ -531,7 +531,7 @@ export function PracticeView() {
                       key={f.id}
                       type="button"
                       onClick={() => setChallengeFilter(f.id)}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer ${
+                      className={`rounded-[5px] px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer ${
                         challengeFilter === f.id
                           ? "bg-[var(--accent)] text-white"
                           : "bg-[var(--surface-subtle)] text-[var(--muted)]"
@@ -554,7 +554,7 @@ export function PracticeView() {
                         setSelectedChallengeId(c.id);
                         setTestResults([]);
                       }}
-                      className={`rounded-full border px-3 py-1 text-[12px] font-medium flex items-center gap-1.5 cursor-pointer transition-colors duration-150 ${
+                      className={`rounded-[5px] border px-3 py-1 text-[12px] font-medium flex items-center gap-1.5 cursor-pointer transition-colors duration-150 ${
                         c.id === activeChallenge.id
                           ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-semibold"
                           : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]"
@@ -563,7 +563,7 @@ export function PracticeView() {
                       {solved && (
                         <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[var(--success)]" />
                       )}
-                      {isAi && <Sparkles className="h-3 w-3 text-[var(--accent)]" />}
+                      {isAi && <Compass className="h-3 w-3 text-[var(--accent)]" />}
                       {c.title.split("—")[0].trim()}
                     </button>
                   );
@@ -602,7 +602,7 @@ export function PracticeView() {
                 {activeChallenge.examples.map((ex, i) => (
                   <div
                     key={i}
-                    className="rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border)] p-3 font-mono text-[12px] space-y-1"
+                    className="rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border)] p-3 font-mono text-[12px] space-y-1"
                   >
                     <p className="text-[var(--text)]">
                       <span className="text-[var(--muted)]">Input: </span>
@@ -621,7 +621,7 @@ export function PracticeView() {
                 ))}
               </div>
 
-              <div className="rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border)] p-3 text-[12px] text-[var(--text-secondary)]">
+              <div className="rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border)] p-3 text-[12px] text-[var(--text-secondary)]">
                 <strong className="text-[var(--text)]">Độ phức tạp mục tiêu: </strong>
                 {activeChallenge.complexityHint}
               </div>
@@ -637,7 +637,7 @@ export function PracticeView() {
                   <Button
                     size="sm"
                     variant="secondary"
-                    className="rounded-full"
+                    className="rounded-[6px]"
                     onClick={() =>
                       setCodeMap((prev) => ({
                         ...prev,
@@ -651,7 +651,7 @@ export function PracticeView() {
                   <Button
                     size="sm"
                     variant="secondary"
-                    className="rounded-full"
+                    className="rounded-[6px]"
                     onClick={() =>
                       setCodeMap((prev) => ({
                         ...prev,
@@ -661,14 +661,14 @@ export function PracticeView() {
                   >
                     Xem lời giải chuẩn
                   </Button>
-                  <Button size="sm" variant="primary" className="rounded-full" onClick={handleRunCode} disabled={running}>
+                  <Button size="sm" variant="primary" className=" " onClick={handleRunCode} disabled={running}>
                     <Play strokeWidth={1.75} className="h-3.5 w-3.5" />
                     {running ? "Đang chạy…" : "Chạy Test Cases"}
                   </Button>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-[12px] border border-[var(--border-strong)]">
+              <div className="overflow-hidden rounded-[8px] border border-[var(--border-strong)]">
                 <MonacoEditor
                   height="320px"
                   defaultLanguage="javascript"
@@ -705,7 +705,7 @@ export function PracticeView() {
                     {testResults.map((r, i) => (
                       <div
                         key={i}
-                        className={`rounded-[12px] border p-3 text-[12px] font-mono ${
+                        className={`rounded-[8px] border p-3 text-[12px] font-mono ${
                           r.passed
                             ? "bg-[var(--success-bg)] border-[var(--success-border)] text-[var(--success)]"
                             : "bg-[var(--danger-bg)] border-[var(--danger-border)] text-[var(--danger)]"

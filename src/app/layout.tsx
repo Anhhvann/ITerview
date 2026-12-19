@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppStoreProvider } from "@/core/store/app-store";
 import { I18nProvider } from "@/core/i18n";
@@ -10,6 +10,14 @@ const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -35,7 +43,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`dark ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${beVietnamPro.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen selection:bg-[var(--accent-soft)] selection:text-[var(--accent)]">
         <AppStoreProvider>

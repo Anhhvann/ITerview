@@ -9,7 +9,7 @@ import {
   AlertTriangle,
   Printer,
   RotateCcw,
-  Sparkles,
+  Compass,
   Trash2,
   Mic,
 } from "lucide-react";
@@ -168,7 +168,7 @@ export function ReportBody({ report, onDelete, regrade }: {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--muted)]">
-            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-semibold text-[var(--accent)]">
+            <span className="rounded-[5px] bg-[var(--accent-soft)] px-2.5 py-0.5 font-semibold text-[var(--accent)]">
               {track.label[lang]}
             </span>
             <span>·</span>
@@ -176,24 +176,24 @@ export function ReportBody({ report, onDelete, regrade }: {
             <span>·</span>
             <span>{new Date(report.createdAt).toLocaleString(lang === "en" ? "en-US" : "vi-VN")}</span>
           </div>
-          <h1 className="mt-1.5 text-[26px] font-bold tracking-tight text-[var(--text)]">{c.title}</h1>
+          <h1 className="font-display mt-1.5 text-[30px] text-[var(--text)]">{c.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
-          <Button variant="outline" size="sm" className="rounded-full" onClick={() => window.print()}>
+          <Button variant="outline" size="sm" className=" " onClick={() => window.print()}>
             <Printer className="h-3.5 w-3.5" aria-hidden="true" /> {c.print}
           </Button>
           {regrade && regrade.remaining > 0 && (
-            <Button variant="outline" size="sm" className="rounded-full border-[var(--accent-border)] text-[var(--accent)]" disabled={regrade.busy} onClick={regrade.start}>
+            <Button variant="outline" size="sm" className=" border-[var(--accent-border)] text-[var(--accent)]" disabled={regrade.busy} onClick={regrade.start}>
               {regrade.busy ? (en ? "Grading…" : "Đang chấm…")
                 : en ? `Grade missing answers (${regrade.remaining})` : `Chấm lại lượt còn thiếu (${regrade.remaining})`}
             </Button>
           )}
           {onDelete && (
-            <Button variant="outline" size="sm" className="rounded-full" disabled={regrade?.busy} onClick={() => setConfirm(true)}>
+            <Button variant="outline" size="sm" className=" " disabled={regrade?.busy} onClick={() => setConfirm(true)}>
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> {c.del}
             </Button>
           )}
-          <Button size="sm" className="rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]" onClick={() => router.push("/interview")}>
+          <Button size="sm" className=" bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]" onClick={() => router.push("/interview")}>
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> {c.again}
           </Button>
         </div>
@@ -219,7 +219,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                   >
                     {Math.round(report.totalScore)}%
                   </span>
-                  <span className="rounded-full bg-[var(--success-bg)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--success)]">
+                  <span className="rounded-[5px] bg-[var(--success-bg)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--success)]">
                     {competencies?.provisional ? (en ? "Provisional" : "Tạm tính") : report.readinessLevel}
                   </span>
                 </div>
@@ -239,13 +239,13 @@ export function ReportBody({ report, onDelete, regrade }: {
 
           {!competencies?.noScore && (
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-[12px] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[8px] bg-[var(--surface-subtle)] p-3">
                 <p className="text-[11px] font-medium text-[var(--muted)]">{c.content}{!competencies ? " · 70%" : ""}</p>
                 <p className="mt-0.5 font-mono text-[22px] font-bold text-[var(--accent)] tabular-nums">
                   {competencies && !competencies.availableCriteria.some((key) => key !== "communication") ? "—" : report.contentScore}
                 </p>
               </div>
-              <div className="rounded-[12px] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[8px] bg-[var(--surface-subtle)] p-3">
                 <p className="text-[11px] font-medium text-[var(--muted)]">{c.comm}{!competencies ? " · 30%" : ""}</p>
                 <p className="mt-0.5 font-mono text-[22px] font-bold text-[var(--warning)] tabular-nums">
                   {competencies && !competencies.availableCriteria.includes("communication") ? "—" : report.communicationScore}
@@ -312,7 +312,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                 [c.fillers, sm.fillerCount],
                 [c.words, sm.totalWords],
               ].map(([k, v]) => (
-                <div key={String(k)} className="rounded-[12px] bg-[var(--surface-subtle)] p-3">
+                <div key={String(k)} className="rounded-[8px] bg-[var(--surface-subtle)] p-3">
                   <dt className="text-[11px] font-medium text-[var(--muted)]">{k}</dt>
                   <dd className="mt-1 font-mono text-[20px] font-bold text-[var(--text)] tabular-nums">{v}</dd>
                 </div>
@@ -334,7 +334,7 @@ export function ReportBody({ report, onDelete, regrade }: {
           )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {competencies.topics.map((topic) => (
-              <div key={topic.topic} className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[13px]">
+              <div key={topic.topic} className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[13px]">
                 <span className="font-medium text-[var(--text)]">{topic.topic}</span>
                 <span className="text-[12px] font-semibold text-[var(--text-secondary)]">
                   {topic.score === null ? statusLabels[topic.status ?? "NOT_ASKED"] : `${topic.score}/100 · ${topic.observed} ${en ? "independent" : "lượt tự trả lời"}`}
@@ -374,7 +374,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                       type="button"
                       onClick={() => selectQuestion(i)}
                       className={cn(
-                        "flex w-full items-start gap-3 rounded-[12px] p-2 text-left transition-colors cursor-pointer",
+                        "flex w-full items-start gap-3 rounded-[8px] p-2 text-left transition-colors cursor-pointer",
                         active ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--surface-subtle)]"
                       )}
                     >
@@ -433,7 +433,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                       <span className="truncate">{q.question}</span>
                     </span>
                     <span
-                      className="shrink-0 rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[12px] font-bold tabular-nums"
+                      className="shrink-0 rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[12px] font-bold tabular-nums"
                       style={{ color: q.score == null ? undefined : scoreTone(q.score * 10) }}
                     >
                       {q.skipped
@@ -444,7 +444,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                     </span>
                   </summary>
                   <div className="space-y-3.5 border-t border-[var(--border)] px-5 py-4 text-[14px] text-[var(--text-secondary)]">
-                    <div className="rounded-[12px] bg-[var(--surface-subtle)] p-3.5">
+                    <div className="rounded-[8px] bg-[var(--surface-subtle)] p-3.5">
                       <Block label={c.yours}>{q.userAnswer || statusLabels.UNANSWERED}</Block>
                     </div>
 
@@ -468,14 +468,14 @@ export function ReportBody({ report, onDelete, regrade }: {
                     {(!!q.correctPoints?.length || !!q.missingPoints?.length) && (
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {!!q.correctPoints?.length && (
-                          <div className="rounded-[12px] border border-[var(--success-border)] bg-[var(--success-bg)]/60 p-3">
+                          <div className="rounded-[8px] border border-[var(--success-border)] bg-[var(--success-bg)]/60 p-3">
                             <Block label={en ? "Correct points" : "Ý trả lời đúng"}>
                               <List items={q.correctPoints} none={c.none} dotColor="bg-[#10b981]" />
                             </Block>
                           </div>
                         )}
                         {!!q.missingPoints?.length && (
-                          <div className="rounded-[12px] border border-[var(--warning-border)] bg-[var(--warning-bg)]/60 p-3">
+                          <div className="rounded-[8px] border border-[var(--warning-border)] bg-[var(--warning-bg)]/60 p-3">
                             <Block label={en ? "Missing points" : "Ý còn thiếu"}>
                               <List items={q.missingPoints} none={c.none} dotColor="bg-[#f97316]" />
                             </Block>
@@ -485,7 +485,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                     )}
 
                     {!!q.misconceptions?.length && (
-                      <div className="rounded-[12px] border border-[var(--danger-border)] bg-[var(--danger-bg)]/60 p-3">
+                      <div className="rounded-[8px] border border-[var(--danger-border)] bg-[var(--danger-bg)]/60 p-3">
                         <Block label={en ? "Misconceptions" : "Kiến thức hiểu sai"}>
                           <List items={q.misconceptions} none={c.none} dotColor="bg-[#ef4444]" />
                         </Block>
@@ -496,7 +496,7 @@ export function ReportBody({ report, onDelete, regrade }: {
                       <Block label={c.rubric}>
                         <div className="mt-1 flex flex-wrap gap-2">
                           {Object.entries(q.criteria!).map(([key, score]) => (
-                            <span key={key} className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--text)]">
+                            <span key={key} className="rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--text)]">
                               {criterionLabels[key] ?? key}: <strong>{score}/10</strong>
                             </span>
                           ))}
@@ -507,9 +507,9 @@ export function ReportBody({ report, onDelete, regrade }: {
                     {q.evidence && <Block label={c.evidence}>“{q.evidence}”</Block>}
 
                     {q.improvedAnswer && (
-                      <div className="rounded-[12px] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 p-3.5">
+                      <div className="rounded-[8px] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 p-3.5">
                         <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold uppercase text-[var(--accent)]">
-                          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                           {c.better}
                         </p>
                         <div className="whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text)]">
@@ -537,10 +537,10 @@ export function ReportBody({ report, onDelete, regrade }: {
         )}
         <RebuildRoadmapCard report={report} />
         <div className="mt-4 flex flex-wrap gap-2 print:hidden">
-          <Button asChild size="sm" variant="outline" className="rounded-full">
+          <Button asChild size="sm" variant="outline" className=" ">
             <Link href={`/questions?track=${report.config.track}`}>{TRACK_META[report.config.track].short[lang]} · {lang === "en" ? "Question bank" : "Ngân hàng câu hỏi"}</Link>
           </Button>
-          <Button asChild size="sm" variant="outline" className="rounded-full">
+          <Button asChild size="sm" variant="outline" className=" ">
             <Link href={`/roadmaps/${report.config.track}`}>{lang === "en" ? "Roadmap" : "Lộ trình"}</Link>
           </Button>
         </div>
@@ -572,8 +572,8 @@ export function ReportBody({ report, onDelete, regrade }: {
               <DialogDescription>{c.delDesc}</DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <Button variant="outline" className="rounded-full" onClick={() => setConfirm(false)}>{c.cancel}</Button>
-              <Button variant="destructive" className="rounded-full" onClick={onDelete}>{c.del}</Button>
+              <Button variant="outline" className=" " onClick={() => setConfirm(false)}>{c.cancel}</Button>
+              <Button variant="destructive" className=" " onClick={onDelete}>{c.del}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

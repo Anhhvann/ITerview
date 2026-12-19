@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { History, Briefcase, FileText, Sparkles } from "lucide-react";
+import { History, Briefcase, FileText, Compass } from "lucide-react";
 import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -47,7 +47,7 @@ function StepCard({
   return (
     <section className="surface-card p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[12px] font-bold text-white shadow-[0_4px_10px_rgba(224,79,38,0.28)]">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[12px] font-bold text-white">
           {step}
         </span>
         <div className="flex items-center gap-2">
@@ -83,9 +83,9 @@ function Segmented<T extends string | number>({
           aria-label={o.label}
           onClick={() => onChange(o.id)}
           className={cn(
-            "min-h-9 rounded-full border px-3.5 text-[13px] transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
+            "min-h-9 rounded-[6px] border px-3.5 text-[13px] transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
             value === o.id
-              ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)] shadow-[0_2px_8px_rgba(224,79,38,0.12)]"
+              ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
               : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           )}
         >
@@ -270,10 +270,10 @@ export function InterviewSetupView() {
       <PageHeader title={t("iv.setup.title")} description={t("iv.setup.desc")} />
 
       {studyTopic && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--success)]">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <Compass className="h-4 w-4" aria-hidden="true" />
               {vi
                 ? `Phỏng vấn Mock AI tập trung vào chủ đề vừa học: "${studyTopic}"`
                 : `AI Mock Interview focused on your studied topic: "${studyTopic}"`}
@@ -288,7 +288,7 @@ export function InterviewSetupView() {
       )}
 
       {resumable && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[14px] font-semibold text-[var(--accent)]">
               <History className="h-4 w-4" aria-hidden="true" /> {t("iv.resume.title")}
@@ -302,11 +302,11 @@ export function InterviewSetupView() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" className="rounded-full" onClick={() => router.push(`/interview/${resumable.id}`)}>{t("iv.resume.go")}</Button>
+            <Button size="sm" className=" " onClick={() => router.push(`/interview/${resumable.id}`)}>{t("iv.resume.go")}</Button>
             <Button
               size="sm"
               variant="outline"
-              className="rounded-full"
+              className="rounded-[6px]"
               onClick={() => {
                 clearActiveSession();
                 setResumable(null);
@@ -363,7 +363,7 @@ export function InterviewSetupView() {
                 value={cvId}
                 onChange={(e) => setCvId(e.target.value)}
                 aria-label={t("iv.f.cv")}
-                className="h-10 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                className="h-10 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
               >
                 <option value="">{t("iv.f.cvNone")}</option>
                 {cvHistory.map((c) => (
@@ -379,12 +379,12 @@ export function InterviewSetupView() {
                 onChange={(e) => setJd(e.target.value)}
                 placeholder={t("iv.f.jdPh")}
                 rows={3}
-                className="rounded-[12px]"
+                className="rounded-[8px]"
               />
             </Field>
           </StepCard>
 
-          <StepCard step={3} title={vi ? "Người phỏng vấn" : "Interviewer"} icon={Sparkles}>
+          <StepCard step={3} title={vi ? "Người phỏng vấn" : "Interviewer"} icon={Compass}>
             <Field label={t("iv.feedbackMode")}>
               <Segmented
                 label={t("iv.feedbackMode")}
@@ -437,7 +437,7 @@ export function InterviewSetupView() {
                   ? "Ví dụ: hỏi nhiều về system design, đừng gợi ý, hỏi xoáy khi mình trả lời chung chung, nói chuyện thân thiện hơn…"
                   : "e.g. focus on system design, give no hints, push back on vague answers, keep a friendly tone…"}
                 rows={2}
-                className="rounded-[12px]"
+                className="rounded-[8px]"
               />
               <p className="mt-1 text-[11px] text-[var(--muted)]">{customInstruction.length}/300</p>
             </Field>

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, CheckCircle2, FileSearch, Mic, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, BookOpenCheck, CheckCircle2, FileSearch, Mic, Compass, Target, Trophy } from "lucide-react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { SkeletonCard, SkeletonList } from "@/components/common/skeleton-card";
@@ -130,48 +130,42 @@ export function DashboardView() {
       {hydrated && <JourneyCard vi={vi} />}
       {hydrated && (
         profile.onboarding ? (
-          <section className="surface-card border-[var(--accent-border)] bg-gradient-to-br from-[var(--accent-soft)]/70 via-[var(--surface)] to-[var(--surface)] p-5 sm:p-6">
+          <section className="surface-card p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0 max-w-3xl space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[var(--accent)]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {vi ? `Kế hoạch ôn của ${profile.name}` : `${profile.name}'s study plan`}
-                  </span>
-                  <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)] border border-[var(--border)]">
-                    {profile.onboarding.timelineWeeks} {vi ? "tuần" : "wks"} · {profile.onboarding.dailyMinutes} {vi ? "phút/ngày" : "min/day"}
-                  </span>
-                </div>
+                <p className="label-mono">
+                  {vi ? "Kế hoạch ôn" : "Study plan"} · {profile.onboarding.timelineWeeks} {vi ? "tuần" : "wks"} · {profile.onboarding.dailyMinutes} {vi ? "phút/ngày" : "min/day"}
+                </p>
                 {profile.onboarding.aiPlanSummary && (
                   <p className="text-[14px] leading-relaxed text-[var(--text)]">
                     {profile.onboarding.aiPlanSummary}
                   </p>
                 )}
               </div>
-              <Button asChild variant="outline" size="sm" className="rounded-full shrink-0">
+              <Button asChild variant="outline" size="sm" className=" shrink-0">
                 <Link href="/onboarding">{vi ? "Làm lại khảo sát" : "Retake survey"}</Link>
               </Button>
             </div>
 
             {profile.onboarding.aiWeeklyFocus && profile.onboarding.aiWeeklyFocus.length > 0 && (
-              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <ol className="mt-5 grid border-t border-[var(--border)] sm:grid-cols-2">
                 {profile.onboarding.aiWeeklyFocus.slice(0, 4).map((item, idx) => (
-                  <div
+                  <li
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]/90 px-3.5 py-2.5 text-[12.5px] leading-snug text-[var(--text-secondary)]"
+                    className={`grid grid-cols-[28px_1fr] gap-2 border-b border-[var(--border)] py-3 text-[13px] leading-snug text-[var(--text-secondary)] ${idx % 2 ? "sm:border-l sm:pl-4" : "sm:pr-4"}`}
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
+                    <span className="font-mono text-[11px] text-[var(--muted)] pt-0.5">{String(idx + 1).padStart(2, "0")}</span>
                     <span>{item}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             )}
           </section>
         ) : (
           <section className="surface-card flex flex-wrap items-center justify-between gap-4 border-[var(--accent-border)] bg-[var(--accent-soft)]/55 px-5 py-4">
             <div className="min-w-0 max-w-2xl">
               <p className="flex items-center gap-2 text-[14px] font-bold text-[var(--text)]">
-                <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                <Compass className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 {vi
                   ? "Cho biết bạn đang chuẩn bị cho vị trí nào"
                   : "Tell us which role you are preparing for"}
@@ -182,9 +176,9 @@ export function DashboardView() {
                   : "Four short questions about your timeline, goal and weak spots. You get a weekly plan and a first set of questions."}
               </p>
             </div>
-            <Button asChild size="sm" className="rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]">
+            <Button asChild size="sm" className=" bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]">
               <Link href="/onboarding">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 {vi ? "Bắt đầu khảo sát AI" : "Start AI Survey"}
               </Link>
             </Button>
@@ -198,9 +192,9 @@ export function DashboardView() {
             <Target strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
             {TRACK_META[profile.targetTrack].label[lang]} · {LEVEL_META[profile.targetLevel][lang]}
           </span>
-          <h1 className="mt-3 text-[28px] font-semibold leading-tight sm:text-[34px]">
+          <h2 className="font-display mt-3 text-[26px] leading-tight sm:text-[30px]">
             {vi ? "Tiến độ phỏng vấn" : "Interview progress"}
-          </h1>
+          </h2>
           <p className="mt-1.5 text-[14px] text-[var(--text-secondary)]">
             {vi ? "Xem kết quả và chọn nội dung ôn cho buổi tiếp theo." : "Review your results and choose what to study for your next interview."}
           </p>
@@ -495,7 +489,7 @@ function ScorePill({ score }: { score: number }) {
         <span className="block h-full rounded-full" style={{ width: `${score}%`, background: tone }} />
       </span>
       <span
-        className="rounded-full px-2 py-0.5 font-mono text-[12px] font-semibold"
+        className="rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-semibold"
         style={{ color: tone, background: `color-mix(in srgb, ${tone} 12%, transparent)` }}
       >
         {score}

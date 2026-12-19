@@ -116,7 +116,7 @@ function PrintReport({ a, filled }: { a: CVAnalysis; filled: Record<number, stri
   const { t } = useI18n();
   return (
     <div className="hidden print:block text-[12px] text-black">
-      <h1 className="text-[20px] font-bold">
+      <h1 className="font-display text-[30px]">
         {t("cv.md.title")}: {a.fileName}
       </h1>
       <p className="mt-1 font-mono">

@@ -10,7 +10,7 @@ import {
   Clock,
   Loader2,
   Mic,
-  Sparkles,
+  Compass,
 } from "lucide-react";
 import { IT_TRACK_LIST } from "@/config/tracks";
 import { useAppStore } from "@/core/store/app-store";
@@ -131,7 +131,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
-          <h1 className="text-[24px] font-semibold text-[var(--text)] tracking-tight">
+          <h1 className="font-display text-[30px] text-[var(--text)]">
             {authUser ? `Lộ trình của ${profile.name}` : "Lộ trình ôn phỏng vấn"}
           </h1>
           <p className="text-[14px] text-[var(--muted)] mt-0.5">
@@ -185,7 +185,7 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
           <Button
             size="sm"
             variant="secondary"
-            className="rounded-full"
+            className="rounded-[6px]"
             onClick={() => setOpenLessonId(dueCards[0].lessonId)}
           >
             Ôn ngay bài đầu tiên
@@ -206,13 +206,13 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
                 {` · cập nhật ${new Date(assessment.updatedAt).toLocaleDateString("vi-VN")}`}
               </p>
             </div>
-            <Button size="sm" className="rounded-full" onClick={() => router.push("/interview?focus=assessment")}>
+            <Button size="sm" className=" " onClick={() => router.push("/interview?focus=assessment")}>
               <Mic className="h-3.5 w-3.5" /> Phỏng vấn AI về các phần này
             </Button>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {assessment.weakAreas.map((w) => (
-              <span key={w.topic} className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] text-[var(--text-secondary)]">
+              <span key={w.topic} className="rounded-[5px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] text-[var(--text-secondary)]">
                 {w.topic}{w.score !== undefined ? ` · ${w.score}%` : ""}
               </span>
             ))}
@@ -224,31 +224,31 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
       ) : authUser && profile.targetTrack === activeTrack ? (
         <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           <p className="text-[13px] text-[var(--text-secondary)]">Chưa có đánh giá đầu vào. Làm bài test ngắn và gửi CV để lộ trình bám đúng phần bạn còn yếu.</p>
-          <Button size="sm" className="rounded-full" onClick={() => router.push("/onboarding")}>Làm đánh giá đầu vào</Button>
+          <Button size="sm" className=" " onClick={() => router.push("/onboarding")}>Làm đánh giá đầu vào</Button>
         </div>
       ) : null}
 
       {/* Personalised roadmap */}
-      <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-        <Sparkles strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+      <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+        <Compass strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
         <p className="text-[13px] text-[var(--text-secondary)]">
           {assessment ? "Kết quả đánh giá thay đổi? Soạn lại để lộ trình bám các phần yếu hiện tại; bài đã học xong được giữ lại."
             : cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Muốn lộ trình sát hơn? Soạn một bản riêng cho cấp ${level}, ưu tiên phần CV của bạn còn thiếu.`}
         </p>
         <div className="ml-auto flex items-center gap-2">
           {aiRoadmap && (
-            <Button size="sm" variant="secondary" className="rounded-full" onClick={() => setUseAi(!useAi)}>
+            <Button size="sm" variant="secondary" className=" " onClick={() => setUseAi(!useAi)}>
               {useAi ? "Xem lộ trình chung" : "Xem bản soạn riêng"}
             </Button>
           )}
-          <Button size="sm" className="rounded-full" onClick={generate} disabled={gen === "loading"}>
-            {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
+          <Button size="sm" className=" " onClick={generate} disabled={gen === "loading"}>
+            {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Compass strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
             {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Soạn lại" : cv ? "Soạn theo CV" : "Soạn lộ trình riêng"}
           </Button>
           <Button
             size="sm"
             variant="primary"
-            className="rounded-full"
+            className="rounded-[6px]"
             onClick={() => router.push(`/interview?topic=${encodeURIComponent(roadmap.title)}`)}
           >
             <Mic className="h-3.5 w-3.5" />

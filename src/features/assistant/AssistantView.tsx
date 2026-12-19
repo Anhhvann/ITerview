@@ -220,7 +220,7 @@ export function AssistantView() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[var(--text)]">Trợ lý học tập</h1>
+          <h1 className="font-display text-[30px] text-[var(--text)]">Trợ lý học tập</h1>
           <p className="mt-0.5 text-[14px] text-[var(--muted)]">
             Hỏi kiến thức, dán code nhờ xem lỗi, hoặc tập trả lời một câu phỏng vấn cho hướng {trackMeta.shortName}.
           </p>
@@ -264,7 +264,7 @@ export function AssistantView() {
                 </div>
               )}
               <div
-                className={`max-w-[80%] rounded-[12px] px-3.5 py-2.5 text-[14px] leading-relaxed ${
+                className={`max-w-[80%] rounded-[8px] px-3.5 py-2.5 text-[14px] leading-relaxed ${
                   m.role === "user"
                     ? "whitespace-pre-wrap bg-[var(--accent)] text-white"
                     : m.failed

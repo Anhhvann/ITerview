@@ -85,7 +85,7 @@ export function GreenRoomPreview({
           </div>
           <span
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+              "inline-flex items-center gap-1 rounded-[5px] px-2.5 py-0.5 text-[11px] font-semibold",
               mode === "text" || micReady
                 ? "bg-[var(--success-bg)] text-[var(--success)]"
                 : micError
@@ -109,7 +109,7 @@ export function GreenRoomPreview({
         </div>
 
         {/* Camera preview */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#14161f] text-white">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-[#14161f] text-white">
           <video
             ref={videoRef}
             autoPlay
@@ -132,7 +132,7 @@ export function GreenRoomPreview({
             </div>
           )}
           <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
-            <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium backdrop-blur-md">
+            <span className="rounded-[5px] bg-black/55 px-2.5 py-1 text-[11px] font-medium backdrop-blur-md">
               {vi ? "Xem trước" : "Preview"}
             </span>
             <button
@@ -141,7 +141,7 @@ export function GreenRoomPreview({
               disabled={camera === "loading"}
               aria-pressed={camera === "on"}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium backdrop-blur-md transition-colors cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1.5 text-[12px] font-medium backdrop-blur-md transition-colors cursor-pointer",
                 camera === "on"
                   ? "bg-white/20 text-white hover:bg-white/30"
                   : "bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
@@ -196,9 +196,9 @@ export function GreenRoomPreview({
 
         {/* Mic test meter */}
         {mode === "voice" && (
-          <div className="mt-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 p-3">
+          <div className="mt-3 rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 p-3">
             <div className="flex items-center gap-2.5">
-              <Button size="sm" variant={micState === "testing" ? "default" : "outline"} onClick={onToggleMicCheck} className="shrink-0 rounded-full">
+              <Button size="sm" variant={micState === "testing" ? "default" : "outline"} onClick={onToggleMicCheck} className="shrink-0 ">
                 {micState === "testing" ? <MicOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Mic className="h-3.5 w-3.5" aria-hidden="true" />}
                 {micState === "testing" ? t("iv.mic.stop") : t("iv.mic.check")}
               </Button>
@@ -232,7 +232,7 @@ export function GreenRoomPreview({
           {summaryPills.map((pill, i) => (
             <span
               key={i}
-              className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+              className="rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
             >
               {pill}
             </span>
@@ -244,7 +244,7 @@ export function GreenRoomPreview({
           size="lg"
           onClick={onStart}
           disabled={starting || voiceBlocked}
-          className="mt-4 h-11 w-full rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(224,79,38,0.28)] hover:bg-[var(--accent-hover)]"
+          className="mt-4 h-11 w-full rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)]"
         >
           {mode === "voice" ? <Mic className="h-4 w-4" aria-hidden="true" /> : <Keyboard className="h-4 w-4" aria-hidden="true" />}
           {starting ? t("iv.starting") : t("iv.start")}

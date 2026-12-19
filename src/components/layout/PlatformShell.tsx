@@ -30,17 +30,17 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "relative flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[14px] transition-all duration-150",
+          "relative flex items-center gap-3 rounded-[6px] px-3 py-[7px] text-[13.5px] transition-colors duration-150",
           "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)]",
           active
-            ? "bg-[var(--accent)] font-semibold text-white shadow-[0_6px_18px_rgba(224,79,38,0.36)]"
-            : "text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-surface)] hover:text-[var(--sidebar-text)]"
+            ? "bg-[var(--sidebar-surface)] font-medium text-[var(--sidebar-text)] before:absolute before:-left-3.5 before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-r before:bg-[var(--accent)]"
+            : "text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-surface)]/60 hover:text-[var(--sidebar-text)]"
         )}
       >
         <Icon
           strokeWidth={1.85}
           aria-hidden="true"
-          className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-[var(--sidebar-muted)]")}
+          className={cn("h-4 w-4 shrink-0", active ? "text-[var(--accent)]" : "text-[var(--sidebar-muted)]")}
         />
         <span className="truncate">{t(item.labelKey)}</span>
       </Link>
@@ -49,15 +49,15 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Main" className="flex flex-1 flex-col overflow-y-auto px-3.5 py-4">
-      <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--sidebar-muted)]/70">
-        {lang === "en" ? "Main Menu" : "Chính"}
+      <p className="label-mono mb-2 px-3">
+        {lang === "en" ? "Practice" : "Luyện tập"}
       </p>
-      <div className="space-y-1">{PLATFORM_NAV.map(renderItem)}</div>
+      <div className="space-y-0.5">{PLATFORM_NAV.map(renderItem)}</div>
 
-      <p className="mb-2 mt-6 px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--sidebar-muted)]/70">
-        {lang === "en" ? "General" : "Tiện ích"}
+      <p className="label-mono mb-2 mt-7 px-3">
+        {lang === "en" ? "Tools" : "Tiện ích"}
       </p>
-      <div className="space-y-1">{SECONDARY_NAV.map(renderItem)}</div>
+      <div className="space-y-0.5">{SECONDARY_NAV.map(renderItem)}</div>
     </nav>
   );
 }
@@ -66,7 +66,7 @@ function SidebarBrand() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
       <BrandMark className="h-7 w-7" />
-      <span className="text-[16px] font-bold tracking-tight text-[var(--sidebar-text)]">IntervAI</span>
+      <span className="font-display text-[19px] text-[var(--sidebar-text)]">IntervAI</span>
     </Link>
   );
 }
@@ -86,9 +86,9 @@ function SidebarUserFooter({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="border-t border-[var(--sidebar-border)] p-3.5">
       {authUser ? (
-        <div className="flex items-center justify-between gap-2 rounded-[14px] bg-[var(--sidebar-surface)] p-2.5">
+        <div className="flex items-center justify-between gap-2 rounded-[8px] p-1.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[11px] font-bold text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] font-mono text-[11px] font-medium text-[var(--sidebar-text)]">
               {initials || <User className="h-4 w-4" />}
             </span>
             <div className="min-w-0">
@@ -103,7 +103,7 @@ function SidebarUserFooter({ onNavigate }: { onNavigate?: () => void }) {
             onClick={() => void logoutAccount()}
             title={vi ? "Đăng xuất" : "Sign out"}
             aria-label={vi ? "Đăng xuất" : "Sign out"}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--sidebar-muted)] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--sidebar-muted)] transition-colors hover:bg-[var(--sidebar-surface)] hover:text-[var(--sidebar-text)] cursor-pointer"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -112,7 +112,7 @@ function SidebarUserFooter({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/login"
           onClick={onNavigate}
-          className="flex items-center justify-between gap-2 rounded-[14px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--sidebar-text)] transition-colors hover:border-[var(--accent)]"
+          className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--sidebar-text)] transition-colors hover:border-[var(--accent)]"
         >
           <span className="flex items-center gap-2 truncate">
             <LogIn className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
@@ -143,16 +143,16 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
         {t("shell.skipToContent")}
       </a>
 
-      <aside className="fixed inset-y-0 z-30 hidden w-64 flex-col border-r border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] lg:flex print:hidden">
-        <div className="flex h-16 items-center border-b border-[var(--sidebar-border)] px-5">
+      <aside className="fixed inset-y-0 z-30 hidden w-60 flex-col border-r border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] lg:flex print:hidden">
+        <div className="flex h-14 items-center px-5">
           <SidebarBrand />
         </div>
         <NavLinks />
         <SidebarUserFooter />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0">
-        <header className="sticky top-0 z-20 print:hidden flex h-16 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-60 print:pl-0">
+        <header className="sticky top-0 z-20 print:hidden flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg)]/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -215,11 +215,11 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
             </Button>
             <ThemeToggle />
             {!authUser && (
-              <Button asChild variant="outline" size="sm" className="hidden rounded-full sm:inline-flex">
+              <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
                 <Link href="/login">{lang === "vi" ? "Đăng nhập" : "Sign in"}</Link>
               </Button>
             )}
-            <Button asChild size="sm" className="hidden rounded-full sm:inline-flex">
+            <Button asChild size="sm" className="hidden sm:inline-flex">
               <Link href="/interview">
                 <Mic strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("shell.newInterview")}

@@ -12,7 +12,7 @@ import {
   MessageSquareText,
   Mic,
   RotateCw,
-  Sparkles,
+  Compass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -141,7 +141,7 @@ export function ActiveStudyLab({
                 type="button"
                 onClick={() => setMethod(t.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1.5 text-[12px] font-semibold transition-all cursor-pointer",
                   active
                     ? "bg-[var(--accent)] text-white shadow-xs"
                     : "text-[var(--text-secondary)] hover:text-[var(--text)]"
@@ -166,7 +166,7 @@ export function ActiveStudyLab({
       {/* METHOD 1: ACTIVE RECALL FLASHCARD + SPACED REPETITION */}
       {method === "recall" && (
         <div className="space-y-3">
-          <div className="rounded-[16px] border border-[var(--border-strong)] bg-gradient-to-br from-[var(--surface-subtle)]/70 to-[var(--surface)] p-5">
+          <div className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <Badge variant="accent">{currentCard.badge}</Badge>
               <span className="font-mono text-[11.5px] text-[var(--muted)]">
@@ -183,7 +183,7 @@ export function ActiveStudyLab({
                 <p className="text-[12px] text-[var(--muted)]">
                   Hãy tự nhẩm hoặc nói thành tiếng câu trả lời trước khi lật thẻ để tăng khả năng ghi nhớ gấp 3 lần.
                 </p>
-                <Button size="sm" onClick={() => setFlipped(true)} className="rounded-full">
+                <Button size="sm" onClick={() => setFlipped(true)} className=" ">
                   <RotateCw className="h-3.5 w-3.5" />
                   Lật xem đáp án
                 </Button>
@@ -195,7 +195,7 @@ export function ActiveStudyLab({
                 </div>
 
                 {/* Spaced Repetition Rating */}
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[var(--surface-subtle)] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-subtle)] p-3">
                   <span className="text-[12px] font-semibold text-[var(--text)]">
                     Bạn nhớ nội dung này mức nào? (Spaced Repetition)
                   </span>
@@ -207,7 +207,7 @@ export function ActiveStudyLab({
                         setFlipped(false);
                         setCardIdx((i) => (i + 1) % cards.length);
                       }}
-                      className="rounded-full border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--danger)] cursor-pointer hover:opacity-90"
+                      className="rounded-[5px] border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--danger)] cursor-pointer hover:opacity-90"
                     >
                       Quên · Ôn lại ngay
                     </button>
@@ -218,7 +218,7 @@ export function ActiveStudyLab({
                         setFlipped(false);
                         setCardIdx((i) => (i + 1) % cards.length);
                       }}
-                      className="rounded-full border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--warning)] cursor-pointer hover:opacity-90"
+                      className="rounded-[5px] border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--warning)] cursor-pointer hover:opacity-90"
                     >
                       Mơ hồ · Ôn sau 1 ngày
                     </button>
@@ -229,7 +229,7 @@ export function ActiveStudyLab({
                         setFlipped(false);
                         setCardIdx((i) => (i + 1) % cards.length);
                       }}
-                      className="rounded-full border border-[var(--success-border)] bg-[var(--success-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--success)] cursor-pointer hover:opacity-90"
+                      className="rounded-[5px] border border-[var(--success-border)] bg-[var(--success-bg)] px-3 py-1 text-[11.5px] font-semibold text-[var(--success)] cursor-pointer hover:opacity-90"
                     >
                       Nắm chắc · Thẻ tiếp
                     </button>
@@ -243,7 +243,7 @@ export function ActiveStudyLab({
 
       {/* METHOD 2: FEYNMAN TECHNIQUE (EXPLAIN TO AI) */}
       {method === "feynman" && (
-        <div className="space-y-3 rounded-[16px] border border-[var(--border)] bg-[var(--surface-subtle)]/40 p-4">
+        <div className="space-y-3 rounded-[10px] border border-[var(--border)] bg-[var(--surface-subtle)]/40 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-[14px] font-semibold text-[var(--text)]">
@@ -258,7 +258,7 @@ export function ActiveStudyLab({
                 type="button"
                 onClick={() => setFeynmanMode("feynman")}
                 className={cn(
-                  "rounded-full px-3 py-1 text-[11.5px] font-semibold cursor-pointer",
+                  "rounded-[5px] px-3 py-1 text-[11.5px] font-semibold cursor-pointer",
                   feynmanMode === "feynman" ? "bg-[var(--accent)] text-white" : "text-[var(--muted)]"
                 )}
               >
@@ -268,7 +268,7 @@ export function ActiveStudyLab({
                 type="button"
                 onClick={() => setFeynmanMode("scenario")}
                 className={cn(
-                  "rounded-full px-3 py-1 text-[11.5px] font-semibold cursor-pointer",
+                  "rounded-[5px] px-3 py-1 text-[11.5px] font-semibold cursor-pointer",
                   feynmanMode === "scenario" ? "bg-[var(--accent)] text-white" : "text-[var(--muted)]"
                 )}
               >
@@ -278,7 +278,7 @@ export function ActiveStudyLab({
           </div>
 
           {feynmanMode === "scenario" && (
-            <p className="rounded-[12px] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 px-3.5 py-2.5 text-[13px] font-medium text-[var(--text)]">
+            <p className="rounded-[8px] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 px-3.5 py-2.5 text-[13px] font-medium text-[var(--text)]">
               Tình huống: {lesson.scenarioQuestion}
             </p>
           )}
@@ -292,7 +292,7 @@ export function ActiveStudyLab({
                 ? `Hãy giải thích "${lesson.title}" đơn giản như đang nói với người phỏng vấn (kèm các ý: ${lesson.keyConcepts.slice(0, 3).join(", ")})…`
                 : "Nhập hướng debug / giải quyết vấn đề của bạn…"
             }
-            className="rounded-[12px] bg-[var(--surface)] text-[13.5px]"
+            className="rounded-[8px] bg-[var(--surface)] text-[13.5px]"
           />
 
           {checkErr && <p className="text-[12px] text-[var(--danger)]">{checkErr}</p>}
@@ -305,20 +305,20 @@ export function ActiveStudyLab({
               size="sm"
               onClick={handleFeynmanCheck}
               disabled={checking || attempt.trim().length < 5}
-              className="rounded-full"
+              className="rounded-[6px]"
             >
-              {checking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+              {checking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Compass className="h-3.5 w-3.5" />}
               {checking ? "AI đang chấm…" : "AI Chấm & Góp ý"}
             </Button>
           </div>
 
           {checkResult && (
-            <div className="space-y-3 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="space-y-3 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-bold text-[var(--text)]">Đánh giá của AI Mentor</span>
                 <span
                   className={cn(
-                    "rounded-full px-3 py-0.5 font-mono text-[12px] font-bold",
+                    "rounded-[5px] px-3 py-0.5 font-mono text-[12px] font-bold",
                     checkResult.score >= 75
                       ? "bg-[var(--success-bg)] text-[var(--success)]"
                       : checkResult.score >= 50
@@ -370,13 +370,13 @@ export function ActiveStudyLab({
               </Badge>
             ))}
           </div>
-          <div className="rounded-[12px] border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3.5 text-[13px] text-[var(--text)]">
+          <div className="rounded-[8px] border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3.5 text-[13px] text-[var(--text)]">
             <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-[var(--warning)]">
               <Lightbulb className="h-3.5 w-3.5" /> Lưu ý khi phỏng vấn
             </p>
             <p>{lesson.interviewTip}</p>
           </div>
-          <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
+          <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Tình huống thực tế (Scenario)
@@ -406,7 +406,7 @@ export function ActiveStudyLab({
         <Button
           size="sm"
           variant={isDone ? "secondary" : "default"}
-          className="rounded-full"
+          className="rounded-[6px]"
           onClick={onToggleComplete}
         >
           <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5" />

@@ -16,7 +16,7 @@ import {
   Loader2,
   RefreshCw,
   Search,
-  Sparkles,
+  Compass,
   Star,
   X,
 } from "lucide-react";
@@ -139,7 +139,7 @@ const COPY = {
 } as const;
 
 const selectCls =
-  "h-9 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none";
+  "h-9 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none";
 
 const KIND_STYLE: Record<QuestionKind, string> = {
   mcq: "bg-[var(--success-bg)] text-[var(--success)] border-[var(--success-border)]",
@@ -185,35 +185,35 @@ function QuestionCard({
           <span className="min-w-0 flex-1">
             <span className="block text-[14.5px] font-semibold leading-snug text-[var(--text)]">{q.question}</span>
             <span className="mt-2 flex flex-wrap items-center gap-1.5 text-[11.5px]">
-              <span className={cn("rounded-full border px-2 py-0.5 font-semibold", KIND_STYLE[q.kind])}>
+              <span className={cn("rounded-[5px] border px-2 py-0.5 font-semibold", KIND_STYLE[q.kind])}>
                 {c.kinds[q.kind]}
               </span>
-              <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 font-medium text-[var(--text-secondary)]">
+              <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 font-medium text-[var(--text-secondary)]">
                 {LEVEL_META[q.level][lang]}
               </span>
               {q.topic && (
-                <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[var(--muted)]">
+                <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[var(--muted)]">
                   {q.topic}
                 </span>
               )}
               {lang === "vi" && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(q.question) && (
-                <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--muted)]" title="Câu hỏi gốc bằng tiếng Anh">
+                <span className="rounded-[5px] border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--muted)]" title="Câu hỏi gốc bằng tiếng Anh">
                   EN
                 </span>
               )}
               {q.sourceRepo && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-secondary)]">
+                <span className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-secondary)]">
                   <Github className="h-3 w-3" aria-hidden="true" />
                   {q.sourceRepo.split("/")[1] || q.sourceRepo}
                 </span>
               )}
               {q.id.startsWith("ai-") && (
-                <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]">
+                <span className="rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]">
                   {c.aiTag}
                 </span>
               )}
               {matchTag && (
-                <span className="rounded-full border border-[var(--success-border)] bg-[var(--success-bg)] px-2 py-0.5 font-semibold text-[var(--success)]">
+                <span className="rounded-[5px] border border-[var(--success-border)] bg-[var(--success-bg)] px-2 py-0.5 font-semibold text-[var(--success)]">
                   {matchTag}
                 </span>
               )}
@@ -225,7 +225,7 @@ function QuestionCard({
           <Button
             size="icon-sm"
             variant="ghost"
-            className="rounded-full"
+            className="rounded-[6px]"
             aria-label={fav ? c.unfav : c.fav}
             aria-pressed={fav}
             onClick={() => toggleFavoriteQuestion(q.id)}
@@ -235,7 +235,7 @@ function QuestionCard({
           <Button
             size="icon-sm"
             variant="ghost"
-            className="rounded-full"
+            className="rounded-[6px]"
             aria-label={open ? c.hide : c.show}
             onClick={() => setOpen(!open)}
           >
@@ -263,7 +263,7 @@ function QuestionCard({
                       setReveal(true);
                     }}
                     className={cn(
-                      "flex w-full items-start gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer",
+                      "flex w-full items-start gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer",
                       !done && "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]",
                       done && isRight && "border-[var(--success)] bg-[var(--success-bg)] text-[var(--text)]",
                       done && isPicked && !isRight && "border-[var(--danger)] bg-[var(--danger-bg)] text-[var(--text)]",
@@ -293,7 +293,7 @@ function QuestionCard({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Button size="sm" variant="outline" className="rounded-full" onClick={() => setReveal(!reveal)}>
+            <Button size="sm" variant="outline" className=" " onClick={() => setReveal(!reveal)}>
               {reveal ? c.hide : c.show}
             </Button>
             {q.sourceUrl && (
@@ -301,7 +301,7 @@ function QuestionCard({
                 href={q.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" />
                 {c.openSource}
@@ -311,7 +311,7 @@ function QuestionCard({
           </div>
 
           {reveal && (
-            <div className="space-y-3 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="space-y-3 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">{c.sample}</p>
                 <p className="mt-1 leading-relaxed text-[var(--text)]">{q.sampleAnswer}</p>
@@ -371,7 +371,7 @@ function QuestionCard({
               value={questionNotes[q.id] ?? ""}
               onChange={(e) => setQuestionNote(q.id, e.target.value)}
               placeholder={c.notePh}
-              className="rounded-[12px] bg-[var(--surface)] text-[13px]"
+              className="rounded-[8px] bg-[var(--surface)] text-[13px]"
             />
           </div>
         </div>
@@ -613,7 +613,7 @@ export function QuestionsView() {
             <Button
               size="sm"
               variant="outline"
-              className="rounded-full"
+              className="rounded-[6px]"
               disabled={syncing}
               onClick={syncFromGitHub}
             >
@@ -626,7 +626,7 @@ export function QuestionsView() {
               disabled={generating}
               onClick={generateMore}
             >
-              {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+              {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Compass className="h-3.5 w-3.5" />}
               {generating ? c.generating : c.gen}
             </Button>
           </div>
@@ -686,7 +686,7 @@ export function QuestionsView() {
               else setTrack("all");
             }}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer",
+              "rounded-[5px] border px-3.5 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer",
               forYou
                 ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                 : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)]"
@@ -701,12 +701,12 @@ export function QuestionsView() {
 
       {/* Sync / Error feedback */}
       {syncMsg && (
-        <p role="status" className="rounded-[12px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-2.5 text-[13px] font-medium text-[var(--success)]">
+        <p role="status" className="rounded-[8px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-2.5 text-[13px] font-medium text-[var(--success)]">
           {syncMsg}
         </p>
       )}
       {genError && (
-        <p role="alert" className="rounded-[12px] border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-2.5 text-[13px] text-[var(--danger)]">
+        <p role="alert" className="rounded-[8px] border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-2.5 text-[13px] text-[var(--danger)]">
           {genError}
         </p>
       )}
@@ -717,14 +717,14 @@ export function QuestionsView() {
           type="button"
           onClick={() => handleTrackPick("all")}
           className={cn(
-            "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
+            "inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
             track === "all"
               ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm"
               : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           )}
         >
           <span>{c.allTracks}</span>
-          <span className={cn("rounded-full px-1.5 py-0.5 text-[11px] tabular-nums", track === "all" ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
+          <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[11px] tabular-nums", track === "all" ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
             {countsByTrack.all}
           </span>
         </button>
@@ -738,7 +738,7 @@ export function QuestionsView() {
               type="button"
               onClick={() => handleTrackPick(id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
+                "inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
                 active
                   ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm"
                   : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
@@ -746,7 +746,7 @@ export function QuestionsView() {
             >
               <Icon className="h-3.5 w-3.5" style={{ color: active ? "#ffffff" : m.solid }} aria-hidden="true" />
               <span>{m.short[lang]}</span>
-              <span className={cn("rounded-full px-1.5 py-0.5 text-[11px] tabular-nums", active ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
+              <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[11px] tabular-nums", active ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
                 {countsByTrack[id] ?? 0}
               </span>
             </button>
@@ -794,7 +794,7 @@ export function QuestionsView() {
           aria-pressed={favOnly}
           onClick={() => setFavOnly(!favOnly)}
           className={cn(
-            "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-colors cursor-pointer",
+            "inline-flex h-9 items-center gap-1.5 rounded-[6px] border px-3.5 text-[13px] font-medium transition-colors cursor-pointer",
             favOnly
               ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
               : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]"
@@ -810,7 +810,7 @@ export function QuestionsView() {
             onClick={() => setGrouped(true)}
             title={c.groupByTopic}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium cursor-pointer",
+              "inline-flex items-center gap-1 rounded-[5px] px-2.5 py-1 text-[12px] font-medium cursor-pointer",
               grouped ? "bg-[var(--surface)] text-[var(--text)] shadow-xs" : "text-[var(--muted)]"
             )}
           >
@@ -822,7 +822,7 @@ export function QuestionsView() {
             onClick={() => setGrouped(false)}
             title={c.flatList}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium cursor-pointer",
+              "inline-flex items-center gap-1 rounded-[5px] px-2.5 py-1 text-[12px] font-medium cursor-pointer",
               !grouped ? "bg-[var(--surface)] text-[var(--text)] shadow-xs" : "text-[var(--muted)]"
             )}
           >
@@ -848,7 +848,7 @@ export function QuestionsView() {
         <EmptyState
           title={c.emptyT}
           description={c.emptyD}
-          action={<Button variant="outline" className="rounded-full" onClick={resetFilters}>{c.reset}</Button>}
+          action={<Button variant="outline" className=" " onClick={resetFilters}>{c.reset}</Button>}
         />
       ) : grouped ? (
         <div className="space-y-6">
@@ -856,7 +856,7 @@ export function QuestionsView() {
             <section key={topicName} className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <h2 className="text-[14px] font-bold tracking-tight text-[var(--text)]">{topicName}</h2>
-                <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)] tabular-nums">
+                <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)] tabular-nums">
                   {items.length}
                 </span>
               </div>
@@ -884,7 +884,7 @@ export function QuestionsView() {
             <Button
               size="sm"
               variant="outline"
-              className="rounded-full"
+              className="rounded-[6px]"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
@@ -894,7 +894,7 @@ export function QuestionsView() {
             <Button
               size="sm"
               variant="outline"
-              className="rounded-full"
+              className="rounded-[6px]"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >

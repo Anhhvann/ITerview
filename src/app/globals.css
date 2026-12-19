@@ -4,35 +4,35 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Dribbble-inspired SaaS palette: Dark Sidebar + Indigo Purple accent on crisp light canvas. */
-  --bg: #f6f7fb;
+  /* Neutral, paper-like canvas. One warm accent, used sparingly for actions and live state. */
+  --bg: #f7f6f3;
   --surface: #ffffff;
-  --surface-subtle: #f1f3f8;
-  --surface-hover: #e8ebf3;
-  --border: #e8ebf2;
-  --border-strong: #d5dae5;
+  --surface-subtle: #f1efea;
+  --surface-hover: #e9e6df;
+  --border: #e4e1da;
+  --border-strong: #d2cec5;
 
-  --ink: #11131a;
-  --text: #11131a;
-  --text-secondary: #4a5060;
-  --muted: #7b8294;
+  --ink: #161513;
+  --text: #161513;
+  --text-secondary: #55524b;
+  --muted: #8a867d;
 
-  /* Dark sidebar tokens */
-  --sidebar-bg: #141418;
-  --sidebar-surface: #1d1e25;
-  --sidebar-border: #262832;
-  --sidebar-text: #f3f4f6;
-  --sidebar-muted: #9398a8;
+  /* Sidebar follows the canvas in light mode. */
+  --sidebar-bg: #f1efea;
+  --sidebar-surface: #e7e4dd;
+  --sidebar-border: #e0ddd5;
+  --sidebar-text: #161513;
+  --sidebar-muted: #6f6b63;
 
-  --brand: #e04f26;
-  --brand-deep: #9a2f12;
-  --accent: #e04f26;
-  --accent-hover: #c9411b;
-  --accent-soft: #fff1ec;
-  --accent-border: #fbc4b2;
+  --brand: #d9461b;
+  --brand-deep: #8a2a0e;
+  --accent: #d9461b;
+  --accent-hover: #bf3a12;
+  --accent-soft: #fbece6;
+  --accent-border: #f2c3b1;
   --on-accent: #ffffff;
-  --highlight: #fef08a;
-  --highlight-ink: #422006;
+  --highlight: #fbe7a1;
+  --highlight-ink: #3d2b05;
 
   --warm: #f59e0b;
   --warm-soft: #fef3c7;
@@ -74,14 +74,14 @@
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
 
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
 
-  --shadow-sm: 0 1px 2px rgba(17, 19, 26, 0.04), 0 4px 16px rgba(17, 19, 26, 0.03);
-  --shadow-lg: 0 12px 32px rgba(17, 19, 26, 0.08);
+  --shadow-sm: 0 1px 0 rgba(22, 21, 19, 0.03);
+  --shadow-lg: 0 1px 0 rgba(22, 21, 19, 0.04), 0 8px 24px -12px rgba(22, 21, 19, 0.12);
 
   --dur: 150ms;
   --space: 4px;
@@ -89,35 +89,35 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #0d0f14;
-  --surface: #151821;
-  --surface-subtle: #1d212d;
-  --surface-hover: #252a38;
-  --border: #242936;
-  --border-strong: #343b4d;
+  --bg: #0c0c0b;
+  --surface: #141413;
+  --surface-subtle: #1b1b19;
+  --surface-hover: #232321;
+  --border: #252523;
+  --border-strong: #34332f;
 
-  --ink: #f3f4f8;
-  --text: #f3f4f8;
-  --text-secondary: #b4bac8;
-  --muted: #848c9f;
+  --ink: #eeece7;
+  --text: #eeece7;
+  --text-secondary: #aeaba3;
+  --muted: #7a776f;
 
-  --sidebar-bg: #0b0c10;
-  --sidebar-surface: #161820;
-  --sidebar-border: #20232e;
-  --sidebar-text: #f3f4f8;
-  --sidebar-muted: #888f9f;
+  --sidebar-bg: #0c0c0b;
+  --sidebar-surface: #1b1b19;
+  --sidebar-border: #232321;
+  --sidebar-text: #eeece7;
+  --sidebar-muted: #8b887f;
 
-  --brand: #ff7a59;
-  --brand-deep: #2a1812;
-  --accent: #ff7a59;
-  --accent-hover: #ff9276;
-  --accent-soft: #2a1a15;
-  --accent-border: #6b3326;
-  --on-accent: #1a0d09;
-  --highlight: #4d3d0c;
-  --highlight-ink: #fde68a;
-  --coral: #ff7a59;
-  --coral-soft: #2a1a15;
+  --brand: #ff6a3d;
+  --brand-deep: #2a160e;
+  --accent: #ff6a3d;
+  --accent-hover: #ff8460;
+  --accent-soft: #24160f;
+  --accent-border: #5c2c1a;
+  --on-accent: #160904;
+  --highlight: #3f3208;
+  --highlight-ink: #f6dc8a;
+  --coral: #ff6a3d;
+  --coral-soft: #24160f;
 
   --track-software: #60a5fa;
   --track-frontend: #a78bfa;
@@ -136,8 +136,8 @@ html.dark {
   --danger-bg: #2c1215;
   --danger-border: #991b1b;
 
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-sm: none;
+  --shadow-lg: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* Map shadcn/ui semantic tokens onto the warm palette above. */
@@ -171,6 +171,7 @@ html.dark {
   --radius-lg: 8px;
   --radius-xl: 12px;
   --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
@@ -181,6 +182,7 @@ html.dark {
   }
 
   body {
+    font-feature-settings: "ss01", "cv11";
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
@@ -288,11 +290,22 @@ html.dark {
 .anim-orb-pulse { animation: orb-pulse 2.2s ease-in-out infinite; }
 .anim-orb-spin { animation: orb-spin 3.2s linear infinite; }
 .anim-rec-blink { animation: rec-blink 1.4s ease-in-out infinite; }
-.hero-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
-  opacity: 0.55;
+/* Editorial headings: a serif for titles, everything else stays in the UI sans. */
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
+
+/* Small instrument-style label used for section names, meta and table heads. */
+.label-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Tabular numbers for scores and timers. */
+.num { font-variant-numeric: tabular-nums; }

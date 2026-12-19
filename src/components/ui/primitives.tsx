@@ -14,10 +14,10 @@ export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="28" height="28" rx="9" fill="var(--accent)" />
+      <rect width="28" height="28" rx="6" fill="var(--accent)" />
       <path
         d="M9 10.5V17.5M14 7.5V20.5M19 11.5V16.5"
-        stroke="#ffffff"
+        stroke="var(--on-accent)"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
@@ -73,7 +73,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-medium leading-tight",
+        "inline-flex items-center gap-1 rounded-[5px] border px-2 py-0.5 text-[12px] font-medium leading-tight",
         BADGE_STYLES[variant],
         className
       )}

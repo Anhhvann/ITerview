@@ -36,7 +36,7 @@ function CandidatePip({
 }) {
   const vi = lang === "vi";
   return (
-    <div className="relative w-32 overflow-hidden rounded-[14px] border border-white/15 bg-[#191c27]/90 shadow-lg backdrop-blur-md sm:w-40">
+    <div className="relative w-32 overflow-hidden rounded-[10px] border border-white/15 bg-[#191c27]/90 shadow-lg backdrop-blur-md sm:w-40">
       <div className="relative grid aspect-[16/10] place-items-center bg-[#12141c]">
         <video
           ref={videoRef}
@@ -68,7 +68,7 @@ function CandidatePip({
         </button>
         <span
           className={cn(
-            "absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium backdrop-blur-md",
+            "absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10px] font-medium backdrop-blur-md",
             micOn ? "bg-[#10b981]/85 text-white" : "bg-black/60 text-white/80"
           )}
         >
@@ -180,7 +180,7 @@ export function PanelStage({
     <div className="space-y-3">
       {/* Main Dribbble-style Video/Orb Stage */}
       <section
-        className="relative overflow-hidden rounded-[20px] border border-[#232634] bg-[#11131b] text-white shadow-[var(--shadow-lg)]"
+        className="relative overflow-hidden rounded-[12px] border border-[#232634] bg-[#11131b] text-white shadow-[var(--shadow-lg)]"
         aria-label={vi ? "Sân khấu phỏng vấn" : "Interview stage"}
       >
         {/* Subtle top radial ambience */}
@@ -210,7 +210,7 @@ export function PanelStage({
             {/* Live Recording / Status pill */}
             <div
               role="status"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-black/45 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md"
+              className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-white/10 bg-black/45 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md"
             >
               <span
                 className={cn(
@@ -249,7 +249,7 @@ export function PanelStage({
         {/* Left vertical audio level indicator (Dribbble Mẫu 1) */}
         <div
           aria-hidden="true"
-          className="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-white/10 bg-black/35 px-2 py-3 backdrop-blur-md sm:flex"
+          className="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-[5px] border border-white/10 bg-black/35 px-2 py-3 backdrop-blur-md sm:flex"
         >
           <div className="relative flex h-24 w-1.5 items-end overflow-hidden rounded-full bg-white/15">
             <div
@@ -279,7 +279,7 @@ export function PanelStage({
 
         {/* Floating Glassmorphism Control Bar (Dribbble Mẫu 1) */}
         <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center px-4">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-2 shadow-xl backdrop-blur-xl">
+          <div className="inline-flex items-center gap-2.5 rounded-[5px] border border-white/15 bg-black/50 px-3.5 py-2 shadow-xl backdrop-blur-xl">
             {voiceMode && (
               <button
                 type="button"
@@ -332,7 +332,7 @@ export function PanelStage({
               disabled={busy}
               aria-label={vi ? "Kết thúc phỏng vấn" : "End interview"}
               title={vi ? "Kết thúc phỏng vấn" : "End interview"}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef4444] text-white shadow-[0_6px_18px_rgba(239,68,68,0.45)] transition-transform hover:scale-105 hover:bg-[#dc2626] cursor-pointer disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef4444] text-white transition-transform hover:scale-105 hover:bg-[#dc2626] cursor-pointer disabled:opacity-40"
             >
               <PhoneOff className="h-4 w-4" />
             </button>

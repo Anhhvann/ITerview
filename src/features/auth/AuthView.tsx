@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Loader2, Lock, Mail, Sparkles, User } from "lucide-react";
+import { ArrowRight, Check, Loader2, Lock, Mail, Compass, User } from "lucide-react";
 import { LEVEL_IDS, LEVEL_META, TRACK_IDS, TRACK_META } from "@/components/track/track-meta";
 import { BrandMark } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
@@ -115,7 +115,7 @@ export function AuthView() {
             <BrandMark className="h-7 w-7" />
             <span className="text-[16px] font-bold tracking-tight">IntervAI</span>
           </Link>
-          <Button asChild variant="ghost" size="sm" className="rounded-full">
+          <Button asChild variant="ghost" size="sm" className=" ">
             <Link href="/dashboard">{vi ? "Tiếp tục chế độ Khách" : "Continue as Guest"}</Link>
           </Button>
         </div>
@@ -124,12 +124,12 @@ export function AuthView() {
       <main className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_500px] lg:py-16">
         {/* Left: Personalization Promise */}
         <div className="space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12.5px] font-semibold text-[var(--accent)]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12.5px] font-semibold text-[var(--accent)]">
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             {vi ? "Tài khoản IntervAI" : "IntervAI account"}
           </span>
 
-          <h1 className="text-[32px] font-bold leading-tight tracking-tight sm:text-[42px]">
+          <h1 className="font-display text-[32px] leading-tight sm:text-[42px]">
             {vi
               ? "Giữ lịch sử luyện tập khi đổi máy"
               : "Keep your practice history across devices"}
@@ -213,7 +213,7 @@ export function AuthView() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={vi ? "VD: Nguyễn Minh Khoa" : "e.g. Alex Nguyen"}
-                    className="h-10 rounded-[12px] pl-9"
+                    className="h-10 rounded-[8px] pl-9"
                   />
                 </div>
               </div>
@@ -232,7 +232,7 @@ export function AuthView() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-10 rounded-[12px] pl-9"
+                  className="h-10 rounded-[8px] pl-9"
                 />
               </div>
             </div>
@@ -251,7 +251,7 @@ export function AuthView() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={vi ? "Tối thiểu 6 ký tự" : "At least 6 characters"}
-                  className="h-10 rounded-[12px] pl-9"
+                  className="h-10 rounded-[8px] pl-9"
                 />
               </div>
             </div>
@@ -273,7 +273,7 @@ export function AuthView() {
                           type="button"
                           onClick={() => setTargetTrack(id)}
                           className={cn(
-                            "flex items-center gap-2 rounded-[12px] border px-3 py-2 text-left text-[12.5px] font-medium transition-all cursor-pointer",
+                            "flex items-center gap-2 rounded-[8px] border px-3 py-2 text-left text-[12.5px] font-medium transition-all cursor-pointer",
                             active
                               ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
                               : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -296,7 +296,7 @@ export function AuthView() {
                       id="auth-level"
                       value={targetLevel}
                       onChange={(e) => setTargetLevel(e.target.value as CareerLevel)}
-                      className="h-10 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)]"
+                      className="h-10 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)]"
                     >
                       {LEVEL_IDS.map((l) => (
                         <option key={l} value={l}>{LEVEL_META[l][lang]}</option>
@@ -312,7 +312,7 @@ export function AuthView() {
                       value={university}
                       onChange={(e) => setUniversity(e.target.value)}
                       placeholder={vi ? "VD: Bách Khoa / FPT" : "Optional"}
-                      className="h-10 rounded-[12px]"
+                      className="h-10 rounded-[8px]"
                     />
                   </div>
                 </div>
@@ -329,7 +329,7 @@ export function AuthView() {
               type="submit"
               size="lg"
               disabled={busy}
-              className="h-11 w-full rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(224,79,38,0.28)] hover:bg-[var(--accent-hover)]"
+              className="h-11 w-full rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)]"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {tab === "register"
