@@ -47,7 +47,7 @@ function StepCard({
   return (
     <section className="surface-card p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[12px] font-bold text-white">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-strong)] font-mono text-[12px] text-[var(--text)]">
           {step}
         </span>
         <div className="flex items-center gap-2">

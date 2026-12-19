@@ -191,53 +191,137 @@ function TopBar({ c }: { c: Copy }) {
   );
 }
 
-/** The product's core artefact: an interview transcript with the grader's note in the margin. */
-function TranscriptSheet({ c }: { c: Copy }) {
-  return (
-    <figure className="relative border border-[var(--border-strong)] bg-[var(--surface)]" aria-label={c.sheet.head}>
-      <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
-        <span className="label-mono">{c.sheet.head}</span>
-        <span className="flex items-center gap-3 font-mono text-[11px] text-[var(--muted)]">
-          <span>{c.sheet.q}</span>
-          <span className="flex items-center gap-1.5 text-[var(--accent)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] anim-rec-blink" aria-hidden="true" />
-            08:14
-          </span>
-        </span>
-      </div>
+const WAVE = [22, 40, 64, 88, 56, 100, 74, 92, 48, 70, 36, 58, 82, 44, 26, 52, 78, 60, 34, 20];
 
-      <ol className="divide-y divide-[var(--border)]">
-        {c.lines.map((line, i) => (
-          <li key={i} className="grid grid-cols-[52px_1fr] gap-3 px-5 py-4">
-            <span className="pt-[3px] font-mono text-[11px] text-[var(--muted)] num">{line.t}</span>
-            <div className="min-w-0">
-              <p className="flex items-center gap-2 text-[12px] font-medium text-[var(--text-secondary)]">
-                {line.who}
-                {"tag" in line && line.tag && (
-                  <span className="border border-[var(--accent-border)] px-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--accent)]">{line.tag}</span>
-                )}
-              </p>
-              <p className={`mt-1 text-[14.5px] leading-relaxed ${line.who === c.you ? "text-[var(--text-secondary)]" : "text-[var(--text)]"}`}>
-                {line.text}
-              </p>
-              {i === 1 && (
-                <aside className="mt-3 border-l-2 border-[var(--accent)] pl-3 text-[12.5px] leading-relaxed">
-                  <span className="font-mono text-[12px] font-semibold text-[var(--accent)] num">{c.note.score}</span>
-                  <span className="text-[var(--text-secondary)]"> · {c.note.good} </span>
-                  <span className="text-[var(--text)]">{c.note.miss}</span>
-                </aside>
-              )}
+/** A faithful, scaled-down picture of the real interview room. */
+function AppShot({ c }: { c: Copy }) {
+  const nav = ["Tổng quan", "Phỏng vấn thử", "Chấm CV", "Lộ trình", "Ngân hàng câu hỏi"];
+  return (
+    <div className="overflow-hidden rounded-[12px] border border-black/10 bg-[var(--bg)] text-left shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] dark:border-white/10" aria-hidden="true">
+      <div className="grid grid-cols-[150px_1fr] md:grid-cols-[180px_1fr]">
+        {/* sidebar */}
+        <div className="hidden border-r border-[var(--border)] bg-[var(--sidebar-bg)] p-3 sm:block">
+          <div className="flex items-center gap-2 px-1 pb-4">
+            <BrandMark className="h-5 w-5" />
+            <span className="font-display text-[15px]">IntervAI</span>
+          </div>
+          <p className="label-mono px-1 !text-[9px]">{c.you === "Bạn" ? "Luyện tập" : "Practice"}</p>
+          <ul className="mt-1.5 space-y-0.5 text-[11px]">
+            {nav.map((n, i) => (
+              <li key={n} className={`relative rounded-[5px] px-2 py-1.5 ${i === 1 ? "bg-[var(--sidebar-surface)] text-[var(--text)]" : "text-[var(--muted)]"}`}>
+                {i === 1 && <span className="absolute -left-3 inset-y-1 w-[2px] bg-[var(--accent)]" />}
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* main */}
+        <div className="col-span-2 min-w-0 sm:col-span-1">
+          <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
+            <div>
+              <p className="label-mono !text-[9px]">Junior · Minh Anh</p>
+              <p className="font-display text-[15px] leading-tight">{c.sheet.head.split("·")[0].trim() === "Bản ghi" ? "Phỏng vấn Backend" : "Backend interview"}</p>
             </div>
+            <p className="font-mono text-[10.5px] text-[var(--text-secondary)]">{c.sheet.q} <span className="text-[var(--accent)]">· {c.lines[2].tag}</span> · 08:14</p>
+          </div>
+          <div className="grid gap-3 p-3 md:grid-cols-[1fr_210px]">
+            <div className="border border-[var(--border)] bg-[var(--surface)]">
+              <div className="flex items-center gap-2 border-b border-[var(--border)] px-3 py-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-[4px] border border-[var(--border-strong)] font-mono text-[9px]">MA</span>
+                <span className="text-[11px]">Minh Anh <span className="text-[var(--muted)]">· Staff Engineer</span></span>
+                <span className="ml-auto flex items-center gap-1.5 font-mono text-[9.5px] text-[var(--text-secondary)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] anim-rec-blink" />
+                  {c.you === "Bạn" ? "đang nói" : "speaking"}
+                </span>
+              </div>
+              <div className="px-4 py-5">
+                <p className="label-mono !text-[9px]">{c.you === "Bạn" ? "Câu hỏi hiện tại" : "Current question"}</p>
+                <p className="font-display mt-2 text-[17px] leading-snug sm:text-[19px]">{c.lines[2].text}</p>
+                <div className="mt-5 flex h-7 items-center gap-[3px]">
+                  {WAVE.map((h, i) => (
+                    <span key={i} className="anim-wave w-[3px] bg-[var(--accent)]" style={{ height: `${h}%`, animationDelay: `${i * 0.06}s` }} />
+                  ))}
+                </div>
+              </div>
+              <div className="flex gap-1.5 border-t border-[var(--border)] px-3 py-2 text-[10px] text-[var(--text-secondary)]">
+                {(c.you === "Bạn" ? ["Nói", "Gợi ý", "Bỏ qua"] : ["Speak", "Hint", "Skip"]).map((b) => (
+                  <span key={b} className="rounded-[4px] border border-[var(--border)] px-2 py-1">{b}</span>
+                ))}
+                <span className="ml-auto rounded-[4px] border border-[var(--border)] px-2 py-1">{c.you === "Bạn" ? "Kết thúc" : "End"}</span>
+              </div>
+            </div>
+            <div className="hidden flex-col gap-3 md:flex">
+              <div className="border border-[var(--border)] bg-[var(--surface)] p-2.5">
+                <div className="flex justify-between font-mono text-[9.5px] text-[var(--muted)]"><span>{c.you === "Bạn" ? "TIẾN ĐỘ" : "PROGRESS"}</span><span>2/5</span></div>
+                <div className="mt-2 flex gap-1">{[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-[3px] flex-1" style={{ background: i === 0 ? "var(--text-secondary)" : i === 1 ? "var(--accent)" : "var(--border)" }} />)}</div>
+              </div>
+              <div className="flex-1 space-y-2.5 border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[10.5px] leading-snug">
+                <div><p className="font-mono text-[8.5px] text-[var(--accent)]">MINH ANH</p><p>{c.lines[0].text}</p></div>
+                <div className="border-l-2 border-[var(--border-strong)] pl-2"><p className="font-mono text-[8.5px] text-[var(--muted)]">{c.you.toUpperCase()}</p><p className="text-[var(--text-secondary)]">{c.lines[1].text}</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Small pictures for the four steps of the loop. */
+function StepVisual({ i }: { i: number }) {
+  if (i === 0) {
+    const rows: [string, number][] = [["Kafka", 0], ["Node.js", 50], ["Go", 50], ["SQL", 100]];
+    return (
+      <div className="space-y-2.5">
+        {rows.map(([t, v]) => (
+          <div key={t} className="grid grid-cols-[56px_1fr_28px] items-center gap-2 font-mono text-[10.5px]">
+            <span className="text-[var(--text-secondary)]">{t}</span>
+            <span className="h-[6px] bg-[var(--border)]"><span className="block h-full" style={{ width: `${Math.max(4, v)}%`, background: tone(v) }} /></span>
+            <span className="text-right" style={{ color: tone(v) }}>{v / 50}/2</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (i === 1) {
+    const mods = ["Node.js memory", "Kafka producer", "Go concurrency"];
+    return (
+      <ol className="relative space-y-3 pl-5">
+        <span className="absolute bottom-1 left-[5px] top-1 w-px bg-[var(--border-strong)]" />
+        {mods.map((m, k) => (
+          <li key={m} className="relative text-[12px]">
+            <span className="absolute -left-5 top-[3px] h-[11px] w-[11px] rounded-full border-2" style={{ borderColor: k === 0 ? "var(--accent)" : "var(--border-strong)", background: k === 0 ? "var(--accent)" : "var(--surface)" }} />
+            <span className="font-mono text-[10px] text-[var(--muted)]">T{k + 1} </span>
+            <span className={k === 0 ? "text-[var(--text)]" : "text-[var(--text-secondary)]"}>{m}</span>
           </li>
         ))}
       </ol>
-
-      <div className="flex items-center gap-3 border-t border-[var(--border)] px-5 py-3.5">
-        <span className="h-4 w-px animate-pulse bg-[var(--text)]" aria-hidden="true" />
-        <span className="text-[13.5px] text-[var(--muted)]">{c.sheet.hint}</span>
-        <span className="ml-auto font-mono text-[11px] text-[var(--muted)]">Enter ↵</span>
+    );
+  }
+  if (i === 2) {
+    return (
+      <div className="space-y-2.5 text-[11.5px] leading-snug">
+        <p className="w-[88%] rounded-[6px] bg-[var(--surface)] px-2.5 py-2 text-[var(--text)]">Giả sử broker chậm, <span className="text-[var(--accent)]">acks=all</span> ảnh hưởng gì?</p>
+        <p className="ml-auto w-[78%] rounded-[6px] border border-[var(--border)] px-2.5 py-2 text-[var(--text-secondary)]">Producer chờ đủ replica xác nhận…</p>
+        <div className="flex h-5 items-center gap-[2px]">
+          {WAVE.slice(0, 14).map((h, k) => <span key={k} className="anim-wave w-[2px] bg-[var(--success)]" style={{ height: `${h}%`, animationDelay: `${k * 0.07}s` }} />)}
+        </div>
       </div>
-    </figure>
+    );
+  }
+  const rows: [string, string, string][] = [["Kafka", "0", "↑ 1"], ["Node.js memory", "73", "↓ 3"], ["Go concurrency", "—", "2"]];
+  return (
+    <table className="w-full font-mono text-[10.5px]">
+      <tbody>
+        {rows.map(([t, s, p], k) => (
+          <tr key={t} className="border-b border-[var(--border)] last:border-0">
+            <td className="py-1.5 text-[var(--text-secondary)]">{t}</td>
+            <td className="py-1.5 text-right" style={{ color: s === "—" ? "var(--muted)" : tone(Number(s)) }}>{s}</td>
+            <td className={`py-1.5 pl-3 text-right ${k === 0 ? "text-[var(--accent)]" : "text-[var(--muted)]"}`}>{p}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -252,10 +336,17 @@ function InterviewCard({ c }: { c: Copy }) {
         <div>
           <p className="label-mono">{c.you}</p>
           <p className="mt-1 text-[14px] leading-relaxed text-[var(--text-secondary)]">{c.lines[1].text}</p>
+          <aside className="mt-3 border-l-2 border-[var(--accent)] pl-3 text-[12.5px]">
+            <span className="font-mono font-semibold text-[var(--accent)]">{c.note.score}</span>
+            <span className="text-[var(--text-secondary)]"> · {c.note.miss}</span>
+          </aside>
         </div>
-        <div className="border-l-2 border-[var(--accent)] pl-3">
-          <p className="label-mono !text-[var(--accent)]">{c.ai}</p>
+        <div className="rounded-[8px] bg-[var(--surface-subtle)] p-3.5">
+          <p className="label-mono !text-[var(--accent)]">{c.ai} · {c.lines[2].tag}</p>
           <p className="mt-1 text-[14px] leading-relaxed text-[var(--text)]">{c.lines[2].text}</p>
+          <div className="mt-3 flex h-5 items-center gap-[2px]" aria-hidden="true">
+            {WAVE.map((h, i) => <span key={i} className="anim-wave w-[2px] bg-[var(--accent)]" style={{ height: `${h}%`, animationDelay: `${i * 0.06}s` }} />)}
+          </div>
         </div>
       </div>
       <div className="border-t border-[var(--border)] px-5 py-2.5 font-mono text-[11px] text-[var(--muted)]">{c.followDepth}</div>
@@ -265,50 +356,84 @@ function InterviewCard({ c }: { c: Copy }) {
 
 function CvCard({ c }: { c: Copy }) {
   return (
-    <div className="border border-[var(--border-strong)] bg-[var(--surface)]">
-      <div className="flex items-baseline justify-between border-b border-[var(--border)] px-5 py-3">
-        <span className="truncate font-mono text-[12px] text-[var(--text-secondary)]">{c.cvFile}</span>
-        <span className="font-display text-[28px] leading-none num">74<span className="text-[15px] text-[var(--muted)]">/100</span></span>
-      </div>
-      <div className="space-y-2 p-5">
-        <p className="label-mono !text-[var(--accent)]">{c.cvNote}</p>
-        <p className="text-[13.5px] text-[var(--muted)] line-through decoration-[var(--accent)]/60">{c.cvLine}</p>
-        <p className="text-[14px] leading-relaxed text-[var(--text)]">{c.cvRewrite}</p>
-      </div>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[var(--border)] p-5">
-        {c.crit.map(([label, score]) => (
-          <div key={label} className="space-y-1.5">
-            <div className="flex justify-between text-[12px]">
-              <dt className="text-[var(--text-secondary)]">{label}</dt>
-              <dd className="font-mono num" style={{ color: tone(score) }}>{score}</dd>
-            </div>
-            <Bar value={score} />
+    <div className="grid border border-[var(--border-strong)] bg-[var(--surface)] sm:grid-cols-[1fr_190px]">
+      {/* a page of the CV with the weak line marked */}
+      <div className="border-b border-[var(--border)] p-5 sm:border-b-0 sm:border-r" aria-hidden="true">
+        <p className="truncate font-mono text-[11px] text-[var(--muted)]">{c.cvFile}</p>
+        <div className="mt-3 rounded-[4px] bg-[#f6f4ef] p-4 text-[#1a1916] shadow-sm">
+          <div className="h-2.5 w-24 bg-[#1a1916]" />
+          <div className="mt-1.5 h-1.5 w-36 bg-[#c9c4b8]" />
+          <div className="mt-4 h-1.5 w-16 bg-[#8a8478]" />
+          {[92, 80, 86].map((w, i) => <div key={i} className="mt-1.5 h-1.5 bg-[#d8d3c8]" style={{ width: `${w}%` }} />)}
+          <div className="relative mt-2 rounded-[2px] bg-[#ffd9cc] px-1.5 py-1 text-[10px] leading-snug">
+            <span className="line-through decoration-[#d9461b]">{c.cvLine}</span>
+            <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#d9461b] text-[9px] font-bold text-white">1</span>
           </div>
-        ))}
-      </dl>
+          {[74, 88].map((w, i) => <div key={i} className="mt-1.5 h-1.5 bg-[#d8d3c8]" style={{ width: `${w}%` }} />)}
+          <div className="mt-4 h-1.5 w-20 bg-[#8a8478]" />
+          {[66, 90].map((w, i) => <div key={i} className="mt-1.5 h-1.5 bg-[#d8d3c8]" style={{ width: `${w}%` }} />)}
+        </div>
+        <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--text)]"><span className="font-mono text-[var(--accent)]">1 →</span> {c.cvRewrite}</p>
+      </div>
+      <div className="flex flex-col p-5">
+        <p className="label-mono">ATS</p>
+        <p className="font-display mt-1 text-[44px] leading-none num">74</p>
+        <dl className="mt-auto space-y-2.5 pt-5">
+          {c.crit.map(([label, score]) => (
+            <div key={label} className="space-y-1">
+              <div className="flex justify-between text-[11px]">
+                <dt className="text-[var(--text-secondary)]">{label}</dt>
+                <dd className="font-mono num" style={{ color: tone(score) }}>{score}</dd>
+              </div>
+              <Bar value={score} />
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
+  );
+}
+
+function Radar({ values }: { values: number[] }) {
+  const n = values.length;
+  const pt = (v: number, k: number, r = 70) => {
+    const a = (Math.PI * 2 * k) / n - Math.PI / 2;
+    return [90 + Math.cos(a) * r * (v / 100), 90 + Math.sin(a) * r * (v / 100)];
+  };
+  return (
+    <svg viewBox="0 0 180 180" className="h-[170px] w-[170px]" aria-hidden="true">
+      {[25, 50, 75, 100].map((lv) => (
+        <polygon key={lv} points={values.map((_, k) => pt(lv, k).join(",")).join(" ")} fill="none" stroke="var(--border)" />
+      ))}
+      {values.map((_, k) => <line key={k} x1="90" y1="90" x2={pt(100, k)[0]} y2={pt(100, k)[1]} stroke="var(--border)" />)}
+      <polygon points={values.map((v, k) => pt(v, k).join(",")).join(" ")} fill="color-mix(in srgb, var(--accent) 22%, transparent)" stroke="var(--accent)" strokeWidth="1.5" />
+      {values.map((v, k) => <circle key={k} cx={pt(v, k)[0]} cy={pt(v, k)[1]} r="2.5" fill="var(--accent)" />)}
+    </svg>
   );
 }
 
 function ReportCard({ c }: { c: Copy }) {
   return (
     <div className="border border-[var(--border-strong)] bg-[var(--surface)]">
-      <div className="flex items-baseline justify-between border-b border-[var(--border)] px-5 py-3">
-        <span className="label-mono">{c.total}</span>
-        <span className="font-display text-[28px] leading-none num">58<span className="text-[15px] text-[var(--muted)]">/100</span></span>
+      <div className="grid items-center gap-2 border-b border-[var(--border)] p-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="label-mono">{c.total}</p>
+          <p className="font-display mt-1 text-[52px] leading-none num">58<span className="text-[16px] text-[var(--muted)]">/100</span></p>
+          <dl className="mt-4 space-y-2.5">
+            {c.rep.map(([label, score]) => (
+              <div key={label} className="space-y-1">
+                <div className="flex justify-between text-[12px]">
+                  <dt className="text-[var(--text-secondary)]">{label}</dt>
+                  <dd className="font-mono num" style={{ color: tone(score) }}>{score}</dd>
+                </div>
+                <Bar value={score} />
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="justify-self-center"><Radar values={[82, 64, 30, 70, 55]} /></div>
       </div>
-      <dl className="space-y-3.5 p-5">
-        {c.rep.map(([label, score]) => (
-          <div key={label} className="space-y-1.5">
-            <div className="flex justify-between text-[13px]">
-              <dt className="text-[var(--text-secondary)]">{label}</dt>
-              <dd className="font-mono num" style={{ color: tone(score) }}>{score}</dd>
-            </div>
-            <Bar value={score} />
-          </div>
-        ))}
-      </dl>
-      <div className="border-t border-[var(--border)] p-5">
+      <div className="p-5">
         <p className="label-mono">{c.next}</p>
         <ul className="mt-2 space-y-1">
           {c.nextLines.map((line) => (
@@ -325,62 +450,87 @@ function ReportCard({ c }: { c: Copy }) {
 export function LandingView() {
   const { lang } = useI18n();
   const c: Copy = COPY[lang === "en" ? "en" : "vi"];
+  const vi = lang !== "en";
   const cards = [<InterviewCard key="iv" c={c} />, <CvCard key="cv" c={c} />, <ReportCard key="rp" c={c} />];
+  const stats = vi
+    ? [["6", "hướng nghề IT"], ["4", "cấp độ, Intern → Senior"], ["0", "câu hỏi soạn sẵn"], ["2", "ngôn ngữ, Việt / Anh"]]
+    : [["6", "tech tracks"], ["4", "levels, Intern → Senior"], ["0", "scripted questions"], ["2", "languages, VI / EN"]];
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--text)]">
       <TopBar c={c} />
       <main>
         {/* Hero */}
-        <section className="border-b border-[var(--border)]">
-          <div className="mx-auto grid max-w-[1160px] gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
-            <div className="flex flex-col">
-              <p className="label-mono">{c.eyebrow}</p>
-              <h1 className="font-display mt-5 text-[42px] leading-[1.04] sm:text-[58px]">
-                {c.titleA} <em className="text-[var(--accent)]">{c.titleB}</em>
-              </h1>
-              <p className="mt-6 max-w-[34rem] text-[16.5px] leading-relaxed text-[var(--text-secondary)]">{c.sub}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="h-11 px-5 text-[14.5px]">
-                  <Link href="/onboarding">
-                    {c.cta[0]}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="ghost" className="h-11 px-4 text-[14.5px] text-[var(--text-secondary)]">
-                  <Link href="/interview">{c.cta[1]}</Link>
-                </Button>
-              </div>
-              <dl className="mt-10 grid max-w-[34rem] grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border-t border-[var(--border)] pt-5 font-mono text-[11.5px]">
-                {c.meta.map((m, i) => (
-                  <React.Fragment key={m}>
-                    <dt className="text-[var(--muted)]">{c.metaKeys[i]}</dt>
-                    <dd className="text-[var(--text-secondary)]">{m}</dd>
-                  </React.Fragment>
-                ))}
-              </dl>
+        <section>
+          <div className="mx-auto max-w-[1160px] px-5 pt-16 text-center sm:px-8 lg:pt-24">
+            <p className="label-mono">{c.eyebrow}</p>
+            <h1 className="font-display mx-auto mt-5 max-w-4xl text-[44px] leading-[1.04] sm:text-[66px]">
+              {c.titleA} <em className="text-[var(--accent)]">{c.titleB}</em>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-[16.5px] leading-relaxed text-[var(--text-secondary)]">{c.sub}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Button asChild size="lg" className="h-11 px-5 text-[14.5px]">
+                <Link href="/onboarding">{c.cta[0]}<ArrowRight aria-hidden="true" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-11 px-5 text-[14.5px]">
+                <Link href="/interview">{c.cta[1]}</Link>
+              </Button>
             </div>
-            <div className="lg:pt-2">
-              <TranscriptSheet c={c} />
+          </div>
+
+          {/* Product shot on a block of colour */}
+          <div className="relative mx-auto mt-14 max-w-[1160px] px-5 sm:px-8 lg:mt-16">
+            <div className="absolute inset-x-5 bottom-0 top-16 rounded-[16px] bg-[var(--accent)] sm:inset-x-8" aria-hidden="true">
+              <div
+                className="absolute inset-0 rounded-[16px] opacity-[0.22]"
+                style={{ backgroundImage: "radial-gradient(rgba(0,0,0,0.55) 1px, transparent 1.2px)", backgroundSize: "16px 16px" }}
+              />
+            </div>
+            <div className="relative px-4 pb-10 sm:px-12 sm:pb-14 lg:px-20">
+              <AppShot c={c} />
+              <div className="absolute bottom-16 right-0 hidden w-[250px] border border-[var(--border-strong)] bg-[var(--surface)] p-4 text-left shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] lg:block" aria-hidden="true">
+                <p className="label-mono">{vi ? "Chấm câu vừa rồi" : "Last answer"}</p>
+                <p className="mt-1 flex items-baseline gap-2">
+                  <span className="font-display text-[34px] leading-none text-[var(--accent)]">6</span>
+                  <span className="text-[13px] text-[var(--muted)]">/10</span>
+                </p>
+                <p className="mt-2 text-[12.5px] leading-snug text-[var(--text-secondary)]">{c.note.good} <span className="text-[var(--text)]">{c.note.miss}</span></p>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* Numbers */}
+        <section className="mt-10 border-y border-[var(--border)]">
+          <dl className="mx-auto grid max-w-[1160px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+            {stats.map(([n, label], i) => (
+              <div key={label} className={`py-10 ${i % 2 ? "pl-6" : ""} ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${i % 2 ? "border-l" : ""} border-[var(--border)]`}>
+                <dt className="sr-only">{label}</dt>
+                <dd>
+                  <span className="font-display block text-[56px] leading-none">{n}</span>
+                  <span className="mt-2 block text-[13.5px] text-[var(--text-secondary)]">{label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {/* The loop */}
         <section className="border-b border-[var(--border)]">
-          <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 lg:py-20">
+          <div className="mx-auto max-w-[1160px] px-5 py-20 sm:px-8 lg:py-24">
             <p className="label-mono">{c.flowLabel}</p>
-            <h2 className="font-display mt-3 max-w-2xl text-[32px] leading-tight sm:text-[40px]">{c.flowTitle}</h2>
-            <ol className="mt-10 grid border-t border-[var(--border-strong)] md:grid-cols-2 lg:grid-cols-4">
+            <h2 className="font-display mt-3 max-w-2xl text-[34px] leading-tight sm:text-[44px]">{c.flowTitle}</h2>
+            <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {c.flow.map((s, i) => (
-                <li
-                  key={s.n}
-                  className={`flex flex-col gap-3 border-b border-[var(--border)] py-6 md:px-5 lg:border-b-0 ${i > 0 ? "lg:border-l" : ""} ${i % 2 ? "md:border-l" : ""} md:first:pl-0 lg:first:pl-0`}
-                >
-                  <span className="font-mono text-[12px] text-[var(--accent)]">{s.n}</span>
-                  <h3 className="text-[16px] font-semibold">{s.t}</h3>
-                  <p className="text-[14px] leading-relaxed text-[var(--text-secondary)]">{s.d}</p>
-                  <p className="mt-auto pt-2 font-mono text-[11.5px] text-[var(--muted)]">{s.data}</p>
+                <li key={s.n} className="flex flex-col overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">
+                  <div className="flex h-[150px] flex-col justify-center border-b border-[var(--border)] bg-[var(--surface-subtle)] px-5">
+                    <StepVisual i={i} />
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2 p-5">
+                    <span className="font-mono text-[12px] text-[var(--accent)]">{s.n}</span>
+                    <h3 className="text-[16px] font-semibold">{s.t}</h3>
+                    <p className="text-[13.5px] leading-relaxed text-[var(--text-secondary)]">{s.d}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -389,38 +539,43 @@ export function LandingView() {
 
         {/* Feature rows */}
         {c.rows.map((r, i) => (
-          <section key={r.t} className="border-b border-[var(--border)]">
-            <div className={`mx-auto grid max-w-[1160px] items-start gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <div className="lg:pt-4">
+          <section key={r.t} className={`border-b border-[var(--border)] ${i === 1 ? "bg-[var(--surface)]" : ""}`}>
+            <div className={`mx-auto grid max-w-[1160px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-24 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <div>
                 <p className="label-mono">{String(i + 1).padStart(2, "0")} · {r.tag}</p>
-                <h2 className="font-display mt-3 text-[30px] leading-tight sm:text-[36px]">{r.t}</h2>
+                <h2 className="font-display mt-3 text-[32px] leading-tight sm:text-[40px]">{r.t}</h2>
                 <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[var(--text-secondary)]">{r.d}</p>
                 <ul className="mt-6 max-w-md divide-y divide-[var(--border)] border-y border-[var(--border)]">
                   {r.points.map((p) => (
-                    <li key={p} className="py-2.5 text-[14px] text-[var(--text)]">{p}</li>
+                    <li key={p} className="flex items-center gap-3 py-2.5 text-[14px] text-[var(--text)]">
+                      <span className="h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true" />{p}
+                    </li>
                   ))}
                 </ul>
               </div>
-              <div className="w-full max-w-[520px] lg:justify-self-end">{cards[i]}</div>
+              <div className="w-full max-w-[540px] lg:justify-self-end">{cards[i]}</div>
             </div>
           </section>
         ))}
 
         {/* Tracks */}
         <section className="border-b border-[var(--border)]">
-          <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 lg:py-20">
+          <div className="mx-auto max-w-[1160px] px-5 py-20 sm:px-8 lg:py-24">
             <p className="label-mono">{c.tracks}</p>
-            <ul className="mt-6 grid border-t border-[var(--border-strong)] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {TRACK_IDS.map((id) => {
                 const m = TRACK_META[id];
                 const Icon = m.icon;
                 return (
-                  <li key={id} className="border-b border-[var(--border)]">
-                    <Link href={`/questions?track=${id}`} className="group flex items-center justify-between gap-3 py-4 pr-4">
-                      <span className="flex items-center gap-3">
-                        <Icon strokeWidth={1.6} className="h-4 w-4 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]" aria-hidden="true" />
-                        <span className="text-[15px]">{m.label[lang]}</span>
+                  <li key={id}>
+                    <Link href={`/questions?track=${id}`} className="group flex items-center gap-4 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]">
+                      <span
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px]"
+                        style={{ background: `color-mix(in srgb, ${m.solid} 16%, transparent)`, color: m.solid }}
+                      >
+                        <Icon strokeWidth={1.7} className="h-5 w-5" aria-hidden="true" />
                       </span>
+                      <span className="flex-1 text-[15px]">{m.label[lang]}</span>
                       <ArrowUpRight className="h-4 w-4 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]" aria-hidden="true" />
                     </Link>
                   </li>
@@ -430,19 +585,19 @@ export function LandingView() {
           </div>
         </section>
 
-        {/* Close */}
-        <section>
-          <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:py-24">
-            <div className="max-w-xl">
-              <h2 className="font-display text-[36px] leading-tight sm:text-[46px]">{c.endTitle}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)]">{c.endSub}</p>
+        {/* Close on colour */}
+        <section className="px-5 py-16 sm:px-8 lg:py-20">
+          <div className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[16px] bg-[var(--accent)] px-8 py-14 text-[var(--on-accent)] sm:px-14 sm:py-16">
+            <div className="absolute -right-6 top-1/2 hidden h-24 -translate-y-1/2 items-center gap-[5px] opacity-30 md:flex" aria-hidden="true">
+              {WAVE.map((h, i) => <span key={i} className="anim-wave w-[5px] bg-current" style={{ height: `${h}%`, animationDelay: `${i * 0.07}s` }} />)}
             </div>
-            <Button asChild size="lg" className="h-11 shrink-0 px-6 text-[14.5px]">
-              <Link href="/onboarding">
-                {c.endCta}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="relative max-w-xl">
+              <h2 className="font-display text-[38px] leading-tight sm:text-[50px]">{c.endTitle}</h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed opacity-80">{c.endSub}</p>
+              <Button asChild size="lg" className="mt-8 h-11 bg-[var(--on-accent)] px-6 text-[14.5px] text-[var(--accent)] hover:bg-[var(--on-accent)]/90">
+                <Link href="/onboarding">{c.endCta}<ArrowRight aria-hidden="true" /></Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>

@@ -34,8 +34,8 @@ export function RebuildRoadmapCard({ report }: { report: InterviewReport }) {
   };
 
   return (
-    <div className="mt-4 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4 print:hidden">
-      <p className="text-[14px] font-semibold text-[var(--text)]">
+    <div className="mt-6 border border-[var(--border-strong)] bg-[var(--surface)] p-5 print:hidden">
+      <p className="font-display text-[19px] text-[var(--text)]">
         {vi ? "Cập nhật lộ trình theo buổi phỏng vấn này" : "Update your roadmap from this interview"}
       </p>
       <p className="mt-1 text-[13px] text-[var(--text-secondary)]">

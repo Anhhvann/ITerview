@@ -11,16 +11,12 @@ import {
   Mic,
   MicOff,
   Send,
-  Compass,
-  User,
-  BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EmptyState } from "@/components/common/empty-state";
-import { ScoreRing } from "@/components/common/score-ring";
 import { TRACK_META, LEVEL_META } from "@/components/track/track-meta";
 import { INTERVIEW_PERSONAS } from "@/config/tracks";
 import { useI18n } from "@/core/i18n";
@@ -153,65 +149,41 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-7.5rem)] max-w-[1360px] flex-col gap-4">
-      {/* Top Bar (Dribbble Mẫu 1) */}
-      <header className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={() => setConfirmEnd(true)}
             aria-label={vi ? "Quay lại" : "Back"}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text)] transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text)] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-[16px] font-bold tracking-tight text-[var(--text)]">
-                {vi ? `Phỏng vấn ${track.short[lang]}` : `Interview for ${track.short[lang]}`}
-              </h1>
-              <span className="hidden text-[var(--border-strong)] sm:inline">|</span>
-              <span className="text-[13px] font-medium text-[var(--muted)]">
-                {LEVEL_META[config.level][lang]} · {persona.name}
-              </span>
-            </div>
+            <p className="label-mono">{LEVEL_META[config.level][lang]} · {persona.name}</p>
+            <h1 className="font-display truncate text-[22px] leading-tight text-[var(--text)]">
+              {vi ? `Phỏng vấn ${track.short[lang]}` : `${track.short[lang]} interview`}
+            </h1>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="rounded-[5px] bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--accent)]">
+        <div className="flex items-center gap-4 font-mono text-[12px]">
+          <span className="text-[var(--text-secondary)]">
             {question}
-            {state.phase === "FOLLOW_UP" && ` · ${t("iv.room.followUp")}`}
+            {state.phase === "FOLLOW_UP" && <span className="text-[var(--accent)]"> · {t("iv.room.followUp")}</span>}
           </span>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-[12px] font-semibold tabular-nums text-[var(--text)]"
-            aria-label={config.durationMinutes ? t("iv.timeRemaining") : "timer"}
-          >
-            <Clock className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+          <span className="flex items-center gap-1.5 text-[var(--text)] num" aria-label={config.durationMinutes ? t("iv.timeRemaining") : "timer"}>
+            <Clock className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
             {fmt(timer)}
           </span>
-          <Button
-            size="icon-sm"
-            variant="outline"
-            className="rounded-full lg:hidden"
-            onClick={() => setShowTranscript(true)}
-            aria-label={t("iv.room.transcript")}
-          >
+          <Button size="icon-sm" variant="ghost" className="lg:hidden" onClick={() => setShowTranscript(true)} aria-label={t("iv.room.transcript")}>
             <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="rounded-full border-[var(--danger-border)] text-[var(--danger)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)]"
-            onClick={() => setConfirmEnd(true)}
-            disabled={busy}
-          >
-            {t("iv.room.end")}
           </Button>
         </div>
       </header>
 
       {/* Main 2-Column Bento Grid */}
-      <div className="grid flex-1 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_350px]">
+      <div className="grid flex-1 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_360px]">
         {/* Left Main Stage Column */}
         <div className="min-w-0 space-y-4">
           <PanelStage
@@ -244,7 +216,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           />
 
           {completed && (
-            <div className="rounded-[10px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-center text-[13px] font-medium text-[var(--success)]">
+            <div className="border-l-2 border-[var(--success)] bg-[var(--surface)] px-4 py-3 text-[13.5px] text-[var(--text)]">
               {t("iv.room.completed")}
             </div>
           )}
@@ -255,7 +227,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           {showHint && hintFor === lastAi?.id && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-[10px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-[13px] text-[var(--text)]"
+              className="flex items-start gap-2.5 border-l-2 border-[var(--accent)] bg-[var(--surface)] px-4 py-3 text-[13px] text-[var(--text)]"
             >
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <p>
@@ -268,13 +240,10 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
           {/* Practice instant feedback */}
           {showPractice && !busy && (
-            <section key={lastUser?.id} className="surface-card space-y-2.5 p-4 text-[13px]">
+            <section key={lastUser?.id} className="space-y-2.5 border border-[var(--border)] bg-[var(--surface)] p-4 text-[13px]">
               <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-1.5 font-semibold text-[var(--accent)]">
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  {t("iv.practice.feedback")}
-                </p>
-                <span className="rounded-[5px] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent)] tabular-nums">
+                <p className="label-mono">{t("iv.practice.feedback")}</p>
+                <span className="font-mono text-[13px] text-[var(--text)] num">
                   {latestFeedback.score}/100
                 </span>
               </div>
@@ -298,7 +267,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
           )}
 
           {providerFailed && !busy && (
-            <p role="status" className="rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-[13px] text-[var(--danger)]">
+            <p role="status" className="border-l-2 border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-[13px] text-[var(--text)]">
               {vi
                 ? "AI chưa thể chấm câu vừa rồi. Câu trả lời đã lưu và có thể chấm lại trong báo cáo."
                 : "AI could not grade the last answer. It is saved for retry in the report."}
@@ -307,7 +276,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
           {/* Error state */}
           {state.status === "error" && state.error && (
-            <div role="alert" className="rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
+            <div role="alert" className="border-l-2 border-[var(--danger)] bg-[var(--surface)] p-4">
               <p className="text-[14px] font-semibold text-[var(--danger)]">
                 {state.error.kind === "evaluate" ? t("iv.err.evalTitle") : t("iv.err.turnTitle")}
               </p>
@@ -351,76 +320,49 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
 
         {/* Right Side Column: Score Rings + Live Chat / Composer (Dribbble Mẫu 1) */}
         <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
-          {/* Top 2 Score Rings Card */}
-          <div className="surface-card grid grid-cols-2 gap-3 p-4">
-            <div className="flex flex-col items-center text-center">
-              <ScoreRing
-                score={showLiveMetrics ? liveScorePct : progressPct}
-                size={68}
-                strokeWidth={6}
-                color="var(--accent)"
-                icon={<User className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />}
-              />
-              <p className="mt-2 text-[17px] font-bold text-[var(--accent)] tabular-nums">
-                {showLiveMetrics ? (gradedTurns.length > 0 ? `${liveScorePct}%` : "—") : `${progressPct}%`}
-              </p>
-              <p className="text-[11px] font-medium text-[var(--muted)]">
-                {showLiveMetrics ? (vi ? "Điểm AI tạm tính" : "AI Live Score") : (vi ? "Tiến độ buổi" : "Session Progress")}
+          <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex items-baseline justify-between">
+              <p className="label-mono">{vi ? "Tiến độ" : "Progress"}</p>
+              <p className="font-mono text-[12px] text-[var(--text-secondary)] num">
+                {Math.min(state.mainIdx, config.questionCount)}/{config.questionCount}
+                {showLiveMetrics && gradedTurns.length > 0 && <span className="text-[var(--muted)]"> · {vi ? "điểm tạm" : "live"} {liveScorePct}</span>}
               </p>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <ScoreRing
-                score={progressPct}
-                size={68}
-                strokeWidth={6}
-                color="#10b981"
-                icon={<BarChart3 className="h-5 w-5 text-[#10b981]" aria-hidden="true" />}
-              />
-              <p className="mt-2 text-[17px] font-bold text-[#10b981] tabular-nums">
-                {Math.min(state.mainIdx, config.questionCount)}/{config.questionCount}
-              </p>
-              <p className="text-[11px] font-medium text-[var(--muted)]">
-                {vi ? "Câu hỏi đã qua" : "Questions"}
-              </p>
+            <div className="mt-3 flex gap-1" aria-hidden="true">
+              {Array.from({ length: config.questionCount }, (_, i) => (
+                <span
+                  key={i}
+                  className="h-[3px] flex-1"
+                  style={{ background: i < Math.min(state.mainIdx, config.questionCount) - (completed ? 0 : 1) ? "var(--text-secondary)" : i === state.mainIdx - 1 && !completed ? "var(--accent)" : "var(--border)" }}
+                />
+              ))}
             </div>
           </div>
 
           {/* Chat & Composer Card */}
-          <div className="surface-card flex flex-col overflow-hidden">
-            {/* Pill Tabs */}
-            <div className="border-b border-[var(--border)] p-3">
-              <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[var(--surface-subtle)] p-1">
+          <div className="flex flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex border-b border-[var(--border)] px-4" role="tablist">
+              {([["chat", vi ? "Hội thoại" : "Chat"], ["notes", vi ? "Ghi chú" : "Notes"]] as const).map(([key, label]) => (
                 <button
+                  key={key}
                   type="button"
-                  onClick={() => setSideTab("chat")}
+                  role="tab"
+                  aria-selected={sideTab === key}
+                  onClick={() => setSideTab(key)}
                   className={cn(
-                    "rounded-full py-1.5 text-[13px] font-semibold transition-all cursor-pointer",
-                    sideTab === "chat"
-                      ? "bg-[var(--accent)] text-white shadow-sm"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                    "-mb-px mr-5 border-b-2 py-2.5 text-[13px] transition-colors cursor-pointer",
+                    sideTab === key ? "border-[var(--accent)] text-[var(--text)]" : "border-transparent text-[var(--muted)] hover:text-[var(--text)]"
                   )}
                 >
-                  {vi ? "Hội thoại" : "Chat"}
+                  {label}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSideTab("notes")}
-                  className={cn(
-                    "rounded-full py-1.5 text-[13px] font-semibold transition-all cursor-pointer",
-                    sideTab === "notes"
-                      ? "bg-[var(--accent)] text-white shadow-sm"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                  )}
-                >
-                  {vi ? "Ghi chú" : "Notes"}
-                </button>
-              </div>
+              ))}
             </div>
 
             {sideTab === "chat" ? (
               <>
                 {/* Message thread */}
-                <div className="max-h-[300px] min-h-[200px] flex-1 space-y-3 overflow-y-auto p-3.5">
+                <div className="max-h-[340px] min-h-[200px] flex-1 space-y-4 overflow-y-auto p-4">
                   {state.turns.length === 0 ? (
                     <p className="py-10 text-center text-[12px] text-[var(--muted)]">
                       {vi ? "Đang khởi tạo buổi phỏng vấn…" : "Starting interview session…"}
@@ -429,20 +371,13 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                     state.turns.map((turn) => {
                       const isUser = turn.speaker === "user";
                       return (
-                        <div key={turn.id} className={cn("flex flex-col gap-1", isUser ? "items-end" : "items-start")}>
-                          <span className="px-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                        <div key={turn.id} className={cn(isUser && "border-l-2 border-[var(--border-strong)] pl-3")}>
+                          <p className={cn("font-mono text-[10.5px] uppercase tracking-wide", isUser ? "text-[var(--muted)]" : "text-[var(--accent)]")}>
                             {isUser ? t("iv.room.you") : persona.name}
-                          </span>
-                          <div
-                            className={cn(
-                              "max-w-[90%] rounded-[10px] px-3.5 py-2.5 text-[13px] leading-relaxed",
-                              isUser
-                                ? "rounded-br-[4px] bg-[var(--accent)] text-white"
-                                : "rounded-bl-[4px] bg-[var(--surface-subtle)] text-[var(--text)]"
-                            )}
-                          >
+                          </p>
+                          <p className={cn("mt-0.5 text-[13px] leading-relaxed", isUser ? "text-[var(--text-secondary)]" : "text-[var(--text)]")}>
                             {turn.text}
-                          </div>
+                          </p>
                         </div>
                       );
                     })
@@ -468,7 +403,7 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                             ? "Gõ câu trả lời của bạn…"
                             : "Type your answer…"
                       }
-                      className="resize-none rounded-[8px] border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[13px]"
+                      className="resize-none rounded-[6px] border-[var(--border)] bg-[var(--bg)] text-[13.5px]"
                     />
 
                     {state.interim && (
@@ -490,11 +425,8 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                       {room.voiceMode ? (
                         <Button
                           size="sm"
-                          variant={state.status === "listening" ? "default" : "outline"}
-                          className={cn(
-                            "rounded-full",
-                            state.status === "listening" && "bg-[#10b981] text-white hover:bg-[#059669]"
-                          )}
+                          className={cn(state.status === "listening" && "border-[var(--success)] text-[var(--success)]")}
+                          variant="outline"
                           onClick={room.toggleMic}
                           disabled={!composing || completed}
                           aria-pressed={state.status === "listening"}
@@ -503,12 +435,12 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
                           {state.status === "listening" ? t("iv.answer.micStop") : t("iv.answer.mic")}
                         </Button>
                       ) : (
-                        <span className="text-[11px] text-[var(--muted)]">Enter ↵</span>
+                        <span className="font-mono text-[11px] text-[var(--muted)]">Enter ↵ · Shift+Enter</span>
                       )}
 
                       <Button
                         size="sm"
-                        className="rounded-[5px] bg-[var(--accent)] px-4 text-white hover:bg-[var(--accent-hover)]"
+                        className="px-4"
                         onClick={room.send}
                         disabled={busy || completed || !text.trim() || !composing}
                       >
@@ -560,13 +492,13 @@ function InterviewRoom({ session }: { session: ActiveSession }) {
               <li
                 key={x.id}
                 className={cn(
-                  "rounded-[10px] p-3 text-[13px]",
+                  "border-l-2 p-3 text-[13px]",
                   x.speaker === "ai"
-                    ? "bg-[var(--surface-subtle)] text-[var(--text)]"
-                    : "bg-[var(--accent)] text-white"
+                    ? "border-[var(--accent)] text-[var(--text)]"
+                    : "border-[var(--border-strong)] text-[var(--text-secondary)]"
                 )}
               >
-                <p className="mb-0.5 text-[10px] font-semibold uppercase opacity-80">
+                <p className="mb-0.5 font-mono text-[10px] uppercase text-[var(--muted)]">
                   {x.speaker === "ai" ? persona.name : t("iv.room.you")}
                 </p>
                 {x.text}

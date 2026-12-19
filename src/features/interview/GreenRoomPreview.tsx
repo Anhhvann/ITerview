@@ -158,15 +158,15 @@ export function GreenRoomPreview({
           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("iv.mode.title")}
           </p>
-          <div className="grid grid-cols-2 gap-2 rounded-full bg-[var(--surface-subtle)] p-1">
+          <div className="grid grid-cols-2 gap-2 rounded-[8px] border border-[var(--border)] p-1">
             {sttOk && (
               <button
                 type="button"
                 onClick={() => onPickMode("voice")}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-semibold transition-all cursor-pointer",
+                  "flex items-center justify-center gap-1.5 rounded-[6px] py-2 text-[13px] font-semibold transition-all cursor-pointer",
                   mode === "voice"
-                    ? "bg-[var(--accent)] text-white shadow-sm"
+                    ? "bg-[var(--surface-hover)] text-[var(--text)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                 )}
               >
@@ -178,10 +178,10 @@ export function GreenRoomPreview({
               type="button"
               onClick={() => onPickMode("text")}
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-semibold transition-all cursor-pointer",
+                "flex items-center justify-center gap-1.5 rounded-[6px] py-2 text-[13px] font-semibold transition-all cursor-pointer",
                 !sttOk && "col-span-2",
                 mode === "text"
-                  ? "bg-[var(--accent)] text-white shadow-sm"
+                  ? "bg-[var(--surface-hover)] text-[var(--text)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text)]"
               )}
             >
@@ -244,7 +244,7 @@ export function GreenRoomPreview({
           size="lg"
           onClick={onStart}
           disabled={starting || voiceBlocked}
-          className="mt-4 h-11 w-full rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)]"
+          className="mt-4 h-11 w-full text-[14px] font-medium"
         >
           {mode === "voice" ? <Mic className="h-4 w-4" aria-hidden="true" /> : <Keyboard className="h-4 w-4" aria-hidden="true" />}
           {starting ? t("iv.starting") : t("iv.start")}
