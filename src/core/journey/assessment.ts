@@ -57,7 +57,10 @@ export function interviewTopics(report: InterviewReport): { topic: string; score
 export function weakFromInterview(report: InterviewReport): WeakArea[] {
   const scored = interviewTopics(report).filter((t) => t.score < WEAK_THRESHOLD)
     .map((t) => ({ topic: t.topic, source: "interview" as const, score: t.score, detail: `Phỏng vấn: ${t.score}/100` }));
-  const practice = (report.competencyResults?.topicsToPractice ?? [])
+  // Only topics that were actually asked; competencies the interview never reached are not weaknesses.
+  const asked = new Set(report.questionEvaluations.flatMap((q) => q.topic ? [q.topic] : []));
+  const unscored = (report.competencyResults?.topics ?? []).filter((t) => t.score === null).map((t) => t.topic);
+  const practice = [...new Set([...(report.competencyResults?.topicsToPractice ?? []), ...unscored])].filter((topic) => asked.has(topic))
     .map((topic) => ({ topic, source: "interview" as const, detail: "Chưa đủ bằng chứng trong buổi phỏng vấn" }));
   return [...scored, ...practice];
 }
