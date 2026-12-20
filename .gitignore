@@ -28,3 +28,13 @@ data/external/hf-*/
 data/seeds/hf-*.json
 data/external/gh-obenner-*/
 data/seeds/gh-obenner-*.json
+data/external/gh-tadwhitaker-*/
+data/seeds/gh-tadwhitaker-*.json
+data/external/gh-jassics-*/
+data/seeds/gh-jassics-*.json
+data/external/gh-hadess-*/
+data/seeds/gh-hadess-*.json
+data/external/gh-securityprince-*/
+data/seeds/gh-securityprince-*.json
+!data/external/hf-mariiazhiv-cybersecurity-qa/
+!data/seeds/hf-mariiazhiv-cybersecurity-qa.json

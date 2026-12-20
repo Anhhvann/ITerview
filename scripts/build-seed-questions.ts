@@ -166,6 +166,14 @@ const numbered = (prefix: string, source: string, parse: () => Omit<SeedQuestion
 
 mkdirSync(OUT, { recursive: true });
 for (const [name, build] of [
+  ["hf-mariiazhiv-cybersecurity-qa", numbered("mzh", "hf-mariiazhiv-cybersecurity-qa", more.mariiazhiv)],
+  ["gh-webbreacher-offensive", numbered("wb", "gh-webbreacher-offensive", more.webbreacher)],
+  ["gh-pbnj-infosec", numbered("pbnj", "gh-pbnj-infosec", more.pbnj)],
+  ["gh-0xlucipher-infosec", numbered("lucy", "gh-0xlucipher-infosec", more.lucipher)],
+  ["gh-tadwhitaker-security", numbered("tad", "gh-tadwhitaker-security-engineer", more.tadwhitaker)],
+  ["gh-jassics-security", numbered("jas", "gh-jassics-security", more.jassics)],
+  ["gh-hadess-redteam", numbered("hadess", "gh-hadess-redteam", more.hadess)],
+  ["gh-securityprince-appsec", numbered("sp", "gh-securityprince-appsec", more.securityPrince)],
   ["gh-h5bp-frontend", numbered("h5bp", "gh-h5bp-frontend", more.h5bp)],
   ["gh-trimstray-sysadmin", numbered("trim", "gh-trimstray-sysadmin", more.trimstray)],
   ["gh-chassing-linux-sysadmin", numbered("chas", "gh-chassing-linux-sysadmin", more.chassing)],

@@ -8,7 +8,7 @@
     "license": "Không khai báo trên Hugging Face; README liệt kê nguồn gốc từ các repo GitHub và một dataset Kaggle",
     "role": "Software, Frontend",
     "revision": "e888efb5bc91339909225211a4314d7f1cf6e825",
-    "fetchedAt": "2026-12-20T09:30:28.804Z",
+    "fetchedAt": "2026-12-20T09:46:53.902Z",
     "files": [
       {
         "path": "README.md",
@@ -31,7 +31,7 @@
     "license": "Thẻ license: other (không ghi rõ điều khoản)",
     "role": "Software (Java)",
     "revision": "e91e970c0ea56ce897d6aebbb35c701f44b902df",
-    "fetchedAt": "2026-12-20T09:30:29.718Z",
+    "fetchedAt": "2026-12-20T09:46:54.759Z",
     "files": [
       {
         "path": "README.md",
@@ -54,7 +54,7 @@
     "repo": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
     "homepage": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
     "revision": "cfff35af70479bc58a6e5d5bdce0272305eebea8",
-    "fetchedAt": "2026-12-20T09:30:31.706Z",
+    "fetchedAt": "2026-12-20T09:46:56.382Z",
     "files": [
       {
         "path": "LICENSE",
@@ -69,6 +69,288 @@
     ]
   },
   {
+    "id": "hf-mariiazhiv-cybersecurity-qa",
+    "kind": "hf",
+    "dataset": "mariiazhiv/cybersecurity_qa",
+    "homepage": "https://huggingface.co/datasets/mariiazhiv/cybersecurity_qa",
+    "committed": true,
+    "license": "Apache-2.0",
+    "role": "Bảo mật",
+    "revision": "be707cdf36faa2866ebea9242c795dd368479733",
+    "fetchedAt": "2026-12-20T09:46:57.835Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 1162,
+        "sha256": "3e2d983392589b995b22596fe98f41a0143ad7464198862302b7da2060671e56"
+      },
+      {
+        "path": "cybersecurity_qa.jsonl",
+        "bytes": 267376,
+        "sha256": "8c3254dc988612e50420746055dd1f946b30a31807bf41a789d2c29c18da412f"
+      }
+    ]
+  },
+  {
+    "id": "gh-webbreacher-offensive",
+    "license": "CC-BY-SA-4.0",
+    "committed": true,
+    "role": "Bảo mật (pentest, red team)",
+    "kind": "github",
+    "repo": "WebBreacher/offensiveinterview",
+    "homepage": "https://github.com/WebBreacher/offensiveinterview",
+    "revision": "ebabee192d8eaa63f4f4e7a8747fe71e06dcd30b",
+    "fetchedAt": "2026-12-20T09:46:59.177Z",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "bytes": 299,
+        "sha256": "46a5534d37db20ae1693391d383c95ab8576c7902f30c2f3fed0333d877825d5"
+      },
+      {
+        "path": "knowledge.md",
+        "bytes": 3539,
+        "sha256": "a2740bfb8022b0bf94228307c4d8c6ef6026f27b2ece79691e9bc4782fefeed1"
+      },
+      {
+        "path": "open.md",
+        "bytes": 6657,
+        "sha256": "4eddaae5f9b1a3532ee1675b4d4d07db726329011a69c8e1c7082cb7bd619a2a"
+      },
+      {
+        "path": "other.md",
+        "bytes": 97,
+        "sha256": "593c1d0b4f486720c73999aef3a5d50387ca65fd15d85ff3f046a3ee270a75c7"
+      },
+      {
+        "path": "scenario.md",
+        "bytes": 2869,
+        "sha256": "64a16fb5875fee7acfa5c4432fc28dfeeb8e19c343ecf81cde6bad8c83102de1"
+      }
+    ]
+  },
+  {
+    "id": "gh-pbnj-infosec",
+    "license": "MIT",
+    "committed": true,
+    "role": "Bảo mật",
+    "kind": "github",
+    "repo": "pbnj/infosec-interview-questions",
+    "homepage": "https://github.com/pbnj/infosec-interview-questions",
+    "revision": "e71386e613954a59ce7961c8341ed264f0fd45da",
+    "fetchedAt": "2026-12-20T09:47:00.566Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1071,
+        "sha256": "d0fbb013290393ff3820d747bfdf237c462e1f0fea3ec0097a11f01c740bbff0"
+      },
+      {
+        "path": "README.md",
+        "bytes": 11225,
+        "sha256": "718282c666e865a4906a63d337fcf7ac63e1bd06107afdc6067dea1c45b33902"
+      }
+    ]
+  },
+  {
+    "id": "gh-0xlucipher-infosec",
+    "license": "Unlicense (public domain)",
+    "committed": true,
+    "role": "Bảo mật",
+    "kind": "github",
+    "repo": "0xlucipher/Infosec-Interview",
+    "homepage": "https://github.com/0xlucipher/Infosec-Interview",
+    "revision": "8a583908630e4b96aa151c571c64e3ee3611be88",
+    "fetchedAt": "2026-12-20T09:47:01.798Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1210,
+        "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+      },
+      {
+        "path": "README.md",
+        "bytes": 10558,
+        "sha256": "e297fd81e09574be3ab607d393df191ebd09f10bb287e232a14c09484c539706"
+      }
+    ]
+  },
+  {
+    "id": "gh-tadwhitaker-security-engineer",
+    "license": "Không có license",
+    "committed": false,
+    "role": "Bảo mật (Security Engineer)",
+    "kind": "github",
+    "repo": "tadwhitaker/Security_Engineer_Interview_Questions",
+    "homepage": "https://github.com/tadwhitaker/Security_Engineer_Interview_Questions",
+    "revision": "ee4aa9b528ea871b7b543f0247534ba3b4f8ae9f",
+    "fetchedAt": "2026-12-20T09:47:03.114Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 1781,
+        "sha256": "add82780df0c4be91af819fa1dbcf823a784f6617abdc8cb259d6a951bd71021"
+      },
+      {
+        "path": "security-interview-questions.md",
+        "bytes": 6624,
+        "sha256": "5f4f3c49096cc8606868e9bc06d6e8dd6654728489020368052b881fe1f943c0"
+      }
+    ]
+  },
+  {
+    "id": "gh-tadwhitaker-security-architect",
+    "license": "Không có license",
+    "committed": false,
+    "role": "Bảo mật (Architect, Principal)",
+    "kind": "github",
+    "repo": "tadwhitaker/Security_Architect_and_Principal_Security_Engineer_Interview_Questions",
+    "homepage": "https://github.com/tadwhitaker/Security_Architect_and_Principal_Security_Engineer_Interview_Questions",
+    "revision": "4d644e4674c3a52b5d4dd28bc788799f51f6c4e6",
+    "fetchedAt": "2026-12-20T09:47:04.538Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 2477,
+        "sha256": "f5f071945322387ef0dccb87c2839a33f41c820eebb0d9782de61bd8ccce4778"
+      },
+      {
+        "path": "Security_Architect_and_Principal_Security_Engineer_Interview_Questions.md",
+        "bytes": 8502,
+        "sha256": "8a72aafe97e19e54fbbc5ebeb7027011e1c40710c5b98b59ef6880f2732098a7"
+      }
+    ]
+  },
+  {
+    "id": "gh-jassics-security",
+    "license": "Không có license",
+    "committed": false,
+    "role": "Bảo mật (AppSec, SOC, Cloud, AI security, GRC…)",
+    "kind": "github",
+    "repo": "jassics/security-interview-questions",
+    "homepage": "https://github.com/jassics/security-interview-questions",
+    "revision": "a392cc9800c822655bbe322c6373d97e42884639",
+    "fetchedAt": "2026-12-20T09:47:06.377Z",
+    "files": [
+      {
+        "path": "Cloud_Security_Engineer_Scenario_Questions.md",
+        "bytes": 5551,
+        "sha256": "9d4f087a4f25c88b2c9ab7c13cf3130b11b011bf8642e18d72bccc134674427a"
+      },
+      {
+        "path": "README.md",
+        "bytes": 4390,
+        "sha256": "33b3b426d28e2050de85b43e674191334e73e346398f39898d8fa425e9b2003a"
+      },
+      {
+        "path": "Security_Architect_Scenario_Questions.md",
+        "bytes": 94661,
+        "sha256": "450c8b6a03331898124c37d54eccf4e8f74e448990999f0b59c42c5240ea4e4b"
+      },
+      {
+        "path": "Senior AI Pentester_Interview.md",
+        "bytes": 5853,
+        "sha256": "0a2622fd6c5f384f5fdd69a8e6609dbd66496547f03d735cb5b48b9fcb6a6715"
+      },
+      {
+        "path": "ai-security-interview-questions.md",
+        "bytes": 183735,
+        "sha256": "e3a093dbf134c9c57920bb31895aace779874f7716811a117b4d4fb8fa31dd09"
+      },
+      {
+        "path": "api-security-interview-questions.md",
+        "bytes": 48960,
+        "sha256": "4d7bfc2f342d673c93ad47d947508eef8e728d29dea69ab699fe3cf71cca9267"
+      },
+      {
+        "path": "application-security-interview-questions.md",
+        "bytes": 25768,
+        "sha256": "53169b97e886db630096abb23e70688e2a0fef038e0a7129607fb46aa66bcc97"
+      },
+      {
+        "path": "aws-security-interview-questions.md",
+        "bytes": 7000,
+        "sha256": "6e8dc012563d6903ce3a7b1cce8fb100d92a47232035e5e1715e2f4578ba6877"
+      },
+      {
+        "path": "common-security-interview-questions.md",
+        "bytes": 2661,
+        "sha256": "4274e99bbc8f5fb5779b2a21e4b83310d0b843d3f684bb327548a65e8ad0a93f"
+      },
+      {
+        "path": "container-security-interview-questions.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "devsecops-interview-questions.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "gcp-security-interview-questions.md",
+        "bytes": 35,
+        "sha256": "4ed2adf55d603285d10ea7e14d58a79ffdfbfa96cce352ee40a23198224bd0ed"
+      },
+      {
+        "path": "grc-interview-questions.md",
+        "bytes": 26,
+        "sha256": "7c8960b9753572b01f58d3ae412271486da21c6ef13d2e3ea59a3fa718344b96"
+      },
+      {
+        "path": "network-security-interview-questions.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "soc-interview-questions.md",
+        "bytes": 26,
+        "sha256": "d0ec8a3bf8829807a2577064f6de1dcdcded6e3ecab4c57433e87464c98599e1"
+      },
+      {
+        "path": "web-security-interview-questions.md",
+        "bytes": 38773,
+        "sha256": "f239a96b4903af78e39a303556f3cc17ba61b31a7b5f348adaee1ff1e56c72a2"
+      }
+    ]
+  },
+  {
+    "id": "gh-hadess-redteam",
+    "license": "Không có license",
+    "committed": false,
+    "role": "Bảo mật (red team)",
+    "kind": "github",
+    "repo": "HadessCS/Red-team-Interview-Questions",
+    "homepage": "https://github.com/HadessCS/Red-team-Interview-Questions",
+    "revision": "30c1c1aa55b0445d0569293e9b74c591fe59311e",
+    "fetchedAt": "2026-12-20T09:47:07.631Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 170967,
+        "sha256": "8b2b5c49687b69be959cd1e6b0e9001bebc301c1d5cc3909fbc42a362cd14cdf"
+      }
+    ]
+  },
+  {
+    "id": "gh-securityprince-appsec",
+    "license": "Không có license",
+    "committed": false,
+    "role": "Bảo mật (AppSec)",
+    "kind": "github",
+    "repo": "security-prince/Application-Security-Engineer-Interview-Questions",
+    "homepage": "https://github.com/security-prince/Application-Security-Engineer-Interview-Questions",
+    "revision": "d9e195fbb5d9dc008a493bea6d4325e4eff57e7b",
+    "fetchedAt": "2026-12-20T09:47:08.877Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 7701,
+        "sha256": "33d556932ed6142cf61e5d826245fd41a203f1a21505abe8f40c5b61ee387ddb"
+      }
+    ]
+  },
+  {
     "id": "gh-h5bp-frontend",
     "license": "MIT",
     "committed": true,
@@ -77,7 +359,7 @@
     "repo": "h5bp/Front-end-Developer-Interview-Questions",
     "homepage": "https://github.com/h5bp/Front-end-Developer-Interview-Questions",
     "revision": "df6ff7e66a42a3e645f3511e643f42e6288b634b",
-    "fetchedAt": "2026-12-20T09:30:34.126Z",
+    "fetchedAt": "2026-12-20T09:47:11.628Z",
     "files": [
       {
         "path": "LICENSE.md",
@@ -140,7 +422,7 @@
     "repo": "trimstray/test-your-sysadmin-skills",
     "homepage": "https://github.com/trimstray/test-your-sysadmin-skills",
     "revision": "d566322e4f6a656fb835bf34712a67db269d5f2d",
-    "fetchedAt": "2026-12-20T09:30:35.861Z",
+    "fetchedAt": "2026-12-20T09:47:12.839Z",
     "files": [
       {
         "path": "LICENSE.md",
@@ -163,7 +445,7 @@
     "repo": "chassing/linux-sysadmin-interview-questions",
     "homepage": "https://github.com/chassing/linux-sysadmin-interview-questions",
     "revision": "ebf25aaef3871ed9a289d97c4b1e5752124dfda9",
-    "fetchedAt": "2026-12-20T09:30:37.914Z",
+    "fetchedAt": "2026-12-20T09:47:14.753Z",
     "files": [
       {
         "path": "LICENSE",
@@ -186,7 +468,7 @@
     "repo": "michaelkkehoe/sre-interview",
     "homepage": "https://github.com/michaelkkehoe/sre-interview",
     "revision": "fd7d256839dc8208d58c1adefd6648496859b4cb",
-    "fetchedAt": "2026-12-20T09:30:40.008Z",
+    "fetchedAt": "2026-12-20T09:47:16.001Z",
     "files": [
       {
         "path": "LICENSE",
@@ -284,7 +566,7 @@
     "repo": "rishiloyola/SRE-Interviews",
     "homepage": "https://github.com/rishiloyola/SRE-Interviews",
     "revision": "f3902a01e557b9ac7a8c6df296c442e68e183f83",
-    "fetchedAt": "2026-12-20T09:30:41.970Z",
+    "fetchedAt": "2026-12-20T09:47:17.190Z",
     "files": [
       {
         "path": "LICENSE",
@@ -307,7 +589,7 @@
     "repo": "redteamcaptain/Pentesting-Interview-Questions",
     "homepage": "https://github.com/redteamcaptain/Pentesting-Interview-Questions",
     "revision": "12fb04d403a90a2512825c65e86d5d0e06a8f298",
-    "fetchedAt": "2026-12-20T09:30:43.554Z",
+    "fetchedAt": "2026-12-20T09:47:18.356Z",
     "files": [
       {
         "path": "LICENSE",
@@ -330,7 +612,7 @@
     "repo": "kh4sh3i/Penetration-Testing-Interview-Questions",
     "homepage": "https://github.com/kh4sh3i/Penetration-Testing-Interview-Questions",
     "revision": "c66576ebf16a72b262345794530b7fe26e300a16",
-    "fetchedAt": "2026-12-20T09:30:45.203Z",
+    "fetchedAt": "2026-12-20T09:47:19.461Z",
     "files": [
       {
         "path": "LICENSE",
@@ -353,7 +635,7 @@
     "repo": "Infosecdecompress/Security_Interview_Questions",
     "homepage": "https://github.com/Infosecdecompress/Security_Interview_Questions",
     "revision": "19265933b0a6c0f2b310e5746e4c398c7c56a8e0",
-    "fetchedAt": "2026-12-20T09:30:48.221Z",
+    "fetchedAt": "2026-12-20T09:47:22.278Z",
     "files": [
       {
         "path": "LICENSE.md",
@@ -376,7 +658,7 @@
     "repo": "alexeygrigorev/data-science-interviews",
     "homepage": "https://github.com/alexeygrigorev/data-science-interviews",
     "revision": "919f44547ef5ffc2bd59674fd301940529f4c1a8",
-    "fetchedAt": "2026-12-20T09:30:50.583Z",
+    "fetchedAt": "2026-12-20T09:47:24.361Z",
     "files": [
       {
         "path": "LICENSE",
@@ -404,7 +686,7 @@
     "repo": "datadriven-io/data-engineering-interview-questions",
     "homepage": "https://github.com/datadriven-io/data-engineering-interview-questions",
     "revision": "6df6e5778911b436f4e729de1b25f4e30f1ed270",
-    "fetchedAt": "2026-12-20T09:30:51.807Z",
+    "fetchedAt": "2026-12-20T09:47:25.523Z",
     "files": [
       {
         "path": "LICENSE",
@@ -427,7 +709,7 @@
     "repo": "iamtodor/data-science-interview-questions-and-answers",
     "homepage": "https://github.com/iamtodor/data-science-interview-questions-and-answers",
     "revision": "c754cac7c48ec2914cfe45408722ced26e9afb28",
-    "fetchedAt": "2026-12-20T09:30:54.790Z",
+    "fetchedAt": "2026-12-20T09:47:27.019Z",
     "files": [
       {
         "path": "LICENSE",
@@ -450,7 +732,7 @@
     "repo": "OBenner/data-engineering-interview-questions",
     "homepage": "https://github.com/OBenner/data-engineering-interview-questions",
     "revision": "8dd4159b8105f1adf2f3ea8bb2679aeb5e8ed605",
-    "fetchedAt": "2026-12-20T09:30:56.589Z",
+    "fetchedAt": "2026-12-20T09:47:28.626Z",
     "files": [
       {
         "path": "LICENSE",

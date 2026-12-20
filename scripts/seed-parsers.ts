@@ -232,3 +232,102 @@ export function h5bp(): Seed[] {
   }
   return out.filter(ok);
 }
+
+/**
+ * Generic extractor for Markdown question lists in any of the usual shapes:
+ * "1. Q", "* Q", "- Q", "### Q", "**Q**", "**Q.** Q", "**Question**: Q". Topic is the nearest heading.
+ * Code blocks, answer lines and table-of-contents links are skipped.
+ */
+const GENERIC_ASK = /^(what|how|why|when|which|who|where|explain|describe|define|tell me|walk me|name|can you|could you|would you|have you|is|are|do|does|did)\b/i;
+
+function markdownQuestions(text: string, opts: {
+  track: SeedQuestion["track"];
+  topicPrefix?: string;
+  levels?: (topic: string, q: string) => Level[] | undefined;
+  skipTopic?: RegExp;
+}): Seed[] {
+  const out: (Seed | null)[] = [];
+  let topic = "", fenced = false;
+  for (const raw of text.split(/\r?\n/)) {
+    if (/^\s*```/.test(raw)) { fenced = !fenced; continue; }
+    if (fenced) continue;
+    const heading = raw.match(/^#{1,4}\s+(.+?)\s*#*\s*$/);
+    let line = raw.trim();
+    if (heading && !/\?\s*$/.test(heading[1]) && !/^Question\s*\d+/i.test(heading[1])) { topic = clean(heading[1]).replace(/:$/, ""); continue; }
+    if (/^\s*[-*]\s*\*?answer/i.test(line) || /^\s{4,}/.test(raw) || /^\[.*\]\(#/.test(line.replace(/^(\d+\.|[-*])\s*/, ""))) continue;
+    line = line.replace(/^#{1,6}\s+/, "").replace(/^(\d+\.|[-*])\s+/, "").replace(/^#{1,6}\s+/, "")
+      .replace(/^\*\*(Q\.|Q:|Question:?)\*\*:?\s*/i, "").replace(/^\*\*(Q\.|Q:)\s*/i, "")
+      .replace(/^\*\*(.+?)\*\*$/, "$1").replace(/^\d+\.\s+/, "").replace(/\s*\(→.*?\)\s*$/, "").replace(/\s*\*@[\w.]+.*$/, "");
+    if (!line || (opts.skipTopic && opts.skipTopic.test(topic))) continue;
+    // Free-form lists mix questions with answer bullets ("Implement…", "Compare…"): keep only real questions.
+    const plain = clean(line);
+    if (/:$/.test(plain) || !(/\?$/.test(plain) || GENERIC_ASK.test(plain))) continue;
+    out.push(seed(line, opts.track, `${opts.topicPrefix ?? ""}${topic}`.trim() || "Security", opts.levels?.(topic, line)));
+  }
+  return out.filter(ok);
+}
+
+const seniorTopics = (topic: string, q: string): Level[] | undefined =>
+  /architect|principal|leadership|scenario|strategy|program/i.test(topic) ? ["Middle", "Senior"]
+    : /fundamental|basic|common|general/i.test(topic) && /^(what|explain|define|name)/i.test(q) ? ["Intern", "Fresher", "Junior"] : undefined;
+
+/** mariiazhiv: JSONL {instruction, input, output}; instruction is the question, output a reference answer. */
+export function mariiazhiv(): Seed[] {
+  const out: Seed[] = [];
+  for (const line of read("hf-mariiazhiv-cybersecurity-qa", "cybersecurity_qa.jsonl").split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    try {
+      const row = JSON.parse(line) as { instruction?: string; output?: string };
+      const s = seed(row.instruction ?? "", "cyber", "Cybersecurity Q&A");
+      if (s) out.push({ ...s, answer: clean(row.output ?? "").slice(0, 600) || undefined });
+    } catch { /* skip malformed rows */ }
+  }
+  return out;
+}
+
+export function webbreacher(): Seed[] {
+  return ["knowledge.md", "open.md", "scenario.md", "other.md"].flatMap((file) =>
+    markdownQuestions(read("gh-webbreacher-offensive", file), {
+      track: "cyber", topicPrefix: "Offensive ",
+      levels: (_t, q) => (file === "scenario.md" || file === "open.md" ? ["Junior", "Middle", "Senior"] : levelsByCue(q)),
+    }));
+}
+
+export function pbnj(): Seed[] {
+  return markdownQuestions(read("gh-pbnj-infosec", "README.md"), { track: "cyber", skipTopic: /contents|credit/i, levels: seniorTopics });
+}
+
+export function lucipher(): Seed[] {
+  return markdownQuestions(read("gh-0xlucipher-infosec", "README.md"), { track: "cyber", topicPrefix: "Infosec ", levels: seniorTopics });
+}
+
+export function tadwhitaker(): Seed[] {
+  return [
+    ...markdownQuestions(read("gh-tadwhitaker-security-engineer", "security-interview-questions.md"), { track: "cyber", topicPrefix: "Security Engineer: " }),
+    ...markdownQuestions(read("gh-tadwhitaker-security-architect", "Security_Architect_and_Principal_Security_Engineer_Interview_Questions.md"), {
+      track: "cyber", topicPrefix: "Security Architect: ", levels: () => ["Middle", "Senior"],
+    }),
+  ];
+}
+
+export function jassics(): Seed[] {
+  const dir = join(EXT, "gh-jassics-security");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".md") && !/^README/i.test(f)).flatMap((file) => {
+    const role = file.replace(/(-interview-questions|_Interview|_Scenario_Questions|-questions)?\.md$/i, "").replace(/[_-]/g, " ");
+    return markdownQuestions(readFileSync(join(dir, file), "utf8"), {
+      track: "cyber", topicPrefix: `${role}: `, skipTopic: /table of contents|scope note|setting up|important note|references|study plan|contribut/i,
+      levels: (topic, q) => (/architect|senior|scenario/i.test(file) ? ["Middle", "Senior"] : seniorTopics(topic, q)),
+    });
+  });
+}
+
+export function hadess(): Seed[] {
+  return markdownQuestions(read("gh-hadess-redteam", "README.md"), {
+    track: "cyber", topicPrefix: "Red team ", skipTopic: /table of contents/i,
+  });
+}
+
+export function securityPrince(): Seed[] {
+  return markdownQuestions(read("gh-securityprince-appsec", "README.md"), { track: "cyber", topicPrefix: "AppSec " });
+}

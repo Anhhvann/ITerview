@@ -41,6 +41,43 @@ const SOURCES: Source[] = [
     id: "gh-ai-engineering-interview-questions", license: "Apache-2.0", committed: true, role: "AI",
     include: /^(README\.md|LICENSE)$/,
   }),
+  {
+    id: "hf-mariiazhiv-cybersecurity-qa", kind: "hf", dataset: "mariiazhiv/cybersecurity_qa", files: ["README.md", "cybersecurity_qa.jsonl"],
+    homepage: "https://huggingface.co/datasets/mariiazhiv/cybersecurity_qa", committed: true,
+    license: "Apache-2.0", role: "Bảo mật",
+  },
+  gh("WebBreacher/offensiveinterview", {
+    id: "gh-webbreacher-offensive", license: "CC-BY-SA-4.0", committed: true, role: "Bảo mật (pentest, red team)",
+    include: /^(LICENSE\.md|knowledge\.md|open\.md|scenario\.md|other\.md)$/,
+  }),
+  gh("pbnj/infosec-interview-questions", {
+    id: "gh-pbnj-infosec", license: "MIT", committed: true, role: "Bảo mật",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("0xlucipher/Infosec-Interview", {
+    id: "gh-0xlucipher-infosec", license: "Unlicense (public domain)", committed: true, role: "Bảo mật",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("tadwhitaker/Security_Engineer_Interview_Questions", {
+    id: "gh-tadwhitaker-security-engineer", license: "Không có license", committed: false, role: "Bảo mật (Security Engineer)",
+    include: /^(README\.md|security-interview-questions\.md)$/,
+  }),
+  gh("tadwhitaker/Security_Architect_and_Principal_Security_Engineer_Interview_Questions", {
+    id: "gh-tadwhitaker-security-architect", license: "Không có license", committed: false, role: "Bảo mật (Architect, Principal)",
+    include: /^(README\.md|Security_Architect_and_Principal_Security_Engineer_Interview_Questions\.md)$/,
+  }),
+  gh("jassics/security-interview-questions", {
+    id: "gh-jassics-security", license: "Không có license", committed: false, role: "Bảo mật (AppSec, SOC, Cloud, AI security, GRC…)",
+    include: /^[\w -]+\.md$/,
+  }),
+  gh("HadessCS/Red-team-Interview-Questions", {
+    id: "gh-hadess-redteam", license: "Không có license", committed: false, role: "Bảo mật (red team)",
+    include: /^README\.md$/,
+  }),
+  gh("security-prince/Application-Security-Engineer-Interview-Questions", {
+    id: "gh-securityprince-appsec", license: "Không có license", committed: false, role: "Bảo mật (AppSec)",
+    include: /^README\.md$/,
+  }),
   gh("h5bp/Front-end-Developer-Interview-Questions", {
     id: "gh-h5bp-frontend", license: "MIT", committed: true, role: "Frontend",
     include: /^(LICENSE\.md|src\/questions\/[\w-]+\.md)$/,

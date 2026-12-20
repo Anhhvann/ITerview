@@ -18,7 +18,7 @@ Không có bộ dữ liệu "all-in-one" cho phỏng vấn IT đa vị trí, đa
 
 ## 2. Các nguồn đã tải
 
-Có 15 nguồn, chia làm 2 đợt. Đợt 1 gồm 3 nguồn trong tài liệu tham khảo ban đầu. Đợt 2 bổ sung cho các vị trí còn thiếu (Data, Cloud/DevOps, An toàn thông tin, Frontend) và câu hành vi; nguồn được tìm trên GitHub theo số sao và chỉ chọn repo có license rõ ràng.
+Có 24 nguồn, chia làm 3 đợt. Đợt 1 gồm 3 nguồn trong tài liệu tham khảo ban đầu. Đợt 2 bổ sung cho các vị trí còn thiếu (Data, Cloud/DevOps, An toàn thông tin, Frontend) và câu hành vi; nguồn được tìm trên GitHub theo số sao và chỉ chọn repo có license rõ ràng. Đợt 3 tập trung riêng cho An toàn thông tin vì sau đợt 2 vị trí này vẫn chỉ có khoảng 190 câu; đợt này có thêm các repo phổ biến không có license, chỉ giữ trên máy.
 
 ### Đợt 1: nguồn trong tài liệu tham khảo
 
@@ -45,6 +45,21 @@ Có 15 nguồn, chia làm 2 đợt. Đợt 1 gồm 3 nguồn trong tài liệu t
 | `gh-iamtodor-data-science` | [iamtodor/data-science-interview-questions-and-answers](https://github.com/iamtodor/data-science-interview-questions-and-answers) | `c754cac7c48e` | MIT | AI | Câu hỏi data science cơ bản. | 24 |
 | `gh-obenner-data-engineering` | [OBenner/data-engineering-interview-questions](https://github.com/OBenner/data-engineering-interview-questions) | `8dd4159b8105` | **CC-BY-NC-SA-4.0 (chỉ phi thương mại)** | Data, Cloud | Hơn 2.000 câu Data Engineer theo công nghệ: SQL, Spark, Kafka, Airflow, dbt, warehouse, data modeling, data quality, AWS/GCP/Azure… | 2.769 |
 
+### Đợt 3: bổ sung riêng cho An toàn thông tin
+
+| Mã nguồn | Nguồn | Revision | License | Nội dung | Số câu |
+|---|---|---|---|---|---|
+| `hf-mariiazhiv-cybersecurity-qa` | [mariiazhiv/cybersecurity_qa](https://huggingface.co/datasets/mariiazhiv/cybersecurity_qa) (Hugging Face) | `be707cdf36fa` | Apache-2.0 | 502 cặp hỏi–đáp bảo mật (mạng, mật mã, web, AI security…), có đáp án tham khảo. | 470 |
+| `gh-webbreacher-offensive` | [WebBreacher/offensiveinterview](https://github.com/WebBreacher/offensiveinterview) | `ebabee192d…` | CC-BY-SA-4.0 | Câu hỏi sàng lọc ứng viên pentest/red team: kiến thức, câu mở, tình huống. | 67 |
+| `gh-pbnj-infosec` | [pbnj/infosec-interview-questions](https://github.com/pbnj/infosec-interview-questions) | `e71386e613…` | MIT | AppSec, kiến trúc, blue team, mật mã, forensics, incident response, mạng, red team, quản lý lỗ hổng. | 51 |
+| `gh-0xlucipher-infosec` | [0xlucipher/Infosec-Interview](https://github.com/0xlucipher/Infosec-Interview) | `8a58390863…` | Unlicense | Câu hỏi bảo mật thông tin chung. | 26 |
+| `gh-tadwhitaker-security` | [tadwhitaker/Security_Engineer_Interview_Questions](https://github.com/tadwhitaker/Security_Engineer_Interview_Questions) và [bản Architect/Principal](https://github.com/tadwhitaker/Security_Architect_and_Principal_Security_Engineer_Interview_Questions) | `ee4aa9b528…`, `4d644e4674…` | **Không có license** | Câu hỏi thật lấy từ Glassdoor cho Security Engineer và Security Architect / Principal. | 193 |
+| `gh-jassics-security` | [jassics/security-interview-questions](https://github.com/jassics/security-interview-questions) | `a392cc9800…` | **Không có license** | Chia theo vai trò: AppSec, API, web, AWS/GCP, container, DevSecOps, SOC, GRC, AI security, tình huống Security Architect. | 259 |
+| `gh-hadess-redteam` | [HadessCS/Red-team-Interview-Questions](https://github.com/HadessCS/Red-team-Interview-Questions) | `30c1c1aa55…` | **Không có license** | Red team: initial access, Windows, Active Directory, NTLM, malware… | 292 |
+| `gh-securityprince-appsec` | [security-prince/Application-Security-Engineer-Interview-Questions](https://github.com/security-prince/Application-Security-Engineer-Interview-Questions) | `d9e195fbb5…` | **Không có license** | Câu hỏi phỏng vấn AppSec Engineer thực tế. | 36 |
+
+Đợt 3 dùng một bộ tách câu hỏi Markdown dùng chung, vì mỗi repo trình bày một kiểu (danh sách đánh số, gạch đầu dòng, tiêu đề, chữ đậm, "Q."). Bộ tách chỉ giữ dòng kết thúc bằng `?` hoặc mở đầu bằng từ để hỏi; các dòng mệnh lệnh như "Implement…", "Compare…" thường là câu trả lời nên bị loại.
+
 Đã xem nhưng **không dùng**:
 
 | Repo | Lý do |
@@ -54,22 +69,26 @@ Có 15 nguồn, chia làm 2 đợt. Đợt 1 gồm 3 nguồn trong tài liệu t
 | jassics/security-interview-questions, NotHarshhaa/DevOps-Interview-Questions | Không có license |
 | jugaldb/faang-interview-prep | Chủ yếu là danh sách bài LeetCode theo công ty; Software đã đủ dữ liệu |
 | Các tài liệu khác trong Infosecdecompress | Là ghi chú kiến thức, không phải câu hỏi |
+| Rowden/CybersecurityQAA (Hugging Face) | Hỏi–đáp về chuẩn PCI DSS, không phải câu phỏng vấn |
+| rezaduty/cybersecurity-qa-v2 và các bộ tương tự | Hàng triệu dòng sinh tự động, chất lượng không kiểm soát được |
+| itrimble/Mock-Interview | Chủ yếu là mẹo phỏng vấn và câu hỏi dành cho nhà tuyển dụng |
 
 ### Tổng hợp theo vị trí
 
-| Vị trí | Trước đợt 2 | Sau đợt 2 | Trong đó đưa lên Git |
-|---|---|---|---|
-| Software / Backend | ~1.360 | ~1.360 | 97 |
-| Frontend | ~1.025 | ~1.160 | 136 |
-| AI / ML | 467 | ~620 | ~620 |
-| Data | ~28 | **~2.670** | 74 |
-| Cloud / DevOps | ~21 | **~755** | ~534 |
-| An toàn thông tin | ~17 | **~190** | ~174 |
-| Hành vi (dùng chung) | ~46 | **~135** | ~124 |
-| **Tổng** | 2.964 | **~6.900** | ~1.760 |
+| Vị trí | Sau đợt 1 | Sau đợt 2 | Sau đợt 3 | Trong đó đưa lên Git |
+|---|---|---|---|---|
+| Software / Backend | ~1.360 | ~1.360 | 1.360 | 97 |
+| Frontend | ~1.025 | ~1.160 | 1.161 | 136 |
+| AI / ML | 467 | ~620 | 622 | 622 |
+| Data | ~28 | ~2.670 | 2.670 | 74 |
+| Cloud / DevOps | ~21 | ~755 | 755 | 534 |
+| An toàn thông tin | ~17 | ~190 | **1.573** | 787 |
+| Hành vi (dùng chung) | ~46 | ~135 | 149 | 125 |
+| **Tổng** | 2.964 | ~6.900 | **8.290** | 2.375 |
 
 **Hạn chế còn lại:**
 - Phần lớn câu Data đến từ OBenner (license phi thương mại). Nếu sản phẩm thương mại hóa phải bỏ nguồn này; khi đó Data còn khoảng 100 câu.
+- Khoảng một nửa câu An toàn thông tin (786 câu) đến từ repo không có license, chỉ dùng trên máy. Phần có license đưa lên Git vẫn có 787 câu.
 - Toàn bộ dữ liệu là tiếng Anh; AI dịch và viết lại khi hỏi.
 - Phần lớn câu không có cấp độ gốc nên cấp độ được suy luận (mục 3). Chỉ trimstray, chassing, Grigorev, datadriven và Aiman1234 có độ khó sẵn.
 
@@ -155,10 +174,12 @@ Ví dụ chạy thật qua Netmind (Qwen3.8-27B):
 
 | Đường dẫn | Lên Git? | Lý do |
 |---|---|---|
-| `data/external/MANIFEST.json` | Có | Ghi nhận nguồn, revision, license và hash của cả 15 nguồn |
+| `data/external/MANIFEST.json` | Có | Ghi nhận nguồn, revision, license và hash của cả 24 nguồn |
 | `data/external/gh-*/` và `data/seeds/gh-*.json`, trừ OBenner | Có | License (Apache-2.0, MIT, Unlicense, CC0, CC-BY, CC-BY-SA) cho phép phân phối lại khi giữ ghi công. File license gốc nằm cùng thư mục. Dữ liệu dẫn xuất từ nguồn CC-BY-SA giữ cùng license. |
 | `data/external/hf-*/`, `data/seeds/hf-*.json` | **Không** (`.gitignore`) | Không có license rõ ràng |
 | `data/external/gh-obenner-*/`, `data/seeds/gh-obenner-*.json` | **Không** (`.gitignore`) | CC-BY-NC-SA: chỉ dùng phi thương mại; không phân phối lại trong repo công khai cho chắc |
+| tadwhitaker, jassics, HadessCS, security-prince (`data/external/gh-…/`, `data/seeds/gh-….json`) | **Không** (`.gitignore`) | Không có license |
+| `hf-mariiazhiv-cybersecurity-qa` | Có (mở lại bằng `!` trong `.gitignore`) | Apache-2.0, dù tên bắt đầu bằng `hf-` |
 
 Máy mới clone repo chỉ có phần đưa lên Git. Để có đủ dữ liệu, chạy 2 lệnh ở mục 3.
 

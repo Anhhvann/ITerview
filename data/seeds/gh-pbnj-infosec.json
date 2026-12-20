@@ -1,0 +1,659 @@
+[
+ {
+  "id": "pbnj-1",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "If you had to both encrypt and compress data during transmission, which would you do first, and why?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-2",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "What could attackers do with HTTP Header Injection vulnerability?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-3",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "Describe the last program or script that you wrote. What problem did it solve?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-4",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "How would you implement a secure login field on a high traffic website where performance is a consideration?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-5",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "What are the various ways to handle brute forcing?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-6",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "What is Cross-Site Request Forgery? And how to defend against it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-7",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "When an attacker gets a victim's browser to make requests with the victim's credentials",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-8",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "What is Cross-Site Scripting? What are the different types of XSS? How to defend against XSS?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-9",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Application Security",
+  "question": "How does HTTP handle state?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-10",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "Have you designed security measures that span overlapping information domains?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-11",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "Can you give me a few examples of security architecture requirements?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-12",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "What special security challenges does Service-Oriented-Architecture (SOA) present?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-13",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "Have you architected a security solution that involved SaaS components? What challenges did you face?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-14",
+  "source": "gh-pbnj-infosec",
+  "track": "any",
+  "topic": "Architect",
+  "question": "Have you worked on a project in which stakeholders choose to accept identified security risks that worried you? How did you handle the situation?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "pbnj-15",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "How do you handle demands from different stakeholders who have conflicting requirements?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-16",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "How do you ensure that solution architects develop secure solutions?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-17",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "How do you ensure that a solution continues to be resilient in the face of evolving threats?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-18",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Architect",
+  "question": "What do you think the most important technology is right now? How are we going to secure it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-19",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Blue Team",
+  "question": "Given an HTTP traffic log between a machine on your network and a 3rd party website (e.g. Google), what would the source and destination ports look like?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-20",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "What's the difference between encoding, encryption, and hashing?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-21",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "Does TLS use symmetric or asymmetric encryption?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-22",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "Describe the process of a TLS session being set up when someone visits a secure website.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-23",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "How is TLS attacked? How has TLS been attacked in the past? Why was it a problem? How was it fixed?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-24",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "What is Forward Secrecy?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-25",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Encryption",
+  "question": "Describe how Diffie-Hellman works.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-26",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "General",
+  "question": "Are open source projects more or less secure than proprietary projects?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-27",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "General",
+  "question": "What's important is not open source vs proprietary, but quality control of the project.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-28",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "General",
+  "question": "Who do you look up to in the Information Security field? Why?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-29",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "General",
+  "question": "Where do you get your security news from?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-30",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Which classification of vulnerabilities get exploited the most?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-31",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "How often should you scan?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-32",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is the difference between an external and internal scan?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-33",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is the difference between authenticated and unauthenticated scan?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-34",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "How could a scan fingerprint an OS?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-35",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is a CVSS score?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-36",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "How should you break out scans?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-37",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "How would you advise the different organizations on what they should patch first?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-38",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is a vulnerability?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-39",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Are you familiar with any of the industry standard ways that vulnerabilities are tracked?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-40",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is CVE and why is the standardization it provides important?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-41",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Where would you go to find additional info about a vulnerability?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-42",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is the difference between an exploit and a vulnerability?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-43",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "If there is a threat, but no vulnerability, would you say that there is still risk? What if there is a vulnerability, but no threat?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-44",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Can you list any vulnerabilities that you've recently heard about?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-45",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Are you familiar with any of the tools used to scan for vulnerabilities? If no, can you name any?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-46",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Can you list any tools used to patch vulnerabilities across an enterprise?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-47",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is SCCM?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-48",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Are you familiar with any of the open source tools commonly used to exploit vulnerabilities?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-49",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "Can you list any software that is known for consistently having vulnerabilities?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-50",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "How often are Microsoft patches released (non emergency?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "pbnj-51",
+  "source": "gh-pbnj-infosec",
+  "track": "cyber",
+  "topic": "Vulnerability Management",
+  "question": "What is a Microsoft KB #?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ }
+]

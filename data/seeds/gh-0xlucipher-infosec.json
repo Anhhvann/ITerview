@@ -1,0 +1,340 @@
+[
+ {
+  "id": "lucy-1",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Application Security",
+  "question": "If you needed to encrypt and compress data for transmission, which would you do first and why?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-2",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Application Security",
+  "question": "What are the various ways to handle brute forcing?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-3",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Application Security",
+  "question": "What is Cross-Site Request Forgery?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-4",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Application Security",
+  "question": "What is Cross-Site Scripting? What are the different types of XSS? How to defend against XSS?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-5",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Encryption",
+  "question": "What's the difference between encoding, encryption, hashing and Obfuscation ?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-6",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Encryption",
+  "question": "When the recipient opens the message, they can then validate the signature of the hash with the sender's public key and then hash the message themselves and compare it to the hash that was signed by the sender. If they match it is an unmodified message, sent by the correct person.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-7",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Encryption",
+  "question": "How is TLS attacked? How has TLS been attacked in the past? Why was it a problem? How was it fixed?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-8",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Forensics",
+  "question": "What is Chain of custody?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-9",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Forensics",
+  "question": "Define steps of forensic process",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-10",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Forensics",
+  "question": "A user reports that they received a suspicious looking email. How do you proceed?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-11",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Forensics",
+  "question": "Explain the difference between a logical, file system and physical extraction of a mobile phone.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-12",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec General",
+  "question": "Are open source projects more or less secure than proprietary projects?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-13",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec General",
+  "question": "What is CIA triangle?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-14",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec General",
+  "question": "What is the difference between threat, vulnerability and risk? give scenario bases example",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-15",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "What is static analysis?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-16",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "What is dynamic analysis?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-17",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "What type of items do you look for during static analysis?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-18",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "How does static analysis influence how dynamic analysis is performed?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-19",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "Why would you disassemble or debug an application?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-20",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "What is a Windows Portable Executable?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-21",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "How would a piece of malware maintain persistence?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-22",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Malware",
+  "question": "What is the ESP register used for in the Intel x86–32 architectures?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-23",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Network Forensic",
+  "question": "PING work on which port?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-24",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Network Forensic",
+  "question": "Which tool is used for Network forensics?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-25",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Network Forensic",
+  "question": "Where you'll find HTTP referrer Link?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "lucy-26",
+  "source": "gh-0xlucipher-infosec",
+  "track": "cyber",
+  "topic": "Infosec Network Forensic",
+  "question": "What is importance of web user agent?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ }
+]
