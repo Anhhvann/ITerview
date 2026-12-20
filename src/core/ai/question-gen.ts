@@ -36,6 +36,8 @@ export function buildQuestionGenUserPrompt(p: {
   count: number;
   existing: string[];
   cv?: StudyContext;
+  /** Ideas from open datasets; the model must rewrite them, never copy. */
+  seeds?: string[];
 }): string {
   const meta = IT_TRACKS[p.track];
   const lines = [
@@ -46,6 +48,7 @@ export function buildQuestionGenUserPrompt(p: {
     `Số câu: ${p.count}`,
     `Chủ đề gợi ý: ${meta.hotKeywords.slice(0, 8).join(", ")}`,
     p.cv ? `Dữ liệu CV tham khảo (skills: kỹ năng đã ghi; gaps: kỹ năng nên ôn; projects: tên dự án): ${JSON.stringify(p.cv)}` : "",
+    p.seeds?.length ? `Ý tham khảo từ ngân hàng câu hỏi mở (tiếng Anh, chỉ lấy ý tưởng; phải viết lại bằng lời của bạn, chỉnh độ khó cho đúng chuẩn cấp độ ở trên, bỏ qua ý không hợp vị trí):\n- ${p.seeds.join("\n- ")}` : "",
     p.existing.length ? `Đã có (không lặp lại ý):\n- ${p.existing.slice(0, 12).join("\n- ")}` : "",
   ].filter(Boolean);
   return `<request>\n${lines.join("\n").replace(/<\/?request>/gi, "")}\n</request>`;

@@ -194,6 +194,8 @@ export interface InterviewConfig {
   jdText?: string;
   /** Weak areas from the placement test / roadmap that the interviewer should cover. */
   focusTopics?: string[];
+  /** Server-chosen ideas from open datasets (data/seeds), rewritten by the interviewer, never read out verbatim. */
+  seedIdeas?: string[];
 }
 
 export interface InterviewQuestionHistory {

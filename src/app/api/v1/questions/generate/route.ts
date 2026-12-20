@@ -3,6 +3,7 @@ import { callLLMJson, pickModel } from "@/core/ai/llm-client";
 import { buildQuestionGenSystemPrompt, buildQuestionGenUserPrompt, sanitizeGeneratedQuestions } from "@/core/ai/question-gen";
 import { IT_TRACKS } from "@/config/tracks";
 import { sanitizeStudyContext } from "@/core/cv/study-context";
+import { pickSeeds } from "@/core/seeds/seed-bank";
 import type { AIConfig, CareerLevel, ITTrackId, QuestionKind } from "@/types";
 
 export const maxDuration = 90;
@@ -32,7 +33,8 @@ export async function POST(req: NextRequest) {
     const out = await callLLMJson(
       {
         systemPrompt: buildQuestionGenSystemPrompt(),
-        userPrompt: buildQuestionGenUserPrompt({ track: body.track, level: body.level, kind: body.kind, count, existing, cv: sanitizeStudyContext(body.cv) }),
+        userPrompt: buildQuestionGenUserPrompt({ track: body.track, level: body.level, kind: body.kind, count, existing, cv: sanitizeStudyContext(body.cv),
+          seeds: pickSeeds({ track: body.track, level: body.level, behavioral: body.kind === "behavioral", count: 4 }).map((q) => q.question.slice(0, 220)) }),
         provider: ai.provider,
         apiKey: ai.apiKey,
         baseUrl: ai.baseUrl,

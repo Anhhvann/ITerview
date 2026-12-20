@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hf-ali-alkhars-interviews",
+    "name": "ali-alkhars/interviews (Hugging Face)",
+    "homepage": "https://huggingface.co/datasets/ali-alkhars/interviews",
+    "license": "Không khai báo trên Hugging Face; README liệt kê nguồn gốc từ các repo GitHub và một dataset Kaggle",
+    "revision": "e888efb5bc91339909225211a4314d7f1cf6e825",
+    "fetchedAt": "2026-12-20T09:14:08.417Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 1022,
+        "sha256": "d76d7f03f92d9c19d7aac1131ade0350ae22aa1a604df058dc3c64ea44abacea"
+      },
+      {
+        "path": "interviews_dataset.json",
+        "bytes": 359096,
+        "sha256": "b430ec2f91b7796fdaf6f5df630ec8ccdc0ed099a4c7912d8ed80f8cfbc11abf"
+      }
+    ]
+  },
+  {
+    "id": "hf-aiman1234-interview-questions",
+    "name": "Aiman1234/Interview-questions (Hugging Face)",
+    "homepage": "https://huggingface.co/datasets/Aiman1234/Interview-questions",
+    "license": "Thẻ license: other (không ghi rõ điều khoản)",
+    "revision": "e91e970c0ea56ce897d6aebbb35c701f44b902df",
+    "fetchedAt": "2026-12-20T09:14:09.352Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 382,
+        "sha256": "b094812264f6db4328301af6243b18d1d5abd6c9bade419f983dc8a3cf840e3e"
+      },
+      {
+        "path": "information.csv",
+        "bytes": 232073,
+        "sha256": "020a077c2224ba25cd7758bc0bd5574614a31ceeb408ce7fbab7fccb9d74e69d"
+      }
+    ]
+  },
+  {
+    "id": "gh-ai-engineering-interview-questions",
+    "name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise (GitHub)",
+    "homepage": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "license": "Apache-2.0",
+    "revision": "cfff35af70479bc58a6e5d5bdce0272305eebea8",
+    "fetchedAt": "2026-12-20T09:14:10.614Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 159385,
+        "sha256": "67f09460f9537f32e60ec59019636d9e963f64da508f92550b202c63cf372502"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  }
+]

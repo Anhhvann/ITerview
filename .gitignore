@@ -22,3 +22,7 @@ Thumbs.db
 !.env.example
 *.tsbuildinfo
 .data/
+
+# Open datasets without a clear licence: downloaded locally by scripts/fetch-datasets.ts, not redistributed
+data/external/hf-*/
+data/seeds/hf-*.json

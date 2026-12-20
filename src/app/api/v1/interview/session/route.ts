@@ -6,6 +6,7 @@ import {
   claimInterview, createInterview, deleteInterview, getInterview, releaseInterview, saveInterview, validSessionAccess,
   type SessionSnapshot,
 } from "@/core/interview/session-db";
+import { pickSeeds } from "@/core/seeds/seed-bank";
 import { advanceInterview, initialInterview, InterviewAIUnavailable, sanitizeInterviewConfig } from "@/core/interview/orchestrator";
 import { buildSessionReport } from "@/core/interview/session-report";
 import { redactContact } from "@/core/cv/profile";
@@ -93,6 +94,9 @@ export async function POST(req: NextRequest) {
     let snapshot = getInterview(id, token);
     if (!snapshot && body.action === "turn" && !body.answer && validConfig(body.config)) {
       const config = sanitizeInterviewConfig(body.config);
+      // Chosen here, never from the client body: open-dataset ideas for this role and level.
+      config.seedIdeas = pickSeeds({ track: config.track, level: config.level, behavioral: config.type === "behavioral", count: config.questionCount + 4 })
+        .map((q) => q.question.slice(0, 220));
       createInterview(id, token, config, initialInterview(config, Date.now()));
       snapshot = getInterview(id, token);
       if (snapshot) interviewLog("[Interview] Session initialized", { sessionId: id, track: config.track, level: config.level });
