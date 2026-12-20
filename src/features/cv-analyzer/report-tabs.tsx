@@ -32,15 +32,15 @@ export function OverviewTab({ a }: { a: CVAnalysis }) {
   const { t } = useI18n();
   const fixes = priorityFixes(a.categoryScores, 3);
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {a.summary && (
         <section>
-          <h3 className="mb-1.5 text-[14px] font-semibold">{t("cv.overview.summary")}</h3>
-          <p className="text-[14px] leading-relaxed text-[var(--text-secondary)]">{a.summary}</p>
+          <h3 className="label-mono mb-2">{t("cv.overview.summary")}</h3>
+          <p className="text-[16px] leading-[1.65] text-[var(--text)]">{a.summary}</p>
         </section>
       )}
       <section>
-        <h3 className="mb-1.5 text-[14px] font-semibold">{t("cv.overview.strengths")}</h3>
+        <h3 className="label-mono mb-2">{t("cv.overview.strengths")}</h3>
         <ul className="space-y-1.5">
           {a.strengths.slice(0, 3).map((s, i) => (
             <li key={i} className="flex gap-2 text-[14px] text-[var(--text-secondary)]">
@@ -51,12 +51,12 @@ export function OverviewTab({ a }: { a: CVAnalysis }) {
         </ul>
       </section>
       <section>
-        <h3 className="text-[14px] font-semibold">{t("cv.overview.fixes")}</h3>
+        <h3 className="label-mono">{t("cv.overview.fixes")}</h3>
         <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.overview.fixesNote")}</p>
-        <ol className="space-y-2">
+        <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {fixes.map((f, i) => (
-            <li key={f.key} className="surface-card flex gap-3 p-3">
-              <span className="font-mono text-[13px] text-[var(--muted)]">0{i + 1}</span>
+            <li key={f.key} className="flex gap-4 py-3">
+              <span className="num font-mono text-[13px] text-[var(--accent)]">0{i + 1}</span>
               <div>
                 <p className="text-[14px] font-medium">
                   {critLabel(f.key, t, f.label)} <span className="font-mono text-[12px] font-normal text-[var(--muted)]">{scoreTo4(f.score)}/4</span>
@@ -69,7 +69,7 @@ export function OverviewTab({ a }: { a: CVAnalysis }) {
       </section>
       {a.detectedProjects.length > 0 && (
         <section>
-          <h3 className="mb-1.5 text-[14px] font-semibold">{t("cv.overview.projects")}</h3>
+          <h3 className="label-mono mb-2">{t("cv.overview.projects")}</h3>
           <ul className="list-inside list-disc space-y-1 text-[14px] text-[var(--text-secondary)]">
             {a.detectedProjects.map((p, i) => (
               <li key={i}>{p}</li>
@@ -101,9 +101,9 @@ export function EvidenceTab({ a }: { a: CVAnalysis }) {
 
   let firstMarkSeen = false;
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-      <div className="min-w-0 space-y-2">
-        {legacy && <p className="rounded-[var(--r-sm)] border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3 py-2 text-[13px] text-[var(--warning)]">{t("cv.evidence.legacy")}</p>}
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {legacy && <p className="border-l-2 border-[var(--warning)] py-2 pl-3 text-[13px] text-[var(--warning)]">{t("cv.evidence.legacy")}</p>}
         {a.categoryScores.map((c) => {
           const ev = a.evidence?.[c.key];
           const verified = !!ev?.verified;
@@ -115,8 +115,8 @@ export function EvidenceTab({ a }: { a: CVAnalysis }) {
               onClick={() => setSelected(c.key)}
               aria-pressed={active}
               className={cn(
-                "surface-card block w-full cursor-pointer p-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
-                active && "border-[var(--accent)]"
+                "block w-full cursor-pointer border-l-2 border-transparent py-3 pr-1 pl-3 text-left transition-colors duration-150 hover:bg-[var(--surface-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
+                active && "border-[var(--accent)] bg-[var(--surface-subtle)]"
               )}
             >
               <span className="flex items-center justify-between gap-2">
@@ -145,8 +145,8 @@ export function EvidenceTab({ a }: { a: CVAnalysis }) {
         })}
       </div>
 
-      <div className="surface-card max-h-[560px] self-start overflow-auto p-4 xl:sticky xl:top-20">
-        <h3 className="mb-2 text-[13px] font-semibold text-[var(--muted)]">{t("cv.evidence.cvTitle")}</h3>
+      <div className="max-h-[560px] self-start overflow-auto rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-subtle)] p-4 xl:sticky xl:top-20">
+        <h3 className="label-mono mb-2">{t("cv.evidence.cvTitle")}</h3>
         {!selected && <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.evidence.pick")}</p>}
         <pre className="whitespace-pre-wrap break-words font-mono text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
           {segments.map((s, i) => {
@@ -187,7 +187,7 @@ export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: Fi
   };
 
   return (
-    <div className="space-y-4">
+    <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
       {a.rewriteSuggestions.map((r, i) => {
         const slots = countPlaceholders(r.improved);
         const vals = values[i] ?? [];
@@ -195,8 +195,8 @@ export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: Fi
         const left = countPlaceholders(filled);
         const diff = wordDiff(r.original, filled);
         return (
-          <article key={i} className="surface-card p-4">
-            <p className="mb-3 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted)]">{r.section}</p>
+          <article key={i} className="py-6">
+            <p className="label-mono mb-3">{r.section}</p>
             <div className="grid gap-3 md:grid-cols-2">
               <div>
                 <p className="mb-1 text-[12px] font-medium text-[var(--muted)]">{t("cv.rewrite.before")}</p>
@@ -225,7 +225,7 @@ export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: Fi
             </div>
 
             {slots > 0 && (
-              <div className="mt-3 rounded-[var(--r-sm)] border border-[var(--border)] p-3">
+              <div className="mt-4 border-l-2 border-[var(--accent)] pl-4">
                 <p className="text-[13px] font-medium">{t("cv.rewrite.fill")}</p>
                 <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.rewrite.fillHint")}</p>
                 {(a.rewriteNeedsInput?.[i] ?? []).length > 0 && (
@@ -278,10 +278,10 @@ export function KeywordsTab({ a }: { a: CVAnalysis }) {
   const spots = useMemo(() => insertionSpots(a.rawText), [a.rawText]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-7">
       {!a.jdText && <p className="text-[13px] text-[var(--muted)]">{t("cv.kw.noJd")}</p>}
       <section>
-        <h3 className="mb-2 text-[14px] font-semibold">{t("cv.kw.have")}</h3>
+        <h3 className="label-mono mb-2">{t("cv.kw.have")}</h3>
         <div className="flex flex-wrap gap-1.5">
           {a.detectedSkills.length ? a.detectedSkills.map((s) => (
             <Badge key={s} variant="secondary" className="font-mono text-[var(--success)]">
@@ -291,7 +291,7 @@ export function KeywordsTab({ a }: { a: CVAnalysis }) {
         </div>
       </section>
       <section>
-        <h3 className="text-[14px] font-semibold">{t("cv.kw.missing")}</h3>
+        <h3 className="label-mono">{t("cv.kw.missing")}</h3>
         <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.kw.hint")}</p>
         <div className="flex flex-wrap gap-1.5">
           {a.missingSkills.length ? a.missingSkills.map((s) => (
@@ -311,7 +311,7 @@ export function KeywordsTab({ a }: { a: CVAnalysis }) {
         </div>
       </section>
       {kw && (
-        <section className="surface-card p-4" aria-live="polite">
+        <section className="border-l-2 border-[var(--accent)] pl-4" aria-live="polite">
           <h3 className="text-[14px] font-semibold">{t("cv.kw.where", { kw })}</h3>
           <p className="mb-2 text-[12px] text-[var(--warning)]">{t("cv.kw.honest")}</p>
           {spots.length === 0 ? (

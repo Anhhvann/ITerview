@@ -20,7 +20,8 @@ import { dueSrsCards, loadSrsMap, scheduleSrsReview, type RecallRating, type Srs
 import { ActiveStudyLab } from "./ActiveStudyLab";
 import { buildJourneyRoadmap, journeyRoadmapKey, loadRoadmapMap } from "@/core/journey/roadmap-client";
 import { CareerLevel, ITTrackId, LearningRoadmap } from "@/types";
-import { Badge, Button, ProgressBar, SurfaceCard } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/common/page-header";
+import { Button } from "@/components/ui/primitives";
 
 const aiStorageKey = (userId?: string | null) =>
   userId ? `intervai_ai_roadmaps_v1_${userId}` : "intervai_ai_roadmaps_v1";
@@ -127,67 +128,65 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
     setSrsMap(next);
   };
 
+  const trackMeta = IT_TRACK_LIST.find((t) => t.id === activeTrack);
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
-        <div>
-          <h1 className="font-display text-[30px] text-[var(--text)]">
-            {authUser ? `Lộ trình của ${profile.name}` : "Lộ trình ôn phỏng vấn"}
-          </h1>
-          <p className="text-[14px] text-[var(--muted)] mt-0.5">
-            {authUser
-              ? `${IT_TRACK_LIST.find((t) => t.id === profile.targetTrack)?.name ?? profile.targetTrack} · ${profile.targetLevel}. Tiến độ được lưu theo tài khoản.`
-              : "Mỗi bài có khái niệm cần nắm, mẹo khi trả lời và một tình huống phỏng vấn để tự luyện."}
-          </p>
-        </div>
-        {!authUser && (
-          <Button size="sm" variant="secondary" onClick={() => router.push("/login")}>
-            Đăng nhập để lưu lộ trình riêng
-          </Button>
-        )}
-      </div>
+    <div className="mx-auto max-w-6xl">
+      <PageHeader
+        eyebrow={`Lộ trình · ${trackMeta?.shortName ?? activeTrack} · ${level}`}
+        title={authUser ? `Lộ trình của ${profile.name}` : "Lộ trình ôn phỏng vấn"}
+        description={
+          authUser
+            ? `${IT_TRACK_LIST.find((t) => t.id === profile.targetTrack)?.name ?? profile.targetTrack} · ${profile.targetLevel}. Tiến độ được lưu theo tài khoản.`
+            : "Mỗi bài có khái niệm cần nắm, mẹo khi trả lời và một tình huống phỏng vấn để tự luyện."
+        }
+        className="mb-0 border-b-0 pb-6"
+        actions={
+          !authUser && (
+            <Button size="sm" variant="secondary" onClick={() => router.push("/login")}>
+              Đăng nhập để lưu lộ trình riêng
+            </Button>
+          )
+        }
+      />
 
       {/* Track Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <nav aria-label="Hướng IT" className="flex gap-6 overflow-x-auto border-b border-[var(--border)] [scrollbar-width:none]">
         {IT_TRACK_LIST.map((t) => (
           <button
             key={t.id}
+            aria-current={activeTrack === t.id}
             onClick={() => {
               setActiveTrack(t.id);
               setOpenLessonId(null);
               router.replace(`/roadmaps/${t.id}`);
             }}
-            className={`rounded-[6px] px-3.5 py-1.5 text-[13px] font-medium border transition-colors duration-150 cursor-pointer ${
+            className={`-mb-px shrink-0 cursor-pointer border-b-2 pb-3 text-[13.5px] transition-colors duration-150 ${
               activeTrack === t.id
-                ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
-                : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]"
+                ? "border-[var(--accent)] font-medium text-[var(--text)]"
+                : "border-transparent text-[var(--muted)] hover:text-[var(--text)]"
             }`}
           >
             {t.shortName}
           </button>
         ))}
-      </div>
+      </nav>
 
-      {/* Spaced Repetition Queue + Personalised AI Roadmap Bar */}
+      {/* Spaced repetition queue */}
       {dueCards.length > 0 && (
-        <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-[var(--warning-border)] bg-[var(--warning-bg)]/55 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <Brain className="h-4 w-4 shrink-0 text-[var(--warning)]" aria-hidden="true" />
-            <div>
-              <p className="text-[13px] font-semibold text-[var(--text)]">
-                Spaced Repetition: {dueCards.length} bài đến hạn ôn lại ngay hôm nay
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-l-2 border-[var(--warning)] py-1 pl-4">
+          <div className="flex min-w-0 items-start gap-2.5">
+            <Brain className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="text-[13.5px] text-[var(--text)]">
+                {dueCards.length} bài đến hạn ôn lại hôm nay
               </p>
-              <p className="text-[12px] text-[var(--text-secondary)]">
-                Đang cần nhắc lại: {dueCards.slice(0, 3).map((d) => d.lessonTitle).join(" · ")}
+              <p className="truncate text-[12.5px] text-[var(--muted)]">
+                {dueCards.slice(0, 3).map((d) => d.lessonTitle).join(" · ")}
               </p>
             </div>
           </div>
-          <Button
-            size="sm"
-            variant="secondary"
-            className="rounded-[6px]"
-            onClick={() => setOpenLessonId(dueCards[0].lessonId)}
-          >
+          <Button size="sm" variant="secondary" onClick={() => setOpenLessonId(dueCards[0].lessonId)}>
             Ôn ngay bài đầu tiên
           </Button>
         </div>
@@ -195,62 +194,79 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
 
       {/* Where this roadmap comes from: the learner's own assessment */}
       {assessment ? (
-        <div className="surface-card space-y-3 px-4 py-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[14px] font-semibold text-[var(--text)]">Lộ trình này dựng từ kết quả đánh giá của bạn</p>
-              <p className="text-[12.5px] text-[var(--muted)]">
-                {assessment.placement ? `Bài test ${assessment.placement.correct}/${assessment.placement.total} câu đúng` : "Chưa làm bài test"}
-                {assessment.cv ? ` · CV ATS ${assessment.cv.atsScore}/100` : ""}
-                {assessment.interview ? ` · phỏng vấn gần nhất ${assessment.interview.totalScore}/100` : ""}
-                {` · cập nhật ${new Date(assessment.updatedAt).toLocaleDateString("vi-VN")}`}
+        <section className="mt-6 grid gap-4 border-b border-[var(--border)] pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
+            <p className="label-mono">Dựng từ kết quả đánh giá của bạn</p>
+            <p className="mt-1.5 text-[13px] text-[var(--text-secondary)]">
+              {assessment.placement ? `Bài test ${assessment.placement.correct}/${assessment.placement.total} câu đúng` : "Chưa làm bài test"}
+              {assessment.cv ? ` · CV ATS ${assessment.cv.atsScore}/100` : ""}
+              {assessment.interview ? ` · phỏng vấn gần nhất ${assessment.interview.totalScore}/100` : ""}
+              {` · cập nhật ${new Date(assessment.updatedAt).toLocaleDateString("vi-VN")}`}
+            </p>
+            {assessment.weakAreas.length > 0 && (
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+                <span className="text-[var(--muted)]">Phần còn yếu:</span>
+                {assessment.weakAreas.map((w) => (
+                  <span key={w.topic} className="text-[var(--text)]">
+                    {w.topic}
+                    {w.score !== undefined && <span className="num ml-1 font-mono text-[11px] text-[var(--accent)]">{w.score}%</span>}
+                  </span>
+                ))}
               </p>
-            </div>
-            <Button size="sm" className=" " onClick={() => router.push("/interview?focus=assessment")}>
-              <Mic className="h-3.5 w-3.5" /> Phỏng vấn AI về các phần này
-            </Button>
+            )}
+            {!journeyRoadmap && (
+              <p className="mt-2 text-[12.5px] text-[var(--muted)]">Lộ trình theo đánh giá chưa được dựng xong. Bấm “Soạn lại” bên dưới để dựng.</p>
+            )}
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {assessment.weakAreas.map((w) => (
-              <span key={w.topic} className="rounded-[5px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[12px] text-[var(--text-secondary)]">
-                {w.topic}{w.score !== undefined ? ` · ${w.score}%` : ""}
-              </span>
-            ))}
-          </div>
-          {!journeyRoadmap && (
-            <p className="text-[12.5px] text-[var(--text-secondary)]">Lộ trình theo đánh giá chưa được dựng xong. Bấm “Soạn lại” bên dưới để dựng.</p>
-          )}
-        </div>
+          <Button size="sm" onClick={() => router.push("/interview?focus=assessment")}>
+            <Mic className="h-3.5 w-3.5" /> Phỏng vấn AI về các phần này
+          </Button>
+        </section>
       ) : authUser && profile.targetTrack === activeTrack ? (
-        <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="text-[13px] text-[var(--text-secondary)]">Chưa có đánh giá đầu vào. Làm bài test ngắn và gửi CV để lộ trình bám đúng phần bạn còn yếu.</p>
-          <Button size="sm" className=" " onClick={() => router.push("/onboarding")}>Làm đánh giá đầu vào</Button>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-6">
+          <p className="text-[13.5px] text-[var(--text-secondary)]">Chưa có đánh giá đầu vào. Làm bài test ngắn và gửi CV để lộ trình bám đúng phần bạn còn yếu.</p>
+          <Button size="sm" onClick={() => router.push("/onboarding")}>Làm đánh giá đầu vào</Button>
         </div>
       ) : null}
 
-      {/* Personalised roadmap */}
-      <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-        <Compass strokeWidth={1.75} className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-        <p className="text-[13px] text-[var(--text-secondary)]">
+      {/* Roadmap summary + personalise */}
+      <section className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_260px] md:items-end">
+        <div className="min-w-0">
+          <p className="label-mono num">
+            {roadmap.estimatedWeeks} tuần · {allLessonIds.length} bài{aiRoadmap && useAi ? " · bản soạn riêng" : ""}
+          </p>
+          <h2 className="font-display mt-2 text-[30px] leading-[1.15] text-[var(--text)]">{roadmap.title}</h2>
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--text-secondary)]">{roadmap.subtitle}</p>
+        </div>
+        <div>
+          <p className="flex items-baseline justify-between">
+            <span className="label-mono">Tiến độ</span>
+            <span className="num text-[12px] text-[var(--muted)]">{completedCount}/{allLessonIds.length} bài</span>
+          </p>
+          <p className="font-display num mt-1 text-[44px] leading-none text-[var(--text)]">{progressPct}%</p>
+          <div className="mt-3 h-[3px] w-full bg-[var(--border)]" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${progressPct}%` }} />
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-[var(--border)] py-3">
+        <Compass strokeWidth={1.75} className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+        <p className="min-w-0 flex-1 text-[13px] text-[var(--text-secondary)]">
           {assessment ? "Kết quả đánh giá thay đổi? Soạn lại để lộ trình bám các phần yếu hiện tại; bài đã học xong được giữ lại."
             : cv && cvSource ? `CV dùng để tạo lộ trình: ${cvSource.fileName}` : `Muốn lộ trình sát hơn? Soạn một bản riêng cho cấp ${level}, ưu tiên phần CV của bạn còn thiếu.`}
         </p>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {aiRoadmap && (
-            <Button size="sm" variant="secondary" className=" " onClick={() => setUseAi(!useAi)}>
+            <Button size="sm" variant="ghost" onClick={() => setUseAi(!useAi)}>
               {useAi ? "Xem lộ trình chung" : "Xem bản soạn riêng"}
             </Button>
           )}
-          <Button size="sm" className=" " onClick={generate} disabled={gen === "loading"}>
+          <Button size="sm" variant="secondary" onClick={generate} disabled={gen === "loading"}>
             {gen === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Compass strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />}
             {gen === "loading" ? "Đang soạn…" : aiRoadmap ? "Soạn lại" : cv ? "Soạn theo CV" : "Soạn lộ trình riêng"}
           </Button>
-          <Button
-            size="sm"
-            variant="primary"
-            className="rounded-[6px]"
-            onClick={() => router.push(`/interview?topic=${encodeURIComponent(roadmap.title)}`)}
-          >
+          <Button size="sm" variant="primary" onClick={() => router.push(`/interview?topic=${encodeURIComponent(roadmap.title)}`)}>
             <Mic className="h-3.5 w-3.5" />
             Phỏng vấn thử chủ đề này
           </Button>
@@ -258,103 +274,52 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
         {gen === "error" && <p role="alert" className="w-full text-[12px] text-[var(--danger)]">Chưa tạo được lộ trình. Thử lại sau ít phút.</p>}
       </div>
 
-      {/* Roadmap Summary */}
-      <SurfaceCard className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <Badge variant="neutral">{roadmap.estimatedWeeks} tuần</Badge>
-            <Badge variant="success">
-              Hoàn thành {completedCount}/{allLessonIds.length} bài
-            </Badge>
-          </div>
-          <h2 className="text-[18px] font-semibold text-[var(--text)]">
-            {roadmap.title}
-          </h2>
-          <p className="text-[13px] text-[var(--muted)]">{roadmap.subtitle}</p>
-        </div>
-        <div className="w-full md:w-64 space-y-1.5">
-          <div className="flex justify-between text-[12px]">
-            <span className="text-[var(--muted)]">Tiến độ</span>
-            <span className="font-mono font-semibold text-[var(--text)]">
-              {progressPct}%
-            </span>
-          </div>
-          <ProgressBar value={progressPct} />
-        </div>
-      </SurfaceCard>
-
       {/* Modules */}
-      <div className="space-y-4">
+      <div className="mt-4">
         {roadmap.modules.map((mod, mIdx) => (
-          <SurfaceCard key={mod.id} className="p-5 space-y-4">
-            <div className="border-b border-[var(--border)] pb-3">
-              <p className="font-mono text-[11px] font-semibold uppercase text-[var(--muted)]">
-                Phần {mIdx + 1}
-              </p>
-              <h3 className="text-[16px] font-semibold text-[var(--text)] mt-0.5">
-                {mod.title}
-              </h3>
-              <p className="text-[13px] text-[var(--muted)] mt-0.5">
-                {mod.description}
-              </p>
+          <section key={mod.id} className="grid gap-4 border-b border-[var(--border)] py-8 last:border-b-0 xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-10">
+            <div>
+              <p className="label-mono num text-[var(--accent)]">Phần {String(mIdx + 1).padStart(2, "0")}</p>
+              <h3 className="font-display mt-1.5 text-[22px] leading-tight text-[var(--text)]">{mod.title}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">{mod.description}</p>
             </div>
 
-            <div className="space-y-2.5">
+            <ul className="min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {mod.lessons.map((lesson) => {
                 const isDone = profile.completedLessons.includes(lesson.id);
                 const isOpen = openLessonId === lesson.id;
-
-                const dueCards = dueSrsCards(srsMap, activeTrack);
-
-  const handleRateRecall = (lessonId: string, lessonTitle: string, rating: RecallRating) => {
-    const next = scheduleSrsReview(srsMap[lessonId], { lessonId, lessonTitle, track: activeTrack, rating }, authUser?.id);
-    setSrsMap(next);
-  };
-
-  return (
-                  <div
-                    key={lesson.id}
-                    className={`rounded-[6px] border transition-colors duration-150 ${
-                      isDone
-                        ? "bg-[var(--success-bg)] border-[var(--success-border)]"
-                        : "bg-[var(--surface)] border-[var(--border)]"
-                    }`}
-                  >
+                return (
+                  <li key={lesson.id}>
                     <button
                       type="button"
-                      onClick={() =>
-                        setOpenLessonId(isOpen ? null : lesson.id)
-                      }
-                      className="w-full p-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenLessonId(isOpen ? null : lesson.id)}
+                      className="group flex w-full cursor-pointer items-start justify-between gap-4 py-3.5 text-left"
                     >
-                      <div className="flex items-start gap-3">
+                      <div className="flex min-w-0 items-start gap-3">
                         <CheckCircle2
                           strokeWidth={1.75}
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            isDone ? "text-[var(--success)]" : "text-[var(--border-strong)]"
-                          }`}
+                          aria-label={isDone ? "Đã học" : undefined}
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${isDone ? "text-[var(--success)]" : "text-[var(--border-strong)]"}`}
                         />
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[14px] font-medium text-[var(--text)]">
-                              {lesson.title}
-                            </span>
-                            <Badge variant="neutral">{lesson.level}</Badge>
-                            <span className="text-[12px] text-[var(--muted)] flex items-center gap-1 font-mono">
-                              <Clock strokeWidth={1.75} className="h-3 w-3" />
-                              {lesson.durationMin}m
-                            </span>
-                          </div>
-                          <p className="text-[13px] text-[var(--muted)] mt-1 line-clamp-1">
-                            {lesson.summary}
+                        <div className="min-w-0">
+                          <p className={`text-[14.5px] font-medium group-hover:text-[var(--accent)] ${isDone ? "text-[var(--text-secondary)]" : "text-[var(--text)]"}`}>
+                            {lesson.title}
                           </p>
+                          <p className="mt-0.5 line-clamp-1 text-[13px] text-[var(--muted)]">{lesson.summary}</p>
                         </div>
                       </div>
-                      {isOpen ? (
-                        <ChevronUp strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)] shrink-0" />
-                      ) : (
-                        <ChevronDown strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)] shrink-0" />
-                      )}
+                      <span className="flex shrink-0 items-center gap-3">
+                        <span className="label-mono num hidden items-center gap-1 sm:flex">
+                          {lesson.level} · <Clock strokeWidth={1.75} className="h-3 w-3" aria-hidden="true" />
+                          {lesson.durationMin}m
+                        </span>
+                        {isOpen ? (
+                          <ChevronUp strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
+                        ) : (
+                          <ChevronDown strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
+                        )}
+                      </span>
                     </button>
 
                     {isOpen && (
@@ -368,11 +333,11 @@ export function RoadmapsView({ initialTrack: routeTrack }: { initialTrack?: ITTr
                         onToggleComplete={() => toggleLessonComplete(lesson.id)}
                       />
                     )}
-                  </div>
+                  </li>
                 );
               })}
-            </div>
-          </SurfaceCard>
+            </ul>
+          </section>
         ))}
       </div>
     </div>

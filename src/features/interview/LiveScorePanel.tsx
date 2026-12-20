@@ -75,9 +75,9 @@ export function LiveScorePanel({ turns, lang }: LiveScorePanelProps) {
               />
               <Radar
                 dataKey="score"
-                stroke="#e04f26"
+                stroke="var(--accent)"
                 strokeWidth={2}
-                fill="#e04f26"
+                fill="var(--accent)"
                 fillOpacity={0.22}
               />
             </RadarChart>

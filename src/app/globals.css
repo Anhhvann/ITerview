@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Neutral, paper-like canvas. One warm accent, used sparingly for actions and live state. */
-  --bg: #f7f6f3;
+  /* Cool neutral zinc canvas, one orange accent for actions and live state. */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-subtle: #f1efea;
-  --surface-hover: #e9e6df;
-  --border: #e4e1da;
-  --border-strong: #d2cec5;
+  --surface-subtle: #f4f4f5;
+  --surface-hover: #ececee;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
 
-  --ink: #161513;
-  --text: #161513;
-  --text-secondary: #55524b;
-  --muted: #8a867d;
+  --ink: #09090b;
+  --text: #09090b;
+  --text-secondary: #52525b;
+  --muted: #71717a;
 
   /* Sidebar follows the canvas in light mode. */
-  --sidebar-bg: #f1efea;
-  --sidebar-surface: #e7e4dd;
-  --sidebar-border: #e0ddd5;
-  --sidebar-text: #161513;
-  --sidebar-muted: #6f6b63;
+  --sidebar-bg: #fafafa;
+  --sidebar-surface: #f0f0f2;
+  --sidebar-border: #e4e4e7;
+  --sidebar-text: #09090b;
+  --sidebar-muted: #71717a;
 
   --brand: #d9461b;
   --brand-deep: #8a2a0e;
@@ -31,8 +31,8 @@
   --accent-soft: #fbece6;
   --accent-border: #f2c3b1;
   --on-accent: #ffffff;
-  --highlight: #fbe7a1;
-  --highlight-ink: #3d2b05;
+  --highlight: #fef08a;
+  --highlight-ink: #422006;
 
   --warm: #f59e0b;
   --warm-soft: #fef3c7;
@@ -64,13 +64,13 @@
   --track-soft: var(--accent-soft);
   --track-ink: var(--accent);
 
-  --success: #10b981;
-  --success-bg: #ecfdf5;
-  --success-border: #a7f3d0;
-  --warning: #f97316;
-  --warning-bg: #fff7ed;
-  --warning-border: #fed7aa;
-  --danger: #ef4444;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #dc2626;
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
 
@@ -80,8 +80,8 @@
   --r-lg: 10px;
   --r-xl: 12px;
 
-  --shadow-sm: 0 1px 0 rgba(22, 21, 19, 0.03);
-  --shadow-lg: 0 1px 0 rgba(22, 21, 19, 0.04), 0 8px 24px -12px rgba(22, 21, 19, 0.12);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 1px 2px rgba(9, 9, 11, 0.04), 0 12px 32px -12px rgba(9, 9, 11, 0.14);
 
   --dur: 150ms;
   --space: 4px;
@@ -89,23 +89,23 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #0c0c0b;
-  --surface: #141413;
-  --surface-subtle: #1b1b19;
-  --surface-hover: #232321;
-  --border: #252523;
-  --border-strong: #34332f;
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-subtle: #18181b;
+  --surface-hover: #1f1f23;
+  --border: #232326;
+  --border-strong: #323238;
 
-  --ink: #eeece7;
-  --text: #eeece7;
-  --text-secondary: #aeaba3;
-  --muted: #7a776f;
+  --ink: #fafafa;
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --muted: #71717a;
 
-  --sidebar-bg: #0c0c0b;
-  --sidebar-surface: #1b1b19;
-  --sidebar-border: #232321;
-  --sidebar-text: #eeece7;
-  --sidebar-muted: #8b887f;
+  --sidebar-bg: #09090b;
+  --sidebar-surface: #18181b;
+  --sidebar-border: #1f1f23;
+  --sidebar-text: #fafafa;
+  --sidebar-muted: #8b8b94;
 
   --brand: #ff6a3d;
   --brand-deep: #2a160e;
@@ -114,8 +114,8 @@ html.dark {
   --accent-soft: #24160f;
   --accent-border: #5c2c1a;
   --on-accent: #160904;
-  --highlight: #3f3208;
-  --highlight-ink: #f6dc8a;
+  --highlight: #3a3208;
+  --highlight-ink: #fde68a;
   --coral: #ff6a3d;
   --coral-soft: #24160f;
 
@@ -126,21 +126,21 @@ html.dark {
   --track-cloud: #38bdf8;
   --track-ai: #fbbf24;
 
-  --success: #34d399;
-  --success-bg: #0b2920;
-  --success-border: #14533f;
-  --warning: #fb923c;
-  --warning-bg: #2e1b0e;
-  --warning-border: #7c3a14;
+  --success: #22c55e;
+  --success-bg: #0a2416;
+  --success-border: #14532d;
+  --warning: #f59e0b;
+  --warning-bg: #2a1d06;
+  --warning-border: #78350f;
   --danger: #f87171;
-  --danger-bg: #2c1215;
-  --danger-border: #991b1b;
+  --danger-bg: #2a1215;
+  --danger-border: #7f1d1d;
 
   --shadow-sm: none;
   --shadow-lg: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
-/* Map shadcn/ui semantic tokens onto the warm palette above. */
+/* Map shadcn/ui semantic tokens onto the palette above. */
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
@@ -171,7 +171,7 @@ html.dark {
   --radius-lg: 8px;
   --radius-xl: 12px;
   --font-sans: var(--font-sans), system-ui, sans-serif;
-  --font-display: var(--font-display), Georgia, serif;
+  --font-display: var(--font-sans), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
@@ -290,14 +290,17 @@ html.dark {
 .anim-orb-pulse { animation: orb-pulse 2.2s ease-in-out infinite; }
 .anim-orb-spin { animation: orb-spin 3.2s linear infinite; }
 .anim-rec-blink { animation: rec-blink 1.4s ease-in-out infinite; }
-/* Editorial headings: a serif for titles, everything else stays in the UI sans. */
+/* Display headings: the UI sans, heavier and tightly tracked (Linear/Vercel style). */
+@layer components {
 .font-display {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
 }
 
 /* Small instrument-style label used for section names, meta and table heads. */
+@layer components {
 .label-mono {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
@@ -305,6 +308,7 @@ html.dark {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
 }
 
 /* Tabular numbers for scores and timers. */

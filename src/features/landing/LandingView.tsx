@@ -366,8 +366,8 @@ function CvCard({ c }: { c: Copy }) {
           <div className="mt-4 h-1.5 w-16 bg-[#8a8478]" />
           {[92, 80, 86].map((w, i) => <div key={i} className="mt-1.5 h-1.5 bg-[#d8d3c8]" style={{ width: `${w}%` }} />)}
           <div className="relative mt-2 rounded-[2px] bg-[#ffd9cc] px-1.5 py-1 text-[10px] leading-snug">
-            <span className="line-through decoration-[#d9461b]">{c.cvLine}</span>
-            <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#d9461b] text-[9px] font-bold text-white">1</span>
+            <span className="line-through decoration-[var(--danger)]">{c.cvLine}</span>
+            <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--danger)] text-[9px] font-bold text-white">1</span>
           </div>
           {[74, 88].map((w, i) => <div key={i} className="mt-1.5 h-1.5 bg-[#d8d3c8]" style={{ width: `${w}%` }} />)}
           <div className="mt-4 h-1.5 w-20 bg-[#8a8478]" />
@@ -464,8 +464,8 @@ export function LandingView() {
         <section>
           <div className="mx-auto max-w-[1160px] px-5 pt-16 text-center sm:px-8 lg:pt-24">
             <p className="label-mono">{c.eyebrow}</p>
-            <h1 className="font-display mx-auto mt-5 max-w-4xl text-[44px] leading-[1.04] sm:text-[66px]">
-              {c.titleA} <em className="text-[var(--accent)]">{c.titleB}</em>
+            <h1 className="font-display mx-auto mt-5 max-w-4xl text-[44px] leading-[1.08] sm:text-[68px]">
+              {c.titleA} <span className="text-[var(--accent)]">{c.titleB}</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-[16.5px] leading-relaxed text-[var(--text-secondary)]">{c.sub}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -478,12 +478,22 @@ export function LandingView() {
             </div>
           </div>
 
-          {/* Product shot on a block of colour */}
+          {/* Product shot on a soft accent glow over a faint grid */}
           <div className="relative mx-auto mt-14 max-w-[1160px] px-5 sm:px-8 lg:mt-16">
-            <div className="absolute inset-x-5 bottom-0 top-16 rounded-[16px] bg-[var(--accent)] sm:inset-x-8" aria-hidden="true">
+            <div className="pointer-events-none absolute inset-x-0 -top-10 bottom-0" aria-hidden="true">
               <div
-                className="absolute inset-0 rounded-[16px] opacity-[0.22]"
-                style={{ backgroundImage: "radial-gradient(rgba(0,0,0,0.55) 1px, transparent 1.2px)", backgroundSize: "16px 16px" }}
+                className="absolute inset-0 opacity-60"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
+                  backgroundSize: "56px 56px",
+                  maskImage: "radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%)",
+                  WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%)",
+                }}
+              />
+              <div
+                className="absolute left-1/2 top-6 h-[420px] w-[80%] -translate-x-1/2 rounded-full opacity-35 blur-[90px]"
+                style={{ background: "radial-gradient(closest-side, var(--accent), transparent)" }}
               />
             </div>
             <div className="relative px-4 pb-10 sm:px-12 sm:pb-14 lg:px-20">
@@ -587,14 +597,19 @@ export function LandingView() {
 
         {/* Close on colour */}
         <section className="px-5 py-16 sm:px-8 lg:py-20">
-          <div className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[16px] bg-[var(--accent)] px-8 py-14 text-[var(--on-accent)] sm:px-14 sm:py-16">
-            <div className="absolute -right-6 top-1/2 hidden h-24 -translate-y-1/2 items-center gap-[5px] opacity-30 md:flex" aria-hidden="true">
+          <div className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--surface)] px-8 py-14 text-[var(--text)] sm:px-14 sm:py-16">
+            <div
+              className="pointer-events-none absolute -right-24 -top-24 h-[360px] w-[520px] rounded-full opacity-30 blur-[80px]"
+              style={{ background: "radial-gradient(closest-side, var(--accent), transparent)" }}
+              aria-hidden="true"
+            />
+            <div className="absolute -right-6 top-1/2 hidden h-24 -translate-y-1/2 items-center gap-[5px] text-[var(--accent)] opacity-40 md:flex" aria-hidden="true">
               {WAVE.map((h, i) => <span key={i} className="anim-wave w-[5px] bg-current" style={{ height: `${h}%`, animationDelay: `${i * 0.07}s` }} />)}
             </div>
             <div className="relative max-w-xl">
               <h2 className="font-display text-[38px] leading-tight sm:text-[50px]">{c.endTitle}</h2>
-              <p className="mt-3 text-[15.5px] leading-relaxed opacity-80">{c.endSub}</p>
-              <Button asChild size="lg" className="mt-8 h-11 bg-[var(--on-accent)] px-6 text-[14.5px] text-[var(--accent)] hover:bg-[var(--on-accent)]/90">
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--text-secondary)]">{c.endSub}</p>
+              <Button asChild size="lg" className="mt-8 h-11 px-6 text-[14.5px]">
                 <Link href="/onboarding">{c.endCta}<ArrowRight aria-hidden="true" /></Link>
               </Button>
             </div>

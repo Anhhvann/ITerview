@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -11,7 +10,6 @@ import {
   ExternalLink,
   FolderKanban,
   Github,
-  Layers,
   List,
   Loader2,
   RefreshCw,
@@ -139,13 +137,13 @@ const COPY = {
 } as const;
 
 const selectCls =
-  "h-9 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none";
+  "h-9 cursor-pointer rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none";
 
-const KIND_STYLE: Record<QuestionKind, string> = {
-  mcq: "bg-[var(--success-bg)] text-[var(--success)] border-[var(--success-border)]",
-  technical: "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]",
-  scenario: "bg-[var(--warning-bg)] text-[var(--warning)] border-[var(--warning-border)]",
-  behavioral: "bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border)]",
+const KIND_TEXT: Record<QuestionKind, string> = {
+  mcq: "text-[var(--success)]",
+  technical: "text-[var(--accent)]",
+  scenario: "text-[var(--warning)]",
+  behavioral: "text-[var(--text-secondary)]",
 };
 
 function QuestionCard({
@@ -167,85 +165,62 @@ function QuestionCard({
   const m = TRACK_META[q.track];
   const Icon = m.icon;
 
+  const isEn = lang === "vi" && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(q.question);
   return (
-    <li className="surface-card overflow-hidden transition-colors hover:border-[var(--border-strong)]">
-      <div className="flex items-start gap-3 p-4">
+    <li className="group">
+      <div className="flex items-start gap-3 py-4">
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-start gap-3 text-left cursor-pointer"
+          className="min-w-0 flex-1 cursor-pointer text-left"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--surface-subtle)]"
-            aria-hidden="true"
-          >
-            <Icon strokeWidth={1.75} className="h-4 w-4" style={{ color: m.solid }} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[14.5px] font-semibold leading-snug text-[var(--text)]">{q.question}</span>
-            <span className="mt-2 flex flex-wrap items-center gap-1.5 text-[11.5px]">
-              <span className={cn("rounded-[5px] border px-2 py-0.5 font-semibold", KIND_STYLE[q.kind])}>
-                {c.kinds[q.kind]}
-              </span>
-              <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 font-medium text-[var(--text-secondary)]">
-                {LEVEL_META[q.level][lang]}
-              </span>
-              {q.topic && (
-                <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[var(--muted)]">
-                  {q.topic}
-                </span>
-              )}
-              {lang === "vi" && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(q.question) && (
-                <span className="rounded-[5px] border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--muted)]" title="Câu hỏi gốc bằng tiếng Anh">
-                  EN
-                </span>
-              )}
-              {q.sourceRepo && (
-                <span className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-secondary)]">
-                  <Github className="h-3 w-3" aria-hidden="true" />
-                  {q.sourceRepo.split("/")[1] || q.sourceRepo}
-                </span>
-              )}
-              {q.id.startsWith("ai-") && (
-                <span className="rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]">
-                  {c.aiTag}
-                </span>
-              )}
-              {matchTag && (
-                <span className="rounded-[5px] border border-[var(--success-border)] bg-[var(--success-bg)] px-2 py-0.5 font-semibold text-[var(--success)]">
-                  {matchTag}
-                </span>
-              )}
+          <span className="block text-[15px] font-medium leading-snug text-[var(--text)] group-hover:text-[var(--accent)]">{q.question}</span>
+          <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)]">
+            <span className={KIND_TEXT[q.kind]}>{c.kinds[q.kind]}</span>
+            <span aria-hidden="true">·</span>
+            <span>{LEVEL_META[q.level][lang]}</span>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: m.solid }} aria-hidden="true" />
+              {m.short[lang]}
             </span>
+            {q.topic && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="normal-case tracking-normal">{q.topic}</span>
+              </>
+            )}
+            {isEn && <span className="rounded-[3px] border border-[var(--border)] px-1 text-[10px]" title="Câu hỏi gốc bằng tiếng Anh">EN</span>}
+            {q.sourceRepo && (
+              <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+                <Github className="h-3 w-3" aria-hidden="true" />
+                {q.sourceRepo.split("/")[1] || q.sourceRepo}
+              </span>
+            )}
+            {q.id.startsWith("ai-") && <span className="text-[var(--accent)]">{c.aiTag}</span>}
+            {matchTag && <span className="normal-case tracking-normal text-[var(--success)]">↳ {matchTag}</span>}
           </span>
         </button>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5">
           <Button
             size="icon-sm"
             variant="ghost"
-            className="rounded-[6px]"
             aria-label={fav ? c.unfav : c.fav}
             aria-pressed={fav}
             onClick={() => toggleFavoriteQuestion(q.id)}
           >
-            <Star className={cn("h-4 w-4", fav && "fill-[var(--accent)] text-[var(--accent)]")} aria-hidden="true" />
+            <Star className={cn("h-4 w-4", fav ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--muted)]")} aria-hidden="true" />
           </Button>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            className="rounded-[6px]"
-            aria-label={open ? c.hide : c.show}
-            onClick={() => setOpen(!open)}
-          >
-            <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+          <Button size="icon-sm" variant="ghost" aria-label={open ? c.hide : c.show} onClick={() => setOpen(!open)}>
+            <ChevronDown className={cn("h-4 w-4 text-[var(--muted)] transition-transform", open && "rotate-180")} aria-hidden="true" />
           </Button>
         </div>
       </div>
 
       {open && (
-        <div className="space-y-4 border-t border-[var(--border)] bg-[var(--surface-subtle)]/35 p-4 text-[13.5px]">
+        <div className="mb-5 ml-0.5 space-y-4 border-l-2 border-[var(--border-strong)] pl-5 text-[13.5px]">
           {q.kind === "mcq" && q.options && (
             <div className="space-y-2" role="radiogroup" aria-label={q.question}>
               {q.options.map((opt, idx) => {
@@ -293,7 +268,7 @@ function QuestionCard({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Button size="sm" variant="outline" className=" " onClick={() => setReveal(!reveal)}>
+            <Button size="sm" variant="outline" onClick={() => setReveal(!reveal)}>
               {reveal ? c.hide : c.show}
             </Button>
             {q.sourceUrl && (
@@ -301,7 +276,7 @@ function QuestionCard({
                 href={q.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" />
                 {c.openSource}
@@ -311,20 +286,20 @@ function QuestionCard({
           </div>
 
           {reveal && (
-            <div className="space-y-3 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="space-y-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">{c.sample}</p>
-                <p className="mt-1 leading-relaxed text-[var(--text)]">{q.sampleAnswer}</p>
+                <p className="label-mono text-[var(--accent)]">{c.sample}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--text)]">{q.sampleAnswer}</p>
               </div>
               {q.explanation && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">{c.explain}</p>
+                  <p className="label-mono">{c.explain}</p>
                   <p className="mt-1 leading-relaxed text-[var(--text-secondary)]">{q.explanation}</p>
                 </div>
               )}
               {q.keyPoints.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">{c.points}</p>
+                  <p className="label-mono">{c.points}</p>
                   <ul className="mt-1.5 space-y-1 text-[var(--text-secondary)]">
                     {q.keyPoints.map((kp, i) => (
                       <li key={i} className="flex gap-2">
@@ -337,7 +312,7 @@ function QuestionCard({
               )}
               {q.commonMistakes && q.commonMistakes.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--warning)]">{c.mistakes}</p>
+                  <p className="label-mono text-[var(--warning)]">{c.mistakes}</p>
                   <ul className="mt-1 space-y-1 text-[var(--text-secondary)]">
                     {q.commonMistakes.map((err, i) => (
                       <li key={i} className="flex gap-2">
@@ -350,7 +325,7 @@ function QuestionCard({
               )}
               {q.followups && q.followups.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">{c.follow}</p>
+                  <p className="label-mono">{c.follow}</p>
                   <ul className="mt-1 space-y-1 text-[var(--text-secondary)]">
                     {q.followups.map((fu, i) => (
                       <li key={i}>• {fu}</li>
@@ -362,7 +337,7 @@ function QuestionCard({
           )}
 
           <div>
-            <label htmlFor={`note-${q.id}`} className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+            <label htmlFor={`note-${q.id}`} className="label-mono mb-1.5 block">
               {c.note}
             </label>
             <Textarea
@@ -603,65 +578,65 @@ export function QuestionsView() {
     }
   };
 
+  const trackTab = (id: ITTrackId | "all", label: string, count: number, dot?: string) => {
+    const active = track === id;
+    return (
+      <button
+        key={id}
+        type="button"
+        onClick={() => handleTrackPick(id)}
+        aria-pressed={active}
+        className={cn(
+          "-mb-px inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 py-2.5 text-[13.5px] transition-colors",
+          active ? "border-[var(--accent)] font-medium text-[var(--text)]" : "border-transparent text-[var(--muted)] hover:text-[var(--text)]"
+        )}
+      >
+        {dot && <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} aria-hidden="true" />}
+        {label}
+        <span className="num font-mono text-[11px] text-[var(--muted)]">{count}</span>
+      </button>
+    );
+  };
+
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="mx-auto max-w-6xl">
       <PageHeader
+        eyebrow={lang === "vi" ? "Ngân hàng câu hỏi · có đáp án mẫu" : "Question bank · with model answers"}
         title={c.title}
         description={c.desc}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              className="rounded-[6px]"
-              disabled={syncing}
-              onClick={syncFromGitHub}
-            >
+          <>
+            <Button size="sm" variant="outline" disabled={syncing} onClick={syncFromGitHub}>
               {syncing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
               {syncing ? c.syncing : c.syncGithub}
             </Button>
-            <Button
-              size="sm"
-              className="rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
-              disabled={generating}
-              onClick={generateMore}
-            >
+            <Button size="sm" disabled={generating} onClick={generateMore}>
               {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Compass className="h-3.5 w-3.5" />}
               {generating ? c.generating : c.gen}
             </Button>
-          </div>
+          </>
         }
       />
 
-      {/* Top 4 KPI Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Stat strip */}
+      <dl className="-mt-3 grid grid-cols-2 divide-[var(--border)] border-b border-[var(--border)] sm:grid-cols-4 sm:divide-x">
         {[
-          { label: c.statTotal, value: stats.total, icon: BookOpen, tone: "text-[var(--accent)]" },
-          { label: c.statGithub, value: stats.githubCount, icon: Github, tone: "text-[var(--text)]" },
-          { label: c.statMcq, value: stats.mcqCount, icon: Layers, tone: "text-[#10b981]" },
-          { label: c.statSaved, value: stats.savedCount, icon: Star, tone: "text-[#f97316]" },
-        ].map((item) => {
-          const StatIcon = item.icon;
-          return (
-            <div key={item.label} className="surface-card flex items-center justify-between p-4">
-              <div>
-                <p className="text-[11.5px] font-medium text-[var(--muted)]">{item.label}</p>
-                <p className={cn("mt-1 font-mono text-[24px] font-bold leading-none tabular-nums", item.tone)}>
-                  {item.value}
-                </p>
-              </div>
-              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--surface-subtle)]">
-                <StatIcon className={cn("h-4 w-4", item.tone)} aria-hidden="true" />
-              </span>
-            </div>
-          );
-        })}
-      </div>
+          { label: c.statTotal, value: stats.total },
+          { label: c.statGithub, value: stats.githubCount },
+          { label: c.statMcq, value: stats.mcqCount },
+          { label: c.statSaved, value: stats.savedCount, accent: true },
+        ].map((item) => (
+          <div key={item.label} className="pb-5 pt-1 sm:px-5 sm:first:pl-0">
+            <dt className="label-mono">{item.label}</dt>
+            <dd className={cn("font-display num mt-1 text-[32px] leading-none", item.accent ? "text-[var(--accent)]" : "text-[var(--text)]")}>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
 
-      {/* Personalized Mode Banner */}
-      <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-[var(--accent-border)] bg-[var(--accent-soft)]/50 px-4 py-3">
+      {/* Personalised ordering */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] py-4">
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-[var(--text)]">
+          <p className="text-[13.5px] text-[var(--text)]">
             {forYou
               ? (lang === "vi"
                   ? `Đang xếp ưu tiên cho ${profile.name} · ${TRACK_META[profile.targetTrack].short[lang]} (${profile.targetLevel})`
@@ -670,101 +645,60 @@ export function QuestionsView() {
                   ? "Đang xem toàn bộ kho câu hỏi chung"
                   : "Viewing full shared question bank")}
           </p>
-          <p className="text-[12px] text-[var(--text-secondary)]">
+          <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">
             {lang === "vi"
               ? "Xếp thứ tự theo hướng IT, cấp độ, kỹ năng CV còn thiếu, câu từng làm sai và câu AI tạo riêng cho bạn."
               : "Ranked by your target track, seniority, CV skill gaps, past mistakes, and personal AI-generated questions."}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              const next = !forYou;
-              setForYou(next);
-              if (next) setTrack(profile.targetTrack);
-              else setTrack("all");
-            }}
-            className={cn(
-              "rounded-[5px] border px-3.5 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer",
-              forYou
-                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)]"
-            )}
-          >
-            {forYou
-              ? (lang === "vi" ? "Đề xuất riêng: BẬT" : "For You: ON")
-              : (lang === "vi" ? "Bật đề xuất riêng" : "Enable For You")}
-          </button>
-        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={forYou}
+          onClick={() => {
+            const next = !forYou;
+            setForYou(next);
+            if (next) setTrack(profile.targetTrack);
+            else setTrack("all");
+          }}
+          className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text)]"
+        >
+          <span className={cn("relative h-5 w-9 rounded-full transition-colors", forYou ? "bg-[var(--accent)]" : "bg-[var(--border-strong)]")} aria-hidden="true">
+            <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all", forYou ? "left-[18px]" : "left-0.5")} />
+          </span>
+          {lang === "vi" ? "Đề xuất riêng" : "For you"}
+        </button>
       </div>
 
       {/* Sync / Error feedback */}
       {syncMsg && (
-        <p role="status" className="rounded-[8px] border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-2.5 text-[13px] font-medium text-[var(--success)]">
+        <p role="status" className="mt-4 border-l-2 border-[var(--success)] py-1 pl-3 text-[13px] text-[var(--success)]">
           {syncMsg}
         </p>
       )}
       {genError && (
-        <p role="alert" className="rounded-[8px] border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-2.5 text-[13px] text-[var(--danger)]">
+        <p role="alert" className="mt-4 border-l-2 border-[var(--danger)] py-1 pl-3 text-[13px] text-[var(--danger)]">
           {genError}
         </p>
       )}
 
-      {/* Track Distribution Pills */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => handleTrackPick("all")}
-          className={cn(
-            "inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
-            track === "all"
-              ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm"
-              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-          )}
-        >
-          <span>{c.allTracks}</span>
-          <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[11px] tabular-nums", track === "all" ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
-            {countsByTrack.all}
-          </span>
-        </button>
-        {TRACK_IDS.map((id) => {
-          const m = TRACK_META[id];
-          const Icon = m.icon;
-          const active = track === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => handleTrackPick(id)}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer",
-                active
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-              )}
-            >
-              <Icon className="h-3.5 w-3.5" style={{ color: active ? "#ffffff" : m.solid }} aria-hidden="true" />
-              <span>{m.short[lang]}</span>
-              <span className={cn("rounded-[5px] px-1.5 py-0.5 text-[11px] tabular-nums", active ? "bg-white/20 text-white" : "bg-[var(--surface-subtle)] text-[var(--muted)]")}>
-                {countsByTrack[id] ?? 0}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Track tabs */}
+      <nav aria-label={c.allTracks} className="mt-6 flex gap-6 overflow-x-auto border-b border-[var(--border)] [scrollbar-width:none]">
+        {trackTab("all", c.allTracks, countsByTrack.all)}
+        {TRACK_IDS.map((id) => trackTab(id, TRACK_META[id].short[lang], countsByTrack[id] ?? 0, TRACK_META[id].solid))}
+      </nav>
 
-      {/* Filter & View Bar */}
-      <div className="surface-card flex flex-wrap items-center gap-2.5 p-3.5">
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2.5 py-4">
         <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={c.search}
             aria-label={c.search}
-            className="h-9 w-full rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)]/50 pl-9 pr-3.5 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none"
+            className="h-9 w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] pl-9 pr-3 text-[13px] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
 
@@ -794,9 +728,9 @@ export function QuestionsView() {
           aria-pressed={favOnly}
           onClick={() => setFavOnly(!favOnly)}
           className={cn(
-            "inline-flex h-9 items-center gap-1.5 rounded-[6px] border px-3.5 text-[13px] font-medium transition-colors cursor-pointer",
+            "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--r-sm)] border px-3 text-[13px] transition-colors",
             favOnly
-              ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+              ? "border-[var(--accent)] text-[var(--accent)]"
               : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]"
           )}
         >
@@ -804,27 +738,22 @@ export function QuestionsView() {
           {c.favOnly}
         </button>
 
-        <div className="ml-auto flex items-center gap-1 rounded-full bg-[var(--surface-subtle)] p-1">
+        <div className="ml-auto flex items-center gap-3 text-[12.5px]" role="group" aria-label={c.groupByTopic}>
           <button
             type="button"
+            aria-pressed={grouped}
             onClick={() => setGrouped(true)}
-            title={c.groupByTopic}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[5px] px-2.5 py-1 text-[12px] font-medium cursor-pointer",
-              grouped ? "bg-[var(--surface)] text-[var(--text)] shadow-xs" : "text-[var(--muted)]"
-            )}
+            className={cn("inline-flex cursor-pointer items-center gap-1.5", grouped ? "text-[var(--text)]" : "text-[var(--muted)] hover:text-[var(--text)]")}
           >
             <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">{c.groupByTopic}</span>
           </button>
+          <span className="h-3.5 w-px bg-[var(--border-strong)]" aria-hidden="true" />
           <button
             type="button"
+            aria-pressed={!grouped}
             onClick={() => setGrouped(false)}
-            title={c.flatList}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[5px] px-2.5 py-1 text-[12px] font-medium cursor-pointer",
-              !grouped ? "bg-[var(--surface)] text-[var(--text)] shadow-xs" : "text-[var(--muted)]"
-            )}
+            className={cn("inline-flex cursor-pointer items-center gap-1.5", !grouped ? "text-[var(--text)]" : "text-[var(--muted)] hover:text-[var(--text)]")}
           >
             <List className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">{c.flatList}</span>
@@ -833,8 +762,8 @@ export function QuestionsView() {
       </div>
 
       {/* Active result count + GitHub sources attribution */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
-        <span className="font-semibold text-[var(--text)]">{c.count(filtered.length)}</span>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
+        <span className="label-mono num text-[var(--text-secondary)]">{c.count(filtered.length)}</span>
         <span className="flex items-center gap-1.5">
           <Github className="h-3.5 w-3.5" aria-hidden="true" />
           {lang === "vi"
@@ -848,19 +777,17 @@ export function QuestionsView() {
         <EmptyState
           title={c.emptyT}
           description={c.emptyD}
-          action={<Button variant="outline" className=" " onClick={resetFilters}>{c.reset}</Button>}
+          action={<Button variant="outline" onClick={resetFilters}>{c.reset}</Button>}
         />
       ) : grouped ? (
-        <div className="space-y-6">
+        <div className="space-y-10 pt-4">
           {groupedTopics.map(([topicName, items]) => (
-            <section key={topicName} className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <h2 className="text-[14px] font-bold tracking-tight text-[var(--text)]">{topicName}</h2>
-                <span className="rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)] tabular-nums">
-                  {items.length}
-                </span>
+            <section key={topicName}>
+              <div className="flex items-baseline justify-between gap-3 border-b border-[var(--border-strong)] pb-2">
+                <h2 className="font-display text-[22px] leading-tight text-[var(--text)]">{topicName}</h2>
+                <span className="label-mono num">{items.length}</span>
               </div>
-              <ul className="space-y-2.5">
+              <ul className="divide-y divide-[var(--border)]">
                 {items.map((q) => (
                   <QuestionCard key={q.id} q={q} c={c} lang={lang === "en" ? "en" : "vi"} matchTag={forYou ? matchMeta.get(q.id)?.reason : null} />
                 ))}
@@ -869,7 +796,7 @@ export function QuestionsView() {
           ))}
         </div>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {paged.map((q) => (
             <QuestionCard key={q.id} q={q} c={c} lang={lang === "en" ? "en" : "vi"} matchTag={forYou ? matchMeta.get(q.id)?.reason : null} />
           ))}
@@ -878,13 +805,12 @@ export function QuestionsView() {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-2">
-          <p className="text-[13px] text-[var(--muted)]">{c.pageOf(page, totalPages)}</p>
+        <div className="flex items-center justify-between pt-6">
+          <p className="label-mono num">{c.pageOf(page, totalPages)}</p>
           <div className="flex items-center gap-2">
             <Button
               size="sm"
               variant="outline"
-              className="rounded-[6px]"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
@@ -894,7 +820,6 @@ export function QuestionsView() {
             <Button
               size="sm"
               variant="outline"
-              className="rounded-[6px]"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >

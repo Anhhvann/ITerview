@@ -7,23 +7,20 @@ import { AlertTriangle, ArrowRight, Copy, FileSearch, Mic, Printer, RefreshCw, S
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
-import { LevelBadge, TrackBadge } from "@/components/common/track-badge";
+import { LEVEL_META, TRACK_META } from "@/components/track/track-meta";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ProgressBar, ScoreRing } from "@/components/ui/primitives";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/core/i18n";
 import type { MessageKey } from "@/core/i18n/messages";
 import { useAppStore } from "@/core/store/app-store";
+import { cn } from "@/lib/utils";
 import type { CVAnalysis } from "@/types";
 import { useCvAnalyze } from "./hooks/use-cv-analyze";
 import { compareAnalyses, countPlaceholders, fillPlaceholders, priorityFixes, scoreBand, scoreTo4, toMarkdown } from "./lib/cv-utils";
 import { EvidenceTab, KeywordsTab, OverviewTab, RewriteTab, critLabel, type FilledValues } from "./report-tabs";
-
-const tone = (score100: number): "success" | "accent" | "warning" | "danger" =>
-  score100 >= 75 ? "success" : score100 >= 55 ? "accent" : score100 >= 35 ? "warning" : "danger";
 
 function ReportSkeleton() {
   return (
@@ -233,22 +230,40 @@ export function CVReportView({ id }: { id: string }) {
 
   const unfilledTotal = a.rewriteSuggestions.reduce((s, _r, i) => s + countPlaceholders(filledTexts[i] ?? ""), 0);
 
+  const scoreColor = (n: number) => (n >= 75 ? "text-[var(--success)]" : n >= 50 ? "text-[var(--text)]" : "text-[var(--accent)]");
+  const barColor = (n: number) => (n >= 75 ? "bg-[var(--success)]" : n >= 50 ? "bg-[var(--text-secondary)]" : "bg-[var(--accent)]");
+  const band = scoreBand(a.atsScore);
+
   return (
     <>
-      <div className="space-y-5 print:hidden">
+      <div className="mx-auto max-w-6xl print:hidden">
         <PageHeader
-          title={a.fileName}
-          description={`${t("cv.report.title")} · ${new Date(a.uploadedAt).toLocaleString(lang === "vi" ? "vi-VN" : "en-GB")}`}
+          eyebrow={
+            <>
+              <Link href="/cv-analyzer" className="hover:text-[var(--text)]">
+                {t("cv.report.title")}
+              </Link>{" "}
+              · {TRACK_META[a.targetTrack].label[lang]} · {LEVEL_META[a.targetLevel][lang]}
+            </>
+          }
+          title={<span className="break-all">{a.fileName}</span>}
+          description={`${new Date(a.uploadedAt).toLocaleString(lang === "vi" ? "vi-VN" : "en-GB")} · ${t("cv.engine")}: ${a.engineUsed}`}
           actions={
             <>
-              <TrackBadge track={a.targetTrack} lang={lang} />
-              <LevelBadge level={a.targetLevel} lang={lang} />
+              <Button variant="outline" size="sm" onClick={() => window.print()}>
+                <Printer strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("cv.export.pdf")}
+              </Button>
+              <Button variant="outline" size="sm" onClick={copyMarkdown}>
+                <Copy strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("cv.export.md")}
+              </Button>
             </>
           }
         />
 
         {a.integrityFlags && a.integrityFlags.length > 0 && (
-          <div role="alert" className="flex gap-3 rounded-[var(--r-md)] border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4">
+          <div role="alert" className="mb-6 flex gap-3 border-l-2 border-[var(--danger)] py-1 pl-4">
             <ShieldAlert strokeWidth={1.75} className="mt-0.5 h-5 w-5 shrink-0 text-[var(--danger)]" aria-hidden="true" />
             <div>
               <p className="text-[14px] font-semibold">{t("cv.flag.title")}</p>
@@ -263,7 +278,7 @@ export function CVReportView({ id }: { id: string }) {
         )}
 
         {a.degradedReason && (
-          <div role="status" className="flex flex-wrap items-center gap-3 rounded-[var(--r-md)] border border-[var(--warning-border)] bg-[var(--warning-bg)] p-4">
+          <div role="status" className="mb-6 flex flex-wrap items-center gap-3 border-l-2 border-[var(--warning)] py-1 pl-4">
             <AlertTriangle strokeWidth={1.75} className="h-5 w-5 shrink-0 text-[var(--warning)]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="text-[14px] font-semibold">{t("cv.degraded.title")}</p>
@@ -277,73 +292,68 @@ export function CVReportView({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <aside className="surface-card space-y-5 self-start p-5 lg:sticky lg:top-20 lg:col-span-4">
-            <div className="flex flex-col items-center gap-1">
-              <ScoreRing score={a.atsScore} size={128} strokeWidth={9} />
-              <span className="text-[13px] text-[var(--muted)]">{t("cv.report.ats")}</span>
-              {a.degradedReason && <span className="font-mono text-[11px] text-[var(--warning)]">{t("cv.evidence.unverified")}</span>}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <aside className="space-y-8 self-start lg:sticky lg:top-20">
+            <div>
+              <p className="label-mono">{t("cv.report.ats")}</p>
+              <p className="mt-2 flex items-baseline gap-1.5">
+                <span className={cn("font-display num text-[72px] leading-none", scoreColor(a.atsScore))}>{a.atsScore}</span>
+                <span className="num text-[15px] text-[var(--muted)]">/100</span>
+              </p>
+              <p className="mt-2 text-[13px] text-[var(--text-secondary)]">{t(`cv.band.${band}` as MessageKey)}</p>
+              {a.degradedReason && <p className="label-mono mt-1 text-[var(--warning)]">{t("cv.evidence.unverified")}</p>}
             </div>
 
-            <ul className="space-y-3" aria-label={t("cv.criteria")}>
-              {a.categoryScores.map((c) => (
-                <li key={c.key}>
-                  <div className="mb-1 flex items-baseline justify-between text-[13px]">
-                    <span className="min-w-0 pr-2">{critLabel(c.key, t, c.label)}</span>
-                    <span className="shrink-0 font-mono" title={t(`cv.band.${scoreBand(c.score)}` as MessageKey)}>
-                      {scoreTo4(c.score)}/4
-                    </span>
-                  </div>
-                  <ProgressBar value={c.score} tone={tone(c.score)} />
-                </li>
-              ))}
-            </ul>
-
-            <p className="text-[12px] text-[var(--muted)]">
-              {t("cv.engine")}: <span className="font-mono">{a.engineUsed}</span>
-            </p>
+            <div>
+              <p className="label-mono mb-2">{t("cv.criteria")}</p>
+              <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]" aria-label={t("cv.criteria")}>
+                {a.categoryScores.map((c) => (
+                  <li key={c.key} className="py-2.5">
+                    <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                      <span className="min-w-0">{critLabel(c.key, t, c.label)}</span>
+                      <span className="num shrink-0 font-mono text-[12px] text-[var(--text-secondary)]" title={t(`cv.band.${scoreBand(c.score)}` as MessageKey)}>
+                        {scoreTo4(c.score)}/4
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-[3px] w-full bg-[var(--border)]" role="presentation">
+                      <div className={cn("h-full", barColor(c.score))} style={{ width: `${Math.max(2, Math.min(100, c.score))}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className="flex flex-col gap-2">
               <Button asChild>
-                <Link href={`/cv-analyzer?from=${a.id}`}>
-                  <RefreshCw strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-                  {t("cv.report.rescore")}
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
                 <Link href={`/interview?cvId=${a.id}`}>
                   <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
                   {t("land.nav.interview")}
                   <ArrowRight strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" size="sm" onClick={() => window.print()}>
-                  <Printer strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("cv.export.pdf")}
-                </Button>
-                <Button variant="outline" size="sm" onClick={copyMarkdown}>
-                  <Copy strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("cv.export.md")}
-                </Button>
-              </div>
-              <Button variant="ghost" size="sm" className="text-[var(--danger)] hover:text-[var(--danger)]" onClick={() => setConfirmOpen(true)}>
+              <Button asChild variant="outline">
+                <Link href={`/cv-analyzer?from=${a.id}`}>
+                  <RefreshCw strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                  {t("cv.report.rescore")}
+                </Link>
+              </Button>
+              <Button variant="ghost" size="sm" className="justify-start px-0 text-[var(--muted)] hover:bg-transparent hover:text-[var(--danger)]" onClick={() => setConfirmOpen(true)}>
                 <Trash2 strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("cv.report.delete")}
               </Button>
             </div>
           </aside>
 
-          <div className="min-w-0 space-y-5 lg:col-span-8">
-            <Tabs defaultValue="overview" className="surface-card gap-4 p-5">
-              <TabsList className="w-full justify-start overflow-x-auto">
-                <TabsTrigger value="overview">{t("cv.tab.overview")}</TabsTrigger>
-                <TabsTrigger value="evidence">{t("cv.tab.evidence")}</TabsTrigger>
-                <TabsTrigger value="rewrite">
+          <div className="min-w-0 space-y-12">
+            <Tabs defaultValue="overview" className="gap-6">
+              <TabsList variant="line" className="w-full justify-start gap-5 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] border-[var(--border)] px-0">
+                <TabsTrigger value="overview" className="flex-none px-0">{t("cv.tab.overview")}</TabsTrigger>
+                <TabsTrigger value="evidence" className="flex-none px-0">{t("cv.tab.evidence")}</TabsTrigger>
+                <TabsTrigger value="rewrite" className="flex-none px-0">
                   {t("cv.tab.rewrite")}
-                  {a.rewriteSuggestions.length > 0 && <span className="ml-1.5 font-mono text-[11px] text-[var(--muted)]">{a.rewriteSuggestions.length}</span>}
+                  {a.rewriteSuggestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.rewriteSuggestions.length}</span>}
                 </TabsTrigger>
-                <TabsTrigger value="keywords">{t("cv.tab.keywords")}</TabsTrigger>
+                <TabsTrigger value="keywords" className="flex-none px-0">{t("cv.tab.keywords")}</TabsTrigger>
               </TabsList>
               <TabsContent value="overview">
                 <OverviewTab a={a} />
@@ -360,8 +370,8 @@ export function CVReportView({ id }: { id: string }) {
               </TabsContent>
             </Tabs>
 
-            <section className="surface-card p-5" aria-labelledby="cmp-title">
-              <h2 id="cmp-title" className="mb-2 text-[15px] font-semibold">
+            <section className="border-t border-[var(--border)] pt-8" aria-labelledby="cmp-title">
+              <h2 id="cmp-title" className="font-display mb-3 text-[24px] leading-tight">
                 {t("cv.compare.title")}
               </h2>
               <CompareCard current={a} all={cvHistory} />
