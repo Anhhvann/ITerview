@@ -155,7 +155,7 @@ export function GreenRoomPreview({
 
         {/* Mode toggle */}
         <div className="mt-4">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          <p className="label-mono mb-1.5">
             {t("iv.mode.title")}
           </p>
           <div className="grid grid-cols-2 gap-2 rounded-[8px] border border-[var(--border)] p-1">
@@ -198,7 +198,7 @@ export function GreenRoomPreview({
         {mode === "voice" && (
           <div className="mt-3 rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 p-3">
             <div className="flex items-center gap-2.5">
-              <Button size="sm" variant={micState === "testing" ? "default" : "outline"} onClick={onToggleMicCheck} className="shrink-0 ">
+              <Button size="sm" variant={micState === "testing" ? "default" : "outline"} onClick={onToggleMicCheck} className="shrink-0">
                 {micState === "testing" ? <MicOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Mic className="h-3.5 w-3.5" aria-hidden="true" />}
                 {micState === "testing" ? t("iv.mic.stop") : t("iv.mic.check")}
               </Button>
@@ -232,7 +232,7 @@ export function GreenRoomPreview({
           {summaryPills.map((pill, i) => (
             <span
               key={i}
-              className="rounded-[5px] bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+              className="rounded-[var(--r-xs)] border border-[var(--border)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
             >
               {pill}
             </span>

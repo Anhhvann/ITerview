@@ -244,18 +244,18 @@ export function OnboardingView() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-4">
       <div className="space-y-3">
-        <span className="inline-flex items-center gap-2 rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
+        <p className="label-mono flex items-center gap-2 text-[var(--accent)]">
           <Compass className="h-3.5 w-3.5" aria-hidden="true" />
           Đánh giá đầu vào
-        </span>
-        <h1 className="font-display text-[30px] text-[var(--text)]">Chào {profile.name}, mình cần biết bạn đang ở đâu</h1>
+        </p>
+        <h1 className="font-display text-[34px] leading-[1.1] text-[var(--text)]">Chào {profile.name}, mình cần biết bạn đang ở đâu</h1>
         <p className="text-[14px] text-[var(--text-secondary)]">
           Chọn mục tiêu, làm bài test ngắn và gửi CV nếu có. Kết quả dùng để tìm phần bạn còn yếu và dựng lộ trình riêng; sau mỗi buổi phỏng vấn AI, lộ trình được cập nhật lại.
         </p>
         <ol className="grid grid-cols-5 gap-2 pt-2" aria-label="Các bước">
           {STEP_TITLES.map((title, i) => (
             <li key={title} className="space-y-1.5">
-              <div className={cn("h-2 rounded-full transition-colors", step >= i + 1 ? "bg-[var(--accent)]" : "bg-[var(--surface-subtle)]")} />
+              <div className={cn("h-[3px] transition-colors", step >= i + 1 ? "bg-[var(--accent)]" : "bg-[var(--surface-subtle)]")} />
               <p className={cn("hidden text-[11.5px] sm:block", step === i + 1 ? "font-semibold text-[var(--text)]" : "text-[var(--muted)]")}>{title}</p>
             </li>
           ))}

@@ -113,6 +113,7 @@ export function HistoryView() {
   return (
     <div>
       <PageHeader
+        eyebrow={lang === "en" ? `History · ${interviewReports.length} sessions` : `Lịch sử · ${interviewReports.length} buổi phỏng vấn`}
         title={c.title}
         description={c.desc}
         actions={

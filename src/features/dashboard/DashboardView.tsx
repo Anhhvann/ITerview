@@ -137,12 +137,12 @@ export function DashboardView() {
                   {vi ? "Kế hoạch ôn" : "Study plan"} · {profile.onboarding.timelineWeeks} {vi ? "tuần" : "wks"} · {profile.onboarding.dailyMinutes} {vi ? "phút/ngày" : "min/day"}
                 </p>
                 {profile.onboarding.aiPlanSummary && (
-                  <p className="text-[14px] leading-relaxed text-[var(--text)]">
+                  <p className="text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
                     {profile.onboarding.aiPlanSummary}
                   </p>
                 )}
               </div>
-              <Button asChild variant="outline" size="sm" className=" shrink-0">
+              <Button asChild variant="outline" size="sm" className="shrink-0">
                 <Link href="/onboarding">{vi ? "Làm lại khảo sát" : "Retake survey"}</Link>
               </Button>
             </div>
@@ -162,9 +162,9 @@ export function DashboardView() {
             )}
           </section>
         ) : (
-          <section className="surface-card flex flex-wrap items-center justify-between gap-4 border-[var(--accent-border)] bg-[var(--accent-soft)]/55 px-5 py-4">
+          <section className="surface-card flex flex-wrap items-center justify-between gap-4 border-l-2 border-l-[var(--accent)] px-5 py-4">
             <div className="min-w-0 max-w-2xl">
-              <p className="flex items-center gap-2 text-[14px] font-bold text-[var(--text)]">
+              <p className="flex items-center gap-2 text-[14.5px] font-semibold text-[var(--text)]">
                 <Compass className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 {vi
                   ? "Cho biết bạn đang chuẩn bị cho vị trí nào"
@@ -176,7 +176,7 @@ export function DashboardView() {
                   : "Four short questions about your timeline, goal and weak spots. You get a weekly plan and a first set of questions."}
               </p>
             </div>
-            <Button asChild size="sm" className=" bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]">
+            <Button asChild size="sm">
               <Link href="/onboarding">
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 {vi ? "Bắt đầu khảo sát AI" : "Start AI Survey"}
@@ -214,7 +214,7 @@ export function DashboardView() {
           </div>
         </div>
         <aside className="flex min-w-0 flex-col justify-center gap-3 border-t border-[var(--border)] bg-[var(--surface-subtle)] p-6 sm:p-8 lg:border-l lg:border-t-0">
-          <h2 className="text-base font-semibold">{vi ? "Ôn tập theo CV" : "Study from your CV"}</h2>
+          <h2 className="label-mono">{vi ? "Ôn tập theo CV" : "Study from your CV"}</h2>
           {hydrated && study && studyCv ? (
             <>
               <p className="break-words text-sm text-[var(--muted)]">{studyCv.fileName}</p>

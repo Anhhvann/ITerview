@@ -99,17 +99,18 @@ export function SettingsView() {
   return (
     <>
     <form onSubmit={handleSave} className="space-y-6 max-w-3xl">
-      <div className="pb-4 border-b border-[var(--border)]">
-        <h1 className="font-display text-[30px] text-[var(--text)]">
+      <div className="border-b border-[var(--border)] pb-5">
+        <p className="label-mono">Cài đặt · hồ sơ và mô hình</p>
+        <h1 className="font-display mt-2 text-[34px] leading-[1.1] text-[var(--text)]">
           Hồ sơ và kết nối AI
         </h1>
-        <p className="text-[14px] text-[var(--muted)] mt-0.5">
+        <p className="mt-2 text-[14px] text-[var(--text-secondary)]">
           Vị trí bạn đang nhắm tới và mô hình AI dùng để phỏng vấn, chấm CV.
         </p>
       </div>
 
-      <SurfaceCard className="p-6 space-y-4">
-        <h2 className="text-[15px] font-semibold text-[var(--text)] flex items-center gap-2">
+      <SurfaceCard className="space-y-4 p-6 shadow-none">
+        <h2 className="font-display flex items-center gap-2 text-[19px] text-[var(--text)]">
           <UserCircle2 strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
           Thông tin ứng viên
         </h2>
@@ -170,9 +171,9 @@ export function SettingsView() {
         </div>
       </SurfaceCard>
 
-      <SurfaceCard className="p-6 space-y-4">
+      <SurfaceCard className="space-y-4 p-6 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-[15px] font-semibold text-[var(--text)] flex items-center gap-2">
+          <h2 className="font-display flex items-center gap-2 text-[19px] text-[var(--text)]">
             <KeyRound strokeWidth={1.75} className="h-4 w-4 text-[var(--muted)]" />
             Mô hình AI
           </h2>

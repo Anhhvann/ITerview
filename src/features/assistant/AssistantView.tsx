@@ -218,10 +218,11 @@ export function AssistantView() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-5">
         <div>
-          <h1 className="font-display text-[30px] text-[var(--text)]">Trợ lý học tập</h1>
-          <p className="mt-0.5 text-[14px] text-[var(--muted)]">
+          <p className="label-mono">Trợ lý · {trackMeta.shortName}</p>
+          <h1 className="font-display mt-2 text-[34px] leading-[1.1] text-[var(--text)]">Trợ lý học tập</h1>
+          <p className="mt-2 text-[14px] text-[var(--text-secondary)]">
             Hỏi kiến thức, dán code nhờ xem lỗi, hoặc tập trả lời một câu phỏng vấn cho hướng {trackMeta.shortName}.
           </p>
         </div>
