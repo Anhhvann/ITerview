@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "beh-1",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Walk us through a time when you helped a customer through a difficult process and what that looked like."
+ },
+ {
+  "id": "beh-2",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Who was the most difficult customer you ever deal with? What did you do to make the customer satisfied?"
+ },
+ {
+  "id": "beh-3",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Tell me about a time when you did not meet a client's expectation. What happened, and how did you attempt to rectify the situation?"
+ },
+ {
+  "id": "beh-4",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "How will you handle the situation when you promise customer something but didn't do it?"
+ },
+ {
+  "id": "beh-5",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "When you're working with a large number of customers, it's tricky to deliver excellent service to them all. How do you go about prioritizing your customers' needs?"
+ },
+ {
+  "id": "beh-6",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Tell me about the last time you had to apologize to someone?"
+ },
+ {
+  "id": "beh-7",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Tell me about a recent situation in which you had to deal with a very upset customer or co-worker."
+ },
+ {
+  "id": "beh-8",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Customer obsession",
+  "question": "Describe a time when you receive a critical feedback from a customer/client. How did you deal with it?"
+ },
+ {
+  "id": "beh-9",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "When did you take a risk, make a mistake, or fail? How did you respond, and how did you grow from that experience?"
+ },
+ {
+  "id": "beh-10",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "Tell me about a time when you could not deliver a task in time, or had to leave a task unfinished?"
+ },
+ {
+  "id": "beh-11",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "Tell me about a time you failed and what you learned from it?"
+ },
+ {
+  "id": "beh-12",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "What is the worst mistake you ever made? What did you learn from it?"
+ },
+ {
+  "id": "beh-13",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "Tell me a time when you messed up something at work, how did you handle it?"
+ },
+ {
+  "id": "beh-14",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Ownership",
+  "question": "Tell me about a time when you had to work on a project with unclear responsibilities?"
+ },
+ {
+  "id": "beh-15",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Invent and simplify",
+  "question": "Tell me a time when you created an innovative product?"
+ },
+ {
+  "id": "beh-16",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Invent and simplify",
+  "question": "Tell me a time you find a new way to do something?"
+ },
+ {
+  "id": "beh-17",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Invent and simplify",
+  "question": "Tell me about a time when you invented something?"
+ },
+ {
+  "id": "beh-18",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Invent and simplify",
+  "question": "Tell me about a time when you gave a simple solution to a complex problem?"
+ },
+ {
+  "id": "beh-19",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Invent and simplify",
+  "question": "Tell me a challenge you had where the best way forward was not clear cut. How did you decide what to do?"
+ },
+ {
+  "id": "beh-20",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Are right, a lot",
+  "question": "Tell me a time you think you were right, but you were wrong?"
+ },
+ {
+  "id": "beh-21",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Are right, a lot",
+  "question": "Tell me a time you think you were wrong, but you were right?"
+ },
+ {
+  "id": "beh-22",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Are right, a lot",
+  "question": "Tell me about a time when you had to work with incomplete data or information?"
+ },
+ {
+  "id": "beh-23",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Learn and be curious",
+  "question": "How do you find the time to stay inspired, acquire new knowledge, innovate in your work?"
+ },
+ {
+  "id": "beh-24",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Learn and be curious",
+  "question": "Tell me about a time when you influenced a change by only asking questions?"
+ },
+ {
+  "id": "beh-25",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Learn and be curious",
+  "question": "Tell me about a time when you solved a problem through just superior knowledge or observation?"
+ },
+ {
+  "id": "beh-26",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Hire and develop the best",
+  "question": "Tell me about a time when you had to deal with a poor performer on your team."
+ },
+ {
+  "id": "beh-27",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Hire and develop the best",
+  "question": "Tell me about a time when you mentored/coached someone?"
+ },
+ {
+  "id": "beh-28",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Insist on the highest standards",
+  "question": "Tell me about a time when you could have stopped working but persisted?"
+ },
+ {
+  "id": "beh-29",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Insist on the highest standards",
+  "question": "Tell me about a time when you couldn't meet your own expectations on a project?"
+ },
+ {
+  "id": "beh-30",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Insist on the highest standards",
+  "question": "Tell me about a time when a team member didn't meet your expectations on a project?"
+ },
+ {
+  "id": "beh-31",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "Tell me about a time when you proposed a new business?"
+ },
+ {
+  "id": "beh-32",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "Tell me about your proudest professional achievement?"
+ },
+ {
+  "id": "beh-33",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "Tell me about a time when you went way beyond the scope of the project and delivered."
+ },
+ {
+  "id": "beh-34",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "How will you exceed your boss expectation? any experience about that?"
+ },
+ {
+  "id": "beh-35",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "Describe a time when you delivered something above the client's requirements?"
+ },
+ {
+  "id": "beh-36",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Think big",
+  "question": "Talk about any contribution you did voluntarily?"
+ },
+ {
+  "id": "beh-37",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Describe how you would handle a busy situation where three people are waiting for help from you."
+ },
+ {
+  "id": "beh-38",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "How will you manage your time when you have many tasks at the same time?"
+ },
+ {
+  "id": "beh-39",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Describe a time when you saw some problem and took the initiative to correct it rather than waiting for someone else to do it."
+ },
+ {
+  "id": "beh-40",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Tell me about a time when you took a calculated risk?"
+ },
+ {
+  "id": "beh-41",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Tell me about a time when you did something without manager approval?"
+ },
+ {
+  "id": "beh-42",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Tell me about a time when you had to deal with ambiguity?"
+ },
+ {
+  "id": "beh-43",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "Tell me about a time you needed to get information from someone who wasn't very responsive. What did you do?"
+ },
+ {
+  "id": "beh-44",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "How would you solve problems if you were from Mars?"
+ },
+ {
+  "id": "beh-45",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "How will you do things when resource is limited?"
+ },
+ {
+  "id": "beh-46",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "How do you make decision when no sufficient data is around?"
+ },
+ {
+  "id": "beh-47",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Bias for action",
+  "question": "How do you make decision/impact on business when your supervisor is not around?"
+ },
+ {
+  "id": "beh-48",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Frugality",
+  "question": "Tell me about a time where you thought of a clever new way to save money for the company."
+ },
+ {
+  "id": "beh-49",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Frugality",
+  "question": "Tell me about a time when you had to work with limited time or resources?"
+ },
+ {
+  "id": "beh-50",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "Tell me a time when you earned trust of a group?"
+ },
+ {
+  "id": "beh-51",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "Would you tell on a employee for stealing?"
+ },
+ {
+  "id": "beh-52",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "If you saw someone steal a quarter. Would you report it?"
+ },
+ {
+  "id": "beh-53",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "What would you do if you found out that your closest friend at work was stealing?"
+ },
+ {
+  "id": "beh-54",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "Tell me about a time when you had to tell someone a harsh truth?"
+ },
+ {
+  "id": "beh-55",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Earn trust",
+  "question": "What will you do if you see someone made a mistake?"
+ },
+ {
+  "id": "beh-56",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Dive deep",
+  "question": "Tell me about a time when you had to dive deep into the data and the results you achieved."
+ },
+ {
+  "id": "beh-57",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Dive deep",
+  "question": "Give me two examples of when you did more than what was required in any job experience."
+ },
+ {
+  "id": "beh-58",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Dive deep",
+  "question": "Tell me about something that you learnt recently in your role?"
+ },
+ {
+  "id": "beh-59",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about the most difficult interaction you had at work?"
+ },
+ {
+  "id": "beh-60",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when you did not accept the status quo?"
+ },
+ {
+  "id": "beh-61",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when you had to step up and disagree with a team members approach."
+ },
+ {
+  "id": "beh-62",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when your direct manager was instructing you to do something you disagreed with, how would you handle it?"
+ },
+ {
+  "id": "beh-63",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when you received negative feedback from your manager, how would you response?"
+ },
+ {
+  "id": "beh-64",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when you had a conflict with your manager/colleagues?"
+ },
+ {
+  "id": "beh-65",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about a time when you have to persuade your manager/coworkers?"
+ },
+ {
+  "id": "beh-66",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "What will you do if your boss arranges a mission that obviously cannot meet the deadline?"
+ },
+ {
+  "id": "beh-67",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "How would you communicate with your manager?"
+ },
+ {
+  "id": "beh-68",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "Tell me about one bad/good thing your former manager would say about you?"
+ },
+ {
+  "id": "beh-69",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Have backbone, disagree and commit ",
+  "question": "What will you do if you face a tricky / troublesome manager?"
+ },
+ {
+  "id": "beh-70",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you overcame an obstacle and delivered results?"
+ },
+ {
+  "id": "beh-71",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you set a goal and were able to achieve your goal."
+ },
+ {
+  "id": "beh-72",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you had to handle a variety of assignments, how was the results?"
+ },
+ {
+  "id": "beh-73",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a difficult decision you've made in the last year?"
+ },
+ {
+  "id": "beh-74",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "What is the greatest challenge/achievement you've met, how did you overcome it?"
+ },
+ {
+  "id": "beh-75",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "What is the most difficult situation you have ever faced in your life? How did you handle it?"
+ },
+ {
+  "id": "beh-76",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "How do you overcome difficulties in new environments?"
+ },
+ {
+  "id": "beh-77",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you were 75% of the way through a project, and you had to pivot strategy, how were you able to make that into a success story?"
+ },
+ {
+  "id": "beh-78",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you were on the half way project, but you realized you were working on a wrong solution?"
+ },
+ {
+  "id": "beh-79",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "Tell me about a time when you sacrificed short term goals for long term success?"
+ },
+ {
+  "id": "beh-80",
+  "source": "gh-infosec-behavioral",
+  "track": "any",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral",
+  "topic": "Behavioral: Deliver results",
+  "question": "What would you do if somehow you misdirected 10,000 units of something?"
+ }
+]

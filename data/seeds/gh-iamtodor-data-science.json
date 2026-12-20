@@ -1,0 +1,314 @@
+[
+ {
+  "id": "todor-1",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Why do you use feature selection?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-2",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Explain what regularization is and why it is useful.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-3",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What's the difference between L1 and L2 regularization?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-4",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "How would you validate a model you created to generate a predictive model of a quantitative outcome variable using multiple regression?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-5",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Explain what precision and recall are. How do they relate to the ROC curve?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-6",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Is it better to have too many false positives, or too many false negatives?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-7",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "How do you deal with unbalanced binary classification?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-8",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What is statistical power?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-9",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What are bias and variance, and what are their relation to modeling data?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-10",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What if the classes are imbalanced? What if there are more than 2 groups?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-11",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What are some ways I can make my model more robust to outliers?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-12",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "In unsupervised learning, if a ground truth about a dataset is unknown, how can we determine the most useful number of clusters to be?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-13",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Define variance",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-14",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Describe the differences between and use cases for box plots and histograms",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-15",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "How would you find an anomaly in a distribution?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-16",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "How do you deal with outliers in your data?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-17",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "How do you deal with sparse data?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-18",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Can you explain what REST is?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-19",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What is the effect on the coefficients of logistic regression if two predictors are highly correlated? What are the confidence intervals of the coefficients?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-20",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What's the difference between Gaussian Mixture Model and K-Means?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-21",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "Describe how Gradient Boosting works.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-22",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What is a neural network?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-23",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What is an inductive bias?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "todor-24",
+  "source": "gh-iamtodor-data-science",
+  "track": "ai",
+  "topic": "Data science",
+  "question": "What is a confidence interval in layman's terms?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ }
+]

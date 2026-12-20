@@ -1,0 +1,3050 @@
+[
+ {
+  "id": "trim-1",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Give some examples of Linux distribution. What is your favorite distro and why?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-2",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are the differences between Unix, Linux, BSD, and GNU?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-3",
+  "source": "gh-trimstray-sysadmin",
+  "track": "any",
+  "topic": "Sysadmin System",
+  "question": "What is a CLI? Tell me about your favorite CLI tools, tips, and hacks.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "trim-4",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is your favorite shell and why?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-5",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do you get help on the command line?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-6",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What do the fields in ls -al output mean?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-7",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do you get a list of logged-in users?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-8",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the advantage of executing the running processes in the background? How can you do that?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-9",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Before you can manage processes, you must be able to identify them. Which tools will you use?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-10",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Running the command as root user. It is a good or bad practices?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-11",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to check memory stats and CPU stats?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-12",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is load average?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-13",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Where is my password stored on Linux/Unix?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-14",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to recursively change permissions for all directories except files and for all files except directories?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-15",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Every command fails with command not found . How to trace the source of the error and resolve it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-16",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You typing CTRL + C but your script still running. How do you stop it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-17",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is grep command? How to match multiple strings in the same line?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-18",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain the file content commands along with the description.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-19",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What does kill command do?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-20",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the difference between rm and rm -rf ?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-21",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do I grep recursively? Explain on several examples.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-22",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "archive.tgz has ~30 GB. How do you list content of it and extract only one file?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-23",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What symbolic representation can you pass to chmod to give all users execute access to a file without affecting other permissions?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-24",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How can I sync two local directories?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-25",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have to find all files larger than 20MB. How you do it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-26",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Why do we use sudo su - and not just sudo su ?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-27",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to find files that have been modified on your system in the past 60 minutes?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-28",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are the main reasons for keeping old log files?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-29",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is an incremental backup?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-30",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is RAID? What is RAID0, RAID1, RAID5, RAID6, RAID10?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-31",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How is a user's default group determined? How would you change it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-32",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is your best command line text editor for daily working and scripting?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-33",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Why would you want to mount servers in a rack?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-34",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What are the most important things to understand about the OSI (or any other) model?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-35",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between a VLAN and a subnet? Do you need a VLAN to setup a subnet?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-36",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "List 5 common network ports you should know.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-37",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What POP and IMAP are, and how to choose which of them you should implement?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-38",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to check default route and routing table?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-39",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between 127.0.0.1 and localhost?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-40",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Which port is used for ping command?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-41",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Why won't the hostnames resolve on your server? Fix this issue.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-42",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to resolve the domain name (using external dns) with CLI? Can IPs be resolved to domain names?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-43",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to test port connectivity with telnet or nc ?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-44",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Why should you avoid telnet to administer a system remotely?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-45",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between wget and curl ?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-46",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is SSH and how does it work?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-47",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Most tutorials suggest using SSH key authentication rather than password authentication. Why it is considered more secure?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-48",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is a packet filter and how does it work?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-49",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What are the advantages of using a reverse proxy server?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-50",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between a router and a gateway? What is the default gateway?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-51",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Explain the function of each of the following DNS records: SOA, PTR, A, MX, and CNAME.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-52",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Why couldn't MAC addresses be used instead of IPv4/6 for networking?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-53",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the smallest IPv4 subnet mask that can be applied to a network containing up to 30 devices?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-54",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What are some common HTTP status codes?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-55",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What is DevOps? Which is more important to the success of any DevOps community: how people communicate or the tools that you choose to deploy?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-56",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What is a version control? Are your commit messages good looking?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-57",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Explain some basic git commands.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-58",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Explain a simple Continuous Integration pipeline.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-59",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Explain some basic docker commands.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-60",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is a Security Misconfiguration?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-61",
+  "source": "gh-trimstray-sysadmin",
+  "track": "any",
+  "topic": "Sysadmin System",
+  "question": "Tell me about your experience with the production environments?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "trim-62",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Which distribution would you select for running a major web server?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-63",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain in a few points the boot process of the Linux system.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-64",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How and why Linux daemons drop privileges? Why some daemons need root permissions to start? Explain.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-65",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Why is a load of 1.00 not ideal on a single-core machine?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-66",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What does it mean when the effective user is root, but the real user ID is still your name?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-67",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Developer added cron job which generate massive log files. How do you prevent them from getting so big?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-68",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How the Linux kernel creates, manages and deletes the processes in the system?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-69",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain the selected information you can see in top and htop . How to diagnose load, high user time and out-of-memory problems with these tools?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-70",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How would you recognize a process that is hogging resources?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-71",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You need to upgrade ntpd service at 200 servers. What is the best way to go about upgrading all of these to the latest?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-72",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to permanently set $PATH on Linux/Unix? Why is this variable so important?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-73",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "When your server is booting up some errors appears on the console. How to examine boot messages and where are they stored?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-74",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Swap usage too high. What are the reasons for this and how to resolve swapping problems?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-75",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is umask? How to set it permanently for a user?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-76",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain the differences among the following umask values: 000, 002, 022, 027, 077, and 277.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-77",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the difference between a symbolic link and a hard link?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-78",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How does the sticky bit work? The SUID/GUID is the same?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-79",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What does LCALL=C before command do? In what cases it will be useful?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-80",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to make high availability of web application?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-81",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You are configuring a new server. One of the steps is setting the permissions to the app directories. What steps will you take and what mistakes to avoid?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-82",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What steps will be taken by init when you run telinit 1 from run level 3? What will be the final result of this? If you use telinit 6 instead of reboot command your server will be restarted?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-83",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "I have forgotten the root password! What do I do in BSD? What is the purpose of booting into single user mode?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-84",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How could you modify a text file without invoking a text editor?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-85",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to change the kernel parameters? What kernel options might you need to tune?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-86",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain the /proc filesystem.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-87",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Describe your data backup process. How often should you test your backups?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-88",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain three types of journaling in ext3/ext4.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-89",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is an inode? How to find file's inode number and how can you use it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-90",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "ls -l shows file attributes as question marks. What this means and what steps will you take to remove unused \"zombie\" files?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-91",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "To LVM or not to LVM. What benefits does it provide?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-92",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to increase the size of LVM partition?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-93",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is a zombie/defunct process?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-94",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the proper way to upgrade/update a system in production? Do you automate these processes? Do you set downtime for them? Write recommendations.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-95",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Your friend during configuration of the MySQL server asked you: Should I run sudo mysqlsecureinstallation after installing mysql? What do you think about it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-96",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is strace command and how should be used? Explain example of connect to an already running process.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-97",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "When would you use access control lists instead of or in conjunction with the chmod command?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-98",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Which algorithms are supported in /etc/shadow file?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-99",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the use of ulimit in Unix-like systems?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-100",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are soft limits and hard limits?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-101",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have configured an RSA key login but your server show Server refused our key as expected. Where will you look for the cause of the problem?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-102",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Why do most distros use ext4, as opposed to XFS or other filesystems? Why are there so many of them?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-103",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "A project manager needs a new SQL Server. What do you ask her/his?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-104",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to run script as another user without password?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-105",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to check if running as root in a bash script? What should you watch out for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-106",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Can you give a particular example when is indicated to use nobody account? Tell me the differences running httpd service as a nobody and www-data accounts.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-107",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Is there a way to redirect output to a file and have it display on stdout?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-108",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the preferred bash shebang and why? What is the difference between executing a file using ./script or bash script ?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-109",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You must run command that will be performed for a very long time. How to prevent killing this process after the ssh session drops?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-110",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the main purpose of the intermediate certification authorities?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-111",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to reload PostgreSQL after configuration changes?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-112",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have added several aliases to .profile . How to reload shell without exit?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-113",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to exit without saving shell history?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-114",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is this UID 0 toor account? Have I been compromised?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-115",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Is there an easy way to search inside 1000s of files in a complex directory structure to find files which contain a specific string?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-116",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to find out the dynamic libraries executables loads when run?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-117",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have the task of sync the testing and production environments. What steps will you take?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-118",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "According to an HTTP monitor, a website is down. You're able to telnet to the port, so how do you resolve it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-119",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "List examples of network troubleshooting tools that can degrade during DNS issues.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-120",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Explain difference between HTTP 1.1 and HTTP 2.0.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-121",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Dev team reports an error: POST http://ws.int/api/v1/Submit/ resulted in a 413 Request Entity Too Large . What's wrong?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-122",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is handshake mechanism and why do we need 3 way handshake?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-123",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Why is UDP faster than TCP?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-124",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Which, in your opinion, are the 5 most important OpenSSH parameters that improve the security?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-125",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is NAT? What is it used for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-126",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the purpose of Spanning Tree?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-127",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to check which ports are listening on my Linux Server?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-128",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What mean Host key verification failed when you connect to the remote host? Do you accept it automatically?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-129",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to send an HTTP request using telnet ?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-130",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How do you kill program using e.g. 80 port in Linux?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-131",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "You get curl: (56) TCP connection reset by peer . What steps will you take to solve this problem?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-132",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to allow traffic to/from specific IP with iptables?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-133",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to block abusive IP addresses with pf in OpenBSD?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-134",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "When does the web server like Apache or Nginx write info to log file? Before or after serving the request?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-135",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Analyse web server log and show only 5xx http codes. What external tools do you use?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-136",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Developer uses private key on the server to deploy app through ssh. Why it is incorrect behavior and what is the better (but not ideal) solution in such situations?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-137",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between CORS and CSPs?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-138",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Explain four types of responses from firewall when scanning with nmap .",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-139",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What does a tcpdump do? How to capture only incoming traffic to your interface?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-140",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Which are the top DevOps tools? Which tools have you worked on?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-141",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "How do all these tools work together?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-142",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What are playbooks in Ansible?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-143",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What is NRPE (Nagios Remote Plugin Executor) in Nagios?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-144",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What is the difference between Active and Passive check in Nagios?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-145",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "How to git clone including submodules?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-146",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Mention what are the advantages of using Redis? What is redis-cli ?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-147",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is XSS, how will you mitigate it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-148",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "HIDS vs NIDS and which one is better and why?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-149",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is compliance?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-150",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is a WAF and what are its types?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-151",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain the current architecture you're responsible for and point out where it's scalable or fault-tolerant.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-152",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Tell me how code gets deployed in your current production.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-153",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are the different types of kernels? Explain.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-154",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "The program returns the error of the missing library. How to provide dynamically linkable libraries?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-155",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Write the most important rules for using root privileges safely for novice administrators.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-156",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the advantage of synchronizing UID/GID across multiple systems?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-157",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What principles to follow for successful system performance tuning?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-158",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Describe start-up configuration files and directory in BSD systems.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-159",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "CPU spent the most of the time for a IO operations to complete. Which tools do you use for diagnose what process(es) did exactly wait for IO? How to minimize IO wait time?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-160",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "The Junior dev accidentally destroyed production database. How can you prevent such situations?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-161",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to add new disk in Linux server without rebooting? How to rescan and add it in LVM?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-162",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain each system calls used for process management in Linux.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-163",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Can't mount the root file system. Why?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-164",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have to delete 100GB files. Which method will be the most optimal?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-165",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain interrupts and interrupt handlers in Linux.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-166",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What considerations come into play when designing a highly available application, both at the architecture level and the application level?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-167",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What fields are stored in an inode?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-168",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Ordinary users are able to read /etc/passwd . Is it a security hole? Do you know other password shadowing scheme?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-169",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are some of the benefits of using systemd over SysV init?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-170",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do you run command every time a file is modified?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-171",
+  "source": "gh-trimstray-sysadmin",
+  "track": "any",
+  "topic": "Sysadmin System",
+  "question": "Tell me about the dangers and caveats of LVM.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "trim-172",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Python dev team in your company have a dilemma what to choose: uwsgi or gunicorn. What are the pros/cons of each of the solutions from the admin's perspective?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-173",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What if kill -9 does not work? Describe exceptions for which the use of SIGKILL is insufficient.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-174",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Difference between nohup , disown , and & . What happens when using all together?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-175",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the main advantage of using chroot ? When and why do we use it? What is the purpose of the mount dev, proc, sys in a chroot environment?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-176",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are segmentation faults (segfaults), and how can identify what's causing them?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-177",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "One of the processes runs slowly. How to check how long has been running and which tools will you use?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-178",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is a file descriptor in Linux?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-179",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Which way of additionally feeding random entropy pool would you suggest for producing random passwords? How to improve it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-180",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the difference between /sbin/nologin , /bin/false , and /bin/true ?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-181",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Which symptoms might be suffering from a disk bottleneck?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-182",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the meaning of the error maxproc limit exceeded by uid %i ... in FreeBSD?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-183",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to read a file line by line and assigning the value to a variable?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-184",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What does CPU jumps mean?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-185",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do you trace a system call in Linux? Explain the possible methods.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-186",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to remove all files except some from a directory?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-187",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to check if a string contains a substring in Bash?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-188",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain differences between 2>&- , 2>/dev/null , |& , &>/dev/null , and >/dev/null 2>&1 .",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-189",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to redirect stderr and stdout to different files in the same line?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-190",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Load averages are above 30 on a server with 24 cores but CPU shows around 70 percent idle. One of the common causes of this condition is? How to debug and fixed?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-191",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to enforce authorization methods in SSH? In what situations it would be useful?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-192",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Getting Too many Open files error for Postgres. How to resolve it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-193",
+  "source": "gh-trimstray-sysadmin",
+  "track": "any",
+  "topic": "Sysadmin System",
+  "question": "In what circumstance can df and du disagree on available disk space? How do you solve it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "trim-194",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the difference between encryption and hashing?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-195",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Should the root certificate go on the server?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-196",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to log all commands run by root on production servers?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-197",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to prevent dd from freezing your system?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-198",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to limit processes to not exceed more than X% of CPU usage?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-199",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How mount a temporary ram partition?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-200",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to kills a process that is locking a file?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-201",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Other admin trying to debug a server accidentally typed: chmod -x /bin/chmod . How to reset permissions back to default?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-202",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to check whether the private key and the certificate match?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-203",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to add new user without using useradd / adduser commands?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-204",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Why do we need mktemp command? Present an example of use.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-205",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Is it safe to attach the strace to a running process on the production? What are the consequences?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-206",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What is the easiest, safest and most portable way to remove -rf directory entry?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-207",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Write a simple bash script (or pair of scripts) to backup and restore your system.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-208",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "What are salted hashes? Generate the password with salt for the /etc/shadow file.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-209",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between an authoritative and a nonauthoritative answer to a DNS query?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-210",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "If you try resolve hostname you get NXDOMAIN from host command. Your resolv.conf stores two nameservers but only second of this store this domain name. Why did not the local resolver check the second nameserver?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-211",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Explore the current MTA configuration at your site. What are some of the special features of the MTA that are in use?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-212",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to find a domain based on the IP address? What techniques/tools can you use?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-213",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Is it possible to have SSL certificate for IP address, not domain name?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-214",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How do you do load testing and capacity planning for websites?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-215",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How do I measure request and response times at once using curl ?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-216",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "You need to move ext4 journal on another disk/partition. What are the reasons for this?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-217",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Does having Varnish in front of your website/app mean you don't need to care about load balancing or redundancy?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-218",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What are hits, misses, and hit-for-pass in Varnish Cache?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-219",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is a reasonable TTL for cached content given the following parameters?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-220",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Is it safe to use SNI SSL in production? How to test connection with and without it? In which cases it is useful?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-221",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How are cookies passed in the HTTP protocol?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-222",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to prevent processing requests in web server with undefined server names? No defined default server name rule can be security issue?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-223",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "You should rewrite POST with payload to an external API but the POST requests loose the parameters passed on the URL. How to fix this problem (e.g. in Nginx) and what are the reasons for this behavior?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-224",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "You need to block several IPs from the same subnet. What is the most efficient way for the system to traverse the iptables rule set or the black-hole route?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-225",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How to run scp with a second remote host?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-226",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "How can you reduce load time of a dynamic website?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-227",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What types of dns cache working when you type api.example.com in your browser and press return?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-228",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What is the difference between Cache-Control: max-age=0 and Cache-Control: no-cache ?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-229",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "What are the security risks of setting Access-Control-Allow-Origin ?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-230",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Network",
+  "question": "Explain 3 techniques for avoiding firewalls with nmap .",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-231",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Explain how Flap Detection works in Nagios?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-232",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "What are the advantages that Containerization provides over Virtualization?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-233",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "Is the way of distributing Docker apps (e.g. Apache, MySQL) from Docker Hub is good for production environments? Describe security problems and possible solutions.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-234",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin Devops",
+  "question": "You have to prepare a Redis cluster. How will you ensure security?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-235",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is OWASP Application Security Verification Standard? Explain in a few points.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-236",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is CSRF?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-237",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is the difference between policies, processes and guidelines?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-238",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cyber",
+  "topic": "Sysadmin Cyber Security",
+  "question": "What is a false positive and false negative in case of IDS?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-239",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain what is Event-Driven architecture and how it improves performance?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-240",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "An application encounters some performance issues. You should to find the code we have to optimize. How to profile app in Linux environment?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-241",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Write two golden rules for reducing the impact of hacked system.",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-242",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You're on a security conference. Members debating about putting up the OpenBSD firewall on the core of the network. Go to the podium and express your opinion about this solution. What are the pros/cons and why?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-243",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Is there a way to allow multiple cross-domains using the Access-Control-Allow-Origin header in Nginx?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-244",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Explain :(){ :|:& };: and how stop this code if you are already logged into a system?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-245",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How to recover deleted file held open e.g. by Apache?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-246",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "The team of admins needs your support. You must remotely reinstall the system on one of the main servers. There is no access to the management console (e.g. iDRAC). How to install Linux on disk, from and where other Linux exist and running?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-247",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "Rsync triggered Linux OOM killer on a single 50 GB file. How does the OOM killer decide which process to kill first? How to control this?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-248",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "You have a lot of sockets, hanging in TIMEWAIT . Your http service behind proxy serve a lot of small http requests. How to check and reduce TIMEWAIT sockets?",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "trim-249",
+  "source": "gh-trimstray-sysadmin",
+  "track": "cloud",
+  "topic": "Sysadmin System",
+  "question": "How do SOREUSEADDR and SOREUSEPORT differ? Explain all socket implementations.",
+  "levels": [
+   "Senior"
+  ],
+  "kind": "technical"
+ }
+]

@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { SeedQuestion } from "../src/core/seeds/types";
+import * as more from "./seed-parsers";
 
 const EXT = join(process.cwd(), "data", "external");
 const OUT = join(process.cwd(), "data", "seeds");
@@ -156,8 +157,27 @@ function fromAiEngineeringPart(text: string, companyBlock: boolean): SeedQuestio
   return out;
 }
 
+/** Numbers parsed items and drops duplicates within a source. */
+const numbered = (prefix: string, source: string, parse: () => Omit<SeedQuestion, "id" | "source">[]) => () => {
+  const seen = new Set<string>();
+  return parse().filter((q) => !seen.has(key(q.question)) && seen.add(key(q.question)))
+    .map((q, i): SeedQuestion => ({ id: `${prefix}-${i + 1}`, source, ...q }));
+};
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, build] of [
+  ["gh-h5bp-frontend", numbered("h5bp", "gh-h5bp-frontend", more.h5bp)],
+  ["gh-trimstray-sysadmin", numbered("trim", "gh-trimstray-sysadmin", more.trimstray)],
+  ["gh-chassing-linux-sysadmin", numbered("chas", "gh-chassing-linux-sysadmin", more.chassing)],
+  ["gh-kehoe-sre", numbered("kehoe", "gh-kehoe-sre", more.kehoe)],
+  ["gh-rishiloyola-sre", numbered("rishi", "gh-rishiloyola-sre", more.rishiloyola)],
+  ["gh-redteamcaptain-pentest", numbered("rtc", "gh-redteamcaptain-pentest", more.redteamcaptain)],
+  ["gh-kh4sh3i-pentest", numbered("kh4", "gh-kh4sh3i-pentest", more.kh4sh3i)],
+  ["gh-infosec-behavioral", numbered("beh", "gh-infosec-behavioral", more.infosecBehavioral)],
+  ["gh-grigorev-data-science", numbered("grig", "gh-grigorev-data-science", more.grigorev)],
+  ["gh-datadriven-data-engineering", numbered("dd", "gh-datadriven-data-engineering", more.datadriven)],
+  ["gh-iamtodor-data-science", numbered("todor", "gh-iamtodor-data-science", more.iamtodor)],
+  ["gh-obenner-data-engineering", numbered("obn", "gh-obenner-data-engineering", more.obenner)],
   ["hf-ali-alkhars-interviews", fromAliAlkhars],
   ["hf-aiman1234-interview-questions", fromAiman],
   ["gh-ai-engineering-interview-questions", fromAiEngineering],

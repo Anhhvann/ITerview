@@ -26,3 +26,5 @@ Thumbs.db
 # Open datasets without a clear licence: downloaded locally by scripts/fetch-datasets.ts, not redistributed
 data/external/hf-*/
 data/seeds/hf-*.json
+data/external/gh-obenner-*/
+data/seeds/gh-obenner-*.json

@@ -1,0 +1,295 @@
+[
+ {
+  "id": "rishi-1",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "CPU is under high I/O. How to find the issue?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-2",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "What can go wrong in the filesystem?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-3",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "What if the system has no more inodes available?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-4",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "How to increase your I/O?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-5",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "How to tune I/O?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-6",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "Someone started forkbomb on your system how would you stop it?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-7",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "How would you troubleshoot network communication between two servers?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-8",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "You are trying to run the command but it says no more PIDs available. What can be the reason? How will you solve the issue?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-9",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Linux troubleshooting",
+  "question": "Unable to boot OS. What can be the issue?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-10",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "How do fork and exec work?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-11",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "What is swap memory?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-12",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "What is virtual memory?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-13",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "What (really) happens when you type ls -l in the shell",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-14",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "What are the difference between external and internal kill command",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-15",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "What are the inbuilt Linux commands?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-16",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Internals",
+  "question": "Difference between RSS and VSZ?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-17",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "Design basic api rate limiter",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design"
+ },
+ {
+  "id": "rishi-18",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "How many machines do you need when you design an online photo uploading service?(Include SPOF, load balancer)",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-19",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "Design message passing system like kafka",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design"
+ },
+ {
+  "id": "rishi-20",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "Design distributed key-value pair system.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design"
+ },
+ {
+  "id": "rishi-21",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "How would you shard SQL databases",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "rishi-22",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE System Design",
+  "question": "Design storage system for tiny url website",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design"
+ },
+ {
+  "id": "rishi-23",
+  "source": "gh-rishiloyola-sre",
+  "track": "cloud",
+  "topic": "SRE Networking",
+  "question": "Explain routing protocol. You can pick any routing protocol.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ }
+]

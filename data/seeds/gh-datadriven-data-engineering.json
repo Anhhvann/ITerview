@@ -1,0 +1,386 @@
+[
+ {
+  "id": "dd-1",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 10 Lowest Uptime Services (tests: TOP N with ties; common trap: LIMIT 10 drops tied rows)?"
+ },
+ {
+  "id": "dd-2",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 2FA Confirmation Rate (tests: Conditional aggregation; common trap: Divide by zero)?"
+ },
+ {
+  "id": "dd-3",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 2nd Most Common Content Type (tests: Tie breaking; common trap: LIMIT 1 OFFSET 1 ignores ties)?"
+ },
+ {
+  "id": "dd-4",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 30 Day Page View Counts (tests: Date filtering; common trap: Timezone boundaries)?"
+ },
+ {
+  "id": "dd-5",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 7 Day Onboarding Conversion (tests: Funnel analysis; common trap: Anchoring on the wrong event)?"
+ },
+ {
+  "id": "dd-6",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: 7 Check Rolling Average (tests: Rolling window; common trap: ROWS vs RANGE when days are missing)?"
+ },
+ {
+  "id": "dd-7",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical",
+  "topic": "SQL",
+  "question": "Solve this SQL problem: Active Users by Month (tests: Cohort logic; common trap: Double counting users active in multiple months)?"
+ },
+ {
+  "id": "dd-8",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Batch Records (tests: Chunking iterables)?"
+ },
+ {
+  "id": "dd-9",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Column Sum (tests: Dict aggregation)?"
+ },
+ {
+  "id": "dd-10",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Activity Time Ledger (tests: Interval merging)?"
+ },
+ {
+  "id": "dd-11",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Batch Partitioner (tests: Hash bucketing)?"
+ },
+ {
+  "id": "dd-12",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Batch With Metadata (tests: Stateful iteration)?"
+ },
+ {
+  "id": "dd-13",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Caesar Shift Check (tests: String transforms)?"
+ },
+ {
+  "id": "dd-14",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "coding",
+  "topic": "Python",
+  "question": "Solve this Python problem: Character Occurrence Map (tests: Counting tradeoffs)?"
+ },
+ {
+  "id": "dd-15",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for A/B Experiment Assignment Schema (tests: SCD type 2, sticky bucketing)?"
+ },
+ {
+  "id": "dd-16",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Customer Address History (tests: Effective dates, history preservation)?"
+ },
+ {
+  "id": "dd-17",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Insurance Claims Lifecycle (tests: State machine modeling)?"
+ },
+ {
+  "id": "dd-18",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Clickstream and Session Schema (tests: Sessionization, late events)?"
+ },
+ {
+  "id": "dd-19",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for E Commerce Supply Chain Tracking (tests: Multi entity tracking)?"
+ },
+ {
+  "id": "dd-20",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Loan Management Schema (tests: Bridge tables, party roles)?"
+ },
+ {
+  "id": "dd-21",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Cloud File Storage Metadata Schema (tests: Recursive hierarchies)?"
+ },
+ {
+  "id": "dd-22",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Financial Trading Warehouse (tests: Time series, late arriving facts)?"
+ },
+ {
+  "id": "dd-23",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for Content Engagement Data Model (tests: Fact table grain)?"
+ },
+ {
+  "id": "dd-24",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Schema design",
+  "question": "Design the data model for B2B Invoicing Data Model (tests: Many to many with attributes)?"
+ },
+ {
+  "id": "dd-25",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Card Transaction Streaming Pipeline (tests: Real time, exactly once)?"
+ },
+ {
+  "id": "dd-26",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Cellular Connectivity and App Log Data Warehouse (tests: High cardinality)?"
+ },
+ {
+  "id": "dd-27",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for AWS Pipeline Auto Scaling for Variable Volume (tests: Cost optimization)?"
+ },
+ {
+  "id": "dd-28",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Connected Vehicle Telemetry Pipeline (tests: High volume IoT)?"
+ },
+ {
+  "id": "dd-29",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Capital Markets Intraday Risk Pipeline (tests: Regulatory lineage)?"
+ },
+ {
+  "id": "dd-30",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Database Replication and Schema Normalization Pipeline (tests: CDC)?"
+ },
+ {
+  "id": "dd-31",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Cost Optimized Clickstream Data Lake (tests: Storage tradeoffs)?"
+ },
+ {
+  "id": "dd-32",
+  "source": "gh-datadriven-data-engineering",
+  "track": "data",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "system_design",
+  "topic": "Pipeline architecture",
+  "question": "Design the pipeline for Databricks Pipeline with Spark Performance Optimization (tests: Spark internals)?"
+ }
+]

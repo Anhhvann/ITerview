@@ -1,0 +1,1665 @@
+[
+ {
+  "id": "kehoe-1",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE incident response",
+  "question": "What is an incident command system?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-2",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE incident response",
+  "question": "What is an incident commander?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-3",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE linux systems administration",
+  "question": "Where is the RPMDB stored?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-4",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE linux systems administration",
+  "question": "What are some Linux configuration orchestration systems?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-5",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the benefit of a protocol like QUIC?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-6",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Why would you potentially want to use UDP for a long-distance VPN connection (non commercial)?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-7",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What protocol is usually used within corporate networks?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-8",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are some of the TCP congestion protocols?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-9",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is IP fragmentation?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-10",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Explain how ping works?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-11",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How many usable addresses in a /24?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-12",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How many usable addresses in a /31?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-13",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How many usable addresses in a /30?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-14",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How large is a /16?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-15",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is RFC-1918?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-16",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the subnet mask of 10.2.1.2/22?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-17",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the OSI model?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-18",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is your favourite protocol in the OSI layer?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-19",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Explain the L1 model?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-20",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are some L1 protocols",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-21",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How do you troubleshoot a layer 1 issue with an ethernet jack?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-22",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "How do you troubleshoot a flapping link between 2 routers?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-23",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Describe the Ethernet Protocol?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-24",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is ARP?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-25",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the purpose of the broadcast address in a network?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-26",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Describe an IPv4 packet",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-27",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the purpose of the ECN field?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-28",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are some of the options that can be set in an IPv4 field?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-29",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are examples of IP protocols?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-30",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Describe IP-in-IP",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-31",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Name some L7 protocols?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-32",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What the 6 BGP session states?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-33",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What port/ protocol does BGP run on?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-34",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Explain the difference between eBGP and iBGP?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-35",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the smallest prefix size you can publically announce?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-36",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a BGP community?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-37",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the administrative distance BGP uses for iBGP and eBGP?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-38",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the difference between a hard reset and soft reset?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-39",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the different BGP message types?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-40",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the BGP path attributes?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-41",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is an AS?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-42",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a route reflector?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-43",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the BGP path selection criteria?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-44",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the purpose of route dampening?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-45",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a OSPF?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-46",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the steps to create router adjacency?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-47",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a LSA?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-48",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a LSU?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-49",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is a LSR?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-50",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is an OSPF backbone area?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-51",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the different neighbour states?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-52",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the different OSPF network types?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-53",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What is the default link cost?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-54",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "Explain stubby areas and non-so-stubby-area?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-55",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE networking",
+  "question": "What are the three types of authentication supported by OSPF?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-56",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What is white-box monitoring?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-57",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What is black-box monitoring?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-58",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What is the purpose of external monitoring?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-59",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What are some factors to consider with external monitoring?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-60",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "Explain TTD, TTR and the importance of measuring it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-61",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What are the benefits of distributed tracing?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-62",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What are some of the challenges with distributed tracing?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-63",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "How to you detect alert fatigue?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-64",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "Describe the pros of an auto-remediation system?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-65",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "Describe the cons of an auto-remediation system?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-66",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What are the key features of an auto-remediation system?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-67",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What is the purpose of postmortems?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-68",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "How do you practice blameless postmortems?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-69",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE observability",
+  "question": "What methods would you use to ensure postmortems are being held?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-70",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What is the difference between a threat, a vulnerability, and a risk?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-71",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What is defense in depth?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-72",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "Why is DNS monitoring important?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-73",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What is the difference between encoding, encrypting, and hashing?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-74",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What are the differences between HTTPS, SSL, and TLS?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-75",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What is 2FA?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-76",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What are the best 2FA methods?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-77",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What are some security headers?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-78",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What is the difference between symmetric and asymmetric encryption?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-79",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "What are some loadbalancing strategies?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-80",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "What is the difference between an L4/ L7 loadbalancer?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-81",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Whare are some caching strategies?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-82",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Explain the differences between SQL & NoSQL and where you would use each one.",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-83",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Describe partitioning / sharding?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-84",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "What is the CAP Theorem?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-85",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "What does ACID mean?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-86",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Why should nearline batch-processing consumers not serve online traffic?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-87",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Explain methods to perform client-side load-balancing?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-88",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "Explain methods to perform server-side/ host-side load balancing?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-89",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE system design",
+  "question": "How to you ensure users get a consistent experience when you run multiple environments/ data-centers?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-90",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "What tasks are performed by the kernel?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-91",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "What are the different shells?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-92",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "Describe the boot process of a Linux System?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-93",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "Describe what happens when you type www.google.com into the Browser?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-94",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "How does SSH Work?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-95",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "Explain how eBPF works?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-96",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "Explain how network packets are processed from the NIC to user-space?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-97",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "Describe how a reimaging system works?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-98",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "What is POSIX?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-99",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "What is the GNU Project?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-100",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE basics",
+  "question": "What is the standard C library?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-101",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are the various filesystem mount options and what do they do?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-102",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are some supported filesystem types?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-103",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are the basic file I/O methods?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-104",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is a file descriptor?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-105",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is an inode?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-106",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "How can you speed up accessing files?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-107",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are the different types of IPC?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-108",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "Where are filenames stored?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-109",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is a Hard Link?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-110",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is a Soft Link?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-111",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is the /proc filesystem?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-112",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is the maximum length of a filename under linux?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-113",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are filenames that are preceded by a dot?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-114",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is a FIFO pipe?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-115",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is the difference between ext4 and ext3?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-116",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What Is The Difference Between Nfs Share And A Samba Share?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-117",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What Is The Command To Display All The Logical Volume Available In The System?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-118",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is the format of a fstab entry?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-119",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What is a journaling filesystem",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-120",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What Are The Journaling Modes Supported By Ext3 Filesystem?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-121",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "How To Kill All Actions On A Filesystem??",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-122",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "Why are partitions needed?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-123",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are the extended filesystem attributes?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-124",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are common file attributes supported by many common Linux file systems?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-125",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "What are the extended attribute namespaces?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-126",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "Where are the extended attributes stored?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-127",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE fs",
+  "question": "How do you apply quota's?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-128",
+  "source": "gh-kehoe-sre",
+  "track": "cloud",
+  "topic": "SRE ipc",
+  "question": "What is IPC?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-129",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What are some Linux Security Modules?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "kehoe-130",
+  "source": "gh-kehoe-sre",
+  "track": "cyber",
+  "topic": "SRE security",
+  "question": "What are the Linux Capabilities?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ }
+]

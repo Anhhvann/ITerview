@@ -1,11 +1,14 @@
 [
   {
     "id": "hf-ali-alkhars-interviews",
-    "name": "ali-alkhars/interviews (Hugging Face)",
+    "kind": "hf",
+    "dataset": "ali-alkhars/interviews",
     "homepage": "https://huggingface.co/datasets/ali-alkhars/interviews",
+    "committed": false,
     "license": "Không khai báo trên Hugging Face; README liệt kê nguồn gốc từ các repo GitHub và một dataset Kaggle",
+    "role": "Software, Frontend",
     "revision": "e888efb5bc91339909225211a4314d7f1cf6e825",
-    "fetchedAt": "2026-12-20T09:14:08.417Z",
+    "fetchedAt": "2026-12-20T09:30:28.804Z",
     "files": [
       {
         "path": "README.md",
@@ -21,11 +24,14 @@
   },
   {
     "id": "hf-aiman1234-interview-questions",
-    "name": "Aiman1234/Interview-questions (Hugging Face)",
+    "kind": "hf",
+    "dataset": "Aiman1234/Interview-questions",
     "homepage": "https://huggingface.co/datasets/Aiman1234/Interview-questions",
+    "committed": false,
     "license": "Thẻ license: other (không ghi rõ điều khoản)",
+    "role": "Software (Java)",
     "revision": "e91e970c0ea56ce897d6aebbb35c701f44b902df",
-    "fetchedAt": "2026-12-20T09:14:09.352Z",
+    "fetchedAt": "2026-12-20T09:30:29.718Z",
     "files": [
       {
         "path": "README.md",
@@ -41,21 +47,620 @@
   },
   {
     "id": "gh-ai-engineering-interview-questions",
-    "name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise (GitHub)",
-    "homepage": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
     "license": "Apache-2.0",
+    "committed": true,
+    "role": "AI",
+    "kind": "github",
+    "repo": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "homepage": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
     "revision": "cfff35af70479bc58a6e5d5bdce0272305eebea8",
-    "fetchedAt": "2026-12-20T09:14:10.614Z",
+    "fetchedAt": "2026-12-20T09:30:31.706Z",
     "files": [
-      {
-        "path": "README.md",
-        "bytes": 159385,
-        "sha256": "67f09460f9537f32e60ec59019636d9e963f64da508f92550b202c63cf372502"
-      },
       {
         "path": "LICENSE",
         "bytes": 11357,
         "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "README.md",
+        "bytes": 159385,
+        "sha256": "67f09460f9537f32e60ec59019636d9e963f64da508f92550b202c63cf372502"
+      }
+    ]
+  },
+  {
+    "id": "gh-h5bp-frontend",
+    "license": "MIT",
+    "committed": true,
+    "role": "Frontend",
+    "kind": "github",
+    "repo": "h5bp/Front-end-Developer-Interview-Questions",
+    "homepage": "https://github.com/h5bp/Front-end-Developer-Interview-Questions",
+    "revision": "df6ff7e66a42a3e645f3511e643f42e6288b634b",
+    "fetchedAt": "2026-12-20T09:30:34.126Z",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "bytes": 1153,
+        "sha256": "bc7fe32ab501641a7302a91bbf350a4cdcf0978f101d9f8376b7b528c71be98c"
+      },
+      {
+        "path": "src/questions/coding-questions.md",
+        "bytes": 1979,
+        "sha256": "22df93a3cae3bbbbd519a1d65398ecffd486bf45344556219a51c68e1bf226ff"
+      },
+      {
+        "path": "src/questions/css-questions.md",
+        "bytes": 2943,
+        "sha256": "22ad1edc0b1435fdd0ff8521a1fa47572d3339ffc6682f977544d683029c6fd4"
+      },
+      {
+        "path": "src/questions/fun-questions.md",
+        "bytes": 317,
+        "sha256": "eb1cb56fde76aaa05955bc23325e6b15161d0fe9f5f5737885cfc172370378e4"
+      },
+      {
+        "path": "src/questions/general-questions.md",
+        "bytes": 2279,
+        "sha256": "0e7dcd5a20a0567221db7942ccc6951fd487cf77efec64ac59e4042a9d10b44c"
+      },
+      {
+        "path": "src/questions/html-questions.md",
+        "bytes": 1055,
+        "sha256": "d0bc1dd041d5bfc456a515ca8d900380e7e108c5595a6f9ae75c1ee0576875e2"
+      },
+      {
+        "path": "src/questions/javascript-questions.md",
+        "bytes": 4356,
+        "sha256": "32f15de02a02daa2b7553dba069fbe96f23e9e3a100b2c50723f1eb743e08523"
+      },
+      {
+        "path": "src/questions/network-questions.md",
+        "bytes": 799,
+        "sha256": "533bcac1c6d316d580239c499bfd9086cec63ab38f50071475f2dd73745db52d"
+      },
+      {
+        "path": "src/questions/performance-questions.md",
+        "bytes": 327,
+        "sha256": "5599b01b73e8e0082ebe1215536867c531b5a8d7d4dd5c709c4b22c742cc36d2"
+      },
+      {
+        "path": "src/questions/testing-questions.md",
+        "bytes": 414,
+        "sha256": "2f0e3c4d5b4fad062f27f8b32e9ca3d90819c48b1efc52e1a226c3b87e697620"
+      }
+    ]
+  },
+  {
+    "id": "gh-trimstray-sysadmin",
+    "license": "MIT",
+    "committed": true,
+    "role": "Cloud/DevOps, Bảo mật",
+    "kind": "github",
+    "repo": "trimstray/test-your-sysadmin-skills",
+    "homepage": "https://github.com/trimstray/test-your-sysadmin-skills",
+    "revision": "d566322e4f6a656fb835bf34712a67db269d5f2d",
+    "fetchedAt": "2026-12-20T09:30:35.861Z",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "bytes": 1066,
+        "sha256": "4ab101d4b6673ed00abe2f173aded084577fde0cd24dcbbda64493ec18da6411"
+      },
+      {
+        "path": "README.md",
+        "bytes": 272027,
+        "sha256": "b20ef1b0df1211a65eb492beb53b755ab3123e04624eee01662123a9bd360e63"
+      }
+    ]
+  },
+  {
+    "id": "gh-chassing-linux-sysadmin",
+    "license": "Unlicense (public domain)",
+    "committed": true,
+    "role": "Cloud/DevOps",
+    "kind": "github",
+    "repo": "chassing/linux-sysadmin-interview-questions",
+    "homepage": "https://github.com/chassing/linux-sysadmin-interview-questions",
+    "revision": "ebf25aaef3871ed9a289d97c4b1e5752124dfda9",
+    "fetchedAt": "2026-12-20T09:30:37.914Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1210,
+        "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+      },
+      {
+        "path": "README.md",
+        "bytes": 14759,
+        "sha256": "2f58f648fb60f3fb75a417386c231d23b115b1680da04d0d8732ea1a06a17d57"
+      }
+    ]
+  },
+  {
+    "id": "gh-kehoe-sre",
+    "license": "MIT",
+    "committed": true,
+    "role": "Cloud/DevOps (SRE)",
+    "kind": "github",
+    "repo": "michaelkkehoe/sre-interview",
+    "homepage": "https://github.com/michaelkkehoe/sre-interview",
+    "revision": "fd7d256839dc8208d58c1adefd6648496859b4cb",
+    "fetchedAt": "2026-12-20T09:30:40.008Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1070,
+        "sha256": "c57b67d1330143d095e07a8365b741a982351c350e37511e829ec79f7c2663a3"
+      },
+      {
+        "path": "README.md",
+        "bytes": 798,
+        "sha256": "1a5c71705acd6bc8ac73e75a7cab1ece37293b10bca3b8b5df018c569211e1c2"
+      },
+      {
+        "path": "culture.md",
+        "bytes": 667,
+        "sha256": "0ffba34cc0640873ab892ab449e4ed2a007981261ab0bd611cf203a82941da1b"
+      },
+      {
+        "path": "incident-response.md",
+        "bytes": 908,
+        "sha256": "82bc56a899fa70681e1eb89bf69fc439c8aad082da2ba93a37dd5ef43bdc6c9e"
+      },
+      {
+        "path": "linux-by-subsystem/basics.md",
+        "bytes": 1447,
+        "sha256": "db02439257f75a037597ef04ee6599cc9cb95bc2eddaf8ee400628591d76eaa0"
+      },
+      {
+        "path": "linux-by-subsystem/fs.md",
+        "bytes": 6902,
+        "sha256": "3536c46b095a21e3770d04cffd2fdd9de49d9011f730e1b59f56f9a48cc78913"
+      },
+      {
+        "path": "linux-by-subsystem/ipc.md",
+        "bytes": 93,
+        "sha256": "c7419e4459cffde6e42320f3e71a2b9ea1c2aa9d6a35415069c95419d11cd0a4"
+      },
+      {
+        "path": "linux-by-subsystem/net.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "linux-by-subsystem/security.md",
+        "bytes": 10405,
+        "sha256": "3cfa98c1e1abfc0e26c8f6a4a79c8b867b2bf3d60de4c8c0b9ae2788789ecaf9"
+      },
+      {
+        "path": "linux-systems-administration.md",
+        "bytes": 263,
+        "sha256": "8a2c0536a1fd7211241afcc821b88a5c44e5613ced914341a459342562692e38"
+      },
+      {
+        "path": "linux-systems-answers.md",
+        "bytes": 25543,
+        "sha256": "72d903d85df6a0286ed1696fa7476163f42eb071d020314f956a2c3525414826"
+      },
+      {
+        "path": "linux-systems.md",
+        "bytes": 24756,
+        "sha256": "01c27a784fe07101eb4d2c49c846abc7b2619a47ab4bdade751edf8b3f98d8c4"
+      },
+      {
+        "path": "networking.md",
+        "bytes": 4288,
+        "sha256": "f23fd8616d6e95e362b7d0d9f04d36af9d7904f44c5d1ceb64c09a7bd122b49b"
+      },
+      {
+        "path": "observability.md",
+        "bytes": 2762,
+        "sha256": "ff7f9bba938529c8047072b5a0996c2e6778df968e6b81e01f0284015ba47e46"
+      },
+      {
+        "path": "questions-to-ask-interviewers.md",
+        "bytes": 2853,
+        "sha256": "6a8a3a0bd1c17d17b56e4bf13f31f69faccf25ce016dfefa15401aa2f5b9a27a"
+      },
+      {
+        "path": "security.md",
+        "bytes": 674,
+        "sha256": "6c31c2e9c001110ba7fb01bd64b6b23a10659b806947ccbac37c5459f956d740"
+      },
+      {
+        "path": "system-design.md",
+        "bytes": 1215,
+        "sha256": "46f8cc0f14ae73fe2d173bc70edc9a3bdc81a3c7e86cfd7e83ff0683016a9127"
+      }
+    ]
+  },
+  {
+    "id": "gh-rishiloyola-sre",
+    "license": "MIT",
+    "committed": true,
+    "role": "Cloud/DevOps (SRE)",
+    "kind": "github",
+    "repo": "rishiloyola/SRE-Interviews",
+    "homepage": "https://github.com/rishiloyola/SRE-Interviews",
+    "revision": "f3902a01e557b9ac7a8c6df296c442e68e183f83",
+    "fetchedAt": "2026-12-20T09:30:41.970Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1063,
+        "sha256": "fc133e669b294e13a651905e183c6199e3d1cb54ee1d84b28db3e867fb56e427"
+      },
+      {
+        "path": "README.md",
+        "bytes": 4928,
+        "sha256": "14b6c7cfc9bd3dbde1523ae8116812bf7a3bbeaa9cc874e4580ec66475d9c73c"
+      }
+    ]
+  },
+  {
+    "id": "gh-redteamcaptain-pentest",
+    "license": "CC0-1.0",
+    "committed": true,
+    "role": "Bảo mật",
+    "kind": "github",
+    "repo": "redteamcaptain/Pentesting-Interview-Questions",
+    "homepage": "https://github.com/redteamcaptain/Pentesting-Interview-Questions",
+    "revision": "12fb04d403a90a2512825c65e86d5d0e06a8f298",
+    "fetchedAt": "2026-12-20T09:30:43.554Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "path": "README.md",
+        "bytes": 27396,
+        "sha256": "e963962bc95aa165e9624b7f2ccd358acb73c5d2d9e578353dd4bf18b9af6448"
+      }
+    ]
+  },
+  {
+    "id": "gh-kh4sh3i-pentest",
+    "license": "CC0-1.0",
+    "committed": true,
+    "role": "Bảo mật",
+    "kind": "github",
+    "repo": "kh4sh3i/Penetration-Testing-Interview-Questions",
+    "homepage": "https://github.com/kh4sh3i/Penetration-Testing-Interview-Questions",
+    "revision": "c66576ebf16a72b262345794530b7fe26e300a16",
+    "fetchedAt": "2026-12-20T09:30:45.203Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "path": "README.md",
+        "bytes": 4370,
+        "sha256": "2382501000d7f87315ca11dba5b61492f9e6a8ebd26b1bad44f151759e43acf9"
+      }
+    ]
+  },
+  {
+    "id": "gh-infosec-behavioral",
+    "license": "CC-BY-SA-4.0",
+    "committed": true,
+    "role": "Hành vi",
+    "kind": "github",
+    "repo": "Infosecdecompress/Security_Interview_Questions",
+    "homepage": "https://github.com/Infosecdecompress/Security_Interview_Questions",
+    "revision": "19265933b0a6c0f2b310e5746e4c398c7c56a8e0",
+    "fetchedAt": "2026-12-20T09:30:48.221Z",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "bytes": 19868,
+        "sha256": "b8adf5f84317962bf1f416822f8a919f4ff2a36fd37dbba971cd29c47da3f9e6"
+      },
+      {
+        "path": "docs/behavioral.md",
+        "bytes": 12626,
+        "sha256": "cca349bc8c1d4a486742fb6cd0a4233c30a18113bc0c82456f776ed1250b657f"
+      }
+    ]
+  },
+  {
+    "id": "gh-grigorev-data-science",
+    "license": "CC-BY-4.0",
+    "committed": true,
+    "role": "Data, AI",
+    "kind": "github",
+    "repo": "alexeygrigorev/data-science-interviews",
+    "homepage": "https://github.com/alexeygrigorev/data-science-interviews",
+    "revision": "919f44547ef5ffc2bd59674fd301940529f4c1a8",
+    "fetchedAt": "2026-12-20T09:30:50.583Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 18650,
+        "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+      },
+      {
+        "path": "technical.md",
+        "bytes": 25720,
+        "sha256": "7556be91e6b4af54b3631061facefcc2a4c802dae1bd67291af3b27c11e679e3"
+      },
+      {
+        "path": "theory.md",
+        "bytes": 81344,
+        "sha256": "5da76ed8dddfa1957bd876f1f9893bf94c653078b201305161061529b979162c"
+      }
+    ]
+  },
+  {
+    "id": "gh-datadriven-data-engineering",
+    "license": "CC-BY-SA-4.0",
+    "committed": true,
+    "role": "Data",
+    "kind": "github",
+    "repo": "datadriven-io/data-engineering-interview-questions",
+    "homepage": "https://github.com/datadriven-io/data-engineering-interview-questions",
+    "revision": "6df6e5778911b436f4e729de1b25f4e30f1ed270",
+    "fetchedAt": "2026-12-20T09:30:51.807Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 20138,
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+      },
+      {
+        "path": "README.md",
+        "bytes": 10104,
+        "sha256": "38b60facfc209bcc484aadf821f40d9df202115da8b22f6cae00f682eccdff99"
+      }
+    ]
+  },
+  {
+    "id": "gh-iamtodor-data-science",
+    "license": "MIT",
+    "committed": true,
+    "role": "AI",
+    "kind": "github",
+    "repo": "iamtodor/data-science-interview-questions-and-answers",
+    "homepage": "https://github.com/iamtodor/data-science-interview-questions-and-answers",
+    "revision": "c754cac7c48ec2914cfe45408722ced26e9afb28",
+    "fetchedAt": "2026-12-20T09:30:54.790Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1065,
+        "sha256": "4d3570f4fc6b7747a65820f89d6d0287fc9fa77f3512a4b48d4c6ec1da68a20b"
+      },
+      {
+        "path": "README.md",
+        "bytes": 72482,
+        "sha256": "5b5ca0067ae7c441c263521ff42961377714e39481979fbfd915d5335f19d849"
+      }
+    ]
+  },
+  {
+    "id": "gh-obenner-data-engineering",
+    "license": "CC-BY-NC-SA-4.0 (chỉ phi thương mại)",
+    "committed": false,
+    "role": "Data, Cloud",
+    "kind": "github",
+    "repo": "OBenner/data-engineering-interview-questions",
+    "homepage": "https://github.com/OBenner/data-engineering-interview-questions",
+    "revision": "8dd4159b8105f1adf2f3ea8bb2679aeb5e8ed605",
+    "fetchedAt": "2026-12-20T09:30:56.589Z",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 20849,
+        "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+      },
+      {
+        "path": "content/airflow.md",
+        "bytes": 12798,
+        "sha256": "d291aaf2e909e64c33726f688137d59b748c809bfd73fbd4a3fb95024732bbc8"
+      },
+      {
+        "path": "content/avro.md",
+        "bytes": 9634,
+        "sha256": "cb8458c90465a78e405f77c118d4df87f1062b79ac2fc82df70eb58b2f22873a"
+      },
+      {
+        "path": "content/aws.md",
+        "bytes": 33878,
+        "sha256": "af88c651ab6616ec3e816227c50f64e44f42c59fe50d696113dc023cd6db56a4"
+      },
+      {
+        "path": "content/azure.md",
+        "bytes": 20269,
+        "sha256": "d3d06a28b4f16a917c7a07bd77d6563ea89d7b11fac4417a54b1c8034c389c20"
+      },
+      {
+        "path": "content/bigquery.md",
+        "bytes": 38154,
+        "sha256": "504ca7fe75ee27a9cb3b3e1d27a777170f4375c91060f4eb440af213c37256d0"
+      },
+      {
+        "path": "content/bigtable.md",
+        "bytes": 36814,
+        "sha256": "9d934568437f40556c6eff5438422c8b9e89474e98ebf0c87d2c0a61fb03d199"
+      },
+      {
+        "path": "content/cassandra.md",
+        "bytes": 32502,
+        "sha256": "347e4822f3b8406c0138f699c5384b52a99607f22901e6fabe2ef8bb6376b986"
+      },
+      {
+        "path": "content/cdc.md",
+        "bytes": 8322,
+        "sha256": "3019ebdfae8f6d14d04156e49d407127c88a5888153cd7f059b46318ffc8450e"
+      },
+      {
+        "path": "content/cost-optimization.md",
+        "bytes": 6112,
+        "sha256": "947ee9abd8396a65b60686258e6b1be15681a6fdae1b2ca38b77373178fbd6b2"
+      },
+      {
+        "path": "content/data-governance.md",
+        "bytes": 6129,
+        "sha256": "0408f173bd7518f59e3ef497b44f4433a2d8422841b8dbd942c1b08117290b25"
+      },
+      {
+        "path": "content/data-modeling.md",
+        "bytes": 7196,
+        "sha256": "ef3a30e070e37bb424ec45278546f14230a7eadf27d5d48145a32f72117c64a9"
+      },
+      {
+        "path": "content/data-quality.md",
+        "bytes": 7559,
+        "sha256": "f48fe95c016d9a7954d89441e04edbd6e6c6d2861d0a1cee8cdaaaef91385286"
+      },
+      {
+        "path": "content/data-structure.md",
+        "bytes": 85964,
+        "sha256": "c1eeac08c042ec70c79c4f31e0cb43fef11d9f0373da6d87f6325a8b6a193bf6"
+      },
+      {
+        "path": "content/dbt.md",
+        "bytes": 6444,
+        "sha256": "11227c3912ea96b5988473baeb3e2038c2082555a4f43df78e3feb2f9326aa36"
+      },
+      {
+        "path": "content/delta.md",
+        "bytes": 92,
+        "sha256": "e87f005b7b8f8c982d7828ef79eeba0ab69eacbc36d50ece076290220074e043"
+      },
+      {
+        "path": "content/dwha.md",
+        "bytes": 139561,
+        "sha256": "cc8c04e38430a36a241059a47285ce43cd9b14d2080540b7f75579bd1ae17238"
+      },
+      {
+        "path": "content/dynamodb.md",
+        "bytes": 92,
+        "sha256": "e87f005b7b8f8c982d7828ef79eeba0ab69eacbc36d50ece076290220074e043"
+      },
+      {
+        "path": "content/flink.md",
+        "bytes": 47481,
+        "sha256": "0c730646572248d6b9a308eeac417ccbe0578a45f37f2b19295827d7c55734b7"
+      },
+      {
+        "path": "content/flume.md",
+        "bytes": 12664,
+        "sha256": "259e71f7b022aec86f059e9d6a4b86347b29c1e466dd018f5ac4c4363b7b60e9"
+      },
+      {
+        "path": "content/gcp.md",
+        "bytes": 19659,
+        "sha256": "a85da4f66736643f6a2d0d4591ecbcbadbb694c685dd07c6fcd450bb1397ea16"
+      },
+      {
+        "path": "content/greenplum.md",
+        "bytes": 44271,
+        "sha256": "475c1e65e76a83fc44ecf895fd8a4e2444a599c4c5e6a6b428d355011a481ac3"
+      },
+      {
+        "path": "content/hadoop.md",
+        "bytes": 115145,
+        "sha256": "4a0f7986bc2335bd4c28915daa57639fe2f7182bb95e8664a23030ebcf06e5ad"
+      },
+      {
+        "path": "content/hbase.md",
+        "bytes": 36875,
+        "sha256": "43ec8269551388ca0e1a3501e125290b6157da976912fa44f7d288f79adcf323"
+      },
+      {
+        "path": "content/hive.md",
+        "bytes": 44102,
+        "sha256": "ba9c508f2da57af446fc2e1b149e075a04ce3b619fb8369cdec44ef314ac4f38"
+      },
+      {
+        "path": "content/hudi.md",
+        "bytes": 5630,
+        "sha256": "b8a56fe76f5cb4b261418eac824600adc2cf5888736f5ac49a58873ff0c443b1"
+      },
+      {
+        "path": "content/iceberg.md",
+        "bytes": 7612,
+        "sha256": "173370249b2d1b789ac900ea8511645cdc12e7d47dcead8029054eabcdc76877"
+      },
+      {
+        "path": "content/impala.md",
+        "bytes": 38867,
+        "sha256": "9633b27f6d9eaf5e7482bef12469ea296d4a06e0cb95ce0d95949d96f6d72f77"
+      },
+      {
+        "path": "content/kafka.md",
+        "bytes": 18910,
+        "sha256": "0532fd53c0cc9a89e2b59f7b21f8d76177e8aca60f38555222d05285c6bfde04"
+      },
+      {
+        "path": "content/kubernetes.md",
+        "bytes": 17490,
+        "sha256": "d95ab68d93a4dfdbbc55e6564de5e49c234c2e7fa2337c528b9387092844f36f"
+      },
+      {
+        "path": "content/looker.md",
+        "bytes": 30944,
+        "sha256": "ddfeea55835ece2d96a43cac76f5083b62191d52b309b36674f0ecf8aa91f330"
+      },
+      {
+        "path": "content/mongo.md",
+        "bytes": 26526,
+        "sha256": "37c27c97368095b6c1c7ea6d3e6c41fa586acea9ddf0eac6d7c5a3b306223d2c"
+      },
+      {
+        "path": "content/nifi.md",
+        "bytes": 7638,
+        "sha256": "f478bd52fc86151a7459ec916c7aca82a8c05b9ec20f4bcdca1272e64b4cc7c5"
+      },
+      {
+        "path": "content/observability.md",
+        "bytes": 6028,
+        "sha256": "9f2c3444955a543c0e833e91a5971cb156358ffdc038b8c887a83abccf7a10ca"
+      },
+      {
+        "path": "content/parquet.md",
+        "bytes": 92,
+        "sha256": "e87f005b7b8f8c982d7828ef79eeba0ab69eacbc36d50ece076290220074e043"
+      },
+      {
+        "path": "content/python.md",
+        "bytes": 6123,
+        "sha256": "e4b36083dd9adc87f28beb0c5fb0a8a481ee8183a498a7f281b8f759e7a01e58"
+      },
+      {
+        "path": "content/redshift.md",
+        "bytes": 40681,
+        "sha256": "966ba26c2ce2dbf231da73c8dc2c730f3ff6f803c74b2617547765e1c0607278"
+      },
+      {
+        "path": "content/spark.md",
+        "bytes": 160981,
+        "sha256": "40ad17c7f1485bb4f3af7c9ba17a69a31e80d48f96ca83aea462b40aa427bc56"
+      },
+      {
+        "path": "content/sql.md",
+        "bytes": 192750,
+        "sha256": "58eb0290c95913e6ff44b0389e7be5116a23b02ee5007e3ff264a7e341a291f3"
+      },
+      {
+        "path": "content/superset.md",
+        "bytes": 29625,
+        "sha256": "eb34888dfa91c8873f0278bf43651e4de33bb76d12bbf9b0692abd703585a0e2"
+      },
+      {
+        "path": "content/system-design.md",
+        "bytes": 5526,
+        "sha256": "ff270017686c10d75ec02ae3a69b668538bc544bf52825f55171512c50457659"
+      },
+      {
+        "path": "content/tableau.md",
+        "bytes": 24494,
+        "sha256": "58fa19c46c71af5f1cd09ce8cd934520bd1de7b21dff67917b7300220e2f7ece"
       }
     ]
   }

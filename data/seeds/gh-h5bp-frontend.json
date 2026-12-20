@@ -1,0 +1,1800 @@
+[
+ {
+  "id": "h5bp-1",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is CSS selector specificity and how does it work?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-2",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between \"resetting\" and \"normalizing\" CSS? Which would you choose, and why?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-3",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Describe Floats and how they work.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-4",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Describe z-index and how stacking context is formed.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-5",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Describe BFC (Block Formatting Context) and how it works.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-6",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What are the various clearing techniques and which is appropriate for what context?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-7",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "How would you approach fixing browser-specific styling issues?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-8",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "How do you serve your pages for feature-constrained browsers?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-9",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What are the different ways to visually hide content (and make it available only for screen readers)?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-10",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Have you ever used a grid system, and if so, what do you prefer?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-11",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Have you used or implemented media queries or mobile specific layouts/CSS?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-12",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Are you familiar with styling SVG?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-13",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Can you give an example of an @media property other than screen?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-14",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What are some of the \"gotchas\" for writing efficient CSS?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-15",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What are the advantages/disadvantages of using CSS preprocessors?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-16",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "How would you implement a web design comp that uses non-standard fonts?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-17",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Explain how a browser determines what elements match a CSS selector.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-18",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Describe pseudo-elements and discuss what they are used for.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-19",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Explain your understanding of the box model and how you would tell the browser in CSS to render your layout in different box models.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-20",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What does { box-sizing: border-box; } do? What are its advantages?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-21",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the CSS display property and can you give a few examples of its use?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-22",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between inline and inline-block?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-23",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between the \"nth-of-type()\" and \"nth-child()\" selectors?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-24",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between a relative, fixed, absolute and statically positioned element?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-25",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What existing CSS frameworks have you used locally, or in production? How would you change/improve them?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-26",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Have you used CSS Grid?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-27",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Can you explain the difference between coding a web site to be responsive versus using a mobile-first strategy?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-28",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Have you ever worked with retina graphics? If so, when and what techniques did you use?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-29",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Is there any reason you'd want to use translate() instead of absolute positioning, or vice-versa? And why?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-30",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "How is clearfix css property useful?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-31",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Can you explain the difference between px, em and rem as they relate to font sizing?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-32",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "Can you give an example of a pseudo class? Can you provide an example use case for a pseudo class?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-33",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between a block level element and an inline element? Can you provide examples of each type of element?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-34",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between CSS Grid and Flexbox? When would you use one over the other?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-35",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "CSS",
+  "question": "What is the difference between fixed, fluid and responsive layouts?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-36",
+  "source": "gh-h5bp-frontend",
+  "track": "any",
+  "topic": "Frontend general",
+  "question": "What did you learn yesterday/this week?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "h5bp-37",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What excites or interests you about coding?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-38",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What is a recent technical challenge you experienced and how did you solve it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-39",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "When building a new web site or maintaining one, can you explain some techniques you have used to increase performance?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-40",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Can you describe some SEO best practices or techniques you have used lately?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-41",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Can you explain any common techniques or recent issues solved in regards to front-end security?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-42",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What actions have you personally taken on recent projects to increase maintainability of your code?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-43",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Which version control systems are you familiar with?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-44",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Can you describe your workflow when you create a web page?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-45",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "If you have 5 different stylesheets, how would you best integrate them into the site?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-46",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Can you describe the difference between progressive enhancement and graceful degradation?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-47",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "How would you optimize a website's assets/resources?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-48",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "How many resources will a browser download from a given domain at a time?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-49",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Name 3 ways to decrease page load (perceived or actual load time).",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-50",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "If you jumped on a project and they used tabs and you used spaces, what would you do?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-51",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Describe how you would create a simple slideshow page.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-52",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "If you could master one technology this year, what would it be?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-53",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Explain the importance of standards and standards bodies.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-54",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What is Flash of Unstyled Content? How do you avoid FOUC?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-55",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Explain what ARIA and screenreaders are, and how to make a website accessible.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-56",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Explain some of the pros and cons for CSS animations versus JavaScript animations.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-57",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What does CORS stand for and what issue does it address?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-58",
+  "source": "gh-h5bp-frontend",
+  "track": "any",
+  "topic": "Frontend general",
+  "question": "How did you handle a disagreement with your boss or your collaborator?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "h5bp-59",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What resources do you use to learn about the latest in front end development and design?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-60",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What skills are needed to be a good front-end developer?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-61",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "What role do you see yourself in?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-62",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Can you explain what happens when you enter a URL into the browser?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-63",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Frontend general",
+  "question": "Describe the difference between SSR and CSR. Discuss the pros and cons.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-64",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What does a doctype do?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-65",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "How do you serve a page with content in multiple languages?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-66",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What kind of things must you be wary of when designing or developing for multilingual sites?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-67",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What are data- attributes good for?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-68",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Consider HTML5 as an open web platform. What are the building blocks of HTML5?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-69",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Describe the difference between a cookie, sessionStorage and localStorage.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-70",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Describe the difference between , and .",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-71",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Why is it generally a good idea to position CSS s between and JS s just before ? Do you know any exceptions?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-72",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What is progressive rendering?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-73",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Why you would use a srcset attribute in an image tag? Explain the process the browser uses when evaluating the content of this attribute.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-74",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "Have you used different HTML templating languages before?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-75",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What is the difference between canvas and svg?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-76",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "HTML",
+  "question": "What are empty elements in HTML?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-77",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain event delegation.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-78",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain how this works in JavaScript.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-79",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain how prototypal inheritance works.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-80",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between a variable that is: null, undefined or undeclared?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-81",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is a closure, and how/why would you use one?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-82",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What language constructions do you use for iterating over object properties and array items?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-83",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you describe the main difference between the Array.forEach() loop and Array.map() methods and why you would pick one versus the other?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-84",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is a typical use case for anonymous functions?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-85",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between host objects and native objects?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-86",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain the difference between: function Person(){}, var person = Person(), and var person = new Person()?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-87",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain the differences on the usage of foo between function foo() {} and var foo = function() {}",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-88",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you explain what Function.call and Function.apply do? What is the notable difference between the two?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-89",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain Function.prototype.bind.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-90",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between feature detection, feature inference, and using the UA string?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-91",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain \"hoisting\".",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-92",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is type coercion? What are common pitfalls of relying on type coercion in JavaScript code?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-93",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Describe event bubbling.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-94",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Describe event capturing.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-95",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between an \"attribute\" and a \"property\"?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-96",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What are the pros and cons of extending built-in JavaScript objects?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-97",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between == and ===?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-98",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain the same-origin policy with regards to JavaScript.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-99",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Why is it called a Ternary operator, what does the word \"Ternary\" indicate?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-100",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is strict mode? What are some of the advantages/disadvantages of using it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-101",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What are some of the advantages/disadvantages of writing JavaScript code in a language that compiles to JavaScript?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-102",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What tools and techniques do you use debugging JavaScript code?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-103",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain the difference between mutable and immutable objects.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-104",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Explain the difference between synchronous and asynchronous functions.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-105",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is event loop?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-106",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What are the differences between variables created using let, var or const?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-107",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What are the differences between ES6 class and ES5 function constructors?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-108",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you offer a use case for the new arrow => function syntax? How does this new syntax differ from other functions?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-109",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What advantage is there for using the arrow syntax for a method in a constructor?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-110",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the definition of a higher-order function?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-111",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you give an example for destructuring an object or an array?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-112",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you give an example of generating a string with ES6 Template Literals?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-113",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Can you give an example of a curry function and why this syntax offers an advantage?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-114",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What are the benefits of using spread syntax and how is it different from rest syntax?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-115",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "How can you share code between files?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-116",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Why you might want to create static class members?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-117",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between while and do-while loops in JavaScript?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-118",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is a promise? Where and how would you use promise?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-119",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Discuss how you might use Object Oriented Programming principles when coding with JavaScript.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-120",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between event.target and event.currentTarget?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-121",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What is the difference between event.preventDefault() and event.stopPropagation()?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-122",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "What will be returned by each of these?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-123",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Javascript",
+  "question": "Write an immediately invoked function expression (IIFE)",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-124",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "Traditionally, why has it been better to serve site assets from multiple domains?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-125",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "Do your best to describe the process from the time you type in a website's URL to it finishing loading on your screen.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-126",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "What are the differences between Long-Polling, Websockets and Server-Sent Events?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-127",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "Explain the following request and response headers:",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-128",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "What are HTTP methods? List all HTTP methods that you know, and explain them.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-129",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "What is domain pre-fetching and how does it help with performance?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-130",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Network",
+  "question": "What is a CDN and what is the benefit of using one?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-131",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Performance",
+  "question": "What tools would you use to find a performance bug in your code?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-132",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Performance",
+  "question": "What are some ways you may improve your website's scrolling performance?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-133",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Performance",
+  "question": "Explain the difference between layout, painting and compositing.",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-134",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Testing",
+  "question": "What are some advantages/disadvantages to testing your code?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-135",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Testing",
+  "question": "What tools would you use to test your code's functionality?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-136",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Testing",
+  "question": "What is the difference between a unit test and a functional/integration test?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-137",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Testing",
+  "question": "What is the purpose of a code style linting tool?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "h5bp-138",
+  "source": "gh-h5bp-frontend",
+  "track": "frontend",
+  "topic": "Testing",
+  "question": "What are some of the testing best practices?",
+  "levels": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ }
+]

@@ -4,79 +4,159 @@
  *
  *   npx tsx scripts/fetch-datasets.ts
  *
- * Files are data only (JSON / CSV / Markdown); nothing downloaded is executed.
+ * Only data files (Markdown / JSON / CSV / licence text) are kept; nothing downloaded is executed.
  * See docs/datasets.md for what each source is used for and its licence status.
  */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative } from "node:path";
 
 type Source = {
   id: string;
-  name: string;
   homepage: string;
   license: string;
-  /** Where to ask for the current revision (commit sha). */
-  revisionApi: string;
-  revisionField: string;
-  files: { url: (rev: string) => string; path: string }[];
-};
+  /** Licence lets us redistribute in this public repo (see .gitignore for the others). */
+  committed: boolean;
+  role: string;
+} & ({ kind: "hf"; dataset: string; files: string[] } | { kind: "github"; repo: string; include: RegExp });
+
+const gh = (repo: string, s: Omit<Source, "kind" | "homepage" | "repo" | "include"> & { include: RegExp }): Source =>
+  ({ ...s, kind: "github", repo, homepage: `https://github.com/${repo}` });
 
 const SOURCES: Source[] = [
   {
-    id: "hf-ali-alkhars-interviews",
-    name: "ali-alkhars/interviews (Hugging Face)",
-    homepage: "https://huggingface.co/datasets/ali-alkhars/interviews",
+    id: "hf-ali-alkhars-interviews", kind: "hf", dataset: "ali-alkhars/interviews", files: ["README.md", "interviews_dataset.json"],
+    homepage: "https://huggingface.co/datasets/ali-alkhars/interviews", committed: false,
     license: "Không khai báo trên Hugging Face; README liệt kê nguồn gốc từ các repo GitHub và một dataset Kaggle",
-    revisionApi: "https://huggingface.co/api/datasets/ali-alkhars/interviews",
-    revisionField: "sha",
-    files: ["README.md", "interviews_dataset.json"].map((f) => ({
-      path: f, url: (rev: string) => `https://huggingface.co/datasets/ali-alkhars/interviews/resolve/${rev}/${f}`,
-    })),
+    role: "Software, Frontend",
   },
   {
-    id: "hf-aiman1234-interview-questions",
-    name: "Aiman1234/Interview-questions (Hugging Face)",
-    homepage: "https://huggingface.co/datasets/Aiman1234/Interview-questions",
-    license: "Thẻ license: other (không ghi rõ điều khoản)",
-    revisionApi: "https://huggingface.co/api/datasets/Aiman1234/Interview-questions",
-    revisionField: "sha",
-    files: ["README.md", "information.csv"].map((f) => ({
-      path: f, url: (rev: string) => `https://huggingface.co/datasets/Aiman1234/Interview-questions/resolve/${rev}/${f}`,
-    })),
+    id: "hf-aiman1234-interview-questions", kind: "hf", dataset: "Aiman1234/Interview-questions", files: ["README.md", "information.csv"],
+    homepage: "https://huggingface.co/datasets/Aiman1234/Interview-questions", committed: false,
+    license: "Thẻ license: other (không ghi rõ điều khoản)", role: "Software (Java)",
   },
-  {
-    id: "gh-ai-engineering-interview-questions",
-    name: "pallavi-shekhar/ai-engineering-interview-questions-company-wise (GitHub)",
-    homepage: "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    license: "Apache-2.0",
-    revisionApi: "https://api.github.com/repos/pallavi-shekhar/ai-engineering-interview-questions-company-wise/commits/main",
-    revisionField: "sha",
-    files: ["README.md", "LICENSE"].map((f) => ({
-      path: f, url: (rev: string) => `https://raw.githubusercontent.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/${rev}/${f}`,
-    })),
-  },
+  gh("pallavi-shekhar/ai-engineering-interview-questions-company-wise", {
+    id: "gh-ai-engineering-interview-questions", license: "Apache-2.0", committed: true, role: "AI",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("h5bp/Front-end-Developer-Interview-Questions", {
+    id: "gh-h5bp-frontend", license: "MIT", committed: true, role: "Frontend",
+    include: /^(LICENSE\.md|src\/questions\/[\w-]+\.md)$/,
+  }),
+  gh("trimstray/test-your-sysadmin-skills", {
+    id: "gh-trimstray-sysadmin", license: "MIT", committed: true, role: "Cloud/DevOps, Bảo mật",
+    include: /^(README\.md|LICENSE\.md)$/,
+  }),
+  gh("chassing/linux-sysadmin-interview-questions", {
+    id: "gh-chassing-linux-sysadmin", license: "Unlicense (public domain)", committed: true, role: "Cloud/DevOps",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("michaelkkehoe/sre-interview", {
+    id: "gh-kehoe-sre", license: "MIT", committed: true, role: "Cloud/DevOps (SRE)",
+    include: /^(LICENSE|[\w-]+\.md|linux-by-subsystem\/[\w-]+\.md)$/,
+  }),
+  gh("rishiloyola/SRE-Interviews", {
+    id: "gh-rishiloyola-sre", license: "MIT", committed: true, role: "Cloud/DevOps (SRE)",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("redteamcaptain/Pentesting-Interview-Questions", {
+    id: "gh-redteamcaptain-pentest", license: "CC0-1.0", committed: true, role: "Bảo mật",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("kh4sh3i/Penetration-Testing-Interview-Questions", {
+    id: "gh-kh4sh3i-pentest", license: "CC0-1.0", committed: true, role: "Bảo mật",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("Infosecdecompress/Security_Interview_Questions", {
+    id: "gh-infosec-behavioral", license: "CC-BY-SA-4.0", committed: true, role: "Hành vi",
+    include: /^(docs\/behavioral\.md|LICENSE(?:\.\w+)?)$/,
+  }),
+  gh("alexeygrigorev/data-science-interviews", {
+    id: "gh-grigorev-data-science", license: "CC-BY-4.0", committed: true, role: "Data, AI",
+    include: /^(theory\.md|technical\.md|LICENSE)$/,
+  }),
+  gh("datadriven-io/data-engineering-interview-questions", {
+    id: "gh-datadriven-data-engineering", license: "CC-BY-SA-4.0", committed: true, role: "Data",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("iamtodor/data-science-interview-questions-and-answers", {
+    id: "gh-iamtodor-data-science", license: "MIT", committed: true, role: "AI",
+    include: /^(README\.md|LICENSE)$/,
+  }),
+  gh("OBenner/data-engineering-interview-questions", {
+    id: "gh-obenner-data-engineering", license: "CC-BY-NC-SA-4.0 (chỉ phi thương mại)", committed: false, role: "Data, Cloud",
+    include: /^(LICENSE|content\/(?!full\.md)[\w-]+\.md)$/,
+  }),
 ];
 
 const ROOT = join(process.cwd(), "data", "external");
+const UA = { "User-Agent": "dataset-fetch" };
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+async function revisionOf(source: Source): Promise<string> {
+  if (source.kind === "github") {
+    // git ls-remote is not subject to the GitHub REST API rate limit.
+    const sha = execFileSync("git", ["ls-remote", `https://github.com/${source.repo}.git`, "HEAD"], { encoding: "utf8" }).split(/\s/)[0];
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`${source.id}: cannot read revision`);
+    return sha;
+  }
+  const meta = await fetch(`https://huggingface.co/api/datasets/${source.dataset}`, { headers: UA }).then((r) => r.json()).catch(() => ({}));
+  if (typeof meta?.sha !== "string") throw new Error(`${source.id}: cannot read revision (${meta?.message ?? "no sha"})`);
+  return meta.sha;
+}
+
+async function download(source: Source, revision: string, dir: string): Promise<string[]> {
+  if (source.kind === "hf") {
+    for (const file of source.files) {
+      const res = await fetch(`https://huggingface.co/datasets/${source.dataset}/resolve/${revision}/${file}`);
+      if (!res.ok) throw new Error(`${source.id}/${file}: HTTP ${res.status}`);
+      writeFileSync(join(dir, file), Buffer.from(await res.arrayBuffer()));
+    }
+    return source.files;
+  }
+  const res = await fetch(`https://codeload.github.com/${source.repo}/tar.gz/${revision}`, { headers: UA });
+  if (!res.ok) throw new Error(`${source.id}: HTTP ${res.status}`);
+  const scratch = mkdtempSync(join(tmpdir(), "dataset-"));
+  try {
+    const archive = join(scratch, "repo.tar.gz");
+    writeFileSync(archive, Buffer.from(await res.arrayBuffer()));
+    const unpacked = join(scratch, "x");
+    mkdirSync(unpacked);
+    // Relative paths: GNU tar reads "C:\\..." as a remote host.
+    execFileSync("tar", ["-xzf", "repo.tar.gz", "-C", "x", "--strip-components=1"], { cwd: scratch });
+    const kept = walk(unpacked).map((p) => relative(unpacked, p).replace(/\\/g, "/")).filter((p) => source.include.test(p));
+    for (const path of kept) {
+      mkdirSync(dirname(join(dir, path)), { recursive: true });
+      copyFileSync(join(unpacked, path), join(dir, path));
+    }
+    return kept;
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
 
 async function main() {
   const manifest = [];
   for (const source of SOURCES) {
-    const meta = await fetch(source.revisionApi, { headers: { "User-Agent": "dataset-fetch" } }).then((r) => r.json());
-    const revision = String(meta[source.revisionField] ?? "main");
+    const revision = await revisionOf(source);
     const dir = join(ROOT, source.id);
+    rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
-    const files = [];
-    for (const file of source.files) {
-      const res = await fetch(file.url(revision));
-      if (!res.ok) throw new Error(`${source.id}/${file.path}: HTTP ${res.status}`);
-      const body = Buffer.from(await res.arrayBuffer());
-      writeFileSync(join(dir, file.path), body);
-      files.push({ path: file.path, bytes: body.length, sha256: createHash("sha256").update(body).digest("hex") });
-    }
-    manifest.push({ id: source.id, name: source.name, homepage: source.homepage, license: source.license, revision, fetchedAt: new Date().toISOString(), files });
-    console.log(`${source.id} @ ${revision.slice(0, 10)}: ${files.map((f) => `${f.path} ${f.bytes}B`).join(", ")}`);
+    const files = (await download(source, revision, dir)).sort().map((path) => {
+      const body = readFileSync(join(dir, path));
+      return { path, bytes: body.length, sha256: createHash("sha256").update(body).digest("hex") };
+    });
+    const { include: _include, files: _files, ...meta } = source as Source & { include?: RegExp; files?: string[] };
+    manifest.push({ ...meta, revision, fetchedAt: new Date().toISOString(), files });
+    console.log(`${source.id} @ ${revision.slice(0, 10)}: ${files.length} file(s), ${files.reduce((n, f) => n + f.bytes, 0)} B`);
   }
   writeFileSync(join(ROOT, "MANIFEST.json"), JSON.stringify(manifest, null, 2) + "\n");
 }

@@ -1,0 +1,2053 @@
+[
+ {
+  "id": "chas-1",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "any",
+  "topic": "General Questions",
+  "question": "What did you learn yesterday/this week?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "chas-2",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "any",
+  "topic": "General Questions",
+  "question": "Tell me about the last major Linux project you finished.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "chas-3",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "any",
+  "topic": "General Questions",
+  "question": "Tell me about the biggest mistake you've made in [some recent time period] and how you would do it differently today. What did you learn from this experience?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "kind": "behavioral"
+ },
+ {
+  "id": "chas-4",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "Why we must choose you?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-5",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What function does DNS play on a network?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-6",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What is HTTP?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-7",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What is an HTTP proxy and how does it work?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-8",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "Describe briefly how HTTPS works.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-9",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What is SMTP? Give the basic scenario of how a mail message is delivered via SMTP.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-10",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What is RAID? What is RAID0, RAID1, RAID5, RAID10?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-11",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "What is a level 0 backup? What is an incremental backup?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-12",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "Describe the general file system hierarchy of a Linux system.",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-13",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "General Questions",
+  "question": "Which difference have between public and private SSH key?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-14",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is the name and the UID of the administrator user?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-15",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to list all files, including hidden ones, in a directory?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-16",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is the Unix/Linux command to remove a directory and its contents?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-17",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "Which command will show you free/used memory? Does free memory exist on Linux?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-18",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to search for the string \"my konfu is the best\" in files of a directory recursively?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-19",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to connect to a remote server or what is SSH?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-20",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to get all environment variables and how can you use them?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-21",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "I get \"command not found\" when I run ifconfig -a. What can be wrong?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-22",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What happens if I type TAB-TAB?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-23",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What command will show the available disk space on the Unix/Linux system?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-24",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What commands do you know that can be used to check DNS records?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-25",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What Unix/Linux commands will alter a files ownership, files permissions?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-26",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does chmod +x FILENAME do?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-27",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does the permission 0750 on a file mean?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-28",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does the permission 0750 on a directory mean?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-29",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to add a new system user without login permissions?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-30",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to add/remove a group from a user?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-31",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is a bash alias?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-32",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How do you set the mail address of the root/a user?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-33",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does CTRL-c do?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-34",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does CTRL-d do?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-35",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What does CTRL-z do?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-36",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is in /etc/services?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-37",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "How to redirect STDOUT and STDERR in bash? (> /dev/null 2>&1)",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-38",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is the difference between UNIX and Linux.",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-39",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is the difference between Telnet and SSH?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-40",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "Explain the three load averages and what do they indicate. What command can be used to view the load averages?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-41",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "Can you name a lower-case letter that is not a valid option for GNU ls?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-42",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is a Linux kernel module?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-43",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "Walk me through the steps in booting into single user mode to troubleshoot a problem.",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-44",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "Walk me through the steps you'd take to troubleshoot a 404 error on a web application you administer.",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-45",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Simple Linux Questions",
+  "question": "What is ICMP protocol? Why do you need to use?",
+  "levels": [
+   "Intern",
+   "Fresher"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-46",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What do the following commands do and how would you use them?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-47",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What does an & after a command do?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-48",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What does & disown after a command do?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-49",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a packet filter and how does it work?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-50",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is Virtual Memory?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-51",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is swap and what is it used for?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-52",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is an A record, an NS record, a PTR record, a CNAME record, an MX record?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-53",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Are there any other RRs and what are they used for?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-54",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a Split-Horizon DNS?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-55",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the sticky bit?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-56",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What does the immutable bit do to a file?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-57",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the difference between hardlinks and symlinks? What happens when you remove the source to a symlink/hardlink?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-58",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is an inode and what fields are stored in an inode?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-59",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How to force/trigger a file system check on next reboot?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-60",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is SNMP and what is it used for?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-61",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a runlevel and how to get the current runlevel?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-62",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is SSH port forwarding?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-63",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the difference between local and remote port forwarding?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-64",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What are the steps to add a user to a system without using useradd/adduser?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-65",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is MAJOR and MINOR numbers of special files?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-66",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Describe the mknod command and when you'd use it.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-67",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Describe a scenario when you get a \"filesystem is full\" error, but 'df' shows there is free space.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-68",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Describe a scenario when deleting a file, but 'df' not showing the space being freed.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-69",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Describe how 'ps' works.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-70",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What happens to a child process that dies and has no parent process to wait for it and what's bad about this?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-71",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Explain briefly each one of the process states.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-72",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How to know which process listens on a specific port?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-73",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a zombie process and what could be the cause of it?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-74",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "You run a bash script and you want to see its output on your terminal and save it to a file at the same time. How could you do it?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-75",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Explain what echo \"1\" > /proc/sys/net/ipv4/ipforward does.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-76",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Describe briefly the steps you need to take in order to create and install a valid certificate for the site https://foo.example.com.",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-77",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Can you have several HTTPS virtual hosts sharing the same IP?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-78",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a wildcard certificate?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-79",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Which Linux file types do you know?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-80",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the difference between a process and a thread? And parent and child processes after a fork system call?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-81",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the difference between exec and fork?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-82",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is \"nohup\" used for?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-83",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is the difference between these two commands?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-84",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How many NTP servers would you configure in your local ntp.conf?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-85",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What does the column 'reach' mean in ntpq -p output?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-86",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "You need to upgrade kernel at 100-1000 servers, how you would do this?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-87",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How can you get Host, Channel, ID, LUN of SCSI disk?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-88",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How can you limit process memory usage?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-89",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is bash quick substitution/caret replace(^x^y)?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-90",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Do you know of any alternative shells? If so, have you used any?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-91",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "What is a tarpipe (or, how would you go about copying everything, including hardlinks and special files, from one server to another)?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-92",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How can you tell if the httpd package was already installed?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-93",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How can you list the contents of a package?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-94",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "How can you determine which package is better: openssh-server-5.3p1-118.1.el68.x8664 or openssh-server-6.6p1-1.el6.x8664 ?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-95",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Medium Linux Questions",
+  "question": "Can you explain to me the difference between block based, and object based storage?",
+  "levels": [
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-96",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What is a tunnel and how you can bypass a http proxy?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-97",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What is the difference between IDS and IPS?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-98",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What shortcuts do you use on a regular basis?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-99",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What is the Linux Standard Base?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-100",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What is an atomic operation?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-101",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "Your freshly configured http server is not running after a restart, what can you do?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-102",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What kind of keys are in ~/.ssh/authorizedkeys and what it is this file used for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-103",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "I've added my public ssh key into authorizedkeys but I'm still getting a password prompt, what can be wrong?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-104",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "Did you ever create RPM's, DEB's or solaris pkg's?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-105",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What does :(){ :|:& };: do on your system?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-106",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "How do you catch a Linux signal on a script?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-107",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "Can you catch a SIGKILL?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-108",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What's happening when the Linux kernel is starting the OOM killer and how does it choose which process to kill first?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-109",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "Describe the linux boot process with as much detail as possible, starting from when the system is powered on and ending when you get a prompt.",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-110",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What's a chroot jail?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-111",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "When trying to umount a directory it says it's busy, how to find out which PID holds the directory?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-112",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What's LDPRELOAD and when it's used?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-113",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "You ran a binary and nothing happened. How would you debug this?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-114",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "What are cgroups? Can you specify a scenario where you could use them?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-115",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "How can you remove/delete a file with file-name consisting of only non-printable/non-type-able characters?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-116",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Hard Linux Questions",
+  "question": "How can you increase or decrease the priority of a process in Linux?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-117",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Expert Linux Questions",
+  "question": "A running process gets EAGAIN: Resource temporarily unavailable on reading a socket. How can you close this bad socket/file descriptor without killing the process?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-118",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Expert Linux Questions",
+  "question": "What do you control with swapiness?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-119",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Expert Linux Questions",
+  "question": "How do you change TCP stack buffers? How do you calculate it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-120",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Expert Linux Questions",
+  "question": "What is Huge Tables? Why isn't it enabled by default? Why and when use it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-121",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Expert Linux Questions",
+  "question": "What is LUKS? How to use it?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-122",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is localhost and why would ping localhost fail?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-123",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is the similarity between \"ping\" & \"traceroute\" ? How is traceroute able to find the hops.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-124",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is the command used to show all open ports and/or socket connections on a machine?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-125",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "Is 300.168.0.123 a valid IPv4 address?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-126",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "Which IP ranges/subnets are \"private\" or \"non-routable\" (RFC 1918)?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-127",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is a VLAN?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-128",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is ARP and what is it used for?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-129",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is the difference between TCP and UDP?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-130",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is the purpose of a default gateway?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-131",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is command used to show the routing table on a Linux box?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-132",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "A TCP connection on a network can be uniquely defined by 4 things. What are those things?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-133",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "When a client running a web browser connects to a web server, what is the source port and what is the destination port of the connection?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-134",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "How do you add an IPv6 address to a specific interface?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-135",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "You have added an IPv4 and IPv6 address to interface eth0. A ping to the v4 address is working but a ping to the v6 address gives you the response sendmsg: operation not permitted. What could be wrong?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-136",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is SNAT and when should it be used?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-137",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "Explain how could you ssh login into a Linux system that DROPs all new incoming packets using a SSH tunnel.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-138",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "How do you stop a DDoS attack?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-139",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "How can you see content of an ip packet?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-140",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What is IPoAC (RFC 1149)?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-141",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "Networking Questions",
+  "question": "What will happen when you bind port 0?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-142",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "How do you create a user?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-143",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "How do you provide privileges to a user?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-144",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "What is the difference between a \"left\" and a \"right\" join?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-145",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "Explain briefly the differences between InnoDB and MyISAM.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-146",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "Describe briefly the steps you need to follow in order to create a simple master/slave cluster.",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-147",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "Why should you run \"mysqlsecureinstallation\" after installing MySQL?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-148",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "How do you check which jobs are running?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-149",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "data",
+  "topic": "MySQL questions",
+  "question": "How would you take a backup of a MySQL database?",
+  "levels": [
+   "Fresher",
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-150",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "Can you describe your workflow when you create a script?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-151",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is GIT?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-152",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is a dynamically/statically linked file?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-153",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What does \"./configure && make && make install\" do?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-154",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is puppet/chef/ansible used for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-155",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is Nagios/Zenoss/NewRelic used for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-156",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is Jenkins/TeamCity/GoCI used for?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-157",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is the difference between Containers and VMs?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-158",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "How do you create a new postgres user?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-159",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is a virtual IP address? What is a cluster?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-160",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "How do you print all strings of printable characters present in a file?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-161",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "How do you find shared library dependencies?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-162",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What is Automake and Autoconf?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-163",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "./configure shows an error that libfoobar is missing on your system, how could you fix this, what could be wrong?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-164",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What are the advantages/disadvantages of script vs compiled program?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-165",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What's the relationship between continuous delivery and DevOps?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-166",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "What are the important aspects of a system of continuous integration and deployment?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "chas-167",
+  "source": "gh-chassing-linux-sysadmin",
+  "track": "cloud",
+  "topic": "DevOps Questions",
+  "question": "How would you enable network file sharing within AWS that would allow EC2 instances in multiple availability zones to share data?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ }
+]

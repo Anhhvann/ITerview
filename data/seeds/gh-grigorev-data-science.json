@@ -1,0 +1,2022 @@
+[
+ {
+  "id": "grig-1",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Supervised machine learning",
+  "question": "What is supervised machine learning?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-2",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is regression? Which models can you use to solve a regression problem?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-3",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is linear regression? When do we use it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-4",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What are the main assumptions of linear regression?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-5",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What's the normal distribution? Why do we care about it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-6",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "How do we check if a variable follows the normal distribution?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-7",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What if we want to build a model for predicting prices? Are prices distributed normally? Do we need to do any pre-processing for prices?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-8",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What methods for solving linear regression do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-9",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is gradient descent? How does it work?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-10",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is the normal equation?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-11",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is SGD — stochastic gradient descent? What's the difference with the usual gradient descent?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-12",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "Which metrics for evaluating regression models do you know?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-13",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What are MSE and RMSE?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-14",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Linear regression",
+  "question": "What is the bias-variance trade-off?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-15",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "What is overfitting?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-16",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "How to validate your models?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-17",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "Why do we need to split our data into three parts: train, validation, and test?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-18",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "Can you explain how cross-validation works?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-19",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "What is K-fold cross-validation?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-20",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Validation",
+  "question": "How do we choose K in K-fold cross-validation? What's your favorite K?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-21",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is classification? Which models would you use to solve a classification problem?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-22",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is logistic regression? When do we need to use it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-23",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "Is logistic regression a linear model? Why?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-24",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is sigmoid? What does it do?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-25",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "How do we evaluate classification models?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-26",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is accuracy?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-27",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "Is accuracy always a good metric?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-28",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is the confusion table? What are the cells in this table?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-29",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What are precision, recall, and F1-score?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-30",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is the ROC curve? When to use it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-31",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is AUC (AU ROC)? When to use it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-32",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "How to interpret the AU ROC score?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-33",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is the PR (precision-recall) curve?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-34",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is the area under the PR curve? Is it a useful metric? I",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-35",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "In which cases AU PR is better than AU ROC?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-36",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What do we do with categorical variables?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-37",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "Why do we need one-hot encoding?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-38",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Classification",
+  "question": "What is \"curse of dimensionality\"?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-39",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What happens to our linear regression model if we have three columns in our data: x, y, z — and z is a sum of x and y?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-40",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What happens to our linear regression model if the column z in the data is a sum of columns x and y and some random noise?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-41",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What is regularization? Why do we need it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-42",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "Which regularization techniques do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-43",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What kind of regularization techniques are applicable to linear models?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-44",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "How does L2 regularization look like in a linear model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-45",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "How do we select the right regularization parameters?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-46",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What's the effect of L2 regularization on the weights of a linear model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-47",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "How L1 regularization looks like in a linear model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-48",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What's the difference between L2 and L1 regularization?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-49",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "Can we have both L1 and L2 regularization components in a linear model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-50",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "What's the interpretation of the bias term in linear models?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-51",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "How do we interpret weights in linear models?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-52",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "If a weight for one variable is higher than for another — can we say that this variable is more important?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-53",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Regularization",
+  "question": "When do we need to perform feature normalization for linear models? When it's okay not to do it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-54",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Feature selection",
+  "question": "What is feature selection? Why do we need it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-55",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Feature selection",
+  "question": "Is feature selection important for linear models?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-56",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Feature selection",
+  "question": "Which feature selection techniques do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-57",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Feature selection",
+  "question": "Can we use L1 regularization for feature selection?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-58",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Feature selection",
+  "question": "Can we use L2 regularization for feature selection?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-59",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "What are the decision trees?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-60",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "How do we train decision trees?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-61",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "What are the main parameters of the decision tree model?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-62",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "How do we handle categorical variables in decision trees?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-63",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "What are the benefits of a single decision tree compared to more complex models?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-64",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Decision trees",
+  "question": "How can we know which features are more important for the decision tree model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-65",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "What is random forest?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-66",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "Why do we need randomization in random forest?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-67",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "What are the main parameters of the random forest model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-68",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "How do we select the depth of the trees in random forest?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-69",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "How do we know how many trees we need in random forest?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-70",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "Is it easy to parallelize training of a random forest model? How can we do it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-71",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "What are the potential problems with many large trees?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-72",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "What if instead of finding the best split, we randomly select a few splits and just select the best from them. Will it work?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-73",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Random forest",
+  "question": "What happens when we have correlated features in our data?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-74",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "What is gradient boosting trees?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-75",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "What's the difference between random forest and gradient boosting?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-76",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "Is it possible to parallelize training of a gradient boosting model? How to do it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-77",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "Feature importance in gradient boosting trees — what are possible options?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-78",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "Are there any differences between continuous and discrete variables when it comes to feature importance of gradient boosting models?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-79",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "What are the main parameters in the gradient boosting model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-80",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "How do you approach tuning parameters in XGBoost or LightGBM?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-81",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Gradient boosting",
+  "question": "How do you select the number of trees in the gradient boosting model?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-82",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Parameter tuning",
+  "question": "Which hyper-parameter tuning strategies (in general) do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-83",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Parameter tuning",
+  "question": "What's the difference between grid search parameter tuning strategy and random search? When to use one or another?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-84",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What kind of problems neural nets can solve?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-85",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "How does a usual fully-connected feed-forward neural network work?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-86",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "Why do we need activation functions?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-87",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What are the problems with sigmoid as an activation function?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-88",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What is ReLU? How is it better than sigmoid or tanh?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-89",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "How we can initialize the weights of a neural network?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-90",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What if we set all the weights of a neural network to 0?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-91",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What regularization techniques for neural nets do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-92",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks",
+  "question": "What is dropout? Why is it useful? How does it work?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-93",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "What is backpropagation? How does it work? Why do we need it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-94",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "Which optimization techniques for training neural nets do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-95",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "How do we use SGD (stochastic gradient descent) for training a neural net?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-96",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "What's the learning rate?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-97",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "What happens when the learning rate is too large? Too small?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-98",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "How to set the learning rate?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-99",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "What is Adam? What's the main difference between Adam and SGD?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-100",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "When would you use Adam and when SGD?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-101",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "Do we want to have a constant learning rate or we better change it throughout training?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-102",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "How do we decide when to stop training a neural net?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-103",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "What is model checkpointing?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-104",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Optimization in neural networks",
+  "question": "Can you tell us how you approach the model training process?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-105",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "How we can use neural nets for computer vision?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-106",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What's a convolutional layer?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-107",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "Why do we actually need convolutions? Can't we use fully-connected layers for that?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-108",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What's pooling in CNN? Why do we need it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-109",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "How does max pooling work? Are there other pooling techniques?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-110",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "Are CNNs resistant to rotations? What happens to the predictions of a CNN if an image is rotated?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-111",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What are augmentations? Why do we need them?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-112",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What kind of augmentations do you know?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-113",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "How to choose which augmentations to use?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-114",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What kind of CNN architectures for classification do you know?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-115",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What is transfer learning? How does it work?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-116",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What is object detection? Do you know any architectures for that?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-117",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Neural networks for computer vision",
+  "question": "What is object segmentation? Do you know any architectures for that?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-118",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "How can we use machine learning for text classification?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-119",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "What is bag of words? How we can use it for text classification?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-120",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "What are the advantages and disadvantages of bag of words?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-121",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "What are N-grams? How can we use them?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-122",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "How large should be N for our bag of words when using N-grams?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-123",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "What is TF-IDF? How is it useful for text classification?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-124",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "Which model would you use for text classification with bag of words features?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-125",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "Would you prefer gradient boosting trees model or logistic regression when doing text classification with bag of words?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-126",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "What are word embeddings? Why are they useful? Do you know Word2Vec?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-127",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "Do you know any other ways to get word embeddings?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-128",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "If you have a sentence with multiple words, you may need to combine multiple word embeddings into one. How would you do it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-129",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "Would you prefer gradient boosting trees model or logistic regression when doing text classification with embeddings?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-130",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "How can you use neural nets for text classification?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-131",
+  "source": "gh-grigorev-data-science",
+  "track": "ai",
+  "topic": "Text classification",
+  "question": "How can we use CNN for text classification?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-132",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "What is unsupervised learning?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-133",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "What is clustering? When do we need it?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-134",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "Do you know how K-means works?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-135",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "How to select K for K-means?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-136",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "What are the other clustering algorithms do you know?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-137",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "Do you know how DBScan works?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-138",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Clustering",
+  "question": "When would you choose K-means and when DBScan?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-139",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Dimensionality reduction",
+  "question": "What is the curse of dimensionality? Why do we care about it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-140",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Dimensionality reduction",
+  "question": "Do you know any dimensionality reduction techniques?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-141",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Dimensionality reduction",
+  "question": "What's singular value decomposition? How is it typically used for machine learning?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-142",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "What is the ranking problem? Which models can you use to solve them?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-143",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "What are good unsupervised baselines for text information retrieval?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-144",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "How would you evaluate your ranking algorithms? Which offline metrics would you use?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-145",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "What is precision and recall at k?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-146",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "What is mean average precision at k?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-147",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "How can we use machine learning for search?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-148",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "How can we get training data for our ranking algorithms?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-149",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "Can we formulate the search problem as a classification problem? How?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-150",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "How can we use clicks data as the training data for ranking algorithms?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-151",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "Do you know how to use gradient boosting trees for ranking?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-152",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Ranking and search",
+  "question": "How do you do an online evaluation of a new ranking algorithm?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-153",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "What is a recommender system?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-154",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "What are good baselines when building a recommender system?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-155",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "What is collaborative filtering?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-156",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "How we can incorporate implicit feedback (clicks, etc) into our recommender systems?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-157",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "What is the cold start problem?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-158",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Recommender systems",
+  "question": "Possible approaches to solving the cold start problem?",
+  "levels": [
+   "Middle",
+   "Senior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-159",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "What is a time series?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-160",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "How is time series different from the usual regression problem?",
+  "levels": [
+   "Intern",
+   "Fresher",
+   "Junior"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-161",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "Which models do you know for solving time series problems?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-162",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "If there's a trend in our series, how we can remove it? And why would we want to do it?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-163",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "You have a series with only one variable \"y\" measured at time t. How do predict \"y\" at time t+1? Which approaches would you use?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-164",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "You have a series with a variable \"y\" and a set of features. How do you predict \"y\" at t+1? Which approaches would you use?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ },
+ {
+  "id": "grig-165",
+  "source": "gh-grigorev-data-science",
+  "track": "data",
+  "topic": "Time series",
+  "question": "What are the problems with using trees for solving time series problems?",
+  "levels": [
+   "Junior",
+   "Middle"
+  ],
+  "kind": "technical"
+ }
+]
