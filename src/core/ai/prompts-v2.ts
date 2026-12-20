@@ -38,6 +38,7 @@ export function buildCvJudgeSystemPrompt(
 ${UNTRUSTED_RULE}
 
 CÁCH CHẤM: mỗi tiêu chí chấm số nguyên 0-4 theo thang neo dưới đây. Chấm theo chuẩn của cấp độ ${level} (Intern/Fresher không bị trừ vì thiếu kinh nghiệm đi làm, nhưng cần có dự án).
+LƯU Ý: email, số điện thoại và đường link trong CV đã được hệ thống thay bằng [email], [phone], [link] hoặc [personal] để bảo vệ dữ liệu cá nhân. Thấy các nhãn này nghĩa là CV CÓ thông tin liên hệ; không được trừ điểm hay nhận xét là thiếu liên hệ.
 - format (Bố cục & chuẩn ATS): 0 gần như không đọc được hoặc thiếu hầu hết mục chính; 2 đủ mục nhưng lộn xộn hoặc thiếu liên hệ; 4 rõ ràng, đủ mục (liên hệ, kỹ năng, dự án/kinh nghiệm, học vấn), nhất quán.
 - keywords (Từ khóa kỹ thuật): 0 hầu như không có công nghệ nào; 2 có một số công nghệ cốt lõi của vị trí; 4 phủ tốt công nghệ cốt lõi và gắn với dự án cụ thể.
 - impact (Tác động & số liệu): 0 chỉ liệt kê nhiệm vụ; 2 một số câu có kết quả; 4 đa số thành tích có số liệu đo được.
@@ -67,8 +68,16 @@ ${CV_PROFILE_INSTRUCTIONS}
 Viết bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh.`;
 }
 
-export function buildCvJudgeUserPrompt(cvText: string, jdText?: string): string {
-  return `${wrapUntrusted("cv_document", cvText)}\n\n${
+export function buildCvJudgeUserPrompt(
+  cvText: string,
+  jdText?: string,
+  contact?: { email: boolean; phone: boolean; link: boolean }
+): string {
+  const yes = (v: boolean) => (v ? "có" : "không");
+  const contactLine = contact
+    ? `Hệ thống đã kiểm tra phần liên hệ trước khi ẩn: email ${yes(contact.email)}, số điện thoại ${yes(contact.phone)}, link (GitHub/LinkedIn/web) ${yes(contact.link)}. Dùng kết quả này khi chấm phần liên hệ; các dòng [personal] ở đầu CV là tên và liên hệ đã được ẩn.\n\n`
+    : "";
+  return `${contactLine}${wrapUntrusted("cv_document", cvText)}\n\n${
     jdText && jdText.trim().length > 20
       ? wrapUntrusted("job_description", jdText)
       : "Không có JD kèm theo."

@@ -111,7 +111,9 @@ export function extractStructuredCVSignals(rawText: string, track: ITTrackId) {
 
   const detectedSkills = candidateSkillPool.filter((skill) => {
     const escaped = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "i").test(lower);
+    // Allow plural/-ing forms for longer words ("Pentesting" counts as "Pentest"), not for short ones like "Go".
+    const suffix = /[a-z]$/i.test(skill) && skill.length >= 5 ? "(?:s|es|ing|ed)?" : "";
+    return new RegExp(`(^|[^a-z0-9])${escaped}${suffix}($|[^a-z0-9])`, "i").test(lower);
   });
 
   const missingSkills = trackMeta.hotKeywords

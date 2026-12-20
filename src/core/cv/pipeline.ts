@@ -128,7 +128,10 @@ function sanitizeJudge(raw: unknown): JudgeOutput | null {
     strengths: asStringArray(raw.strengths, 4, 260),
     weaknesses: asStringArray(raw.weaknesses, 4, 260),
     profile: raw.profile,
-    missingSkills: asStringArray(raw.missingSkills, 6, 60),
+    // Keep a short skill name: drop the model's explanation after a dash, colon or parenthesis.
+    missingSkills: asStringArray(raw.missingSkills, 6, 200)
+      .map((x) => x.split(/\s[–—-]\s|:|\(/)[0].trim().slice(0, 40))
+      .filter(Boolean),
     rewrites,
     suggestedQuestions: asStringArray(raw.suggestedQuestions, 5, 300),
   };
@@ -290,14 +293,17 @@ export async function analyzeCv(params: {
       systemPrompt: buildCvJudgeSystemPrompt(track, level, jdUsable),
       userPrompt: buildCvJudgeUserPrompt(
         fitForLocal(numberedCv(params.rawText), usesLocalLLM(ai), 4200),
-        fitForLocal(redactContact(jdText ?? ""), usesLocalLLM(ai), 1200)
+        fitForLocal(redactContact(jdText ?? ""), usesLocalLLM(ai), 1200),
+        { email: facts.hasEmail, phone: facts.hasPhone, link: facts.hasLink }
       ),
       provider: ai.provider,
       apiKey: ai.apiKey,
       baseUrl: ai.baseUrl,
       model: ai.model,
       temperature: 0.1,
-      timeoutMs: 60000,
+      // The judge returns scores, evidence, a profile and rewrites; 4k tokens cut it off mid-JSON on long CVs.
+      maxOutputTokens: usesLocalLLM(ai) ? undefined : 10000,
+      timeoutMs: 120000,
       localTimeoutMs: 230000,
     },
     sanitizeJudge
@@ -368,9 +374,12 @@ export async function analyzeCv(params: {
 
   const profile = validateSemanticProfile(out.profile, params.rawText, structuralProfile);
   const projects = profile.projects.flatMap((p) => p.name?.map((c) => c.value) ?? []);
+  // Never list as missing a skill the CV already shows (the model sometimes repeats known skills).
+  const present = new Set(signals.detectedSkills.map((x) => x.toLowerCase()));
+  const cvLower = cvText.toLowerCase();
   const missingSkills = Array.from(
     new Set([...jdMissing, ...out.missingSkills, ...signals.missingSkills])
-  ).slice(0, 6);
+  ).filter((skill) => !present.has(skill.toLowerCase()) && !cvLower.includes(skill.toLowerCase())).slice(0, 6);
 
   return {
     id,

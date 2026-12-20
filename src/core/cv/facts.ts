@@ -30,10 +30,10 @@ const SECTION_PATTERNS: Record<keyof CvFacts["sections"], RegExp> = {
 };
 
 const METRIC_RE =
-  /(?:\d+[.,]?\d*\s?%|\b\d+[.,]?\d*\s?(?:ms|giây|k|x|triệu|nghìn|người|users?|requests?|req|rps|qps|gb|mb|lần)\b|\b\d{2,}\+)/i;
+  /(?:\bCVE-\d{4}-\d{3,}\b|\btop\s?\d+\b|\b\d+(?:st|nd|rd|th)\s+place\b|\bgiải\s+(?:nhất|nhì|ba)\b|\d+[.,]?\d*\s?%|\b\d+[.,]?\d*\s?(?:ms|giây|k|x|triệu|nghìn|người|users?|requests?|req|rps|qps|gb|mb|lần)\b|\b\d{2,}\+)/i;
 
 const ACTION_RE =
-  /\b(?:thiết kế|xây dựng|phát triển|triển khai|tối ưu|cải thiện|giảm|tăng|tích hợp|viết|quản lý|dẫn dắt|tự động hóa|built|developed|designed|implemented|optimi[sz]ed|reduced|increased|deployed|led|created|migrated|integrated|automated|architected)\b/i;
+  /\b(?:thiết kế|xây dựng|phát triển|triển khai|tối ưu|cải thiện|giảm|tăng|tích hợp|viết|quản lý|dẫn dắt|tự động hóa|built|developed|designed|implemented|optimi[sz]ed|reduced|increased|deployed|led|created|migrated|integrated|automated|architected|discovered|reported|researched|identified|exploited|investigated|analy[sz]ed|conducted|performed|collaborated|demonstrated|delivered|launched|maintained?|wrote|write|tested|validated|added|completed|engineered|nghiên cứu|phát hiện|báo cáo|kiểm thử|phân tích)\b/i;
 
 /** Phrases that try to steer the grader from inside the CV text. */
 const INJECTION_PATTERNS: [RegExp, string][] = [
@@ -77,7 +77,13 @@ export function computeCvFacts(text: string): CvFacts {
     });
   }
 
-  const statements = lines.filter((l) => l.length >= 30 && l.length <= 260);
+  // PDF text wraps long bullets; a line that starts in lower case continues the previous statement.
+  const merged: string[] = [];
+  for (const line of lines) {
+    if (merged.length && /^[a-zà-ỹ(]/.test(line) && !/[.:;]$/.test(merged[merged.length - 1])) merged[merged.length - 1] += ` ${line}`;
+    else merged.push(line);
+  }
+  const statements = merged.filter((l) => l.length >= 30 && l.length <= 420);
   const metricStatements = statements.filter((l) => METRIC_RE.test(l)).length;
   const actionStatements = statements.filter((l) => ACTION_RE.test(l)).length;
   const n = Math.max(statements.length, 1);
