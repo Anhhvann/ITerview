@@ -47,6 +47,8 @@ LƯU Ý: email, số điện thoại và đường link trong CV đã được h
 
 BẰNG CHỨNG BẮT BUỘC: mỗi tiêu chí phải kèm 1-3 đoạn trích NGUYÊN VĂN từ CV (mỗi đoạn tối đa 25 từ, chép đúng từng chữ). Nếu không có đoạn nào để trích, đặt evidence là [] và score tối đa 1.
 
+KIỂM TRA NHẤT QUÁN: so các mốc thời gian với ngày hiện tại được cho trong phần dữ liệu (mốc ở tương lai, vai trò chồng chéo, "Present" mâu thuẫn), kỹ năng chỉ nằm ở mục Kỹ năng mà không xuất hiện trong dự án hay kinh nghiệm nào, và cùng một dự án bị lặp ở nhiều mục. Mỗi điểm tìm thấy là một điểm yếu, nêu đúng chi tiết trong CV.
+
 VIẾT LẠI CÂU: chỉ viết lại các câu CÓ THẬT trong CV ("original" chép nguyên văn). Bản "improved" chỉ được dùng sự kiện đã có trong CV. KHÔNG bịa con số, công nghệ hay kết quả. Chỗ cần số liệu thì ghi [số liệu?] và liệt kê cần hỏi gì trong "needsInput".
 
 Trả về DUY NHẤT một JSON (không markdown) đúng cấu trúc:
@@ -55,14 +57,14 @@ Trả về DUY NHẤT một JSON (không markdown) đúng cấu trúc:
   "criteria": [
     {"id": "format|keywords|impact|depth|jdMatch", "score": 0-4, "evidence": ["trích nguyên văn"], "issue": "vấn đề chính, 1 câu", "fix": "cách sửa cụ thể, 1 câu"}
   ],
-  "strengths": ["3 điểm mạnh cụ thể"],
-  "weaknesses": ["3 điểm yếu cụ thể"],
+  "strengths": ["3-5 điểm mạnh, mỗi điểm dẫn chi tiết cụ thể trong CV (tên dự án, con số, giải thưởng)"],
+  "weaknesses": ["3-5 điểm cần cải thiện, mỗi điểm nêu đúng chỗ trong CV và vì sao nhà tuyển dụng sẽ để ý"],
   "profile": {"projects":[],"experience":[],"education":[],"certifications":[],"activities":[],"skills":[],"objective":[]},
   "missingSkills": ["tối đa 6 kỹ năng còn thiếu so với ${hasJd ? "JD" : "vị trí"}"],
   "rewrites": [
     {"section": "tên mục", "original": "câu gốc nguyên văn", "improved": "bản viết lại", "reason": "vì sao tốt hơn", "needsInput": ["thông tin cần người dùng bổ sung"]}
   ],
-  "suggestedQuestions": ["4 câu hỏi phỏng vấn bám sát dự án và kỹ năng có trong CV"]
+  "suggestedQuestions": ["6 câu nhà tuyển dụng nhiều khả năng sẽ hỏi khi đọc CV này: đào sâu dự án, con số, kỹ năng được liệt kê và các điểm yếu ở trên"]
 }
 ${CV_PROFILE_INSTRUCTIONS}
 Viết bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh.`;
@@ -77,7 +79,8 @@ export function buildCvJudgeUserPrompt(
   const contactLine = contact
     ? `Hệ thống đã kiểm tra phần liên hệ trước khi ẩn: email ${yes(contact.email)}, số điện thoại ${yes(contact.phone)}, link (GitHub/LinkedIn/web) ${yes(contact.link)}. Dùng kết quả này khi chấm phần liên hệ; các dòng [personal] ở đầu CV là tên và liên hệ đã được ẩn.\n\n`
     : "";
-  return `${contactLine}${wrapUntrusted("cv_document", cvText)}\n\n${
+  const today = new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
+  return `Ngày hiện tại: ${today}.\n\n${contactLine}${wrapUntrusted("cv_document", cvText)}\n\n${
     jdText && jdText.trim().length > 20
       ? wrapUntrusted("job_description", jdText)
       : "Không có JD kèm theo."

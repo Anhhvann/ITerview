@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import Link from "next/link";
+import { AlertCircle, ArrowRight, Check, CheckCircle2, Copy, Mic } from "lucide-react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -29,55 +30,185 @@ export const critLabel = (key: string, t: (k: MessageKey) => string, fallback: s
 /* ------------------------------------------------------------------ Overview */
 
 export function OverviewTab({ a }: { a: CVAnalysis }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const vi = lang === "vi";
   const fixes = priorityFixes(a.categoryScores, 3);
   return (
-    <div className="space-y-8">
-      {a.summary && (
-        <section>
-          <h3 className="label-mono mb-2">{t("cv.overview.summary")}</h3>
-          <p className="text-[16px] leading-[1.65] text-[var(--text)]">{a.summary}</p>
+    <div className="space-y-10">
+      <div className="grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] md:grid-cols-2">
+        <section className="p-5 sm:p-6">
+          <h3 className="flex items-center justify-between gap-2 text-[14.5px] font-semibold text-[var(--text)]">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 strokeWidth={2} className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
+              {vi ? "Điểm mạnh của CV" : "What works"}
+            </span>
+            <span className="num font-mono text-[12px] font-normal text-[var(--muted)]">{a.strengths.length}</span>
+          </h3>
+          <ul className="mt-4 space-y-3.5">
+            {a.strengths.map((s, i) => (
+              <li key={i} className="flex gap-2.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                <Check strokeWidth={2} className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--success)]" aria-hidden="true" />
+                <span>{s}</span>
+              </li>
+            ))}
+            {a.strengths.length === 0 && <li className="text-[13px] text-[var(--muted)]">{vi ? "Chưa ghi nhận." : "None recorded."}</li>}
+          </ul>
         </section>
-      )}
+        <section className="border-t border-[var(--border)] p-5 sm:p-6 md:border-l md:border-t-0">
+          <h3 className="flex items-center justify-between gap-2 text-[14.5px] font-semibold text-[var(--text)]">
+            <span className="flex items-center gap-2">
+              <AlertCircle strokeWidth={2} className="h-4 w-4 text-[var(--warning)]" aria-hidden="true" />
+              {vi ? "Điểm cần cải thiện" : "What to improve"}
+            </span>
+            <span className="num font-mono text-[12px] font-normal text-[var(--muted)]">{a.weaknesses.length}</span>
+          </h3>
+          <ul className="mt-4 space-y-3.5">
+            {a.weaknesses.map((s, i) => (
+              <li key={i} className="flex gap-2.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                <ArrowRight strokeWidth={2} className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                <span>{s}</span>
+              </li>
+            ))}
+            {a.weaknesses.length === 0 && <li className="text-[13px] text-[var(--muted)]">{vi ? "Chưa ghi nhận." : "None recorded."}</li>}
+          </ul>
+        </section>
+      </div>
+
       <section>
-        <h3 className="label-mono mb-2">{t("cv.overview.strengths")}</h3>
-        <ul className="space-y-1.5">
-          {a.strengths.slice(0, 3).map((s, i) => (
-            <li key={i} className="flex gap-2 text-[14px] text-[var(--text-secondary)]">
-              <Check strokeWidth={2} className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" aria-hidden="true" />
-              {s}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h3 className="label-mono">{t("cv.overview.fixes")}</h3>
-        <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.overview.fixesNote")}</p>
-        <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="font-display text-[20px] text-[var(--text)]">{t("cv.overview.fixes")}</h3>
+          <p className="text-[12.5px] text-[var(--muted)]">{t("cv.overview.fixesNote")}</p>
+        </div>
+        <ol className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {fixes.map((f, i) => (
-            <li key={f.key} className="flex gap-4 py-3">
+            <li key={f.key} className="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 py-4">
               <span className="num font-mono text-[13px] text-[var(--accent)]">0{i + 1}</span>
-              <div>
-                <p className="text-[14px] font-medium">
-                  {critLabel(f.key, t, f.label)} <span className="font-mono text-[12px] font-normal text-[var(--muted)]">{scoreTo4(f.score)}/4</span>
-                </p>
-                <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">{f.feedback}</p>
+              <div className="min-w-0">
+                <p className="text-[14.5px] font-medium text-[var(--text)]">{critLabel(f.key, t, f.label)}</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">{f.feedback}</p>
               </div>
+              <span className="num pt-0.5 font-mono text-[12px] text-[var(--muted)]">{f.score}/100</span>
             </li>
           ))}
         </ol>
       </section>
+
       {a.detectedProjects.length > 0 && (
         <section>
           <h3 className="label-mono mb-2">{t("cv.overview.projects")}</h3>
-          <ul className="list-inside list-disc space-y-1 text-[14px] text-[var(--text-secondary)]">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
             {a.detectedProjects.map((p, i) => (
-              <li key={i}>{p}</li>
+              <li key={i} className="flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-[var(--muted)]" aria-hidden="true" />
+                {p}
+              </li>
             ))}
           </ul>
         </section>
       )}
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Likely interview questions */
+
+export function QuestionsTab({ a }: { a: CVAnalysis }) {
+  const { lang } = useI18n();
+  const vi = lang === "vi";
+  if (a.suggestedQuestions.length === 0) {
+    return <EmptyState title={vi ? "Chưa có câu hỏi dự đoán cho lần chấm này. Chấm lại CV để tạo." : "No predicted questions for this run. Re-score to generate them."} />;
+  }
+  return (
+    <div>
+      <p className="max-w-3xl text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+        {vi
+          ? "Những câu người phỏng vấn nhiều khả năng sẽ hỏi khi đọc CV này: đào sâu dự án, con số bạn ghi và các điểm còn yếu. Tập trả lời trước để không bị bất ngờ."
+          : "Questions an interviewer is likely to ask after reading this CV: digging into projects, your numbers and the weak spots. Rehearse them first."}
+      </p>
+      <ol className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {a.suggestedQuestions.map((q, i) => (
+          <li key={i} className="group grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[32px_minmax(0,1fr)_auto] sm:items-center">
+            <span className="num font-mono text-[13px] text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</span>
+            <p className="text-[15px] font-medium leading-snug text-[var(--text)]">{q}</p>
+            <Link
+              href={`/interview?cvId=${a.id}&topic=${encodeURIComponent(q)}`}
+              className="col-start-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] sm:col-start-3"
+            >
+              <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+              {vi ? "Luyện câu này" : "Practise"}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Next steps */
+
+export function NextStepsTab({ a, onOpenEdits }: { a: CVAnalysis; onOpenEdits: () => void }) {
+  const { t, lang } = useI18n();
+  const vi = lang === "vi";
+  const top = priorityFixes(a.categoryScores, 1)[0];
+  const steps: { title: string; body: string; href: string; cta: string }[] = [
+    ...(top
+      ? [{
+          title: vi ? `Sửa phần ${critLabel(top.key, t, top.label).toLowerCase()} trước` : `Fix ${critLabel(top.key, t, top.label).toLowerCase()} first`,
+          body: top.feedback,
+          href: `#rewrite`,
+          cta: vi ? "Xem đề xuất sửa" : "See suggested edits",
+        }]
+      : []),
+    ...(a.missingSkills.length > 0
+      ? [{
+          title: vi ? "Bù các kỹ năng còn thiếu" : "Close the skill gaps",
+          body: (vi ? "Ôn và có dự án nhỏ chứng minh: " : "Study and show a small project for: ") + a.missingSkills.slice(0, 5).join(", "),
+          href: `/questions?track=${a.targetTrack}`,
+          cta: vi ? "Mở ngân hàng câu hỏi" : "Open question bank",
+        }]
+      : []),
+    {
+      title: vi ? "Chấm lại sau khi sửa" : "Re-score after editing",
+      body: vi ? "Tải bản mới lên để so điểm từng tiêu chí với lần này." : "Upload the new version to compare every criterion with this run.",
+      href: `/cv-analyzer?from=${a.id}`,
+      cta: t("cv.report.rescore"),
+    },
+    {
+      title: vi ? "Phỏng vấn thử bám theo CV" : "Mock interview on this CV",
+      body: vi ? "Người phỏng vấn AI hỏi xoáy vào dự án và các câu dự đoán ở trên." : "The AI interviewer digs into your projects and the predicted questions.",
+      href: `/interview?cvId=${a.id}`,
+      cta: vi ? "Vào phỏng vấn" : "Start interview",
+    },
+    {
+      title: vi ? "Ôn theo lộ trình của hướng này" : "Follow the roadmap for this track",
+      body: vi ? "Lộ trình ưu tiên phần CV còn thiếu và cập nhật sau mỗi buổi phỏng vấn." : "The roadmap prioritises your CV gaps and updates after each interview.",
+      href: `/roadmaps/${a.targetTrack}`,
+      cta: vi ? "Mở lộ trình" : "Open roadmap",
+    },
+  ];
+  return (
+    <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+      {steps.map((s, i) => (
+        <li key={i} className="grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[32px_minmax(0,1fr)_auto] sm:items-center">
+          <span className="num font-mono text-[13px] text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</span>
+          <div className="min-w-0">
+            <p className="text-[14.5px] font-medium text-[var(--text)]">{s.title}</p>
+            <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">{s.body}</p>
+          </div>
+          {s.href.startsWith("#") ? (
+            <button type="button" onClick={onOpenEdits} className="col-start-2 inline-flex cursor-pointer items-center gap-1.5 justify-self-start text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] sm:col-start-3">
+              {s.cta}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          ) : (
+            <Link href={s.href} className="col-start-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] sm:col-start-3">
+              {s.cta}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
 

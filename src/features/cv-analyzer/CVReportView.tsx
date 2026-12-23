@@ -19,8 +19,53 @@ import { useAppStore } from "@/core/store/app-store";
 import { cn } from "@/lib/utils";
 import type { CVAnalysis } from "@/types";
 import { useCvAnalyze } from "./hooks/use-cv-analyze";
-import { compareAnalyses, countPlaceholders, fillPlaceholders, priorityFixes, scoreBand, scoreTo4, toMarkdown } from "./lib/cv-utils";
-import { EvidenceTab, KeywordsTab, OverviewTab, RewriteTab, critLabel, type FilledValues } from "./report-tabs";
+import { CV_WEIGHTS, compareAnalyses, countPlaceholders, fillPlaceholders, priorityFixes, scoreBand, scoreTo4, toMarkdown } from "./lib/cv-utils";
+import { EvidenceTab, KeywordsTab, NextStepsTab, OverviewTab, QuestionsTab, RewriteTab, critLabel, type FilledValues } from "./report-tabs";
+
+const scoreColor = (n: number) => (n >= 75 ? "text-[var(--success)]" : n >= 50 ? "text-[var(--text)]" : "text-[var(--accent)]");
+const barColor = (n: number) => (n >= 75 ? "bg-[var(--success)]" : n >= 50 ? "bg-[var(--text-secondary)]" : "bg-[var(--accent)]");
+const ringColor = (n: number) => (n >= 75 ? "var(--success)" : n >= 50 ? "var(--text-secondary)" : "var(--accent)");
+
+/** One-line verdict shown under the score, like a reviewer's headline. */
+function verdict(score: number, lang: string): string {
+  const vi = lang === "vi";
+  if (score >= 85) return vi ? "CV rất mạnh, sẵn sàng nộp" : "Strong CV, ready to send";
+  if (score >= 70) return vi ? "CV khá hoàn thiện" : "A solid CV";
+  if (score >= 55) return vi ? "Ổn, cần chỉnh vài chỗ" : "Decent, a few fixes needed";
+  if (score >= 40) return vi ? "Cần sửa khá nhiều" : "Needs real work";
+  return vi ? "Nên viết lại CV" : "Worth a rewrite";
+}
+
+function ScoreDial({ score, label }: { score: number; label: string }) {
+  const size = 132;
+  const stroke = 9;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = Math.max(0, Math.min(100, score));
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${label}: ${score}/100`}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={ringColor(score)}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - pct / 100)}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="num text-[40px] font-semibold leading-none tracking-tight text-[var(--text)]">{score}</span>
+        <span className="num mt-1 text-[12px] text-[var(--muted)]">/ 100</span>
+      </div>
+    </div>
+  );
+}
 
 function ReportSkeleton() {
   return (
@@ -168,6 +213,7 @@ export function CVReportView({ id }: { id: string }) {
   const retry = useCvAnalyze();
   const [values, setValues] = useState<FilledValues>({});
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [tab, setTab] = useState("overview");
 
   const a = cvHistory.find((c) => c.id === id);
 
@@ -230,8 +276,6 @@ export function CVReportView({ id }: { id: string }) {
 
   const unfilledTotal = a.rewriteSuggestions.reduce((s, _r, i) => s + countPlaceholders(filledTexts[i] ?? ""), 0);
 
-  const scoreColor = (n: number) => (n >= 75 ? "text-[var(--success)]" : n >= 50 ? "text-[var(--text)]" : "text-[var(--accent)]");
-  const barColor = (n: number) => (n >= 75 ? "bg-[var(--success)]" : n >= 50 ? "bg-[var(--text-secondary)]" : "bg-[var(--accent)]");
   const band = scoreBand(a.atsScore);
 
   return (
@@ -257,6 +301,9 @@ export function CVReportView({ id }: { id: string }) {
               <Button variant="outline" size="sm" onClick={copyMarkdown}>
                 <Copy strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("cv.export.md")}
+              </Button>
+              <Button variant="ghost" size="icon-sm" aria-label={t("cv.report.delete")} title={t("cv.report.delete")} className="text-[var(--muted)] hover:text-[var(--danger)]" onClick={() => setConfirmOpen(true)}>
+                <Trash2 strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
               </Button>
             </>
           }
@@ -292,91 +339,102 @@ export function CVReportView({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <aside className="space-y-8 self-start lg:sticky lg:top-20">
-            <div>
-              <p className="label-mono">{t("cv.report.ats")}</p>
-              <p className="mt-2 flex items-baseline gap-1.5">
-                <span className={cn("font-display num text-[72px] leading-none", scoreColor(a.atsScore))}>{a.atsScore}</span>
-                <span className="num text-[15px] text-[var(--muted)]">/100</span>
-              </p>
-              <p className="mt-2 text-[13px] text-[var(--text-secondary)]">{t(`cv.band.${band}` as MessageKey)}</p>
-              {a.degradedReason && <p className="label-mono mt-1 text-[var(--warning)]">{t("cv.evidence.unverified")}</p>}
+        {/* Verdict: score ring, one-line verdict, reviewer summary */}
+        <section className="relative overflow-hidden rounded-[var(--r-xl)] border border-[var(--border)] bg-[var(--surface)]">
+          <div
+            className="pointer-events-none absolute -left-24 -top-32 h-[320px] w-[420px] rounded-full opacity-20 blur-[80px]"
+            style={{ background: `radial-gradient(closest-side, ${ringColor(a.atsScore)}, transparent)` }}
+            aria-hidden="true"
+          />
+          <div className="relative grid gap-6 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:p-8">
+            <ScoreDial score={a.atsScore} label={t("cv.report.ats")} />
+            <div className="min-w-0">
+              <p className="label-mono">{t("cv.report.ats")} · {t(`cv.band.${band}` as MessageKey)}</p>
+              <h2 className={cn("font-display mt-1.5 text-[28px] leading-tight sm:text-[32px]", scoreColor(a.atsScore))}>{verdict(a.atsScore, lang)}</h2>
+              {a.summary && <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-[var(--text-secondary)]">{a.summary}</p>}
+              {a.degradedReason && <p className="label-mono mt-2 text-[var(--warning)]">{t("cv.evidence.unverified")}</p>}
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Button asChild>
+                  <Link href={`/interview?cvId=${a.id}`}>
+                    <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                    {lang === "vi" ? "Phỏng vấn thử với CV này" : "Mock interview on this CV"}
+                    <ArrowRight strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href={`/cv-analyzer?from=${a.id}`}>
+                    <RefreshCw strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                    {t("cv.report.rescore")}
+                  </Link>
+                </Button>
+              </div>
             </div>
-
-            <div>
-              <p className="label-mono mb-2">{t("cv.criteria")}</p>
-              <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]" aria-label={t("cv.criteria")}>
-                {a.categoryScores.map((c) => (
-                  <li key={c.key} className="py-2.5">
-                    <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                      <span className="min-w-0">{critLabel(c.key, t, c.label)}</span>
-                      <span className="num shrink-0 font-mono text-[12px] text-[var(--text-secondary)]" title={t(`cv.band.${scoreBand(c.score)}` as MessageKey)}>
-                        {scoreTo4(c.score)}/4
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-[3px] w-full bg-[var(--border)]" role="presentation">
-                      <div className={cn("h-full", barColor(c.score))} style={{ width: `${Math.max(2, Math.min(100, c.score))}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <Button asChild>
-                <Link href={`/interview?cvId=${a.id}`}>
-                  <Mic strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-                  {t("land.nav.interview")}
-                  <ArrowRight strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href={`/cv-analyzer?from=${a.id}`}>
-                  <RefreshCw strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-                  {t("cv.report.rescore")}
-                </Link>
-              </Button>
-              <Button variant="ghost" size="sm" className="justify-start px-0 text-[var(--muted)] hover:bg-transparent hover:text-[var(--danger)]" onClick={() => setConfirmOpen(true)}>
-                <Trash2 strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden="true" />
-                {t("cv.report.delete")}
-              </Button>
-            </div>
-          </aside>
-
-          <div className="min-w-0 space-y-12">
-            <Tabs defaultValue="overview" className="gap-6">
-              <TabsList variant="line" className="w-full justify-start gap-5 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] border-[var(--border)] px-0">
-                <TabsTrigger value="overview" className="flex-none px-0">{t("cv.tab.overview")}</TabsTrigger>
-                <TabsTrigger value="evidence" className="flex-none px-0">{t("cv.tab.evidence")}</TabsTrigger>
-                <TabsTrigger value="rewrite" className="flex-none px-0">
-                  {t("cv.tab.rewrite")}
-                  {a.rewriteSuggestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.rewriteSuggestions.length}</span>}
-                </TabsTrigger>
-                <TabsTrigger value="keywords" className="flex-none px-0">{t("cv.tab.keywords")}</TabsTrigger>
-              </TabsList>
-              <TabsContent value="overview">
-                <OverviewTab a={a} />
-              </TabsContent>
-              <TabsContent value="evidence">
-                <EvidenceTab a={a} />
-              </TabsContent>
-              <TabsContent value="rewrite">
-                <RewriteTab a={a} values={values} setValues={setValues} />
-                {unfilledTotal > 0 && <p className="mt-3 font-mono text-[12px] text-[var(--muted)]">{t("cv.rewrite.unfilled", { n: unfilledTotal })}</p>}
-              </TabsContent>
-              <TabsContent value="keywords">
-                <KeywordsTab a={a} />
-              </TabsContent>
-            </Tabs>
-
-            <section className="border-t border-[var(--border)] pt-8" aria-labelledby="cmp-title">
-              <h2 id="cmp-title" className="font-display mb-3 text-[24px] leading-tight">
-                {t("cv.compare.title")}
-              </h2>
-              <CompareCard current={a} all={cvHistory} />
-            </section>
           </div>
+
+          {/* Weighted criteria strip */}
+          <ul className="relative grid grid-cols-2 gap-px border-t border-[var(--border)] bg-[var(--border)] lg:grid-cols-5" aria-label={t("cv.criteria")}>
+            {a.categoryScores.map((c) => (
+              <li
+                key={c.key}
+                className="bg-[var(--surface)] px-5 py-4 last:odd:col-span-2 lg:last:odd:col-span-1"
+                title={c.feedback}
+              >
+                <p className="line-clamp-2 min-h-[2.6em] text-[12.5px] font-medium leading-snug text-[var(--text-secondary)]">{critLabel(c.key, t, c.label)}</p>
+                <p className={cn("num mt-1.5 text-[26px] font-semibold leading-none tracking-tight", scoreColor(c.score))}>{c.score}</p>
+                <div className="mt-2.5 h-[3px] w-full rounded-full bg-[var(--border)]" role="presentation">
+                  <div className={cn("h-full rounded-full", barColor(c.score))} style={{ width: `${Math.max(2, Math.min(100, c.score))}%` }} />
+                </div>
+                <p className="num mt-2 whitespace-nowrap text-[11.5px] text-[var(--muted)]">
+                  {lang === "vi" ? "chiếm" : "weight"} {Math.round((CV_WEIGHTS[c.key] ?? 0) * 100)}%
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-10 space-y-12">
+          <Tabs value={tab} onValueChange={setTab} className="gap-6">
+            <TabsList variant="line" className="w-full justify-start gap-6 overflow-x-auto overflow-y-hidden border-b border-[var(--border)] px-0 [scrollbar-width:none]">
+              <TabsTrigger value="overview" className="flex-none px-0">{t("cv.tab.overview")}</TabsTrigger>
+              <TabsTrigger value="rewrite" className="flex-none px-0">
+                {lang === "vi" ? "Đề xuất sửa CV" : "Suggested edits"}
+                {a.rewriteSuggestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.rewriteSuggestions.length}</span>}
+              </TabsTrigger>
+              <TabsTrigger value="questions" className="flex-none px-0">
+                {lang === "vi" ? "Câu hỏi phỏng vấn dự đoán" : "Likely interview questions"}
+                {a.suggestedQuestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.suggestedQuestions.length}</span>}
+              </TabsTrigger>
+              <TabsTrigger value="evidence" className="flex-none px-0">{t("cv.tab.evidence")}</TabsTrigger>
+              <TabsTrigger value="keywords" className="flex-none px-0">{t("cv.tab.keywords")}</TabsTrigger>
+              <TabsTrigger value="next" className="flex-none px-0">{lang === "vi" ? "Việc cần làm tiếp" : "Next steps"}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview">
+              <OverviewTab a={a} />
+            </TabsContent>
+            <TabsContent value="rewrite">
+              <RewriteTab a={a} values={values} setValues={setValues} />
+              {unfilledTotal > 0 && <p className="mt-3 font-mono text-[12px] text-[var(--muted)]">{t("cv.rewrite.unfilled", { n: unfilledTotal })}</p>}
+            </TabsContent>
+            <TabsContent value="questions">
+              <QuestionsTab a={a} />
+            </TabsContent>
+            <TabsContent value="evidence">
+              <EvidenceTab a={a} />
+            </TabsContent>
+            <TabsContent value="keywords">
+              <KeywordsTab a={a} />
+            </TabsContent>
+            <TabsContent value="next">
+              <NextStepsTab a={a} onOpenEdits={() => setTab("rewrite")} />
+            </TabsContent>
+          </Tabs>
+
+          <section className="border-t border-[var(--border)] pt-8" aria-labelledby="cmp-title">
+            <h2 id="cmp-title" className="font-display mb-3 text-[22px] leading-tight">
+              {t("cv.compare.title")}
+            </h2>
+            <CompareCard current={a} all={cvHistory} />
+          </section>
         </div>
 
         <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>

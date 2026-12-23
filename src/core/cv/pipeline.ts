@@ -125,15 +125,15 @@ function sanitizeJudge(raw: unknown): JudgeOutput | null {
   return {
     summary: asString(raw.summary, 500),
     criteria,
-    strengths: asStringArray(raw.strengths, 4, 260),
-    weaknesses: asStringArray(raw.weaknesses, 4, 260),
+    strengths: asStringArray(raw.strengths, 5, 320),
+    weaknesses: asStringArray(raw.weaknesses, 5, 320),
     profile: raw.profile,
     // Keep a short skill name: drop the model's explanation after a dash, colon or parenthesis.
     missingSkills: asStringArray(raw.missingSkills, 6, 200)
       .map((x) => x.split(/\s[–—-]\s|:|\(/)[0].trim().slice(0, 40))
       .filter(Boolean),
     rewrites,
-    suggestedQuestions: asStringArray(raw.suggestedQuestions, 5, 300),
+    suggestedQuestions: asStringArray(raw.suggestedQuestions, 6, 300),
   };
 }
 
