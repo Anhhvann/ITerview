@@ -21,6 +21,9 @@ import {
   AIProvider,
   CVAnalysis,
   CVCategoryScore,
+  CVGeneralFix,
+  CVJdRequirement,
+  CVPredictedQuestion,
   CVRewriteSuggestion,
   CareerLevel,
   ITTrackId,
@@ -45,15 +48,31 @@ interface JudgeOutput {
   weaknesses: string[];
   profile: unknown;
   missingSkills: string[];
-  rewrites: {
-    section: string;
-    original: string;
-    improved: string;
-    reason: string;
-    needsInput: string[];
-  }[];
+  rewrites: JudgedRewrite[];
+  generalFixes: CVGeneralFix[];
+  questions: CVPredictedQuestion[];
+  jdRequirements: CVJdRequirement[];
   suggestedQuestions: string[];
 }
+
+interface JudgedRewrite {
+  kind: "impact" | "jd";
+  section: string;
+  original: string;
+  improved: string;
+  issue: string;
+  reason: string;
+  jdPhrase: string;
+  needsInput: string[];
+}
+
+const pick = <T extends string>(v: unknown, allowed: readonly T[], dflt: T): T =>
+  typeof v === "string" && (allowed as readonly string[]).includes(v.trim().toLowerCase())
+    ? (v.trim().toLowerCase() as T)
+    : dflt;
+
+const QUESTION_TYPES = ["deep", "project", "theory", "tradeoff", "behavioral"] as const;
+const JD_GROUPS = ["experience", "skills", "domain", "language", "education", "other"] as const;
 
 export interface CvEvidenceEntry {
   quotes: string[];
@@ -111,19 +130,63 @@ function sanitizeJudge(raw: unknown): JudgeOutput | null {
   const rewrites = Array.isArray(raw.rewrites)
     ? raw.rewrites
         .filter(isRecord)
-        .slice(0, 4)
-        .map((r) => ({
+        .slice(0, 6)
+        .map((r): JudgedRewrite => ({
+          kind: pick(r.kind, ["impact", "jd"] as const, "impact"),
           section: asString(r.section, 80, "CV"),
           original: asString(r.original, 400),
           improved: asString(r.improved, 500),
-          reason: asString(r.reason, 260),
+          issue: asString(r.issue, 260),
+          reason: asString(r.reason, 320),
+          jdPhrase: asString(r.jdPhrase, 120),
           needsInput: asStringArray(r.needsInput, 4, 160),
         }))
         .filter((r) => r.original && r.improved)
     : [];
 
+  const generalFixes = Array.isArray(raw.generalFixes)
+    ? raw.generalFixes
+        .filter(isRecord)
+        .map((g) => ({ issue: asString(g.issue, 260), fix: asString(g.fix, 320) }))
+        .filter((g) => g.issue)
+        .slice(0, 3)
+    : [];
+
+  const questions: CVPredictedQuestion[] = Array.isArray(raw.questions)
+    ? raw.questions
+        .filter(isRecord)
+        .map((q) => ({
+          question: asString(q.question, 300),
+          topic: asString(q.topic, 40),
+          type: pick(q.type, QUESTION_TYPES, "deep"),
+          difficulty: pick(q.difficulty, ["easy", "medium", "hard"] as const, "medium"),
+          reason: asString(q.reason, 320),
+        }))
+        .filter((q) => q.question)
+        .slice(0, 6)
+    : [];
+
+  const jdRequirements: CVJdRequirement[] = Array.isArray(raw.jdRequirements)
+    ? raw.jdRequirements
+        .filter(isRecord)
+        .map((j) => ({
+          requirement: asString(j.requirement, 200).replace(/^(ưu tiên|bắt buộc|yêu cầu|nice to have|required|preferred)\s*[:\-–]\s*/i, ""),
+          group: pick(j.group, JD_GROUPS, "other"),
+          mandatory: j.mandatory !== false,
+          status: pick(j.status, ["met", "partial", "missing"] as const, "missing"),
+          evidence: asString(j.evidence, 360),
+          reason: asString(j.reason, 220),
+          advice: asString(j.advice, 260),
+        }))
+        .filter((j) => j.requirement)
+        .slice(0, 10)
+    : [];
+
   return {
-    summary: asString(raw.summary, 500),
+    generalFixes,
+    questions,
+    jdRequirements,
+    summary: asString(raw.summary, 800),
     criteria,
     strengths: asStringArray(raw.strengths, 5, 320),
     weaknesses: asStringArray(raw.weaknesses, 5, 320),
@@ -205,7 +268,7 @@ export function neutralizeInventedNumbers(
 }
 
 function finalizeRewrite(
-  r: { section: string; original: string; improved: string; reason: string; needsInput: string[] },
+  r: { section: string; original: string; improved: string; reason: string; needsInput: string[] } & Partial<JudgedRewrite>,
   cvText: string,
   requireOriginalInCv: boolean
 ): { suggestion: CVRewriteSuggestion; needsInput: string[] } | null {
@@ -214,7 +277,15 @@ function finalizeRewrite(
   const needsInput = [...r.needsInput];
   if (replaced > 0) needsInput.push("Thay [X] bằng số liệu thật của bạn (không dùng số bịa).");
   return {
-    suggestion: { section: r.section, original: r.original, improved: text, reason: r.reason },
+    suggestion: {
+      section: r.section,
+      original: r.original,
+      improved: text,
+      reason: r.reason,
+      ...(r.kind ? { kind: r.kind } : {}),
+      ...(r.issue ? { issue: r.issue } : {}),
+      ...(r.kind === "jd" && r.jdPhrase ? { jdPhrase: r.jdPhrase } : {}),
+    },
     needsInput: Array.from(new Set(needsInput)),
   };
 }
@@ -302,7 +373,7 @@ export async function analyzeCv(params: {
       model: ai.model,
       temperature: 0.1,
       // The judge returns scores, evidence, a profile and rewrites; 4k tokens cut it off mid-JSON on long CVs.
-      maxOutputTokens: usesLocalLLM(ai) ? undefined : 10000,
+      maxOutputTokens: usesLocalLLM(ai) ? undefined : 14000,
       timeoutMs: 120000,
       localTimeoutMs: 230000,
     },
@@ -402,7 +473,14 @@ export async function analyzeCv(params: {
     weaknesses: out.weaknesses.length > 0 ? out.weaknesses : fallback.weaknesses,
     rewriteSuggestions: rewrites,
     suggestedQuestions:
-      out.suggestedQuestions.length > 0 ? out.suggestedQuestions : fallback.suggestedQuestions,
+      out.questions.length > 0
+        ? out.questions.map((q) => q.question)
+        : out.suggestedQuestions.length > 0
+        ? out.suggestedQuestions
+        : fallback.suggestedQuestions,
+    ...(out.questions.length > 0 ? { questionDetails: out.questions } : {}),
+    ...(out.generalFixes.length > 0 ? { generalFixes: out.generalFixes } : {}),
+    ...(jdUsable && out.jdRequirements.length > 0 ? { jdRequirements: out.jdRequirements } : {}),
     engineUsed: judged.engineUsed,
     evidence,
     integrityFlags: facts.integrityFlags,

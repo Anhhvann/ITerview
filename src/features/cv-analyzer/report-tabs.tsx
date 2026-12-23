@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useI18n } from "@/core/i18n";
 import type { MessageKey } from "@/core/i18n/messages";
 import { cn } from "@/lib/utils";
-import type { CVAnalysis } from "@/types";
+import type { CVAnalysis, CVJdGroup, CVJdRequirement, CVPredictedQuestion, CVQuestionType, CVRewriteSuggestion } from "@/types";
 import {
   CV_CRITERIA_KEYS,
   buildSegments,
@@ -112,34 +112,260 @@ export function OverviewTab({ a }: { a: CVAnalysis }) {
 
 /* ------------------------------------------------------------------ Likely interview questions */
 
+const Q_TYPE: Record<CVQuestionType, [string, string]> = {
+  deep: ["Hỏi sâu kỹ thuật", "Technical deep dive"],
+  project: ["Kinh nghiệm dự án", "Project experience"],
+  theory: ["Lý thuyết nền tảng", "Fundamentals"],
+  tradeoff: ["Edge case & trade-off", "Edge cases & trade-offs"],
+  behavioral: ["Tình huống & hành vi", "Behavioural"],
+};
+const Q_LEVEL: Record<CVPredictedQuestion["difficulty"], [string, string]> = {
+  easy: ["Cơ bản", "Basic"],
+  medium: ["Trung cấp", "Intermediate"],
+  hard: ["Nâng cao", "Advanced"],
+};
+
 export function QuestionsTab({ a }: { a: CVAnalysis }) {
   const { lang } = useI18n();
   const vi = lang === "vi";
-  if (a.suggestedQuestions.length === 0) {
+  const L = (p: [string, string]) => (vi ? p[0] : p[1]);
+  const items: (Partial<CVPredictedQuestion> & { question: string })[] =
+    a.questionDetails && a.questionDetails.length > 0 ? a.questionDetails : a.suggestedQuestions.map((question) => ({ question }));
+  if (items.length === 0) {
     return <EmptyState title={vi ? "Chưa có câu hỏi dự đoán cho lần chấm này. Chấm lại CV để tạo." : "No predicted questions for this run. Re-score to generate them."} />;
   }
   return (
     <div>
       <p className="max-w-3xl text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
         {vi
-          ? "Những câu người phỏng vấn nhiều khả năng sẽ hỏi khi đọc CV này: đào sâu dự án, con số bạn ghi và các điểm còn yếu. Tập trả lời trước để không bị bất ngờ."
-          : "Questions an interviewer is likely to ask after reading this CV: digging into projects, your numbers and the weak spots. Rehearse them first."}
+          ? `Đoán từ CV${a.jdText ? " và JD" : ""} của bạn: những câu người phỏng vấn dễ hỏi sâu vào chính dự án, kỹ năng bạn ghi${a.jdText ? " và yêu cầu trong JD" : ""}. Câu lý thuyết chung của vị trí vẫn cần ôn riêng.`
+          : `Predicted from your CV${a.jdText ? " and the JD" : ""}: what an interviewer is likely to dig into. General theory for the role still needs its own revision.`}
       </p>
       <ol className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-        {a.suggestedQuestions.map((q, i) => (
-          <li key={i} className="group grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[32px_minmax(0,1fr)_auto] sm:items-center">
-            <span className="num font-mono text-[13px] text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</span>
-            <p className="text-[15px] font-medium leading-snug text-[var(--text)]">{q}</p>
-            <Link
-              href={`/interview?cvId=${a.id}&topic=${encodeURIComponent(q)}`}
-              className="col-start-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] sm:col-start-3"
-            >
-              <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-              {vi ? "Luyện câu này" : "Practise"}
-            </Link>
+        {items.map((q, i) => (
+          <li key={i} className="grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-5">
+            <span className="num pt-0.5 font-mono text-[13px] text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</span>
+            <div className="min-w-0">
+              <p className="text-[15px] font-medium leading-snug text-[var(--text)]">{q.question}</p>
+              {(q.topic || q.type || q.difficulty) && (
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-[var(--muted)]">
+                  {q.topic && <span className="rounded-[var(--r-xs)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">{q.topic}</span>}
+                  {q.type && <span>{L(Q_TYPE[q.type])}</span>}
+                  {q.difficulty && (
+                    <span className={q.difficulty === "hard" ? "text-[var(--accent)]" : undefined}>{L(Q_LEVEL[q.difficulty])}</span>
+                  )}
+                </p>
+              )}
+              {q.reason && (
+                <p className="mt-3 border-l-2 border-[var(--border-strong)] pl-3 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  <span className="font-medium text-[var(--text)]">{vi ? "Vì sao câu này được hỏi: " : "Why you'll get this: "}</span>
+                  {q.reason}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+                <Link
+                  href={`/interview?cvId=${a.id}&topic=${encodeURIComponent(q.question)}`}
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+                >
+                  <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                  {vi ? "Luyện câu này" : "Practise this one"}
+                </Link>
+                {q.topic && (
+                  <Link
+                    href={`/questions?track=${a.targetTrack}&q=${encodeURIComponent(q.topic)}`}
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    {vi ? `Ôn câu hỏi ${q.topic}` : `Revise ${q.topic}`}
+                  </Link>
+                )}
+              </div>
+            </div>
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ JD comparison */
+
+const JD_GROUP: Record<CVJdGroup, [string, string]> = {
+  experience: ["Kinh nghiệm", "Experience"],
+  skills: ["Kỹ năng & công nghệ", "Skills & tech"],
+  domain: ["Mảng chuyên môn", "Domain"],
+  language: ["Ngoại ngữ", "Languages"],
+  education: ["Học vấn & chứng chỉ", "Education & certs"],
+  other: ["Khác", "Other"],
+};
+const JD_STATUS: Record<CVJdRequirement["status"], { vi: string; en: string; dot: string; text: string }> = {
+  met: { vi: "Đáp ứng", en: "Met", dot: "bg-[var(--success)]", text: "text-[var(--success)]" },
+  partial: { vi: "Một phần", en: "Partly", dot: "bg-[var(--warning)]", text: "text-[var(--warning)]" },
+  missing: { vi: "Chưa có", en: "Missing", dot: "bg-[var(--accent)]", text: "text-[var(--accent)]" },
+};
+
+function StatusPill({ s, vi }: { s: CVJdRequirement["status"]; vi: boolean }) {
+  const m = JD_STATUS[s];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-medium", m.text)}>
+      <span className={cn("h-2 w-2 rounded-full", m.dot)} aria-hidden="true" />
+      {vi ? m.vi : m.en}
+    </span>
+  );
+}
+
+export function JdTab({ a }: { a: CVAnalysis }) {
+  const { lang } = useI18n();
+  const vi = lang === "vi";
+  const reqs = a.jdRequirements ?? [];
+  const must = reqs.filter((r) => r.mandatory);
+  const bonus = reqs.filter((r) => !r.mandatory);
+  const mustMet = must.filter((r) => r.status === "met").length;
+  const gaps = [...reqs.filter((r) => r.status !== "met")].sort((x, y) => Number(y.mandatory) - Number(x.mandatory));
+  const groups = (Object.keys(JD_GROUP) as CVJdGroup[])
+    .map((g) => ({ g, items: must.filter((r) => r.group === g) }))
+    .filter((x) => x.items.length > 0);
+  const kwTotal = a.detectedSkills.length + a.missingSkills.length;
+
+  return (
+    <div className="space-y-12">
+      {reqs.length === 0 ? (
+        <div className="border-l-2 border-[var(--accent)] py-1 pl-4">
+          <p className="text-[14.5px] font-medium text-[var(--text)]">
+            {a.jdText
+              ? vi ? "Báo cáo này được tạo trước khi có phần đối chiếu JD." : "This report predates the JD comparison."
+              : vi ? "Lần chấm này không kèm JD." : "This run had no job description."}
+          </p>
+          <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            {vi
+              ? "Chấm lại và dán JD của vị trí bạn nhắm tới để xem từng yêu cầu: CV đáp ứng, đáp ứng một phần hay chưa có, kèm việc nên làm."
+              : "Re-score with the job description to see each requirement marked met, partly met or missing, with what to do about it."}
+          </p>
+          <Link href={`/cv-analyzer?from=${a.id}`} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent)] hover:underline">
+            {vi ? "Chấm lại với JD" : "Re-score with a JD"}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      ) : (
+        <>
+          <section className="grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] md:grid-cols-[260px_minmax(0,1fr)]">
+            <div className="p-5 sm:p-6">
+              <p className="label-mono">{vi ? "Khớp JD · bắt buộc" : "JD match · required"}</p>
+              <p className="mt-3 flex items-baseline gap-1.5">
+                <span className="num text-[44px] font-semibold leading-none tracking-tight text-[var(--text)]">{mustMet}</span>
+                <span className="num text-[18px] text-[var(--muted)]">/ {must.length}</span>
+              </p>
+              <p className="mt-2 text-[13px] text-[var(--text-secondary)]">
+                {vi ? "yêu cầu bắt buộc đã đáp ứng rõ" : "required items clearly met"}
+                {bonus.length > 0 && (
+                  <>
+                    {" · "}
+                    {vi ? "điểm cộng" : "bonus"} {bonus.filter((r) => r.status === "met").length}/{bonus.length}
+                  </>
+                )}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                {(["met", "partial", "missing"] as const).map((s) => (
+                  <StatusPill key={s} s={s} vi={vi} />
+                ))}
+              </div>
+            </div>
+            <ul className="space-y-3.5 border-t border-[var(--border)] p-5 sm:p-6 md:border-l md:border-t-0">
+              {groups.map(({ g, items }) => (
+                <li key={g} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5">
+                  <span className="text-[13.5px] text-[var(--text)]">{vi ? JD_GROUP[g][0] : JD_GROUP[g][1]}</span>
+                  <span className="num font-mono text-[12px] text-[var(--muted)]">
+                    {items.filter((r) => r.status === "met").length}/{items.length}
+                  </span>
+                  <span className="col-span-2 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+                    {items.map((r, k) => (
+                      <span key={k} className={cn("h-full flex-1", JD_STATUS[r.status].dot)} />
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {gaps.length > 0 && (
+            <section>
+              <h3 className="font-display text-[20px] text-[var(--text)]">{vi ? "Còn thiếu" : "Gaps"}</h3>
+              <ul className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                {gaps.map((r, i) => (
+                  <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                    <span className="text-[14px] text-[var(--text)]">{r.requirement}</span>
+                    <span className="font-mono text-[11.5px] text-[var(--muted)]">
+                      <span className={r.mandatory ? "text-[var(--accent)]" : undefined}>{r.mandatory ? (vi ? "Bắt buộc" : "Required") : vi ? "Điểm cộng" : "Bonus"}</span>
+                      {" · "}
+                      {vi ? JD_STATUS[r.status].vi.toLowerCase() : JD_STATUS[r.status].en.toLowerCase()}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {[
+            { title: vi ? "Bắt buộc" : "Required", list: must },
+            { title: vi ? "Điểm cộng" : "Nice to have", list: bonus },
+          ]
+            .filter((s) => s.list.length > 0)
+            .map((s) => (
+              <section key={s.title}>
+                <div className="flex items-baseline gap-3">
+                  <h3 className="font-display text-[20px] text-[var(--text)]">{s.title}</h3>
+                  <span className="num font-mono text-[12px] text-[var(--muted)]">
+                    {vi ? "đáp ứng" : "met"} {s.list.filter((r) => r.status === "met").length}/{s.list.length}
+                  </span>
+                </div>
+                <div className="mt-3 hidden grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_140px] gap-5 border-b border-[var(--border)] pb-2 md:grid">
+                  <span className="label-mono">{vi ? "JD yêu cầu" : "JD asks for"}</span>
+                  <span className="label-mono">{vi ? "CV của bạn" : "Your CV"}</span>
+                  <span className="label-mono">{vi ? "Mức" : "Status"}</span>
+                </div>
+                <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)] max-md:border-t">
+                  {s.list.map((r, i) => (
+                    <li key={i} className="grid gap-2 py-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_140px] md:gap-5">
+                      <div>
+                        <p className="text-[14px] font-medium text-[var(--text)]">{r.requirement}</p>
+                        <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">{vi ? JD_GROUP[r.group][0] : JD_GROUP[r.group][1]}</p>
+                      </div>
+                      <div className="text-[13.5px] leading-relaxed">
+                        <p className={r.evidence ? "text-[var(--text-secondary)]" : "italic text-[var(--muted)]"}>
+                          {r.evidence || (vi ? "Không thấy trong CV." : "Not found in the CV.")}
+                        </p>
+                        {r.advice && r.status !== "met" && (
+                          <p className="mt-1.5 text-[var(--text)]">
+                            <span className="font-medium">{vi ? "Nên làm: " : "Do: "}</span>
+                            <span className="text-[var(--text-secondary)]">{r.advice}</span>
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <StatusPill s={r.status} vi={vi} />
+                        {r.reason && <p className="mt-0.5 text-[12px] text-[var(--muted)]">{r.reason}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+        </>
+      )}
+
+      <section>
+        <div className="flex items-baseline gap-3">
+          <h3 className="font-display text-[20px] text-[var(--text)]">{vi ? "Từ khoá ATS" : "ATS keywords"}</h3>
+          {kwTotal > 0 && (
+            <span className="num font-mono text-[12px] text-[var(--muted)]">
+              {a.detectedSkills.length}/{kwTotal} {vi ? "có trong CV" : "in the CV"}
+            </span>
+          )}
+        </div>
+        <div className="mt-4">
+          <KeywordsTab a={a} />
+        </div>
+      </section>
     </div>
   );
 }
@@ -300,11 +526,72 @@ export function EvidenceTab({ a }: { a: CVAnalysis }) {
 
 export type FilledValues = Record<number, string[]>;
 
-export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: FilledValues; setValues: (v: FilledValues) => void }) {
-  const { t } = useI18n();
-  const [copied, setCopied] = useState<number | null>(null);
+const doneKey = (id: string) => `cv-done-${id}`;
 
-  if (a.rewriteSuggestions.length === 0) return <EmptyState title={t("cv.rewrite.empty")} />;
+/** Which suggestions the user ticked off, kept per report in localStorage. */
+export function useDoneItems(id: string) {
+  const [done, setDone] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(doneKey(id));
+      setDone(raw ? (JSON.parse(raw) as string[]) : []);
+    } catch {
+      setDone([]);
+    }
+  }, [id]);
+  const toggle = (k: string) =>
+    setDone((prev) => {
+      const next = prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k];
+      try {
+        localStorage.setItem(doneKey(id), JSON.stringify(next));
+      } catch {
+        /* storage full or blocked: keep in memory */
+      }
+      return next;
+    });
+  return { done, toggle };
+}
+
+function DoneToggle({ on, onClick, vi }: { on: boolean; onClick: () => void; vi: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      className={cn(
+        "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--r-sm)] border px-2.5 py-1 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
+        on
+          ? "border-[var(--success)] bg-[var(--success-bg)] text-[var(--success)]"
+          : "border-[var(--border-strong)] text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]"
+      )}
+    >
+      <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+      {on ? (vi ? "Đã sửa" : "Done") : vi ? "Đánh dấu đã sửa" : "Mark as done"}
+    </button>
+  );
+}
+
+function GroupHead({ title, count, note }: { title: string; count: number; note: string }) {
+  return (
+    <header className="mb-1">
+      <h3 className="flex items-baseline gap-2.5 font-display text-[20px] text-[var(--text)]">
+        {title}
+        <span className="num font-mono text-[12px] font-normal text-[var(--muted)]">{count}</span>
+      </h3>
+      <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-[var(--text-secondary)]">{note}</p>
+    </header>
+  );
+}
+
+export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: FilledValues; setValues: (v: FilledValues) => void }) {
+  const { t, lang } = useI18n();
+  const vi = lang === "vi";
+  const [copied, setCopied] = useState<number | null>(null);
+  const { done, toggle } = useDoneItems(a.id);
+  const general = a.generalFixes ?? [];
+
+  const total = a.rewriteSuggestions.length + general.length;
+  if (total === 0) return <EmptyState title={t("cv.rewrite.empty")} />;
 
   const copy = async (i: number, text: string) => {
     try {
@@ -317,86 +604,173 @@ export function RewriteTab({ a, values, setValues }: { a: CVAnalysis; values: Fi
     }
   };
 
-  return (
-    <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-      {a.rewriteSuggestions.map((r, i) => {
-        const slots = countPlaceholders(r.improved);
-        const vals = values[i] ?? [];
-        const filled = fillPlaceholders(r.improved, vals);
-        const left = countPlaceholders(filled);
-        const diff = wordDiff(r.original, filled);
-        return (
-          <article key={i} className="py-6">
-            <p className="label-mono mb-3">{r.section}</p>
-            <div className="grid gap-3 md:grid-cols-2">
-              <div>
-                <p className="mb-1 text-[12px] font-medium text-[var(--muted)]">{t("cv.rewrite.before")}</p>
-                <p className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3 text-[14px] leading-relaxed">
-                  {diff.map((p, k) =>
-                    p.type === "add" ? null : (
-                      <span key={k} className={p.type === "del" ? "bg-[var(--danger-bg)] text-[var(--danger)] line-through decoration-1" : undefined}>
-                        {p.text}{" "}
-                      </span>
-                    )
-                  )}
-                </p>
-              </div>
-              <div>
-                <p className="mb-1 text-[12px] font-medium text-[var(--muted)]">{t("cv.rewrite.after")}</p>
-                <p className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3 text-[14px] leading-relaxed">
-                  {diff.map((p, k) =>
-                    p.type === "del" ? null : (
-                      <span key={k} className={p.type === "add" ? "bg-[var(--success-bg)] text-[var(--success)]" : undefined}>
-                        {p.text}{" "}
-                      </span>
-                    )
-                  )}
-                </p>
-              </div>
-            </div>
+  const indexed = a.rewriteSuggestions.map((r, i) => ({ r, i }));
+  const impact = indexed.filter((x) => x.r.kind !== "jd");
+  const jd = indexed.filter((x) => x.r.kind === "jd");
+  const doneCount = done.filter((k) => (k.startsWith("r") ? Number(k.slice(1)) < a.rewriteSuggestions.length : Number(k.slice(1)) < general.length)).length;
 
-            {slots > 0 && (
-              <div className="mt-4 border-l-2 border-[var(--accent)] pl-4">
-                <p className="text-[13px] font-medium">{t("cv.rewrite.fill")}</p>
-                <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.rewrite.fillHint")}</p>
-                {(a.rewriteNeedsInput?.[i] ?? []).length > 0 && (
-                  <ul className="mb-2 list-inside list-disc text-[12px] text-[var(--text-secondary)]">
-                    {a.rewriteNeedsInput![i].map((n, k) => (
-                      <li key={k}>{n}</li>
-                    ))}
-                  </ul>
+  const renderRewrite = ({ r, i }: { r: CVRewriteSuggestion; i: number }, n: number) => {
+    const slots = countPlaceholders(r.improved);
+    const vals = values[i] ?? [];
+    const filled = fillPlaceholders(r.improved, vals);
+    const left = countPlaceholders(filled);
+    const diff = wordDiff(r.original, filled);
+    const isDone = done.includes(`r${i}`);
+    return (
+      <article key={i} className={cn("grid grid-cols-[28px_minmax(0,1fr)] gap-3 py-6", isDone && "opacity-60")}>
+        <span className="num pt-0.5 font-mono text-[13px] text-[var(--accent)]">{n}</span>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="label-mono">{r.section}</p>
+              <p className="mt-1 text-[14.5px] font-medium leading-snug text-[var(--text)]">{r.issue || r.reason}</p>
+            </div>
+            <DoneToggle on={isDone} onClick={() => toggle(`r${i}`)} vi={vi} />
+          </div>
+          {r.issue && r.reason && (
+            <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+              <span className="font-medium text-[var(--text)]">{vi ? "Cách sửa: " : "How to fix: "}</span>
+              {r.reason}
+            </p>
+          )}
+          {r.jdPhrase && (
+            <p className="mt-2 text-[13px] text-[var(--text-secondary)]">
+              {vi ? "Cụm từ trong JD: " : "JD wording: "}
+              <span className="rounded-[var(--r-xs)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--text)]">{r.jdPhrase}</span>
+            </p>
+          )}
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div>
+              <p className="mb-1 text-[12px] font-medium text-[var(--muted)]">− {vi ? "Dòng gốc trong CV" : "Original line"}</p>
+              <p className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3 text-[14px] leading-relaxed">
+                {diff.map((p, k) =>
+                  p.type === "add" ? null : (
+                    <span key={k} className={p.type === "del" ? "bg-[var(--danger-bg)] text-[var(--danger)] line-through decoration-1" : undefined}>
+                      {p.text}{" "}
+                    </span>
+                  )
                 )}
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {Array.from({ length: slots }).map((_, k) => (
-                    <Input
-                      key={k}
-                      value={vals[k] ?? ""}
-                      aria-label={`${t("cv.rewrite.slot", { n: k + 1 })} (${r.section})`}
-                      placeholder={t("cv.rewrite.slot", { n: k + 1 })}
-                      onChange={(e) => {
-                        const next = [...vals];
-                        next[k] = e.target.value;
-                        setValues({ ...values, [i]: next });
-                      }}
-                    />
-                  ))}
-                </div>
-                {left > 0 && <p className="mt-2 font-mono text-[12px] text-[var(--warning)]">{t("cv.rewrite.unfilled", { n: left })}</p>}
-              </div>
-            )}
-
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[12px] text-[var(--muted)]">
-                {t("cv.rewrite.reason")}: {r.reason}
               </p>
-              <Button variant="outline" size="sm" onClick={() => copy(i, filled)}>
-                {copied === i ? <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />}
-                {copied === i ? t("cv.rewrite.copied") : t("cv.rewrite.copy")}
-              </Button>
             </div>
-          </article>
-        );
-      })}
+            <div>
+              <p className="mb-1 text-[12px] font-medium text-[var(--muted)]">+ {r.kind === "jd" ? (vi ? "Viết theo JD" : "In the JD's words") : vi ? "Gợi ý viết lại" : "Suggested rewrite"}</p>
+              <p className="rounded-[var(--r-sm)] bg-[var(--surface-subtle)] p-3 text-[14px] leading-relaxed">
+                {diff.map((p, k) =>
+                  p.type === "del" ? null : (
+                    <span key={k} className={p.type === "add" ? "bg-[var(--success-bg)] text-[var(--success)]" : undefined}>
+                      {p.text}{" "}
+                    </span>
+                  )
+                )}
+              </p>
+            </div>
+          </div>
+
+          {slots > 0 && (
+            <div className="mt-4 border-l-2 border-[var(--accent)] pl-4">
+              <p className="text-[13px] font-medium">{t("cv.rewrite.fill")}</p>
+              <p className="mb-2 text-[12px] text-[var(--muted)]">{t("cv.rewrite.fillHint")}</p>
+              {(a.rewriteNeedsInput?.[i] ?? []).length > 0 && (
+                <ul className="mb-2 list-inside list-disc text-[12px] text-[var(--text-secondary)]">
+                  {a.rewriteNeedsInput![i].map((x, k) => (
+                    <li key={k}>{x}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="grid gap-2 sm:grid-cols-3">
+                {Array.from({ length: slots }).map((_, k) => (
+                  <Input
+                    key={k}
+                    value={vals[k] ?? ""}
+                    aria-label={`${t("cv.rewrite.slot", { n: k + 1 })} (${r.section})`}
+                    placeholder={t("cv.rewrite.slot", { n: k + 1 })}
+                    onChange={(e) => {
+                      const next = [...vals];
+                      next[k] = e.target.value;
+                      setValues({ ...values, [i]: next });
+                    }}
+                  />
+                ))}
+              </div>
+              {left > 0 && <p className="mt-2 font-mono text-[12px] text-[var(--warning)]">{t("cv.rewrite.unfilled", { n: left })}</p>}
+            </div>
+          )}
+
+          <div className="mt-3 flex justify-end">
+            <Button variant="outline" size="sm" onClick={() => copy(i, filled)}>
+              {copied === i ? <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />}
+              {copied === i ? t("cv.rewrite.copied") : t("cv.rewrite.copy")}
+            </Button>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <div className="space-y-12">
+      <div>
+        <div className="flex items-center justify-between text-[13px]">
+          <span className="font-medium text-[var(--text)]">{vi ? "Tiến độ sửa CV" : "Edit progress"}</span>
+          <span className="num font-mono text-[12px] text-[var(--muted)]">
+            {doneCount}/{total} {vi ? "đã sửa" : "done"}
+          </span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-subtle)]" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount}>
+          <div className="h-full rounded-full bg-[var(--success)] transition-[width] duration-500" style={{ width: `${(doneCount / total) * 100}%` }} />
+        </div>
+      </div>
+
+      {impact.length > 0 && (
+        <section>
+          <GroupHead
+            title={vi ? "Dòng mô tả nên viết lại" : "Lines to rewrite"}
+            count={impact.length}
+            note={vi ? "Mỗi dòng được viết lại cho rõ kết quả. Chỗ cần số liệu để trống, bạn điền số thật của mình; chưa đo thì để trống, đừng tự đặt con số." : "Each line is rewritten to show the result. Fill the blanks with your real numbers; if you never measured it, leave it out."}
+          />
+          <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">{impact.map((x, n) => renderRewrite(x, n + 1))}</div>
+        </section>
+      )}
+
+      {jd.length > 0 && (
+        <section>
+          <GroupHead
+            title={vi ? "Viết lại theo JD" : "Match the JD's wording"}
+            count={jd.length}
+            note={vi ? "Dòng mô tả đã làm đúng việc JD cần nhưng dùng chữ khác. Đổi sang đúng cụm từ trong JD để ATS và nhà tuyển dụng nhận ra, giữ nguyên chi tiết thật." : "These lines already do what the JD asks but in other words. Use the JD's phrase so ATS and recruiters spot it; keep the facts."}
+          />
+          <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">{jd.map((x, n) => renderRewrite(x, n + 1))}</div>
+        </section>
+      )}
+
+      {general.length > 0 && (
+        <section>
+          <GroupHead
+            title={vi ? "Góp ý chung" : "General advice"}
+            count={general.length}
+            note={vi ? "Những điều nên chỉnh cho cả CV, không riêng một dòng mô tả nào." : "Changes for the CV as a whole rather than one line."}
+          />
+          <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+            {general.map((g, i) => {
+              const on = done.includes(`g${i}`);
+              return (
+                <li key={i} className={cn("flex flex-wrap items-start justify-between gap-3 py-5", on && "opacity-60")}>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14.5px] font-medium leading-snug text-[var(--text)]">{g.issue}</p>
+                    {g.fix && (
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                        <span className="font-medium text-[var(--text)]">{vi ? "Cách sửa: " : "How to fix: "}</span>
+                        {g.fix}
+                      </p>
+                    )}
+                  </div>
+                  <DoneToggle on={on} onClick={() => toggle(`g${i}`)} vi={vi} />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

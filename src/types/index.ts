@@ -107,6 +107,44 @@ export interface CVRewriteSuggestion {
   original: string;
   improved: string;
   reason: string;
+  /** "impact": rewrite so the result shows; "jd": same fact, the JD's own wording. */
+  kind?: "impact" | "jd";
+  /** What is wrong with the original line, one sentence. */
+  issue?: string;
+  /** The JD phrase the line should use (kind "jd"). */
+  jdPhrase?: string;
+}
+
+/** Whole-CV advice that is not tied to a single line. */
+export interface CVGeneralFix {
+  issue: string;
+  fix: string;
+}
+
+export type CVQuestionType = "deep" | "project" | "theory" | "tradeoff" | "behavioral";
+
+export interface CVPredictedQuestion {
+  question: string;
+  topic: string;
+  type: CVQuestionType;
+  difficulty: "easy" | "medium" | "hard";
+  /** Why an interviewer would ask it, pointing at the CV or JD. */
+  reason: string;
+}
+
+export type CVJdGroup = "experience" | "skills" | "domain" | "language" | "education" | "other";
+
+export interface CVJdRequirement {
+  requirement: string;
+  group: CVJdGroup;
+  mandatory: boolean;
+  status: "met" | "partial" | "missing";
+  /** What the CV shows for it (empty when nothing). */
+  evidence: string;
+  /** Short reason for the status, e.g. "not tied to a project". */
+  reason: string;
+  /** What to do about it. */
+  advice: string;
 }
 
 export interface CVCategoryScore {
@@ -142,6 +180,10 @@ export interface CVAnalysis {
   integrityFlags?: string[];
   degradedReason?: string;
   rewriteNeedsInput?: string[][];
+  generalFixes?: CVGeneralFix[];
+  questionDetails?: CVPredictedQuestion[];
+  /** Requirement-by-requirement JD comparison; only when a JD was given. */
+  jdRequirements?: CVJdRequirement[];
 }
 
 // --- AI Voice & Text Interview ---

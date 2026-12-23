@@ -363,7 +363,7 @@ export function QuestionsView() {
   const { authUser, profile, aiConfig, cvHistory } = useAppStore();
   const hasUrlTrack = Boolean(params.get("track") && TRACK_IDS.includes(params.get("track") as ITTrackId));
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => params.get("q")?.slice(0, 60) ?? "");
   const [track, setTrack] = useState<ITTrackId | "all">(() => {
     const p = params.get("track");
     return p && TRACK_IDS.includes(p as ITTrackId) ? (p as ITTrackId) : "all";

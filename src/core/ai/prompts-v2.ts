@@ -50,10 +50,18 @@ BẰNG CHỨNG BẮT BUỘC: mỗi tiêu chí phải kèm 1-3 đoạn trích NGU
 KIỂM TRA NHẤT QUÁN: so các mốc thời gian với ngày hiện tại được cho trong phần dữ liệu (mốc ở tương lai, vai trò chồng chéo, "Present" mâu thuẫn), kỹ năng chỉ nằm ở mục Kỹ năng mà không xuất hiện trong dự án hay kinh nghiệm nào, và cùng một dự án bị lặp ở nhiều mục. Mỗi điểm tìm thấy là một điểm yếu, nêu đúng chi tiết trong CV.
 
 VIẾT LẠI CÂU: chỉ viết lại các câu CÓ THẬT trong CV ("original" chép nguyên văn). Bản "improved" chỉ được dùng sự kiện đã có trong CV. KHÔNG bịa con số, công nghệ hay kết quả. Chỗ cần số liệu thì ghi [số liệu?] và liệt kê cần hỏi gì trong "needsInput".
+- kind "impact": câu chỉ liệt kê đầu việc, viết lại cho thấy kết quả, quy mô hoặc phạm vi phần việc của ứng viên. "issue" nêu đúng chỗ yếu của câu gốc (ví dụ: câu chỉ nói "tối ưu" mà không nói nhanh hơn bao nhiêu). "reason" là cách sửa: cần nêu loại số liệu nào; nếu chưa đo thì để trống chứ không tự đặt số.
+- kind "jd": ${hasJd ? "câu đã làm đúng việc JD cần nhưng dùng chữ khác; đổi sang đúng cụm từ trong JD, giữ nguyên chi tiết thật. \"jdPhrase\" là cụm từ chép từ JD." : "không dùng vì không có JD."}
+- "generalFixes": góp ý cho cả CV, không gắn với một dòng nào (thiếu mục Dự án, thứ tự mục, độ dài...). Mỗi góp ý có "issue" và "fix" cụ thể.
+
+CÂU HỎI DỰ ĐOÁN: 6 câu người phỏng vấn dễ hỏi: phần lớn đào sâu vào chính dự án, con số, kỹ năng ghi trong CV${hasJd ? " và yêu cầu trong JD" : ""}; tối đa 2 câu lý thuyết nền tảng của vị trí. Mỗi câu có "reason" nói rõ câu đó bắt nguồn từ dòng nào trong CV${hasJd ? "/JD" : ""} và người phỏng vấn muốn kiểm tra điều gì. "topic" là tên công nghệ/mảng ngắn (React, SQL, Network Security...).
+${hasJd ? `
+ĐỐI CHIẾU JD: tách JD thành 4-10 yêu cầu riêng (không gộp). Mỗi yêu cầu: "group" (experience|skills|domain|language|education|other), "mandatory" (true nếu JD ghi là yêu cầu, false nếu là điểm cộng/ưu tiên), "status" (met: CV chứng minh rõ; partial: có nhắc nhưng chưa gắn với dự án hay thiếu số liệu/độ sâu; missing: không có), "evidence" (CV thể hiện gì cho yêu cầu này, tóm tắt ngắn, rỗng nếu không có), "reason" (lý do của mức, TỐI ĐA 8 chữ, ví dụ "chưa gắn với dự án"; giải thích dài đặt ở "evidence"), "advice" (nên làm gì, 1 câu; không khuyên ghi điều không có thật).
+` : ""}
 
 Trả về DUY NHẤT một JSON (không markdown) đúng cấu trúc:
 {
-  "summary": "2-3 câu về mức độ sẵn sàng của CV",
+  "summary": "đúng 3 câu: (1) CV khớp gì với vị trí/JD, có số năm và công nghệ chính; (2) điểm trừ lớn nhất; (3) vào phỏng vấn sẽ bị hỏi sâu vào đâu và vì sao",
   "criteria": [
     {"id": "format|keywords|impact|depth|jdMatch", "score": 0-4, "evidence": ["trích nguyên văn"], "issue": "vấn đề chính, 1 câu", "fix": "cách sửa cụ thể, 1 câu"}
   ],
@@ -62,10 +70,17 @@ Trả về DUY NHẤT một JSON (không markdown) đúng cấu trúc:
   "profile": {"projects":[],"experience":[],"education":[],"certifications":[],"activities":[],"skills":[],"objective":[]},
   "missingSkills": ["tối đa 6 kỹ năng còn thiếu so với ${hasJd ? "JD" : "vị trí"}"],
   "rewrites": [
-    {"section": "tên mục", "original": "câu gốc nguyên văn", "improved": "bản viết lại", "reason": "vì sao tốt hơn", "needsInput": ["thông tin cần người dùng bổ sung"]}
+    {"kind": "impact|jd", "section": "tên mục", "original": "câu gốc nguyên văn", "improved": "bản viết lại", "issue": "câu gốc yếu ở đâu, 1 câu", "reason": "cách sửa, 1-2 câu", "jdPhrase": "cụm từ JD (chỉ với kind jd)", "needsInput": ["thông tin cần người dùng bổ sung"]}
   ],
-  "suggestedQuestions": ["6 câu nhà tuyển dụng nhiều khả năng sẽ hỏi khi đọc CV này: đào sâu dự án, con số, kỹ năng được liệt kê và các điểm yếu ở trên"]
+  "generalFixes": [{"issue": "vấn đề chung của CV", "fix": "cách sửa cụ thể"}],
+  "questions": [
+    {"question": "câu hỏi", "topic": "chủ đề ngắn", "type": "deep|project|theory|tradeoff|behavioral", "difficulty": "easy|medium|hard", "reason": "vì sao câu này được hỏi"}
+  ]${hasJd ? `,
+  "jdRequirements": [
+    {"requirement": "yêu cầu chép gọn từ JD", "group": "experience|skills|domain|language|education|other", "mandatory": true, "status": "met|partial|missing", "evidence": "CV thể hiện gì", "reason": "lý do của mức, tối đa 8 chữ", "advice": "nên làm gì"}
+  ]` : ""}
 }
+Giới hạn: tối đa 6 rewrites, 3 generalFixes.
 ${CV_PROFILE_INSTRUCTIONS}
 Viết bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh.`;
 }

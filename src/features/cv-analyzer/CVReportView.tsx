@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import type { CVAnalysis } from "@/types";
 import { useCvAnalyze } from "./hooks/use-cv-analyze";
 import { CV_WEIGHTS, compareAnalyses, countPlaceholders, fillPlaceholders, priorityFixes, scoreBand, scoreTo4, toMarkdown } from "./lib/cv-utils";
-import { EvidenceTab, KeywordsTab, NextStepsTab, OverviewTab, QuestionsTab, RewriteTab, critLabel, type FilledValues } from "./report-tabs";
+import { EvidenceTab, JdTab, NextStepsTab, OverviewTab, QuestionsTab, RewriteTab, critLabel, type FilledValues } from "./report-tabs";
 
 const scoreColor = (n: number) => (n >= 75 ? "text-[var(--success)]" : n >= 50 ? "text-[var(--text)]" : "text-[var(--accent)]");
 const barColor = (n: number) => (n >= 75 ? "bg-[var(--success)]" : n >= 50 ? "bg-[var(--text-secondary)]" : "bg-[var(--accent)]");
@@ -277,6 +277,16 @@ export function CVReportView({ id }: { id: string }) {
   const unfilledTotal = a.rewriteSuggestions.reduce((s, _r, i) => s + countPlaceholders(filledTexts[i] ?? ""), 0);
 
   const band = scoreBand(a.atsScore);
+  const vi = lang === "vi";
+  const tabs: { id: string; label: string; count?: number }[] = [
+    { id: "overview", label: t("cv.tab.overview") },
+    { id: "jd", label: vi ? "Đối chiếu với JD" : "JD match" },
+    { id: "rewrite", label: vi ? "Đề xuất sửa CV" : "Suggested edits", count: a.rewriteSuggestions.length + (a.generalFixes?.length ?? 0) },
+    { id: "questions", label: vi ? "Câu hỏi phỏng vấn dự đoán" : "Likely interview questions", count: a.questionDetails?.length || a.suggestedQuestions.length },
+    { id: "evidence", label: t("cv.tab.evidence") },
+    { id: "next", label: vi ? "Việc cần làm tiếp" : "Next steps" },
+  ];
+  const nextTab = tabs[tabs.findIndex((x) => x.id === tab) + 1];
 
   return (
     <>
@@ -392,24 +402,21 @@ export function CVReportView({ id }: { id: string }) {
           </ul>
         </section>
 
-        <div className="mt-10 space-y-12">
+        <div id="cv-report-tabs" className="mt-10 scroll-mt-20 space-y-12">
           <Tabs value={tab} onValueChange={setTab} className="gap-6">
             <TabsList variant="line" className="w-full justify-start gap-6 overflow-x-auto overflow-y-hidden border-b border-[var(--border)] px-0 [scrollbar-width:none]">
-              <TabsTrigger value="overview" className="flex-none px-0">{t("cv.tab.overview")}</TabsTrigger>
-              <TabsTrigger value="rewrite" className="flex-none px-0">
-                {lang === "vi" ? "Đề xuất sửa CV" : "Suggested edits"}
-                {a.rewriteSuggestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.rewriteSuggestions.length}</span>}
-              </TabsTrigger>
-              <TabsTrigger value="questions" className="flex-none px-0">
-                {lang === "vi" ? "Câu hỏi phỏng vấn dự đoán" : "Likely interview questions"}
-                {a.suggestedQuestions.length > 0 && <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{a.suggestedQuestions.length}</span>}
-              </TabsTrigger>
-              <TabsTrigger value="evidence" className="flex-none px-0">{t("cv.tab.evidence")}</TabsTrigger>
-              <TabsTrigger value="keywords" className="flex-none px-0">{t("cv.tab.keywords")}</TabsTrigger>
-              <TabsTrigger value="next" className="flex-none px-0">{lang === "vi" ? "Việc cần làm tiếp" : "Next steps"}</TabsTrigger>
+              {tabs.map((x) => (
+                <TabsTrigger key={x.id} value={x.id} className="flex-none px-0">
+                  {x.label}
+                  {x.count ? <span className="num ml-1 font-mono text-[11px] text-[var(--muted)]">{x.count}</span> : null}
+                </TabsTrigger>
+              ))}
             </TabsList>
             <TabsContent value="overview">
               <OverviewTab a={a} />
+            </TabsContent>
+            <TabsContent value="jd">
+              <JdTab a={a} />
             </TabsContent>
             <TabsContent value="rewrite">
               <RewriteTab a={a} values={values} setValues={setValues} />
@@ -421,12 +428,23 @@ export function CVReportView({ id }: { id: string }) {
             <TabsContent value="evidence">
               <EvidenceTab a={a} />
             </TabsContent>
-            <TabsContent value="keywords">
-              <KeywordsTab a={a} />
-            </TabsContent>
             <TabsContent value="next">
               <NextStepsTab a={a} onOpenEdits={() => setTab("rewrite")} />
             </TabsContent>
+            {nextTab && (
+              <button
+                type="button"
+                onClick={() => {
+                  setTab(nextTab.id);
+                  document.getElementById("cv-report-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 self-start text-[13.5px] text-[var(--text-secondary)] hover:text-[var(--accent)]"
+              >
+                <span className="text-[var(--muted)]">{lang === "vi" ? "Tiếp:" : "Next:"}</span>
+                <span className="font-medium text-[var(--text)]">{nextTab.label}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
           </Tabs>
 
           <section className="border-t border-[var(--border)] pt-8" aria-labelledby="cmp-title">
